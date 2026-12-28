@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code接続断対策！ネットワーク断続エラーの完全解決法</title>
+<meta name="description" content="Claude Codeでネットワーク接続が断続的に切れる問題に悩んでいませんか？本記事では接続エラーの原因から効果的な対策まで、実践的な解決方法を詳しく解説します。安定したコーディング環境を構築するための必須ガイドです。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E6%8E%A5%E7%B6%9A%E6%96%AD%E5%AF%BE%E7%AD%96%EF%BC%81%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%96%AD%E7%B6%9A%E3%82%A8%E3%83%A9%E3%83%BC%E3%81%AE%E5%AE%8C%E5%85%A8%E8%A7%A3/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Code接続断対策！ネットワーク断続エラーの完全解決法">
+<meta property="og:description" content="Claude Codeでネットワーク接続が断続的に切れる問題に悩んでいませんか？本記事では接続エラーの原因から効果的な対策まで、実践的な解決方法を詳しく解説します。安定したコーディング環境を構築するための必須ガイドです。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E6%8E%A5%E7%B6%9A%E6%96%AD%E5%AF%BE%E7%AD%96%EF%BC%81%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%96%AD%E7%B6%9A%E3%82%A8%E3%83%A9%E3%83%BC%E3%81%AE%E5%AE%8C%E5%85%A8%E8%A7%A3/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E6%8E%A5%E7%B6%9A%E6%96%AD%E5%AF%BE%E7%AD%96%EF%BC%81%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%96%AD%E7%B6%9A%E3%82%A8%E3%83%A9%E3%83%BC%E3%81%AE%E5%AE%8C%E5%85%A8%E8%A7%A3%E6%B1%BA%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code接続断対策！ネットワーク断続エラーの完全解決法", "datePublished": "2026-03-09T20:12:03+09:00", "dateModified": "2026-03-09T20:12:03+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E6%8E%A5%E7%B6%9A%E6%96%AD%E5%AF%BE%E7%AD%96%EF%BC%81%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%96%AD%E7%B6%9A%E3%82%A8%E3%83%A9%E3%83%BC%E3%81%AE%E5%AE%8C%E5%85%A8%E8%A7%A3/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E6%8E%A5%E7%B6%9A%E6%96%AD%E5%AF%BE%E7%AD%96%EF%BC%81%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%96%AD%E7%B6%9A%E3%82%A8%E3%83%A9%E3%83%BC%E3%81%AE%E5%AE%8C%E5%85%A8%E8%A7%A3%E6%B1%BA%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-09T20:12:03+09:00">2026年3月9日</time></p><h1>Claude Code接続断対策！ネットワーク断続エラーの完全解決法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude-code%E6%8E%A5%E7%B6%9A%E6%96%AD%E5%AF%BE%E7%AD%96%EF%BC%81%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%96%AD%E7%B6%9A%E3%82%A8%E3%83%A9%E3%83%BC%E3%81%AE%E5%AE%8C%E5%85%A8%E8%A7%A3%E6%B1%BA%E6%B3%95.jpg" alt="Claude Code接続断対策！ネットワーク断続エラーの完全解決法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeでネットワーク接続が断続的に切れる問題に悩んでいませんか？本記事では接続エラーの原因から効果的な対策まで、実践的な解決方法を詳しく解説します。安定したコーディング環境を構築するための必須ガイドです。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude Codeのネットワーク接続問題とは</a></li><li class="rtoc-item"><a href="#rtoc-2">接続断の主な症状と影響</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">よく見られる症状</a></li><li class="rtoc-item"><a href="#rtoc-4">開発作業への影響</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">接続断の根本的な原因</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">ネットワーク環境の問題</a></li><li class="rtoc-item"><a href="#rtoc-7">ブラウザ関連の要因</a></li><li class="rtoc-item"><a href="#rtoc-8">サーバーサイドの問題</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">即効性のある対策方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">ブラウザの最適化</a></li><li class="rtoc-item"><a href="#rtoc-11">ネットワーク接続の確認</a></li><li class="rtoc-item"><a href="#rtoc-12">接続設定の調整</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">長期的な安定化対策</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">環境設定の見直し</a></li><li class="rtoc-item"><a href="#rtoc-15">ネットワーク品質の改善</a></li><li class="rtoc-item"><a href="#rtoc-16">バックアップとセーブ戦略</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">トラブルシューティングの実践手順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">段階的診断アプローチ</a></li><li class="rtoc-item"><a href="#rtoc-19">ログとエラー情報の活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">予防策とベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">定期的なメンテナンス</a></li><li class="rtoc-item"><a href="#rtoc-22">作業環境の最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-23">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeのネットワーク接続問題とは</h2>
+<p>Claude Codeを使用していると、突然接続が切れたり、レスポンスが遅くなったりするネットワーク関連のトラブルに遭遇することがあります。これらの問題は開発作業の効率を大幅に低下させ、重要なコードの保存や同期に影響を与える可能性があります。<br>
+特に長時間のコーディングセッション中や、大容量のプロジェクトを扱う際に発生しやすく、多くの開発者が頭を悩ませている問題の一つです。適切な対策を講じることで、これらの問題は大幅に軽減することができます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E6%8E%A5%E7%B6%9A%E6%96%AD%E3%81%AE%E4%B8%BB%E3%81%AA%E7%97%87%E7%8A%B6%E3%81%A8%E5%BD%B1%E9%9F%BF.jpg" alt="接続断の主な症状と影響" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">接続断の主な症状と影響</h2>
+<h3 id="rtoc-3">よく見られる症状</h3>
+<p>Claude Codeで発生する接続断の症状は多岐にわたります。最も一般的なものとして、エディタ上でコードを編集中に突然「接続が切れました」というメッセージが表示される現象があります。<br>
+また、ファイルの保存処理が完了しない、プロジェクトの同期が止まる、AI機能が応答しなくなるといった症状も頻繁に報告されています。これらの症状は単発で起こることもあれば、断続的に繰り返し発生することもあります。</p>
+<h3 id="rtoc-4">開発作業への影響</h3>
+<p>接続断が発生すると、作業中のコードが保存されずに失われる可能性があります。特に自動保存機能に依存している場合、予期しないタイミングでの接続断は深刻な問題となります。<br>
+さらに、チーム開発においては他のメンバーとのコード共有やレビュー作業が滞り、プロジェクト全体の進行に影響を与えることもあります。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">接続断の根本的な原因</h2>
+<h3 id="rtoc-6">ネットワーク環境の問題</h3>
+<p>最も一般的な原因は、利用している internet connection の不安定さです。Wi-Fi接続が弱い、プロバイダーの回線品質が低い、ルーターの設定に問題があるなど、様々な要因が考えられます。<br>
+特に公共のWi-Fiや企業内ネットワークを使用している場合、ファイアウォールの設定やプロキシサーバーの影響で接続が不安定になることがあります。</p>
+<h3 id="rtoc-7">ブラウザ関連の要因</h3>
+<p>Claude CodeはWebベースのアプリケーションであるため、ブラウザの設定や状態が接続安定性に大きく影響します。古いブラウザバージョン、キャッシュの蓄積、拡張機能の競合などが原因となることがあります。<br>
+メモリ不足やCPU使用率の高い状況でも、ブラウザのパフォーマンスが低下し、結果として接続問題を引き起こす可能性があります。</p>
+<h3 id="rtoc-8">サーバーサイドの問題</h3>
+<p>Anthropic側のサーバー負荷が高い時間帯や、メンテナンス作業中には接続が不安定になることがあります。これは個人レベルでは解決できない問題ですが、対処法を知っておくことで影響を最小限に抑えることができます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E5%8D%B3%E5%8A%B9%E6%80%A7%E3%81%AE%E3%81%82%E3%82%8B%E5%AF%BE%E7%AD%96%E6%96%B9%E6%B3%95.jpg" alt="即効性のある対策方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">即効性のある対策方法</h2>
+<h3 id="rtoc-10">ブラウザの最適化</h3>
+<p>まず最初に試すべきは、ブラウザの最適化です。キャッシュとCookieをクリアし、不要なタブを閉じてメモリを解放しましょう。Google Chrome、Firefox、Edgeなどの主要ブラウザを最新バージョンにアップデートすることも重要です。<br>
+拡張機能が多数インストールされている場合は、シークレットモードやプライベートブラウジングモードでClaude Codeにアクセスし、拡張機能の影響を排除してみてください。</p>
+<h3 id="rtoc-11">ネットワーク接続の確認</h3>
+<p>Wi-Fi接続を使用している場合は、一時的に有線接続に切り替えてみましょう。有線接続の方が一般的に安定性が高く、接続断の頻度を減らすことができます。<br>
+ルーターの再起動も効果的です。電源を一度切って30秒ほど待ってから再度電源を入れ直すことで、ネットワーク環境がリフレッシュされます。</p>
+<h3 id="rtoc-12">接続設定の調整</h3>
+<p>ブラウザの開発者ツールを開き、ネットワークタブでリクエストの状況を監視してみましょう。エラーが頻発している場合は、特定のリクエストが問題を引き起こしている可能性があります。<br>
+DNS設定を変更することも有効です。GoogleのパブリックDNS（8.8.8.8、8.8.4.4）やCloudflareのDNS（1.1.1.1、1.0.0.1）を使用することで、名前解決の速度と安定性が向上する場合があります。</p>
+<h2 id="rtoc-13" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">長期的な安定化対策</h2>
+<h3 id="rtoc-14">環境設定の見直し</h3>
+<p>Claude Codeを使用する環境全体を見直し、最適化を図ることが重要です。使用するPCのスペックが十分でない場合は、RAMの増設やSSDへの換装を検討しましょう。<br>
+オペレーティングシステムも最新の状態に保ち、不要なバックグラウンドプロセスを停止することで、システム全体のパフォーマンスを向上させることができます。</p>
+<h3 id="rtoc-15">ネットワーク品質の改善</h3>
+<p>自宅のネットワーク環境を改善することで、根本的な解決を図ることができます。古いルーターを新しいWi-Fi 6対応モデルに交換する、メッシュWi-Fiシステムを導入するなどの方法があります。<br>
+回線速度が不十分な場合は、より高速なインターネットプランへの変更も検討する価値があります。特にアップロード速度が重要で、最低でも10Mbps以上の安定した速度を確保することを推奨します。</p>
+<h3 id="rtoc-16">バックアップとセーブ戦略</h3>
+<p>接続断に備えて、適切なバックアップ戦略を構築しましょう。Claude Code内でこまめに手動保存を行い、重要なコードは定期的にローカルにダウンロードしておくことが大切です。<br>
+Gitなどのバージョン管理システムと連携させることで、コードの変更履歴を保護し、接続断による損失を最小限に抑えることができます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%AE%E5%AE%9F%E8%B7%B5%E6%89%8B%E9%A0%86.jpg" alt="トラブルシューティングの実践手順" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティングの実践手順</h2>
+<h3 id="rtoc-18">段階的診断アプローチ</h3>
+<p>問題が発生した際は、体系的なアプローチで原因を特定しましょう。まず、他のWebサイトが正常にアクセスできるかを確認し、Claude Code固有の問題か、全般的なネットワーク問題かを判断します。<br>
+次に、別のブラウザでClaude Codeにアクセスし、ブラウザ固有の問題かどうかを確認します。同じ問題が発生する場合は、ネットワークまたはアカウント関連の問題の可能性が高くなります。</p>
+<h3 id="rtoc-19">ログとエラー情報の活用</h3>
+<p>ブラウザの開発者ツールのコンソールタブで、エラーメッセージを確認しましょう。JavaScriptエラーやネットワークエラーの詳細情報から、問題の原因を特定できることがあります。<br>
+これらの情報は、Anthropicのサポートに問い合わせる際にも重要な診断材料となります。スクリーンショットと共に保存しておくことを推奨します。</p>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">予防策とベストプラクティス</h2>
+<h3 id="rtoc-21">定期的なメンテナンス</h3>
+<p>Claude Codeを安定して使用するためには、定期的なメンテナンスが欠かせません。週に一度はブラウザのキャッシュをクリアし、月に一度はルーターの再起動を行いましょう。<br>
+また、使用するデバイスのソフトウェアアップデートも定期的に実行し、セキュリティホールやバグの修正を適用することが重要です。</p>
+<h3 id="rtoc-22">作業環境の最適化</h3>
+<p>長時間のコーディング作業を行う際は、ブラウザのタブ数を制限し、メモリ使用量を適切に管理しましょう。他の重いアプリケーションと同時に使用することを避け、Claude Codeに十分なリソースを確保することが大切です。<br>
+複数のプロジェクトを同時に開く場合は、定期的に不要なファイルを閉じ、メモリリークを防ぐよう心がけましょう。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%81%BE%E3%81%A8%E3%82%81-17.jpg" alt="まとめ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-23" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude Codeの接続断問題は、適切な対策を講じることで大幅に改善することができます。ブラウザの最適化からネットワーク環境の改善まで、段階的にアプローチすることが成功の鍵となります。<br>
+重要なのは、問題が発生してから対処するのではなく、予防策を講じて安定した開発環境を維持することです。本記事で紹介した方法を実践し、快適なClaude Code体験を実現してください。<br>
+定期的なメンテナンスとモニタリングを継続することで、接続断の発生頻度を最小限に抑え、効率的な開発作業を続けることができるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">トラブルシューティング · 接続断 · AI開発ツール · エラー解決 · ネットワークエラー · Webブラウザ最適化 · Claude Code · インターネット接続 · 開発環境 · システム最適化</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code-linter%E8%AD%A6%E5%91%8A%E3%82%92%E4%B8%80%E6%8B%AC%E4%BF%AE%E6%AD%A3%E3%81%99%E3%82%8B%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E8%A7%A3%E6%B1%BA%E6%96%B9%E6%B3%95/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Code Linter警告を一括修正する効率的な解決方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/2026%E5%B9%B4%E3%80%81claude-code%E3%81%8C%E5%A4%89%E3%81%88%E3%82%8B%E4%BB%95%E4%BA%8B%E3%81%AE%E6%9C%AA%E6%9D%A5%EF%BC%9Aai%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%8C%E4%BA%88%E6%B8%AC/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">2026年、Claude Codeが変える仕事の未来：AIエンジニアが予測する職業革命</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

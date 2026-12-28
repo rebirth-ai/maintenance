@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIの定期実行にアカウントを固定して全停止した実例｜ログイン更新でも止まらない運用の型</title>
+<meta name="description" content="定期の仕事に実行アカウントまで指定したら、ログインし直した直後に37本が一斉停止しました。役割だけを決めて認証と分離し、止まらない運用に変えたRe-BIRTHの実例を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-agent-scheduled-task-account-separation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIの定期実行にアカウントを固定して全停止した実例｜ログイン更新でも止まらない運用の型">
+<meta property="og:description" content="定期の仕事に実行アカウントまで指定したら、ログインし直した直後に37本が一斉停止しました。役割だけを決めて認証と分離し、止まらない運用に変えたRe-BIRTHの実例を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-agent-scheduled-task-account-separation/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/12/rb-agent-practice-20261215-ai-agent-scheduled-task-account-separation-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIの定期実行にアカウントを固定して全停止した実例｜ログイン更新でも止まらない運用の型", "datePublished": "2026-12-15T10:00:00+09:00", "dateModified": "2026-12-15T10:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-agent-scheduled-task-account-separation/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/12/rb-agent-practice-20261215-ai-agent-scheduled-task-account-separation-cover.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog category-ai-agent-practice"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-15T10:00:00+09:00">2026年12月15日</time></p><h1>AIの定期実行にアカウントを固定して全停止した実例｜ログイン更新でも止まらない運用の型</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/12/rb-agent-practice-20261215-ai-agent-scheduled-task-account-separation-cover.jpg" alt="AIの定期実行にアカウントを固定して全停止した実例｜ログイン更新でも止まらない運用の型" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>毎日決まった時刻にAIへ仕事を頼む自動化を進めると、人の手をかけずに日々の業務が進むようになります。しかし、設定の細かな書き方ひとつで、ある日突然すべての自動処理が止まってしまうことがあります。Re-BIRTHでも、定期実行の設定にログインの持ち主（個別アカウント）まで書き込んでいたことが原因で、合計37本の自動処理が一斉に停止する事故を経験しました。この記事では、なぜアカウントの固定が予期せぬ停止を招くのか、そしてログインの更新があっても仕事を止めないための役割の分け方を紹介します。</p>
+<nav aria-label="目次" class="rb-feature-toc">
+<details open>
+<summary>目次</summary>
+<ul>
+<li><a href="#_1">毎日動くはずの仕事が、ログインし直しで一斉に止まった</a></li>
+<li><a href="#_2">なぜアカウントを固定すると、切り替えが働かなくなるのか</a></li>
+<li><a href="#_3">設定には「役割」だけを書き、認証は別の場所で管理する</a></li>
+<li><a href="#_4">止まったときの直し方が、次の故障を増やしていないか確かめる</a></li>
+<li><a href="#_5">「正常終了」の報告だけでなく、結果の数を数える見張りを置く</a></li>
+<li><a href="#_6">まず一つの定期実行で、設定と認証を切り離す</a></li>
+<li><a href="#_7">仕事を任せる範囲を考える無料ガイド</a></li>
+<li><a href="#_8">参考資料</a></li>
+</ul>
+</details>
+</nav>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">毎日動くはずの仕事が、ログインし直しで一斉に止まった</a></li><li class="rtoc-item"><a href="#rtoc-2">なぜアカウントを固定すると、切り替えが働かなくなるのか</a></li><li class="rtoc-item"><a href="#rtoc-3">設定には「役割」だけを書き、認証は別の場所で管理する</a></li><li class="rtoc-item"><a href="#rtoc-4">止まったときの直し方が、次の故障を増やしていないか確かめる</a></li><li class="rtoc-item"><a href="#rtoc-5">「正常終了」の報告だけでなく、結果の数を数える見張りを置く</a></li><li class="rtoc-item"><a href="#rtoc-6">まず一つの定期実行で、設定と認証を切り離す</a></li><li class="rtoc-item"><a href="#rtoc-7">仕事を任せる範囲を考える無料ガイド</a></li><li class="rtoc-item"><a href="#rtoc-8">参考資料</a></li></ol></div><h2 id="rtoc-1">毎日動くはずの仕事が、ログインし直しで一斉に止まった</h2>
+<p>ひとりで会社を経営していると、毎朝の市場調査や記事の在庫確認、数値の記録など、毎日決まった時刻にこなしたい細かな仕事がたくさんあります。こうした定常業務をAIの定期実行（タイマーやスケジュール設定で自動的に動く仕組み）に任せるのは、自分の時間を本業に集中させるための有効な一手です。</p>
+<p>私たちの会社でも、記事の準備やシステムの見張り役など、数十本の定期タスクを日常的に動かしていました。朝や夜の決められた時刻になると、それぞれの担当AIが自律的に起動し、決められた確認や下書きの作成を進める体制を整えていたのです。</p>
+<p>ところがある日の午後、毎日問題なく動いていたはずの定期処理が、次々とエラーを出して止まり始めました。本体サーバーで動かしていた12本と、別の機械で動かしていた25本、合わせて37本もの定期実行が、開始からわずか67ミリ秒という一瞬で異常終了していたのです。</p>
+<p>直前に私が行った操作は、期限が切れた利用アカウントのログインをし直したことだけでした。手元の管理画面では正常に接続されているように見えていたにもかかわらず、タイマーで起動した定期実行は「ログイン先のアカウントが置き換わったため再設定が必要」という警告を出して、一歩も進まなくなっていました。</p>
+<p>手作業でAIに話しかければ普通に返答があるのに、自動の定期実行だけが全滅している状態でした。原因を突き止めるまで、何が起きているのか分からず、復旧作業に追われることになりました。</p>
+<h2 id="rtoc-2">なぜアカウントを固定すると、切り替えが働かなくなるのか</h2>
+<p>調査を進めて分かった原因は、定期実行の定義ファイルの中に、特定のログインアカウント名（メールアドレスや個別識別子）を直接書き込んでいたことでした。</p>
+<p>通常の対話では、あるアカウントの認証が切れたり通信が不安定になったりしても、システムが自動的に予備のアカウントへ切り替えて処理を継続してくれます。しかし、定期実行の設定に「このアカウントを使うこと」と厳密に固定してしまうと、その指定されたアカウントに何らかの変更があった瞬間、システムは安全のために処理を中断してしまいます。</p>
+<figure class="wp-block-image size-full"><img alt="定期タスクにアカウントを固定した場合と、役割だけを指定して認証を分離した場合の動作の違い" src="/wp-content/uploads/2026/12/rb-agent-practice-20261215-ai-agent-scheduled-task-account-separation-inline1.jpg" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<p>上の図のように、定期タスクと特定のアカウントを強く結びつけてしまうと、二つの大きな弱点が生まれます。</p>
+<p>一つ目は、そのアカウントの期限切れや通信障害が起きたときに、別のアカウントへ切り替える自動機能（フェイルオーバー）が働かなくなることです。設定に特定のアカウントが明記されているため、システムは「別のアカウントを勝手に使うわけにはいかない」と判断し、エラーとして処理を停止させてしまいます。</p>
+<p>二つ目は、管理者が正規の手順でログインをし直したときにも、内部のアカウント識別情報が変わったとみなされ、自動実行が拒否されることです。人間の目には同じメールアドレスで再ログインしただけに見えても、システム内部では「以前の接続情報とは別のものに置き換わった」と判定され、明示的に設定を更新するまで動かなくなってしまいます。</p>
+<p>私たちは業務ごとに利用枠を分かりやすく管理しようとして、親切心のつもりで個別の設定欄にアカウント名を書き込んでいました。しかしその結果、ログインの更新という日常的なメンテナンス作業が、37本すべての定期実行を一斉に止める引き金になっていたのです。</p>
+<p>仕事の頼み方や、AIに渡す前提の整え方は、<a href="/guides/">AIエージェントの無料ガイド3冊</a>でも整理しています。</p>
+<h2 id="rtoc-3">設定には「役割」だけを書き、認証は別の場所で管理する</h2>
+<p>この失敗から私たちが導き出した解決策は、定期実行の設定には「どの役割で、どんな仕事をするか」だけを書き、具体的なログイン情報や個別のアカウント名は一切書かないという原則です。</p>
+<p>具体的には、定期タスクの指示書やスケジュール設定には、使用するAIの基本性能や担当業務の指示だけを記載します。そして、実際にどの接続情報を使って通信するかは、エージェント全体の認証管理の仕組みに任せる形に改めました。</p>
+<p>設定から個別のログインアカウント指定を外し、役割だけを定義するように変更したことで、次のような改善が得られました。</p>
+<p>まず、ある接続先で一時的な不調や期限切れが起きても、エージェントが持っている別のアカウントへ自動的に切り替わって仕事が続くようになりました。定期実行が途中で立ち往生することがなくなり、業務の継続性が大幅に向上しました。</p>
+<p>また、アカウントの更新や再ログインを行った際にも、定期タスク側の設定を1本ずつ書き直す必要がなくなりました。ログイン情報は共通の場所で一度更新するだけで、すべての定期タスクがそのまま新しい接続を使って動き続けます。</p>
+<p>さらに重要な基幹業務については、定期的なログイン更新そのものが不要な固定キー接続（APIキー）を割り当てる方針を固めました。人の手による再ログイン作業自体を減らすことで、運用の手間と事故のリスクを根本から下げることができます。</p>
+<h2 id="rtoc-4">止まったときの直し方が、次の故障を増やしていないか確かめる</h2>
+<p>今回のトラブルを振り返って強く実感したのは、「故障が起きたときの応急処置が、実は次の故障の原因を増やしていることがある」という点です。</p>
+<p>過去に定期実行が止まった際、私たちは設定画面から「このアカウントで再設定する」というコマンドを個別に実行して復旧させていました。その場では問題が解決したように見えましたが、この操作こそが「設定にアカウント名を固定する」という壊れやすい構造をさらに増やしていたのです。</p>
+<p>さらに、自動でエラーを検知して復旧させようとした補助プログラムが、止まるたびに古いアカウント設定を書き戻してしまうという二重の罠も作っていました。仕組みを良くしようとして追加した工夫が、かえって問題を複雑にしていたのです。</p>
+<p>何かトラブルが起きて設定を直すときは、その直し方が「別の場面で同じ止まり方を再現しないか」「環境の変化に弱くなっていないか」を立ち止まって確認することが欠かせません。</p>
+<h2 id="rtoc-5">「正常終了」の報告だけでなく、結果の数を数える見張りを置く</h2>
+<p>もう一つの重要な教訓は、定期実行の稼働状況を確認する際、「エラーが出ずに終了したか」というステータスだけを見ていてはいけないということです。</p>
+<figure class="wp-block-image size-full"><img alt="定期実行のログだけでなく実際の成果物の本数を数えて確かめる運用の仕組み" src="/wp-content/uploads/2026/12/rb-agent-practice-20261215-ai-agent-scheduled-task-account-separation-inline2.jpg" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<p>自動処理の仕組みは、途中で何らかの条件を満たせなかった場合に「処理を中断して正常終了」という扱いで終わることがあります。ログの表面上は「成功（ok）」と記録されていても、実際には記事が1本も増えていなかったり、必要なデータが取得できていなかったりするケースがあるのです。</p>
+<p>私たちはこの経験を受けて、定期実行そのものの成否ログを見るだけでなく、「最終的な成果物が何件作られたか」「予約枠が予定通り埋まっているか」を直接数えて報告する独立した見張り役を配置しました。</p>
+<p>上の図のように、定期処理の実行結果と、実際の成果物の数を照合する仕組みを分けることで、たとえ定期タスクが静かに空振りをしていたとしても、翌朝の早い段階で異常に気づけるようになります。</p>
+<p>AIに仕事を任せるときは、作業の完了報告を言葉通りに受け取るのではなく、数字として数えられる成果を確認する関所を設けることが、安定した運用の土台になります。</p>
+<h2 id="rtoc-6">まず一つの定期実行で、設定と認証を切り離す</h2>
+<p>AIの定期実行を使って日々の業務を自動化しているひとり社長や個人事業主の方は、まず動かしている設定の中に「個別のアカウント名や担当者情報」が直接書かれていないか確認してみてください。</p>
+<p>もし設定の中に特定のログイン先が指定されていたら、それを外して役割や指示内容だけに整理し、認証情報はシステム共通の管理場所に一本化することをおすすめします。</p>
+<p>最初からすべての定期処理を一気に変える必要はありません。毎日動いているタスクの中から、止まると困る重要なものを一つ選び、設定と認証を切り離すところから試してみてください。ログインの更新に振り回されず、静かに確実に動き続ける自動化の安心感を実感できるはずです。</p>
+<h2 id="rtoc-7">仕事を任せる範囲を考える無料ガイド</h2>
+<p>当社では、AIエージェントの任せ方や運用の型を整理した無料ガイド3冊を用意しています。</p>
+<ul>
+<li><strong>1冊目「つくる仕組み」</strong>：自社のどの仕事から任せるか、選び方の基準を整理</li>
+<li><strong>2冊目「調べる仕組み」</strong>：最初の一仕事から定期実行まで、段階ごとの進め方</li>
+<li><strong>3冊目「回す仕組み」</strong>：止まらない運用の型と、異常を見逃さない関所の作り方</li>
+</ul>
+<p>定期実行の設定や、ログイン・権限の分け方に迷ったときは、<a href="/guides/">AIエージェントの無料ガイド3冊</a>を参考にしてみてください。</p>
+<h2 id="rtoc-8">参考資料</h2>
+<ul>
+<li>Re-BIRTH社内記録（2026年11月17日 定期タスク37本の一斉停止と認証分離の実録）</li>
+<li>Re-BIRTH社内記録（2026年11月18日 定期実行の成否ログと成果物件数の照合検証）</li>
+</ul>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a> <a href="/category/blog/ai-agent-practice/" rel="category tag">AIエージェント実践コラム</a></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-weekly-report-split-check/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AIで週報を作るには｜実績・来週の予定・課題を分けて確かめる手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-article-thumbnail-reference-image-consistency/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AIで表紙を作り直すときの確認手順：承認画像を参照入力にして文字と構図を崩さない</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

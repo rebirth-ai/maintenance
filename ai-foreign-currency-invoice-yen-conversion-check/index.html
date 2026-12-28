@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外貨建て請求書をAIで円換算する方法｜通貨・基準日・レートの確認手順</title>
+<meta name="description" content="外貨建て請求書をAIで円換算する場合の確認手順を解説。元通貨額、採用基準日、レートの出典と単位、端数処理を分け、架空例の計算と独立照合、承認前に残す記録を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-foreign-currency-invoice-yen-conversion-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="外貨建て請求書をAIで円換算する方法｜通貨・基準日・レートの確認手順">
+<meta property="og:description" content="外貨建て請求書をAIで円換算する場合の確認手順を解説。元通貨額、採用基準日、レートの出典と単位、端数処理を分け、架空例の計算と独立照合、承認前に残す記録を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-foreign-currency-invoice-yen-conversion-check/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-foreign-currency-invoice-yen-conversion-check-b95f95a94031-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "外貨建て請求書をAIで円換算する方法｜通貨・基準日・レートの確認手順", "datePublished": "2026-12-03T18:00:00+09:00", "dateModified": "2026-12-03T18:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-foreign-currency-invoice-yen-conversion-check/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Organization", "name": "Re-BIRTH株式会社"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-foreign-currency-invoice-yen-conversion-check-b95f95a94031-thumbnail.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-03T18:00:00+09:00">2026年12月3日</time></p><h1>外貨建て請求書をAIで円換算する方法｜通貨・基準日・レートの確認手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-ai-foreign-currency-invoice-yen-conversion-check-b95f95a94031-thumbnail.jpg" alt="外貨建て請求書をAIで円換算する方法｜通貨・基準日・レートの確認手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>外貨建て請求書の円換算では、AIに金額・通貨・日付の抽出と計算表の下書きを任せても、採用する為替レートと基準日は人が会社の処理方針から決めます。請求書の金額、レートの出典と単位、端数処理を照合し、元通貨額から円換算額までの計算を残してから確定しましょう。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">AIに計算させる前に、何を円換算するか分ける</a></li><li class="rtoc-item"><a href="#rtoc-2">換算前にそろえる5つの入力</a></li><li class="rtoc-item"><a href="#rtoc-3">架空の数字で計算と照合を行う</a></li><li class="rtoc-item"><a href="#rtoc-4">為替レートの出典と採用日を混同しない</a></li><li class="rtoc-item"><a href="#rtoc-5">円換算額を確定する5段階の確認</a></li><li class="rtoc-item"><a href="#rtoc-6">この条件ならAIの計算を止めて確認する</a></li><li class="rtoc-item"><a href="#rtoc-7">円換算の次に請求内容も照合する</a></li></ol></div><h2 id="rtoc-1">AIに計算させる前に、何を円換算するか分ける</h2>
+<p>外貨の請求書を処理するとき、最初に決めるのは「どの金額を、どの条件で円換算するか」です。請求書の小計、税額、合計、送料、銀行の振込手数料が一つの金額欄に混ざっていると、AIが数値を読み取れても、その数値が何を表すかまでは確定できません。AIには欄の候補を整理させ、人は原本と照合して、計算対象を決めます。</p>
+<p>まず、請求書に印字された通貨と金額、取引先が請求する金額、実際に銀行口座から引き落とされる金額を分けます。銀行手数料やカード会社の換算差額がある場合は、請求額に無理に足し戻さず、別の明細として記録してください。支払額と請求額が違う理由を、AIに推測で埋めさせないことが大切です。</p>
+<p>次の表は、AIに任せる作業と、人が確定する条件を切り分けるためのものです。</p>
+<table>
+<caption>外貨請求書の円換算で、AIの補助と人の確認を分ける</caption>
+<thead>
+<tr>
+<th scope="col">項目</th>
+<th scope="col">AIに頼める補助</th>
+<th scope="col">人が確認すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">元通貨と金額</th>
+<td>書面から通貨コード、金額、欄の候補を転記する</td>
+<td>原本の合計・小計・税額のどれを処理するか</td>
+</tr>
+<tr>
+<th scope="row">基準日</th>
+<td>請求日、取引日、支払日など記載欄を並べる</td>
+<td>社内方針でどの日を採用するか</td>
+</tr>
+<tr>
+<th scope="row">為替レート</th>
+<td>人が渡した数値と単位を計算表へ入れる</td>
+<td>レートの出典、方向、取得時点、採用可否</td>
+</tr>
+<tr>
+<th scope="row">円換算額</th>
+<td>指定された式の計算案を作る</td>
+<td>独立計算、端数処理、承認者の確認</td>
+</tr>
+</tbody>
+</table>
+<p>この分担では、AIは資料の整理係です。レート選択や会計・税務の結論を出す決裁者ではありません。会社に換算ルールがない、または複数のルールが候補になる場合は、AIの回答を採用せず、経理責任者や顧問税理士へ確認してから入力値を決めてください。</p>
+<h2 id="rtoc-2">換算前にそろえる5つの入力</h2>
+<p>計算を始める前に、次の5項目を同じ記録にそろえます。どれか一つが空欄なら、計算結果を「確定額」として扱わず、未確認の欄を明示して差し戻します。</p>
+<ol>
+<li><strong>元通貨額：</strong>請求書のどの欄から採ったかを記し、通貨コードと数値を原本で確認します。桁区切りのカンマ、小数点、マイナス表示を取り違えないようにします。</li>
+<li><strong>換算の向きと単位：</strong>「1米ドルあたり何円」のように、レートの分子・分母を明示します。例えば「149.20円/USD」は1米ドルを149.20円に換算する意味です。逆向きのレートを同じ式に入れると結果が大きく変わります。</li>
+<li><strong>採用基準日：</strong>請求書の発行日、役務の提供日、支払日など、候補日を記録したうえで、会社の承認済みルールに合う日を人が選びます。請求日に書かれた日付を無条件で使うわけではありません。</li>
+<li><strong>レートの出典と時点：</strong>承認済みの社内資料や指定された公表データを使い、ページ名、対象日、取得日、数値を残します。AIが検索して返した相場を、確認なしで採用するのは避けます。</li>
+<li><strong>端数処理：</strong>小数点以下をどこで、どの方法で丸めるかを先に確認します。明細ごとに丸めるのか、合計後に丸めるのかで合計が異なることがあるため、会社のルールに合わせます。</li>
+</ol>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-foreign-currency-invoice-yen-conversion-check-3ce704a6df32-inline-one.png" alt="外貨請求書の円換算前に元通貨額、採用基準日、為替レートの単位、端数処理を確認する手順図" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<p>図の流れは、請求書の原文から数値を拾い、社内ルールで日付と出典を決め、単位と丸め方を明示してから計算へ進む順番です。図だけに判断基準を閉じ込めず、重要な条件は上の5項目にも記載しています。</p>
+<h2 id="rtoc-3">架空の数字で計算と照合を行う</h2>
+<p>次の数値と日付はすべて架空の説明用で、実際の為替相場、実在の請求書、AIの出力や処理実績ではありません。</p>
+<p>この例では、経理担当者が社内ルールに従って採用済みの数値を計算表に入力したものとします。AIにレートを決めさせる例ではありません。入力と結果を並べると、計算式や判断がどこから来たかを後から照合できます。</p>
+<table>
+<caption>架空の説明用データによる円換算例</caption>
+<thead>
+<tr>
+<th scope="col">確認欄</th>
+<th scope="col">入力・判断</th>
+<th scope="col">照合結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">請求額</th>
+<td>1,250.00 USD</td>
+<td>請求書の合計欄と通貨表示を目視確認</td>
+</tr>
+<tr>
+<th scope="row">採用日と出典</th>
+<td>社内ルールに合う日付の、担当者が確認済みのレート</td>
+<td>社内ルールと原資料を確認して記録</td>
+</tr>
+<tr>
+<th scope="row">計算に使う数値</th>
+<td>149.20円/USD</td>
+<td>向きが「円÷米ドル」であることを確認</td>
+</tr>
+<tr>
+<th scope="row">計算</th>
+<td>1,250.00 USD × 149.20円/USD</td>
+<td>186,500円</td>
+</tr>
+<tr>
+<th scope="row">独立照合</th>
+<td>186,500円 ÷ 149.20円/USD</td>
+<td>1,250.00 USDに戻る</td>
+</tr>
+</tbody>
+</table>
+<p>この例では、計算対象は1,250.00 USD、確認済みの換算単価は149.20円/USDです。式は「1,250.00 USD × 149.20円/USD = 186,500円」となり、円の結果まで単位が残るかを確かめます。</p>
+<p>この計算の要点は、数値の出所と単位をセットで残すことです。レートの数字だけを転記すると、「USDあたりの円」か「円あたりのUSD」かを後で判断できません。式に単位を書けば、USDが分子と分母で相殺され、結果が円になるかを確認できます。逆算は入力の取り違いを見つける補助ですが、元の請求額や採用レートが正しいことまでは証明しません。</p>
+<p>AIへの依頼文を作るなら、次のように「渡した値の整理」と「判断してはいけない項目」を明示します。これは依頼文のひな型で、実際のAI回答ではありません。</p>
+<pre><code>次の入力を、元通貨額・通貨・基準日・レート出典・レート単位・丸め方の列に整理してください。
+レートの出典や採用日を推測して埋めないでください。不明な項目は「未確認」と表示してください。
+私が指定したレートと式を使って円換算の計算案を示し、計算式と単位も出してください。
+会計・税務上の採否は判断せず、原本との照合が必要な欄を最後に列挙してください。</code></pre>
+<p>実際に使うときは、機密情報の扱いが会社のルールに合う環境を選び、必要最小限の情報だけを入力します。取引先名や口座番号を伏せても計算できるなら、伏せた形式で依頼してください。計算結果は独立した電卓や表計算でも再計算し、AIが出した結果をそのまま承認しないでください。</p>
+<h2 id="rtoc-4">為替レートの出典と採用日を混同しない</h2>
+<p>日本銀行は「外国為替市況（日次）」を、2007年1月4日以降、毎営業日の営業時間終了後に公表しています。この統計は市場参加者からの情報をもとに作成され、訂正される可能性もあると案内されています。したがって、後で検証できるように、参照したページ名・対象日・確認した数値・確認日を一緒に保存します。<a href="https://www.boj.or.jp/statistics/market/forex/fxdaily/index.htm">日本銀行「外国為替市況（日次）」</a></p>
+<p>掲載ページの一覧には直近70営業日分が載り、それより前の時系列データは日本銀行の時系列統計データ検索サイトで確認する案内があります。対象日が一覧にない場合は、同じサイトの長期データへ進むか、社内ルールに沿う原資料を探してください。休日だから前営業日の値でよい、とAIや担当者が独自に決めてはいけません。<a href="https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/index.htm">日本銀行「外国為替市況（日次）一覧」</a></p>
+<p>この公表ページは為替情報の所在と性質を確認するための資料です。会社が会計処理でどのレートを採るか、どの日を基準にするかを一律に決めるものではありません。取引の種類、社内の継続した処理方針、税務上の確認事項を分け、適用ルールが分からないときは担当者が確認します。AIは決められた基準に沿って計算表を作る補助にとどめます。</p>
+<h2 id="rtoc-5">円換算額を確定する5段階の確認</h2>
+<p>入力をそろえたら、次の順で確認します。どの段階で不一致が見つかったかを記録すると、差し戻し先や次の確認が明確になります。</p>
+<ol>
+<li><strong>原本と対象欄を照合する：</strong>請求書の合計額、通貨、明細、税や送料の記載を確認します。OCRやAIの転記に違いがあれば、原本を正として修正し、差分を残します。</li>
+<li><strong>採用基準日を決める：</strong>社内ルールに照らして候補日のどれを使うか決めます。請求書発行日・取引日・支払日のどれを採るか迷った場合は、AIに選ばせず、経理責任者に確認します。</li>
+<li><strong>レートと単位を固定する：</strong>承認済みの出典から対象日の数値を取得し、通貨ペアと向きを記録します。データが欠けている、訂正があった、別の通貨ペアから換算する必要がある場合は、推測せずに保留します。</li>
+<li><strong>式を独立計算する：</strong>元通貨額×（円／元通貨）の式を別の計算手段でも実行します。行ごとに丸めるのか、合計後に丸めるのかを社内方針と照合します。</li>
+<li><strong>人が差額と承認を確認する：</strong>請求書の額、円換算の計算表、支払予定額を見比べます。銀行手数料やカード明細など別要因があるなら、内訳を分けてから承認者へ回します。</li>
+</ol>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-foreign-currency-invoice-yen-conversion-check-d71def717c97-inline-two.png" alt="架空例の1,250米ドルと149.20円毎米ドルを186,500円へ換算し、逆算と証跡を人が確認する図" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<p>この図では、計算結果だけでなく、出典・基準日・単位・端数処理の記録を同じ確認線上に置いています。円換算額が合っていても、採用したレートが社内ルールに合うかは別に確認する必要があります。</p>
+<table>
+<caption>承認前に残す確認記録</caption>
+<thead>
+<tr>
+<th scope="col">記録欄</th>
+<th scope="col">残す内容</th>
+<th scope="col">未確認のとき</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">原資料</th>
+<td>請求書の識別情報、対象金額欄、元通貨</td>
+<td>元資料を再取得する</td>
+</tr>
+<tr>
+<th scope="row">基準日・ルール</th>
+<td>採用日、社内の処理ルール、確認者</td>
+<td>経理責任者へ確認する</td>
+</tr>
+<tr>
+<th scope="row">レートの証跡</th>
+<td>公表元または社内資料、対象日、単位、取得日</td>
+<td>推測値で計算を確定しない</td>
+</tr>
+<tr>
+<th scope="row">計算・端数</th>
+<td>元通貨額、式、円換算額、丸めの位置と方法</td>
+<td>独立計算と方針確認をやり直す</td>
+</tr>
+<tr>
+<th scope="row">承認</th>
+<td>差額の理由、確認者、承認日</td>
+<td>支払処理へ進めない</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rtoc-6">この条件ならAIの計算を止めて確認する</h2>
+<p>次のいずれかに当てはまる場合は、円換算額を確定せず、判断できる担当者へ差し戻します。止めるのは問題がある欄だけで構いません。ほかの項目の整理や原本の照合は続けられます。</p>
+<ul>
+<li>請求書の通貨コード、金額欄、桁区切り、小数点の意味が読み取れない。</li>
+<li>採用日が会社のルールにない、休日や過去の日付の扱いが決まっていない。</li>
+<li>出典に対象日のデータがない、レートの単位や向きが分からない、数値が訂正されている。</li>
+<li>請求書額と銀行引落額が一致せず、手数料やカード会社の換算額が分離できていない。</li>
+<li>端数の処理位置が不明、または明細合計と請求書総額が一致しない。</li>
+</ul>
+<p>確定時には、元通貨額・採用日・出典・レート・単位・計算式・端数処理・確認者を一つの記録にそろえます。翌月に同じ取引を再確認するときも、数字だけでなく「その数字を選んだ理由」まで追えることが目標です。</p>
+<h2 id="rtoc-7">円換算の次に請求内容も照合する</h2>
+<p>円換算が終わっても、請求内容そのものが発注や納品と合っているかは別の確認です。発注書・納品書・請求書を取引単位で照合する作業へ進む場合は、<a href="/ai-invoice-purchase-order-match-check/">「請求書の照合をAIに補助してもらうには｜発注・納品・請求の違いを残す確認表」</a>を参照してください。本稿はレート選びと換算記録、関連記事は書類間の品目・数量・金額の確認を扱います。</p>
+<p>まずは次の一件から、AIに金額と日付の候補を整理させ、社内方針・レートの証跡・計算式を人がそろえてみてください。基準日やレート選択で迷った箇所は「未確認」と残し、確認先が決まってから計算を確定します。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>Re-BIRTH株式会社</h3><p>Re-BIRTH株式会社は、その名が示す通り「Birth（創造）」と「Reverse（復活）」という二つの理念を核に、AI技術を通じた新しい価値創造と可能性の復活を追求します。私たちは、テクノロジーの力で埋もれていた潜在能力を呼び覚まし、ビジネスと社会に革新的な変革をもたらすことを目指します。</p>
+</section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-sales-meeting-notes-crm-verify/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">商談メモを生成AIでCRM用に整えるには｜確定事項と次回対応の確認手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-agent-internal-doc-answer-hold-criteria/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AIエージェントが社内文書から答えるとき｜根拠が曖昧な場合の保留基準</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

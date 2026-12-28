@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Projectsでアップロード済みファイルを効率的に更新する方法</title>
+<meta name="description" content="Claude Projectsにアップロード済みのファイルを効率的に更新する方法を詳しく解説。ナレッジベースの最新化、バージョン管理、チームでの共同作業における最適な運用方法まで実践的なテクニックを紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-projects%E3%81%A7%E3%82%A2%E3%83%83%E3%83%97%E3%83%AD%E3%83%BC%E3%83%89%E6%B8%88%E3%81%BF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E6%9B%B4%E6%96%B0/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Projectsでアップロード済みファイルを効率的に更新する方法">
+<meta property="og:description" content="Claude Projectsにアップロード済みのファイルを効率的に更新する方法を詳しく解説。ナレッジベースの最新化、バージョン管理、チームでの共同作業における最適な運用方法まで実践的なテクニックを紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-projects%E3%81%A7%E3%82%A2%E3%83%83%E3%83%97%E3%83%AD%E3%83%BC%E3%83%89%E6%B8%88%E3%81%BF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E6%9B%B4%E6%96%B0/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude-projects%E3%81%A7%E3%82%A2%E3%83%83%E3%83%97%E3%83%AD%E3%83%BC%E3%83%89%E6%B8%88%E3%81%BF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Projectsでアップロード済みファイルを効率的に更新する方法", "datePublished": "2026-03-18T16:09:19+09:00", "dateModified": "2026-03-18T16:09:19+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-projects%E3%81%A7%E3%82%A2%E3%83%83%E3%83%97%E3%83%AD%E3%83%BC%E3%83%89%E6%B8%88%E3%81%BF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E6%9B%B4%E6%96%B0/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude-projects%E3%81%A7%E3%82%A2%E3%83%83%E3%83%97%E3%83%AD%E3%83%BC%E3%83%89%E6%B8%88%E3%81%BF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-uncategorized"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-18T16:09:19+09:00">2026年3月18日</time></p><h1>Claude Projectsでアップロード済みファイルを効率的に更新する方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude-projects%E3%81%A7%E3%82%A2%E3%83%83%E3%83%97%E3%83%AD%E3%83%BC%E3%83%89%E6%B8%88%E3%81%BF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E6%9B%B4%E6%96%B0%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg" alt="Claude Projectsでアップロード済みファイルを効率的に更新する方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Projectsにアップロード済みのファイルを効率的に更新する方法を詳しく解説。ナレッジベースの最新化、バージョン管理、チームでの共同作業における最適な運用方法まで実践的なテクニックを紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude Projectsのファイル管理の重要性</a></li><li class="rtoc-item"><a href="#rtoc-2">ファイル更新の基本手順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">1. 現在のファイル状況の確認</a></li><li class="rtoc-item"><a href="#rtoc-4">2. 既存ファイルの削除</a></li><li class="rtoc-item"><a href="#rtoc-5">3. 新しいファイルのアップロード</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">効率的な更新方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">バッチ更新の活用</a></li><li class="rtoc-item"><a href="#rtoc-8">段階的更新による安全性確保</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">バージョン管理のベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">ファイル命名規則の確立</a></li><li class="rtoc-item"><a href="#rtoc-11">変更履歴の記録</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">チーム協働における更新管理</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">役割分担の明確化</a></li><li class="rtoc-item"><a href="#rtoc-14">更新通知システムの構築</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">トラブルシューティング</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">ファイル更新後の検証</a></li><li class="rtoc-item"><a href="#rtoc-17">よくある問題と解決策</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Projectsのファイル管理の重要性</h2>
+<p>Claude Projectsは、AIとの協働において重要な役割を果たすプラットフォームですが、その真価を発揮するためには適切なファイル管理が欠かせません。特にアップロード済みファイルの更新作業は、プロジェクトの継続性と効率性に直結する重要なタスクです。<br>
+多くのユーザーが直面する課題として、プロジェクトが進行する中で参照資料やナレッジベースとなるファイルが頻繁に更新される状況があります。このような場合、適切な更新手順を理解していないと、古い情報に基づいてAIが回答してしまい、プロジェクトの品質低下を招く可能性があります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%9B%B4%E6%96%B0%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%89%8B%E9%A0%86.jpg" alt="ファイル更新の基本手順" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ファイル更新の基本手順</h2>
+<h3 id="rtoc-3">1. 現在のファイル状況の確認</h3>
+<p>ファイルを更新する前に、現在プロジェクトにアップロードされているファイルの状況を正確に把握することが重要です。Claude Projectsのプロジェクト設定画面から、アップロード済みファイルの一覧を確認できます。<br>
+各ファイルには最終更新日時とファイルサイズが表示されており、どのファイルが最新の状態なのか、どのファイルが更新が必要なのかを判断できます。また、ファイル名の横に表示されるステータスインジケーターにより、ファイルの処理状況も確認可能です。</p>
+<h3 id="rtoc-4">2. 既存ファイルの削除</h3>
+<p>古いファイルを削除する際は、慎重に行う必要があります。Claude Projectsでは、ファイルを削除すると即座にナレッジベースから除外されるため、削除前に新しいファイルの準備ができていることを確認してください。<br>
+ファイル削除は、プロジェクト設定の「Knowledge」セクションから行います。削除したいファイルの横にある「×」ボタンをクリックすることで、ファイルを削除できます。ただし、この操作は取り消しができないため、削除前に必ず内容を確認することをお勧めします。</p>
+<h3 id="rtoc-5">3. 新しいファイルのアップロード</h3>
+<p>新しいファイルをアップロードする際は、ファイル形式とサイズ制限に注意が必要です。Claude Projectsでは、PDF、テキストファイル、画像ファイルなど様々な形式をサポートしていますが、各ファイルには容量制限があります。<br>
+アップロード時は、ファイル名を分かりやすく設定することが重要です。特にチームで作業する場合、ファイル名にバージョン情報や更新日を含めることで、後の管理が格段に楽になります。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効率的な更新方法</h2>
+<h3 id="rtoc-7">バッチ更新の活用</h3>
+<p>複数のファイルを同時に更新する場合、バッチ更新機能を活用することで作業効率を大幅に向上させることができます。Claude Projectsでは、複数ファイルを選択して一括でアップロード・削除することが可能です。<br>
+まず、更新対象のファイルをローカル環境で整理し、適切なフォルダ構造で管理します。その後、Claude Projectsの管理画面から複数ファイルを選択し、一括操作を実行します。この方法により、個別にファイルを処理する手間を省くことができます。</p>
+<h3 id="rtoc-8">段階的更新による安全性確保</h3>
+<p>重要なプロジェクトにおいては、一度に全てのファイルを更新するのではなく、段階的に更新することで安全性を確保できます。この方法では、まず一部のファイルを更新し、AIの応答品質を確認してから残りのファイルを更新します。<br>
+段階的更新を行う際は、更新するファイルの優先順位を明確にすることが重要です。プロジェクトの核となる資料から順番に更新し、補助的な資料は後回しにすることで、リスクを最小限に抑えながら効率的に更新作業を進められます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E7%AE%A1%E7%90%86%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%97%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%82%B9.jpg" alt="バージョン管理のベストプラクティス" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">バージョン管理のベストプラクティス</h2>
+<h3 id="rtoc-10">ファイル命名規則の確立</h3>
+<p>効果的なバージョン管理のためには、一貫したファイル命名規則を確立することが欠かせません。推奨する命名規則として、「ファイル名_v1.0_YYYYMMDD」のような形式があります。<br>
+この形式により、ファイルの内容、バージョン番号、更新日が一目で分かるようになります。また、チーム内で統一された命名規則を使用することで、誰がファイルを見ても内容を理解できるようになります。</p>
+<h3 id="rtoc-11">変更履歴の記録</h3>
+<p>ファイル更新の際は、必ず変更内容の記録を残すことが重要です。Claude Projectsでは、プロジェクトの説明欄やコメント機能を活用して、ファイル更新の履歴を記録できます。<br>
+変更履歴には、更新日時、更新者、変更内容の概要、変更理由を含めることをお勧めします。これにより、後から変更内容を確認する際や、問題が発生した際のトラブルシューティングが容易になります。</p>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">チーム協働における更新管理</h2>
+<h3 id="rtoc-13">役割分担の明確化</h3>
+<p>チームでClaude Projectsを使用する場合、ファイル更新に関する役割分担を明確にすることが重要です。通常、プロジェクトマネージャーがファイル更新の承認権限を持ち、メンバーは更新提案を行う形式が推奨されます。<br>
+役割分担を明確にすることで、複数人が同時に同じファイルを更新してしまう競合状態を防ぐことができます。また、更新作業の責任の所在も明確になり、品質管理が向上します。</p>
+<h3 id="rtoc-14">更新通知システムの構築</h3>
+<p>チーム内でファイル更新情報を共有するため、適切な通知システムを構築することが重要です。Claude Projects自体には限定的な通知機能しかないため、外部のコラボレーションツールと連携することを検討してください。<br>
+SlackやMicrosoft Teamsなどのツールを活用し、ファイル更新時に自動的にチームメンバーに通知される仕組みを構築することで、全員が最新の状況を把握できるようになります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0-10.jpg" alt="トラブルシューティング" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティング</h2>
+<h3 id="rtoc-16">ファイル更新後の検証</h3>
+<p>ファイル更新後は、必ずAIの応答品質を検証することが重要です。更新されたファイルが適切にナレッジベースに反映されているか、AIが新しい情報に基づいて回答しているかを確認してください。<br>
+検証には、更新されたファイルに関連する質問をいくつか準備し、実際にAIに質問してみる方法が効果的です。期待される回答が得られない場合は、ファイル形式や内容に問題がないかを再確認してください。</p>
+<h3 id="rtoc-17">よくある問題と解決策</h3>
+<p>ファイル更新における一般的な問題として、アップロード失敗、ファイル認識エラー、古い情報への参照継続などがあります。これらの問題に対する解決策を事前に把握しておくことで、スムーズに対処できます。<br>
+アップロード失敗の場合は、ファイルサイズとネットワーク接続を確認し、必要に応じてファイルを分割してアップロードします。ファイル認識エラーの場合は、ファイル形式を確認し、サポートされている形式に変換してから再アップロードします。</p>
+<h2 id="rtoc-18" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude Projectsにおけるファイル更新は、単純な作業に見えて実は多くの注意点があります。適切な手順と管理方法を理解することで、プロジェクトの効率性と品質を大幅に向上させることができます。<br>
+特に重要なのは、計画的な更新スケジュールの作成、適切なバージョン管理、チーム内での情報共有です。これらの要素を組み合わせることで、Claude Projectsを最大限活用した協働環境を構築できるでしょう。<br>
+継続的な改善を心がけ、プロジェクトの成長とともに管理方法も進化させていくことが、長期的な成功の鍵となります。</p>
+</div><footer class="entry-footer"><a href="/category/uncategorized/" rel="category tag">Uncategorized</a><span class="tags">バージョン管理 · Claude · プロジェクト管理 · ナレッジベース · Claude Projects · ファイル更新 · AI生成ツール · ファイル管理 · AI協働 · チーム協働</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-projects-%E3%81%A7%E9%96%B2%E8%A6%A7%E3%81%AE%E3%81%BF%E6%A8%A9%E9%99%90%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E6%A8%A9%E9%99%90%E7%AE%A1%E7%90%86%E3%81%AE/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Projects で閲覧のみ権限を設定する方法と権限管理のコツ</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude%E3%81%AEslack%E9%80%A3%E6%90%BA%E3%81%A7%E3%83%81%E3%83%BC%E3%83%A0%E9%96%8B%E7%99%BA%E3%82%92%E5%8A%87%E7%9A%84%E3%81%AB%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">ClaudeのSlack連携でチーム開発を劇的に効率化する方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

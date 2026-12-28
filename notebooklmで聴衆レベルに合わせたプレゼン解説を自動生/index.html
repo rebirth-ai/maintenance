@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMで聴衆レベルに合わせたプレゼン解説を自動生成する方法</title>
+<meta name="description" content="NotebookLMを活用して、聴衆のレベルに応じたプレゼン解説を効率的に作成する方法を詳しく解説。専門用語の調整、構成の最適化、実践的なテクニックまで、プレゼンテーション準備の時間を大幅短縮できる具体的手法を紹介します。AI生成ツールで学習・研究効率を向上させましょう。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%A7%E8%81%B4%E8%A1%86%E3%83%AC%E3%83%99%E3%83%AB%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%9F%E3%83%97%E3%83%AC%E3%82%BC%E3%83%B3%E8%A7%A3%E8%AA%AC%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMで聴衆レベルに合わせたプレゼン解説を自動生成する方法">
+<meta property="og:description" content="NotebookLMを活用して、聴衆のレベルに応じたプレゼン解説を効率的に作成する方法を詳しく解説。専門用語の調整、構成の最適化、実践的なテクニックまで、プレゼンテーション準備の時間を大幅短縮できる具体的手法を紹介します。AI生成ツールで学習・研究効率を向上させましょう。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%A7%E8%81%B4%E8%A1%86%E3%83%AC%E3%83%99%E3%83%AB%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%9F%E3%83%97%E3%83%AC%E3%82%BC%E3%83%B3%E8%A7%A3%E8%AA%AC%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E8%81%B4%E8%A1%86%E3%83%AC%E3%83%99%E3%83%AB%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%9F%E3%83%97%E3%83%AC%E3%82%BC%E3%83%B3%E8%A7%A3%E8%AA%AC%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMで聴衆レベルに合わせたプレゼン解説を自動生成する方法", "datePublished": "2026-02-10T19:16:18+09:00", "dateModified": "2026-02-10T19:16:18+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%A7%E8%81%B4%E8%A1%86%E3%83%AC%E3%83%99%E3%83%AB%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%9F%E3%83%97%E3%83%AC%E3%82%BC%E3%83%B3%E8%A7%A3%E8%AA%AC%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E8%81%B4%E8%A1%86%E3%83%AC%E3%83%99%E3%83%AB%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%9F%E3%83%97%E3%83%AC%E3%82%BC%E3%83%B3%E8%A7%A3%E8%AA%AC%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-10T19:16:18+09:00">2026年2月10日</time></p><h1>NotebookLMで聴衆レベルに合わせたプレゼン解説を自動生成する方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E8%81%B4%E8%A1%86%E3%83%AC%E3%83%99%E3%83%AB%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%9F%E3%83%97%E3%83%AC%E3%82%BC%E3%83%B3%E8%A7%A3%E8%AA%AC%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg" alt="NotebookLMで聴衆レベルに合わせたプレゼン解説を自動生成する方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMを活用して、聴衆のレベルに応じたプレゼン解説を効率的に作成する方法を詳しく解説。専門用語の調整、構成の最適化、実践的なテクニックまで、プレゼンテーション準備の時間を大幅短縮できる具体的手法を紹介します。AI生成ツールで学習・研究効率を向上させましょう。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMとプレゼンテーション作成の新時代</a></li><li class="rtoc-item"><a href="#rtoc-2">NotebookLMの基本機能とプレゼンテーションへの応用</a></li><li class="rtoc-item"><a href="#rtoc-3">聴衆レベルの分析と分類方法</a></li><li class="rtoc-item"><a href="#rtoc-4">NotebookLMでの解説レベル調整テクニック</a></li><li class="rtoc-item"><a href="#rtoc-5">実践的なプレゼン資料作成ワークフロー</a></li><li class="rtoc-item"><a href="#rtoc-6">具体的な書き換え事例とパターン</a></li><li class="rtoc-item"><a href="#rtoc-7">効果的なビジュアル要素の統合</a></li><li class="rtoc-item"><a href="#rtoc-8">質疑応答準備とフォローアップ戦略</a></li><li class="rtoc-item"><a href="#rtoc-9">継続的改善とフィードバック活用</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMとプレゼンテーション作成の新時代</h2>
+<p>現代のビジネスシーンや学術分野において、効果的なプレゼンテーションは成功の鍵を握る重要な要素です。しかし、異なる知識レベルを持つ聴衆に対して適切な解説を行うことは、多くの発表者にとって大きな課題となっています。<br>
+このような課題を解決する革新的なソリューションとして注目されているのが、GoogleのAI生成ツール「NotebookLM」です。NotebookLMは、大量の情報を効率的に処理し、聴衆のレベルに応じた解説を自動生成できる画期的なツールとして、プレゼンテーション準備の新たなスタンダードを確立しています。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/notebooklm%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%A9%9F%E8%83%BD%E3%81%A8%E3%83%97%E3%83%AC%E3%82%BC%E3%83%B3%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%B8%E3%81%AE%E5%BF%9C%E7%94%A8.jpg" alt="NotebookLMの基本機能とプレゼンテーションへの応用" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMの基本機能とプレゼンテーションへの応用</h2>
+<p>NotebookLMは、アップロードされた資料やドキュメントを深く理解し、その内容に基づいて様々な形式のコンテンツを生成できる高度なAIツールです。プレゼンテーション作成においては、以下のような強力な機能を提供します。<br>
+<strong>コンテンツ理解と要約機能</strong><br>
+NotebookLMは、複雑な技術文書や研究論文、専門資料を読み込み、その核心となる情報を正確に理解します。この理解に基づいて、聴衆のレベルに応じた要約や解説を生成することができ、発表者は効率的に資料を準備できます。<br>
+<strong>多角的視点からの解説生成</strong><br>
+同じ内容でも、初心者向け、中級者向け、専門家向けといった異なる視点からの解説を自動生成できます。これにより、一つの資料から多様な聴衆に対応したプレゼンテーションを作成することが可能になります。<br>
+<strong>質疑応答対策の充実</strong><br>
+NotebookLMは、想定される質問とその回答を聴衆レベルに応じて準備することも可能です。これにより、プレゼンテーション後の質疑応答セッションでも自信を持って対応できるようになります。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">聴衆レベルの分析と分類方法</h2>
+<p>効果的なプレゼンテーションを作成するためには、まず聴衆のレベルを正確に把握することが不可欠です。NotebookLMを活用する前に、以下の観点から聴衆を分析しましょう。<br>
+<strong>知識レベルの評価</strong><br>
+聴衆の専門知識レベルを初心者、中級者、上級者、専門家の4段階に分類します。初心者は基本的な概念から説明が必要で、専門家は詳細な技術的議論を求める傾向があります。この分類を明確にすることで、NotebookLMに適切な指示を与えることができます。<br>
+<strong>業界背景の理解</strong><br>
+聴衆が属する業界や分野によって、求められる情報の種類や深さは大きく異なります。技術者向けの発表では詳細なプロセスや仕様が重要ですが、経営陣向けでは投資対効果やビジネスインパクトが重視されます。<br>
+<strong>参加目的の把握</strong><br>
+聴衆がプレゼンテーションに参加する目的を理解することも重要です。学習目的、意思決定のための情報収集、業務上の必要性など、目的に応じて必要な情報の種類や提示方法が変わります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E3%81%AE%E8%A7%A3%E8%AA%AC%E3%83%AC%E3%83%99%E3%83%AB%E8%AA%BF%E6%95%B4%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="NotebookLMでの解説レベル調整テクニック" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-4" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMでの解説レベル調整テクニック</h2>
+<p>NotebookLMを使用して聴衆レベルに合わせた解説を生成するには、効果的なプロンプト設計が重要です。以下の具体的なテクニックを活用しましょう。<br>
+<strong>段階的説明指示の活用</strong><br>
+「中学生でも理解できるように」「大学院レベルの詳細な解説で」といった具体的なレベル指定を行います。NotebookLMは、これらの指示に基づいて適切な語彙や説明の深さを調整した解説を生成します。<br>
+<strong>専門用語の取り扱い指示</strong><br>
+聴衆レベルに応じた専門用語の使用方法を明確に指示します。初心者向けでは「専門用語は避け、日常的な言葉で説明」、専門家向けでは「適切な専門用語を使用し、詳細な技術的説明を含める」といった指示が効果的です。<br>
+<strong>具体例とアナロジーの活用</strong><br>
+複雑な概念を理解しやすくするため、聴衆の背景に応じた具体例やアナロジーの生成を指示します。IT関係者にはコンピュータの比喩を、医療関係者には人体の比喩を使用するなど、聴衆が親しみやすい例を活用します。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的なプレゼン資料作成ワークフロー</h2>
+<p>NotebookLMを活用した効率的なプレゼン資料作成のワークフローを以下に示します。<br>
+<strong>ステップ1: 基礎資料のアップロード</strong><br>
+まず、プレゼンテーションの基となる資料をNotebookLMにアップロードします。論文、技術仕様書、過去の発表資料など、関連する全ての情報を網羅的に取り込むことで、より質の高い解説生成が可能になります。<br>
+<strong>ステップ2: 聴衆プロファイルの設定</strong><br>
+事前に分析した聴衆の特徴をNotebookLMに入力します。知識レベル、業界背景、参加目的などの情報を詳細に設定することで、最適化された解説が生成されます。<br>
+<strong>ステップ3: 段階的コンテンツ生成</strong><br>
+まず全体の構成を生成し、その後各セクションの詳細な解説を作成します。この段階的アプローチにより、一貫性のある高品質なプレゼンテーション資料を効率的に作成できます。<br>
+<strong>ステップ4: 反復的改善プロセス</strong><br>
+生成された内容を確認し、必要に応じて追加の指示やフィードバックをNotebookLMに与えて改善を図ります。このプロセスを通じて、理想的な解説レベルに調整していきます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%85%B7%E4%BD%93%E7%9A%84%E3%81%AA%E6%9B%B8%E3%81%8D%E6%8F%9B%E3%81%88%E4%BA%8B%E4%BE%8B%E3%81%A8%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3.jpg" alt="具体的な書き換え事例とパターン" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">具体的な書き換え事例とパターン</h2>
+<p>異なる聴衆レベルに対する解説の書き換え事例を通じて、NotebookLMの活用方法を具体的に理解しましょう。<br>
+<strong>技術概念の説明事例</strong><br>
+機械学習の概念を異なるレベルの聴衆に説明する場合を考えてみましょう。<br>
+初心者向けでは「機械学習とは、コンピュータが人間の学習過程を真似て、経験から自動的に改善していく技術です。例えば、写真を見て猫と犬を区別できるようになったり、メールのスパムを自動で判別できるようになります」といった日常的な例を用いた説明が適切です。<br>
+専門家向けでは「機械学習は統計学的手法とアルゴリズムを組み合わせ、訓練データから特徴量を抽出し、予測モデルを構築する技術です。深層学習における勾配降下法や正則化手法の適用により、高次元データでの汎化性能を向上させることが可能です」といった技術的詳細を含む説明が求められます。<br>
+<strong>ビジネス指標の解説事例</strong><br>
+ROI（投資対効果）について説明する場合も、聴衆によって大きく異なります。<br>
+一般向けでは「ROIとは、投資した金額に対してどれだけの利益が得られたかを示す指標です。例えば、100万円投資して120万円の売上があった場合、ROIは20%となります」という基本的な説明が適切です。<br>
+財務担当者向けでは「ROI = （投資による利益 - 投資コスト）÷ 投資コスト × 100で算出され、NPVやIRRと組み合わせた投資判断において、キャッシュフロー分析とリスク評価を総合的に考慮した意思決定指標として活用されます」といった詳細な解説が必要です。</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的なビジュアル要素の統合</h2>
+<p>NotebookLMで生成した解説に加えて、視覚的要素を効果的に統合することで、より理解しやすいプレゼンテーションを作成できます。<br>
+<strong>図表・グラフの最適化</strong><br>
+聴衆のレベルに応じて、図表の複雑さや詳細度を調整します。初心者向けではシンプルな棒グラフや円グラフを使用し、専門家向けでは詳細なデータを含む複合グラフや統計的分析結果を表示します。<br>
+<strong>アニメーションと動的要素</strong><br>
+複雑なプロセスや概念を説明する際には、段階的に情報を表示するアニメーションが効果的です。NotebookLMで生成した解説に合わせて、適切なタイミングで情報を表示することで、聴衆の理解を深めることができます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E8%B3%AA%E7%96%91%E5%BF%9C%E7%AD%94%E6%BA%96%E5%82%99%E3%81%A8%E3%83%95%E3%82%A9%E3%83%AD%E3%83%BC%E3%82%A2%E3%83%83%E3%83%97%E6%88%A6%E7%95%A5.jpg" alt="質疑応答準備とフォローアップ戦略" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">質疑応答準備とフォローアップ戦略</h2>
+<p>プレゼンテーション本編だけでなく、質疑応答セッションの準備においてもNotebookLMは強力なツールとなります。<br>
+<strong>想定質問の生成</strong><br>
+聴衆のレベルと興味に基づいて、予想される質問をNotebookLMに生成させます。初心者からは基本概念に関する質問が、専門家からは実装や応用に関する詳細な質問が予想されるため、それぞれに適した回答を準備できます。<br>
+<strong>多層的回答戦略</strong><br>
+一つの質問に対して、質問者のレベルに応じて異なる深さで回答できるよう、複数バージョンの回答を準備します。これにより、質疑応答セッションでより柔軟で適切な対応が可能になります。</p>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">継続的改善とフィードバック活用</h2>
+<p>NotebookLMを活用したプレゼンテーション作成は、一回限りの作業ではありません。継続的な改善プロセスを通じて、より効果的な解説技術を身につけることができます。<br>
+<strong>聴衆反応の分析</strong><br>
+プレゼンテーション後の聴衆からのフィードバックを収集し、NotebookLMでの解説生成に活用します。理解が困難だった部分や、より詳細な説明が求められた箇所を特定し、次回の改善点として記録します。<br>
+<strong>解説パターンのデータベース化</strong><br>
+成功した解説パターンや効果的だった表現をデータベース化し、NotebookLMでの将来的なコンテンツ生成に活用します。これにより、プレゼンテーションの質を継続的に向上させることができます。<br>
+NotebookLMは、聴衆レベルに合わせたプレゼンテーション解説の作成において、従来では考えられなかった効率性と質の向上を実現します。適切な活用方法を身につけることで、あらゆる聴衆に対して効果的なコミュニケーションが可能になり、プレゼンテーションの成功率を大幅に向上させることができるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">プレゼン準備 · コンテンツ最適化 · AI生成ツール · 研究支援 · 書き換え技術 · プレゼンテーション · NotebookLM · 学習効率 · 聴衆レベル · 解説作成</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7%E3%83%9D%E3%83%A2%E3%83%89%E3%83%BC%E3%83%AD%E5%AD%A6%E7%BF%92%E3%82%92%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%99%E3%82%8B%E9%9B%86%E4%B8%AD%E5%8A%9B%E7%B6%AD%E6%8C%81%E8%A1%93/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMでポモドーロ学習を最適化する集中力維持術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%A7%E8%AB%96%E6%96%87%E3%83%94%E3%82%A2%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E5%AE%A2%E8%A6%B3%E6%80%A7%E5%90%91%E4%B8%8A%E3%81%AEai/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMで論文ピアレビューを効率化！客観性向上のAI活用術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

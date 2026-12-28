@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLM API未開放でもGASで自動化する実用的活用術</title>
+<meta name="description" content="NotebookLMのAPI未開放状況でもGoogle Apps Scriptを活用して操作を自動化する方法を詳しく解説。代替手段としてのGAS連携、スクレイピング技術、データ管理の効率化まで実践的なテクニックを紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm-api%E6%9C%AA%E9%96%8B%E6%94%BE%E3%81%A7%E3%82%82gas%E3%81%A7%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%99%E3%82%8B%E5%AE%9F%E7%94%A8%E7%9A%84%E6%B4%BB%E7%94%A8%E8%A1%93/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLM API未開放でもGASで自動化する実用的活用術">
+<meta property="og:description" content="NotebookLMのAPI未開放状況でもGoogle Apps Scriptを活用して操作を自動化する方法を詳しく解説。代替手段としてのGAS連携、スクレイピング技術、データ管理の効率化まで実践的なテクニックを紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm-api%E6%9C%AA%E9%96%8B%E6%94%BE%E3%81%A7%E3%82%82gas%E3%81%A7%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%99%E3%82%8B%E5%AE%9F%E7%94%A8%E7%9A%84%E6%B4%BB%E7%94%A8%E8%A1%93/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm-api%E6%9C%AA%E9%96%8B%E6%94%BE%E3%81%A7%E3%82%82gas%E3%81%A7%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%99%E3%82%8B%E5%AE%9F%E7%94%A8%E7%9A%84%E6%B4%BB%E7%94%A8%E8%A1%93.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLM API未開放でもGASで自動化する実用的活用術", "datePublished": "2026-02-02T20:12:03+09:00", "dateModified": "2026-02-02T20:12:03+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm-api%E6%9C%AA%E9%96%8B%E6%94%BE%E3%81%A7%E3%82%82gas%E3%81%A7%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%99%E3%82%8B%E5%AE%9F%E7%94%A8%E7%9A%84%E6%B4%BB%E7%94%A8%E8%A1%93/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm-api%E6%9C%AA%E9%96%8B%E6%94%BE%E3%81%A7%E3%82%82gas%E3%81%A7%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%99%E3%82%8B%E5%AE%9F%E7%94%A8%E7%9A%84%E6%B4%BB%E7%94%A8%E8%A1%93.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-02T20:12:03+09:00">2026年2月2日</time></p><h1>NotebookLM API未開放でもGASで自動化する実用的活用術</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/notebooklm-api%E6%9C%AA%E9%96%8B%E6%94%BE%E3%81%A7%E3%82%82gas%E3%81%A7%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%99%E3%82%8B%E5%AE%9F%E7%94%A8%E7%9A%84%E6%B4%BB%E7%94%A8%E8%A1%93.jpg" alt="NotebookLM API未開放でもGASで自動化する実用的活用術" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMのAPI未開放状況でもGoogle Apps Scriptを活用して操作を自動化する方法を詳しく解説。代替手段としてのGAS連携、スクレイピング技術、データ管理の効率化まで実践的なテクニックを紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMの現状とAPI未開放の課題</a></li><li class="rtoc-item"><a href="#rtoc-2">GAS連携の基本戦略と考え方</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">間接的アプローチの重要性</a></li><li class="rtoc-item"><a href="#rtoc-4">システム設計の考慮点</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">データ前処理の自動化実装</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">Google Driveとの連携</a></li><li class="rtoc-item"><a href="#rtoc-7">テキストデータの前処理</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">ブラウザ自動化技術の活用</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">Puppeteer + GASの組み合わせ</a></li><li class="rtoc-item"><a href="#rtoc-10">Chrome Extension + GAS連携</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">結果データの構造化と活用</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">スプレッドシートへの自動出力</a></li><li class="rtoc-item"><a href="#rtoc-13">他システムとの連携</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">パフォーマンス最適化とトラブルシューティング</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">実行時間制限への対処</a></li><li class="rtoc-item"><a href="#rtoc-16">エラーハンドリングの強化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">セキュリティとコンプライアンスの考慮</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">データ保護の実装</a></li><li class="rtoc-item"><a href="#rtoc-19">アクセス制御の実装</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">今後の展望と発展可能性</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">API開放への準備</a></li><li class="rtoc-item"><a href="#rtoc-22">機械学習との組み合わせ</a></li></ul></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMの現状とAPI未開放の課題</h2>
+<p>NotebookLMは、Googleが開発した革新的なAI文書分析ツールとして注目を集めています。しかし、2024年現在もAPIが一般公開されていないため、多くの開発者や企業が自動化の実装に苦慮しているのが現状です。<br>
+この状況は、業務効率化を目指すユーザーにとって大きな障壁となっています。大量の文書を定期的に処理したい場合や、既存のワークフローにNotebookLMを組み込みたい場合でも、手動での操作に頼らざるを得ません。<br>
+しかし、Google Apps Script（GAS）を巧みに活用することで、この制限を回避し、実用的な自動化ソリューションを構築することが可能です。本記事では、その具体的な方法論と実装テクニックを詳しく解説していきます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/gas%E9%80%A3%E6%90%BA%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%88%A6%E7%95%A5%E3%81%A8%E8%80%83%E3%81%88%E6%96%B9.jpg" alt="GAS連携の基本戦略と考え方" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">GAS連携の基本戦略と考え方</h2>
+<h3 id="rtoc-3">間接的アプローチの重要性</h3>
+<p>API未開放の状況下では、直接的なAPI呼び出しではなく、間接的なアプローチが必要になります。GASを活用した戦略では、以下の3つの柱が重要になります。<br>
+<strong>データ前処理の自動化</strong>では、NotebookLMに投入する前のデータ整形、フォーマット統一、品質チェックなどをGASで実装します。これにより、手動作業の大幅な削減が可能になります。<br>
+<strong>結果データの後処理</strong>では、NotebookLMから得られた結果を構造化データとして整理し、他のシステムとの連携を図ります。<br>
+<strong>ワークフロー管理</strong>では、NotebookLMを含む一連の作業プロセスを効率的に管理し、人的介入が必要な部分を最小化します。</p>
+<h3 id="rtoc-4">システム設計の考慮点</h3>
+<p>効果的なGAS連携システムを構築するためには、以下の設計原則を理解する必要があります。<br>
+まず、<strong>モジュール化の徹底</strong>です。各機能を独立したモジュールとして設計することで、保守性と拡張性を確保します。NotebookLM以外のツールとの連携も視野に入れた設計が重要です。<br>
+次に、<strong>エラーハンドリングの強化</strong>です。外部サービスとの連携では予期せぬエラーが発生する可能性が高いため、robust なエラー処理機構を構築します。<br>
+最後に、<strong>スケーラビリティの確保</strong>です。小規模な利用から始めて、段階的に処理量を増やしていける設計にします。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">データ前処理の自動化実装</h2>
+<h3 id="rtoc-6">Google Driveとの連携</h3>
+<p>NotebookLMはGoogle Driveのファイルを直接参照できるため、GASでDrive上のファイル管理を自動化することが効果的です。<br>
+以下のような機能をGASで実装できます：<br>
+定期的なファイルスキャン機能では、指定したフォルダ内の新規ファイルや更新ファイルを検出し、NotebookLM用のフォルダに自動的に整理します。この際、ファイルの種類や更新日時に基づいた分類ロジックも組み込めます。<br>
+ファイル形式の統一機能では、様々な形式のドキュメントを、NotebookLMが効率的に処理できる形式に変換します。例えば、Excel文書をGoogle Sheetsに変換したり、PDFの文字列抽出を行ったりします。<br>
+メタデータの付与機能では、処理対象ファイルに適切なタグやカテゴリ情報を自動で付与し、後の分析作業を効率化します。</p>
+<h3 id="rtoc-7">テキストデータの前処理</h3>
+<p>NotebookLMの分析精度を向上させるためには、投入するテキストデータの品質が重要です。GASを使用して以下の前処理を自動化できます。<br>
+文字エンコーディングの統一では、異なるソースから収集されたテキストの文字化け防止と、一貫した文字コード体系での管理を実現します。<br>
+ノイズ除去処理では、分析に不要な装飾文字、制御文字、重複する空白文字などを自動的に除去します。また、HTMLタグの除去や、定型的なヘッダー・フッター情報の削除も行います。<br>
+構造化データの整理では、CSVやJSON形式のデータを、NotebookLMが理解しやすい自然言語形式に変換します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E8%87%AA%E5%8B%95%E5%8C%96%E6%8A%80%E8%A1%93%E3%81%AE%E6%B4%BB%E7%94%A8.jpg" alt="ブラウザ自動化技術の活用" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ブラウザ自動化技術の活用</h2>
+<h3 id="rtoc-9">Puppeteer + GASの組み合わせ</h3>
+<p>API未開放の状況下では、ブラウザ自動化技術を組み合わせることで、より高度な自動化が可能になります。<br>
+GASからGoogle Cloud Functionsを呼び出し、そこでPuppeteerを使用してNotebookLMの操作を自動化する方法があります。この手法では、実際のブラウザ操作をプログラムで制御するため、人間の操作をほぼ完全に代替できます。<br>
+具体的には、ファイルのアップロード、分析の実行、結果の取得といった一連の操作を自動化できます。ただし、この方法にはGoogleの利用規約や技術的制約を十分に考慮する必要があります。</p>
+<h3 id="rtoc-10">Chrome Extension + GAS連携</h3>
+<p>より軽量なアプローチとして、Chrome拡張機能とGASの連携があります。<br>
+カスタムChrome拡張機能を開発し、NotebookLMのページで動作させることで、特定の操作を自動化できます。拡張機能はGASと通信し、必要なデータの送受信を行います。<br>
+この方法の利点は、ユーザーの明示的な操作の範囲内で自動化を実現できることです。完全な無人化は難しいものの、作業効率の大幅な向上が期待できます。</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">結果データの構造化と活用</h2>
+<h3 id="rtoc-12">スプレッドシートへの自動出力</h3>
+<p>NotebookLMから得られた分析結果を、構造化されたデータとして管理することは極めて重要です。<br>
+GASを使用してGoogle Sheetsに自動出力するシステムでは、分析結果を定型化されたフォーマットで記録し、後続の分析や報告書作成を効率化できます。<br>
+データの時系列管理機能では、分析実行日時、使用したソースファイル、得られた結果のサマリーなどを自動的に記録します。これにより、分析の履歴管理と品質向上のためのPDCAサイクルが構築できます。</p>
+<h3 id="rtoc-13">他システムとの連携</h3>
+<p>NotebookLMの分析結果を他のシステムと連携させることで、より広範な業務効率化が実現できます。<br>
+Slack やMicrosoft Teams への自動通知機能では、重要な分析結果や異常値の検出を、関係者に即座に共有できます。GASのWebhook機能を活用することで、リアルタイムな情報共有が可能になります。<br>
+CRMシステムやプロジェクト管理ツールとの連携では、NotebookLMの分析結果を既存の業務フローに自動的に反映させることができます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%91%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%B3%E3%82%B9%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%A8%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0.jpg" alt="パフォーマンス最適化とトラブルシューティング" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">パフォーマンス最適化とトラブルシューティング</h2>
+<h3 id="rtoc-15">実行時間制限への対処</h3>
+<p>GASには実行時間制限があるため、大規模なデータ処理では工夫が必要です。<br>
+バッチ処理の分割技術では、大量のファイル処理を複数の小さなジョブに分割し、トリガーを使用して順次実行します。これにより、実行時間制限を回避しながら大規模な処理を実現できます。<br>
+プログレス管理機能では、処理の進捗状況をスプレッドシートやPropertiesServiceに記録し、中断した処理を適切に再開できるようにします。</p>
+<h3 id="rtoc-16">エラーハンドリングの強化</h3>
+<p>外部サービスとの連携では、ネットワークエラーやサービス停止などの予期せぬ問題が発生する可能性があります。<br>
+リトライ機構の実装では、一時的なエラーに対して自動的に再試行を行い、処理の堅牢性を向上させます。指数バックオフアルゴリズムを使用することで、サーバーへの負荷を最小化しながら効果的なリトライを実現できます。<br>
+ログ管理システムでは、すべての処理ステップを詳細に記録し、問題発生時の原因特定を迅速化します。</p>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティとコンプライアンスの考慮</h2>
+<h3 id="rtoc-18">データ保護の実装</h3>
+<p>NotebookLMと連携する際は、取り扱うデータの機密性に十分な注意を払う必要があります。<br>
+GASのPropertiesServiceを活用した機密情報の管理では、APIキーやアクセストークンなどを安全に保存し、ソースコードへの埋め込みを避けます。<br>
+データアクセスログの管理では、どのユーザーがいつどのデータにアクセスしたかを記録し、監査要件への対応を図ります。</p>
+<h3 id="rtoc-19">アクセス制御の実装</h3>
+<p>組織内でのシステム利用では、適切なアクセス制御が不可欠です。<br>
+ユーザー権限管理機能では、Google Workspaceのユーザー情報と連携し、部署や役職に応じた機能制限を実装できます。<br>
+操作ログの記録では、システムの使用状況を詳細に記録し、不正利用の防止と業務効率分析の両面で活用できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E4%BB%8A%E5%BE%8C%E3%81%AE%E5%B1%95%E6%9C%9B%E3%81%A8%E7%99%BA%E5%B1%95%E5%8F%AF%E8%83%BD%E6%80%A7.jpg" alt="今後の展望と発展可能性" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">今後の展望と発展可能性</h2>
+<h3 id="rtoc-21">API開放への準備</h3>
+<p>NotebookLMのAPIが将来的に開放された際の移行準備も重要な検討事項です。<br>
+現在のGAS実装を、APIベースのシステムに段階的に移行できるような設計にしておくことで、将来の技術革新にスムーズに対応できます。<br>
+抽象化レイヤーの実装では、NotebookLMとの通信部分を独立したモジュールとして設計し、実装方法の変更が他の部分に影響しないようにします。</p>
+<h3 id="rtoc-22">機械学習との組み合わせ</h3>
+<p>NotebookLMの分析結果を蓄積することで、独自の機械学習モデルの構築も視野に入れることができます。<br>
+GASで収集した分析結果データを、Google Cloud MLやVertex AIと連携させることで、組織固有のインサイトを得られる可能性があります。<br>
+NotebookLMのAPI未開放という現状は確かに制約となりますが、GASを中心とした創意工夫により、実用的な自動化ソリューションの構築は十分に可能です。本記事で紹介した手法を参考に、自組織のニーズに合わせたシステムを構築し、AI時代の業務効率化を実現してください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">スクレイピング · GAS · Google Apps Script · ワークフロー管理 · 操作効率化 · NotebookLM · データ前処理 · AI活用 · API代替手段 · 業務自動化</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7%E5%9C%B0%E5%9F%9F%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9%E3%82%92%E5%8A%B9%E7%8E%87%E8%A6%81%E7%B4%84%EF%BC%81%E4%B8%BB%E5%A9%A6%E3%83%BB%E4%B8%BB%E5%A4%AB%E3%81%AE%E6%83%85%E5%A0%B1/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMで地域ニュースを効率要約！主婦・主夫の情報把握術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%8B%E3%82%89%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E6%8A%BD%E5%87%BA%E3%82%92python%E3%81%A7%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%99%E3%82%8B%E5%AE%9F%E8%B7%B5%E3%82%AC%E3%82%A4%E3%83%89/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMからのデータ抽出をPythonで自動化する実践ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

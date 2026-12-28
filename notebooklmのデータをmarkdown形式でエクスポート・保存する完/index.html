@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMのデータをMarkdown形式でエクスポート・保存する完全ガイド</title>
+<meta name="description" content="NotebookLMで作成したノートやドキュメントを安全にバックアップするためのMarkdown形式エクスポート術を詳しく解説。データの永続化、他ツールとの連携、効率的な保存方法まで、プロが実践する保存術の全てをご紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92markdown%E5%BD%A2%E5%BC%8F%E3%81%A7%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%83%BB%E4%BF%9D%E5%AD%98%E3%81%99%E3%82%8B%E5%AE%8C/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMのデータをMarkdown形式でエクスポート・保存する完全ガイド">
+<meta property="og:description" content="NotebookLMで作成したノートやドキュメントを安全にバックアップするためのMarkdown形式エクスポート術を詳しく解説。データの永続化、他ツールとの連携、効率的な保存方法まで、プロが実践する保存術の全てをご紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92markdown%E5%BD%A2%E5%BC%8F%E3%81%A7%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%83%BB%E4%BF%9D%E5%AD%98%E3%81%99%E3%82%8B%E5%AE%8C/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92markdown%E5%BD%A2%E5%BC%8F%E3%81%A7%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%83%BB%E4%BF%9D%E5%AD%98%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMのデータをMarkdown形式でエクスポート・保存する完全ガイド", "datePublished": "2026-02-08T17:28:04+09:00", "dateModified": "2026-02-08T17:28:04+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92markdown%E5%BD%A2%E5%BC%8F%E3%81%A7%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%83%BB%E4%BF%9D%E5%AD%98%E3%81%99%E3%82%8B%E5%AE%8C/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92markdown%E5%BD%A2%E5%BC%8F%E3%81%A7%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%83%BB%E4%BF%9D%E5%AD%98%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-08T17:28:04+09:00">2026年2月8日</time></p><h1>NotebookLMのデータをMarkdown形式でエクスポート・保存する完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/notebooklm%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92markdown%E5%BD%A2%E5%BC%8F%E3%81%A7%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%83%BB%E4%BF%9D%E5%AD%98%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="NotebookLMのデータをMarkdown形式でエクスポート・保存する完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMで作成したノートやドキュメントを安全にバックアップするためのMarkdown形式エクスポート術を詳しく解説。データの永続化、他ツールとの連携、効率的な保存方法まで、プロが実践する保存術の全てをご紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMのバックアップの重要性とMarkdown形式の利点</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">Markdown形式のメリット</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">NotebookLMからのエクスポート手順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">基本的なエクスポート操作</a></li><li class="rtoc-item"><a href="#rtoc-5">バッチエクスポートの活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">効率的なファイル管理システムの構築</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">フォルダ構造の設計</a></li><li class="rtoc-item"><a href="#rtoc-8">メタデータの保持</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">自動バックアップシステムの構築</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">スクリプトによる自動化</a></li><li class="rtoc-item"><a href="#rtoc-11">クラウドストレージとの連携</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">データの検証と復旧テスト</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">ファイル整合性チェック</a></li><li class="rtoc-item"><a href="#rtoc-14">復旧テストの実施</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">他ツールとの連携活用</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">Gitによるバージョン管理</a></li><li class="rtoc-item"><a href="#rtoc-17">静的サイト生成との連携</a></li><li class="rtoc-item"><a href="#rtoc-18">全文検索システムの構築</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">セキュリティとプライバシーの考慮事項</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-20">暗号化の実装</a></li><li class="rtoc-item"><a href="#rtoc-21">アクセス制御の設定</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-22">トラブルシューティングと最適化</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-23">エクスポートエラーの対処</a></li><li class="rtoc-item"><a href="#rtoc-24">パフォーマンスの最適化</a></li></ul></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMのバックアップの重要性とMarkdown形式の利点</h2>
+<p>NotebookLMは強力なAI駆動型ドキュメント管理ツールですが、クラウドサービスである以上、データの永続性について不安を感じるユーザーも少なくありません。サービスの仕様変更、アカウントの問題、または予期せぬトラブルが発生した場合に備えて、適切なバックアップ戦略を構築することは極めて重要です。<br>
+特にMarkdown形式でのエクスポートは、その汎用性と可読性により、最も推奨される保存方法の一つです。Markdownは軽量なマークアップ言語であり、プレーンテキストベースのため、どのような環境でも開けて編集できる利点があります。</p>
+<h3 id="rtoc-2">Markdown形式のメリット</h3>
+<p>Markdown形式での保存には以下のような具体的なメリットがあります。<br>
+<strong>互換性の高さ</strong>が最大の特徴です。GitHub、GitLab、Notion、Obsidian、Joplinなど、多くのプラットフォームがMarkdownをネイティブサポートしており、NotebookLMから他のツールへの移行が容易になります。<br>
+<strong>ファイルサイズの軽量性</strong>も重要な要素です。プレーンテキストベースのため、大量のドキュメントも効率的に保存でき、ストレージの容量を圧迫しません。<br>
+<strong>バージョン管理の容易性</strong>により、Gitなどのバージョン管理システムとの相性も抜群です。変更履歴の追跡や差分の確認が簡単に行えます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/notebooklm%E3%81%8B%E3%82%89%E3%81%AE%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E6%89%8B%E9%A0%86.jpg" alt="NotebookLMからのエクスポート手順" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMからのエクスポート手順</h2>
+<p>NotebookLMからMarkdown形式でデータをエクスポートする具体的な手順を詳しく説明します。</p>
+<h3 id="rtoc-4">基本的なエクスポート操作</h3>
+<p>まず、NotebookLMのワークスペースにアクセスし、バックアップしたいノートブックを選択します。画面右上のメニューアイコンをクリックし、「エクスポート」オプションを探します。<br>
+エクスポート形式として「Markdown」を選択すると、ダウンロードが開始されます。この際、フォルダ構造やファイル名の規則について事前に確認しておくことが重要です。</p>
+<h3 id="rtoc-5">バッチエクスポートの活用</h3>
+<p>複数のノートブックを一括でエクスポートしたい場合は、バッチエクスポート機能を活用します。ワークスペース全体を選択し、一度に全てのコンテンツをダウンロードできるため、定期的なバックアップには最適です。<br>
+ただし、大量のデータを一度にエクスポートする際は、ネットワークの安定性とダウンロード時間を考慮して、適切なタイミングで実行することをお勧めします。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効率的なファイル管理システムの構築</h2>
+<p>エクスポートしたMarkdownファイルを効率的に管理するためのシステム構築について解説します。</p>
+<h3 id="rtoc-7">フォルダ構造の設計</h3>
+<p>バックアップデータの管理において、適切なフォルダ構造の設計は不可欠です。以下のような階層構造を推奨します。<br>
+NotebookLM_Backup/<br>
+├── 2024/<br>
+│   ├── 01_January/<br>
+│   │   ├── project_a/<br>
+│   │   ├── research_notes/<br>
+│   │   └── meeting_minutes/<br>
+│   ├── 02_February/<br>
+│   └── ...<br>
+├── Archives/<br>
+└── Templates/<br>
+この構造により、時系列での管理とプロジェクト別の整理が両立できます。</p>
+<h3 id="rtoc-8">メタデータの保持</h3>
+<p>NotebookLMからエクスポートしたファイルには、作成日時、更新日時、タグ情報などのメタデータが含まれている場合があります。これらの情報を活用して、より詳細な分類と検索機能を実現できます。<br>
+ファイル名の命名規則も重要で、「YYYY-MM-DD_カテゴリ_タイトル.md」のような形式を採用することで、ファイルブラウザでの並び順や検索性が向上します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E8%87%AA%E5%8B%95%E3%83%90%E3%83%83%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%AE%E6%A7%8B%E7%AF%89.jpg" alt="自動バックアップシステムの構築" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">自動バックアップシステムの構築</h2>
+<p>手動でのバックアップには限界があるため、自動化システムの構築を検討することが重要です。</p>
+<h3 id="rtoc-10">スクリプトによる自動化</h3>
+<p>PythonやBashスクリプトを使用して、定期的にNotebookLMからデータをエクスポートし、指定した場所に保存する仕組みを構築できます。NotebookLMがAPIを提供している場合は、これを活用してより効率的な自動化が可能です。</p>
+<h3 id="rtoc-11">クラウドストレージとの連携</h3>
+<p>エクスポートしたMarkdownファイルを、Google Drive、Dropbox、OneDriveなどのクラウドストレージに自動同期させることで、さらなる安全性を確保できます。複数のストレージサービスに分散保存することで、リスクの分散も図れます。</p>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">データの検証と復旧テスト</h2>
+<p>バックアップシステムが適切に機能していることを確認するため、定期的な検証作業が必要です。</p>
+<h3 id="rtoc-13">ファイル整合性チェック</h3>
+<p>エクスポートされたMarkdownファイルが完全であることを確認するため、ファイルサイズやハッシュ値を比較する仕組みを導入します。特に大きなファイルの場合、ダウンロード中に破損する可能性があるため、この検証は重要です。</p>
+<h3 id="rtoc-14">復旧テストの実施</h3>
+<p>実際にバックアップデータから復旧できることを確認するため、定期的にテスト環境での復旧作業を行います。別のMarkdown対応ツールでファイルを開き、内容が適切に表示されることを確認します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E4%BB%96%E3%83%84%E3%83%BC%E3%83%AB%E3%81%A8%E3%81%AE%E9%80%A3%E6%90%BA%E6%B4%BB%E7%94%A8.jpg" alt="他ツールとの連携活用" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">他ツールとの連携活用</h2>
+<p>Markdown形式の利点を活かし、他のツールとの連携を図ることで、バックアップデータの価値をさらに高めることができます。</p>
+<h3 id="rtoc-16">Gitによるバージョン管理</h3>
+<p>エクスポートしたMarkdownファイルをGitリポジトリで管理することで、変更履歴の追跡と分散バックアップが同時に実現できます。GitHubやGitLabなどのホスティングサービスを利用すれば、チームでの共有も可能です。</p>
+<h3 id="rtoc-17">静的サイト生成との連携</h3>
+<p>Jekyll、Hugo、VuePress等の静的サイトジェネレーターと組み合わせることで、バックアップデータをWebサイトとして公開できます。これにより、検索性とアクセシビリティが大幅に向上します。</p>
+<h3 id="rtoc-18">全文検索システムの構築</h3>
+<p>ElasticsearchやSolrなどの全文検索エンジンにMarkdownコンテンツを投入することで、高度な検索機能を実現できます。大量のドキュメントから特定の情報を素早く見つけ出すことが可能になります。</p>
+<h2 id="rtoc-19" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティとプライバシーの考慮事項</h2>
+<p>バックアップデータの取り扱いにおいては、セキュリティとプライバシーの保護が重要な課題となります。</p>
+<h3 id="rtoc-20">暗号化の実装</h3>
+<p>機密性の高い情報を含むMarkdownファイルは、適切に暗号化して保存する必要があります。GPGやAES暗号化を利用し、パスワードまたは鍵ファイルによる保護を実装します。</p>
+<h3 id="rtoc-21">アクセス制御の設定</h3>
+<p>バックアップファイルへのアクセス権限を適切に設定し、必要最小限の人員のみがアクセスできるようにします。特に共有ストレージを利用する場合は、フォルダレベルでの詳細な権限設定が重要です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E6%9C%80%E9%81%A9%E5%8C%96.jpg" alt="トラブルシューティングと最適化" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-22" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティングと最適化</h2>
+<p>バックアップ運用において発生する可能性のある問題と、その解決策について説明します。</p>
+<h3 id="rtoc-23">エクスポートエラーの対処</h3>
+<p>NotebookLMからのエクスポートが失敗する場合、ネットワーク接続、ブラウザの設定、ファイルサイズ制限等の要因が考えられます。段階的に問題を切り分け、適切な対処法を適用します。</p>
+<h3 id="rtoc-24">パフォーマンスの最適化</h3>
+<p>大量のMarkdownファイルを効率的に処理するため、並列処理やバッチ処理の技術を活用します。また、不要なファイルの削除やアーカイブ化により、システム全体のパフォーマンスを維持します。<br>
+適切なバックアップ戦略により、NotebookLMの価値あるコンテンツを長期間にわたって安全に保護し、活用し続けることが可能になります。Markdown形式の柔軟性を最大限に活かし、将来の変化にも対応できる堅牢なシステムを構築しましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">Markdown · ファイル管理 · NotebookLM · データ保存 · バックアップ · エクスポート · AI生成ツール · 応用テクニック · データ移行 · 保存術</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%AE%E5%85%B1%E6%9C%89%E8%A8%AD%E5%AE%9A%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E6%A8%A9%E9%99%90%E7%AE%A1%E7%90%86%E3%81%A8%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E6%B4%BB/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMの共有設定完全ガイド：権限管理と効果的な活用法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%A7%E8%91%97%E4%BD%9C%E6%A8%A9%E3%82%92%E5%AE%88%E3%82%8B%EF%BC%81%E9%81%A9%E5%88%87%E3%81%AA%E3%82%BD%E3%83%BC%E3%82%B9%E5%BC%95%E7%94%A8%E8%A8%AD%E5%AE%9A%E3%81%A8%E6%B3%95%E7%9A%84/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMで著作権を守る！適切なソース引用設定と法的リスク回避術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

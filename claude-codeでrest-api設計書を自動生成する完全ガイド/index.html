@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude CodeでREST API設計書を自動生成する完全ガイド</title>
+<meta name="description" content="Claude Codeを活用してREST API設計書を効率的に自動生成する方法を詳しく解説。OpenAPI仕様の作成からドキュメント生成、実装コード作成まで、バックエンド開発の生産性を大幅に向上させるテクニックを実例とともに紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7rest-api%E8%A8%AD%E8%A8%88%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude CodeでREST API設計書を自動生成する完全ガイド">
+<meta property="og:description" content="Claude Codeを活用してREST API設計書を効率的に自動生成する方法を詳しく解説。OpenAPI仕様の作成からドキュメント生成、実装コード作成まで、バックエンド開発の生産性を大幅に向上させるテクニックを実例とともに紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7rest-api%E8%A8%AD%E8%A8%88%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7rest-api%E8%A8%AD%E8%A8%88%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude CodeでREST API設計書を自動生成する完全ガイド", "datePublished": "2026-02-18T11:42:12+09:00", "dateModified": "2026-02-18T11:42:12+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7rest-api%E8%A8%AD%E8%A8%88%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7rest-api%E8%A8%AD%E8%A8%88%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-18T11:42:12+09:00">2026年2月18日</time></p><h1>Claude CodeでREST API設計書を自動生成する完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%A7rest-api%E8%A8%AD%E8%A8%88%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="Claude CodeでREST API設計書を自動生成する完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeを活用してREST API設計書を効率的に自動生成する方法を詳しく解説。OpenAPI仕様の作成からドキュメント生成、実装コード作成まで、バックエンド開発の生産性を大幅に向上させるテクニックを実例とともに紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude CodeによるREST API設計の革新</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">Claude CodeのAPI設計における優位性</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">実践的なAPI設計書生成手順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">要求仕様の整理と入力</a></li><li class="rtoc-item"><a href="#rtoc-5">OpenAPI仕様の自動生成</a></li><li class="rtoc-item"><a href="#rtoc-6">レスポンス形式とエラーハンドリング</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">実装コードの自動生成</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">バックエンドフレームワーク対応</a></li><li class="rtoc-item"><a href="#rtoc-9">データベース連携コード</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">品質向上のための機能</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">自動テストコード生成</a></li><li class="rtoc-item"><a href="#rtoc-12">セキュリティ対策の自動実装</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">チーム開発での活用</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">設計書の共有と協働</a></li><li class="rtoc-item"><a href="#rtoc-15">開発効率の向上</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-16">今後の展望と継続的改善</a></li><li class="rtoc-item"><a href="#rtoc-17">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude CodeによるREST API設計の革新</h2>
+<p>バックエンド開発において、REST API設計書の作成は重要でありながら時間のかかる作業の一つです。従来の手動による設計書作成では、仕様の統一性を保つのが困難で、開発チーム間でのコミュニケーションエラーも発生しがちでした。<br>
+Claude Codeは、このような課題を解決する画期的なAI生成ツールとして注目を集めています。自然言語での要求仕様から、標準的なOpenAPI（Swagger）形式のAPI設計書を自動生成し、さらに実装コードまで生成できる機能を持っています。</p>
+<h3 id="rtoc-2">Claude CodeのAPI設計における優位性</h3>
+<p>Claude Codeの最大の特徴は、文脈理解能力の高さにあります。単純な仕様書生成ではなく、業界のベストプラクティスを理解し、RESTful設計原則に沿った設計書を生成します。<br>
+従来のAPI設計では、エンドポイントの命名規則、HTTPメソッドの適切な使用、レスポンス形式の統一など、多くの検討項目がありました。Claude Codeは、これらの要素を総合的に判断し、一貫性のある設計書を自動生成します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AAapi%E8%A8%AD%E8%A8%88%E6%9B%B8%E7%94%9F%E6%88%90%E6%89%8B%E9%A0%86.jpg" alt="実践的なAPI設計書生成手順" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的なAPI設計書生成手順</h2>
+<h3 id="rtoc-4">要求仕様の整理と入力</h3>
+<p>Claude Codeで効果的なAPI設計書を生成するためには、まず要求仕様を明確に整理することが重要です。以下のような情報を整理しておくと、より精度の高い設計書が生成されます。<br>
+<strong>基本情報の整理</strong><br>
+- APIの目的と対象システム<br>
+- 想定されるユーザー層<br>
+- データ構造と業務フロー<br>
+- セキュリティ要件<br>
+例えば、ECサイトの商品管理APIを作成する場合、「商品の追加、更新、削除、検索機能を持つREST APIを設計してください。商品には名前、価格、カテゴリ、在庫数の属性があります」といった具体的な要求を入力します。</p>
+<h3 id="rtoc-5">OpenAPI仕様の自動生成</h3>
+<p>Claude Codeは、入力された要求仕様から標準的なOpenAPI 3.0形式の設計書を生成します。この過程では、以下の要素が自動的に決定されます。<br>
+<strong>エンドポイント設計</strong><br>
+- リソース指向のURL構造<br>
+- 適切なHTTPメソッドの選択<br>
+- パラメータの定義<br>
+<strong>データモデル定義</strong><br>
+- スキーマ設計<br>
+- バリデーションルール<br>
+- サンプルデータの生成<br>
+生成された設計書は、即座にSwagger UIで視覚化でき、チームメンバーとの共有や確認が容易になります。</p>
+<h3 id="rtoc-6">レスポンス形式とエラーハンドリング</h3>
+<p>Claude Codeは、一貫したレスポンス形式を自動的に設計します。成功レスポンスだけでなく、エラーレスポンスの形式も標準化され、HTTPステータスコードの適切な使用も提案されます。<br>
+例えば、404エラーの場合は「リソースが見つからない」旨のメッセージ、400エラーの場合は「リクエストパラメータが不正」など、具体的なエラーメッセージも含めた設計書が生成されます。</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実装コードの自動生成</h2>
+<h3 id="rtoc-8">バックエンドフレームワーク対応</h3>
+<p>Claude Codeの強力な機能の一つが、設計書から直接実装可能なコードを生成できることです。主要なバックエンドフレームワークに対応しており、以下のような選択肢があります。<br>
+<strong>Node.js系</strong><br>
+- Express.js<br>
+- Fastify<br>
+- NestJS<br>
+<strong>Python系</strong><br>
+- Django REST Framework<br>
+- FastAPI<br>
+- Flask<br>
+<strong>Java系</strong><br>
+- Spring Boot<br>
+- JAX-RS<br>
+生成されるコードには、ルーティング設定、リクエスト・レスポンスのデータ変換、基本的なバリデーション処理が含まれており、即座に開発を開始できる状態になります。</p>
+<h3 id="rtoc-9">データベース連携コード</h3>
+<p>Claude Codeは、API設計書からデータベース操作コードも生成できます。ORMライブラリを使用したデータアクセス層の実装や、SQLクエリの生成も可能です。<br>
+特に、CRUD操作の基本的な実装については、ほぼ完成形のコードが生成されるため、開発者は業務固有のロジック実装に集中できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%93%81%E8%B3%AA%E5%90%91%E4%B8%8A%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E6%A9%9F%E8%83%BD.jpg" alt="品質向上のための機能" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">品質向上のための機能</h2>
+<h3 id="rtoc-11">自動テストコード生成</h3>
+<p>Claude Codeは、API設計書からテストコードも自動生成します。単体テストから統合テストまで、包括的なテストスイートが作成されます。<br>
+<strong>生成されるテストの種類</strong><br>
+- エンドポイントの動作確認<br>
+- パラメータバリデーション<br>
+- エラーハンドリング<br>
+- レスポンス形式の検証<br>
+これにより、実装完了と同時に品質の高いテストコードも準備され、継続的インテグレーション（CI）への組み込みも容易になります。</p>
+<h3 id="rtoc-12">セキュリティ対策の自動実装</h3>
+<p>現代のAPI開発では、セキュリティ対策が不可欠です。Claude Codeは、一般的なセキュリティ脅威に対する対策も自動的に設計書に組み込みます。<br>
+<strong>実装される対策</strong><br>
+- 認証・認可の仕組み<br>
+- 入力値のサニタイゼーション<br>
+- レート制限の実装<br>
+- CORS設定<br>
+これらの対策により、セキュリティに配慮したAPIが効率的に開発できます。</p>
+<h2 id="rtoc-13" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">チーム開発での活用</h2>
+<h3 id="rtoc-14">設計書の共有と協働</h3>
+<p>Claude Codeで生成されたAPI設計書は、チーム開発において強力なコミュニケーションツールになります。フロントエンド開発者、バックエンド開発者、QAエンジニアが同じ設計書を参照することで、認識齟齬を防げます。<br>
+生成された設計書はバージョン管理システムで管理でき、変更履歴の追跡も容易です。また、設計変更が必要になった場合も、Claude Codeで迅速に更新版を生成できます。</p>
+<h3 id="rtoc-15">開発効率の向上</h3>
+<p>実際の開発プロジェクトでは、Claude Codeの導入により開発効率が大幅に向上することが報告されています。設計書作成時間の短縮だけでなく、実装の標準化により保守性も向上します。<br>
+特に、複数のマイクロサービスを開発する場合、Claude Codeによる設計の統一化は非常に有効です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E4%BB%8A%E5%BE%8C%E3%81%AE%E5%B1%95%E6%9C%9B%E3%81%A8%E7%B6%99%E7%B6%9A%E7%9A%84%E6%94%B9%E5%96%84.jpg" alt="今後の展望と継続的改善" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-16" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">今後の展望と継続的改善</h2>
+<p>Claude Codeは継続的にアップデートされており、より高度なAPI設計パターンへの対応も進んでいます。GraphQL APIの設計支援や、APIゲートウェイとの連携機能なども期待されています。<br>
+また、生成されたコードの品質も向上し続けており、本番環境での使用に十分耐えうる品質のコードが生成されるようになっています。</p>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude CodeによるREST API設計書の自動生成は、バックエンド開発の効率化において革命的な技術です。要求仕様から設計書、実装コード、テストコードまでを一貫して生成できることで、開発者はより創造的で価値の高い作業に集中できます。<br>
+適切な要求仕様の整理と、生成されたコードのレビューを行うことで、高品質なAPIを効率的に開発できるでしょう。今後のバックエンド開発において、Claude CodeのようなAI生成ツールの活用は必須のスキルとなることが予想されます。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">自動生成 · OpenAPI · 開発効率化 · REST API · API設計 · AI生成ツール · Claude Code · バックエンド開発 · Swagger · 設計書</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%A7prisma%E3%82%B9%E3%82%AD%E3%83%BC%E3%83%9E%E5%A4%89%E6%9B%B4%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E5%8F%8D%E6%98%A0%E3%81%99%E3%82%8B%E5%AE%9F%E5%8B%99%E6%89%8B%E9%A0%86/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude CodeでPrismaスキーマ変更を効率的に反映する実務手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%81%A7dockerfile%E9%96%8B%E7%99%BA%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E4%BD%9C%E6%88%90%E3%81%8B%E3%82%89%E3%83%90%E3%82%B0%E4%BF%AE%E6%AD%A3%E3%81%BE%E3%81%A7%E5%AE%8C/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude CodeでDockerfile開発を効率化！作成からバグ修正まで完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

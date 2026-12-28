@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudeでレシート写真から家計簿データを自動作成する方法</title>
+<meta name="description" content="AI生成ツール「Claude」を活用してレシート写真から家計簿データを効率的に作成する方法を詳しく解説。手動入力の手間を大幅削減し、正確な家計管理を実現するコツやポイントをプロが教えます。時短テクニックから応用活用まで、実践的なノウハウが満載です。">
+<link rel="canonical" href="https://re-birth-ai.com/claude%E3%81%A7%E3%83%AC%E3%82%B7%E3%83%BC%E3%83%88%E5%86%99%E7%9C%9F%E3%81%8B%E3%82%89%E5%AE%B6%E8%A8%88%E7%B0%BF%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E8%87%AA%E5%8B%95%E4%BD%9C%E6%88%90%E3%81%99/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claudeでレシート写真から家計簿データを自動作成する方法">
+<meta property="og:description" content="AI生成ツール「Claude」を活用してレシート写真から家計簿データを効率的に作成する方法を詳しく解説。手動入力の手間を大幅削減し、正確な家計管理を実現するコツやポイントをプロが教えます。時短テクニックから応用活用まで、実践的なノウハウが満載です。">
+<meta property="og:url" content="https://re-birth-ai.com/claude%E3%81%A7%E3%83%AC%E3%82%B7%E3%83%BC%E3%83%88%E5%86%99%E7%9C%9F%E3%81%8B%E3%82%89%E5%AE%B6%E8%A8%88%E7%B0%BF%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E8%87%AA%E5%8B%95%E4%BD%9C%E6%88%90%E3%81%99/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E3%81%A7%E3%83%AC%E3%82%B7%E3%83%BC%E3%83%88%E5%86%99%E7%9C%9F%E3%81%8B%E3%82%89%E5%AE%B6%E8%A8%88%E7%B0%BF%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E8%87%AA%E5%8B%95%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claudeでレシート写真から家計簿データを自動作成する方法", "datePublished": "2026-03-22T16:09:21+09:00", "dateModified": "2026-06-16T09:47:32+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude%E3%81%A7%E3%83%AC%E3%82%B7%E3%83%BC%E3%83%88%E5%86%99%E7%9C%9F%E3%81%8B%E3%82%89%E5%AE%B6%E8%A8%88%E7%B0%BF%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E8%87%AA%E5%8B%95%E4%BD%9C%E6%88%90%E3%81%99/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E3%81%A7%E3%83%AC%E3%82%B7%E3%83%BC%E3%83%88%E5%86%99%E7%9C%9F%E3%81%8B%E3%82%89%E5%AE%B6%E8%A8%88%E7%B0%BF%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E8%87%AA%E5%8B%95%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-22T16:09:21+09:00">2026年3月22日</time></p><h1>Claudeでレシート写真から家計簿データを自動作成する方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude%E3%81%A7%E3%83%AC%E3%82%B7%E3%83%BC%E3%83%88%E5%86%99%E7%9C%9F%E3%81%8B%E3%82%89%E5%AE%B6%E8%A8%88%E7%B0%BF%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E8%87%AA%E5%8B%95%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg" alt="Claudeでレシート写真から家計簿データを自動作成する方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>AI生成ツール「Claude」を活用してレシート写真から家計簿データを効率的に作成する方法を詳しく解説。手動入力の手間を大幅削減し、正確な家計管理を実現するコツやポイントをプロが教えます。時短テクニックから応用活用まで、実践的なノウハウが満載です。</p>
+</div>
+<p>家計簿の記録作業は、多くの人にとって面倒で時間のかかる作業です。レシートを一つ一つ確認し、手動で入力していく作業は、忙しい日常生活の中では負担となりがちです。しかし、AI技術の進歩により、この煩雑な作業が大幅に簡素化されました。<br>
+Anthropic社が開発したAI「Claude」は、画像認識機能を搭載しており、レシート写真から必要な情報を正確に読み取り、家計簿データとして整理することが可能です。この革新的な機能を活用することで、従来の手動入力にかかっていた時間を大幅に短縮し、より効率的な家計管理が実現できます。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claudeの画像認識機能とは</a></li><li class="rtoc-item"><a href="#rtoc-2">レシート写真の撮影のコツ</a></li><li class="rtoc-item"><a href="#rtoc-3">基本的な使用方法</a></li><li class="rtoc-item"><a href="#rtoc-4">プロンプトの工夫とカスタマイズ</a></li><li class="rtoc-item"><a href="#rtoc-5">カテゴリ分類の自動化</a></li><li class="rtoc-item"><a href="#rtoc-6">エラー対処と精度向上のコツ</a></li><li class="rtoc-item"><a href="#rtoc-7">データの整理と管理</a></li><li class="rtoc-item"><a href="#rtoc-8">応用活用法</a></li><li class="rtoc-item"><a href="#rtoc-9">セキュリティと注意点</a></li><li class="rtoc-item"><a href="#rtoc-10">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claudeの画像認識機能とは</h2>
+<p>Claudeの画像認識機能は、高度な光学文字認識（OCR）技術と自然言語処理を組み合わせた先進的なシステムです。単純にテキストを読み取るだけでなく、文脈を理解し、情報を適切に分類・整理する能力を持っています。<br>
+レシート画像においては、店舗名、購入日時、商品名、価格、税額などの各項目を自動的に識別し、構造化されたデータとして出力できます。この機能により、従来であれば数分から数十分かかっていたレシート入力作業が、わずか数秒で完了します。<br>
+また、Claudeは日本語のレシートにも対応しており、カタカナ、ひらがな、漢字が混在する複雑な文字情報も正確に読み取ることができます。さらに、手書きの文字や、やや不鮮明な画像でも、高い精度で認識処理を行います。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%83%AC%E3%82%B7%E3%83%BC%E3%83%88%E5%86%99%E7%9C%9F%E3%81%AE%E6%92%AE%E5%BD%B1%E3%81%AE%E3%82%B3%E3%83%84.jpg" alt="レシート写真の撮影のコツ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">レシート写真の撮影のコツ</h2>
+<p>Claudeの認識精度を最大限に活用するためには、適切な方法でレシート写真を撮影することが重要です。まず、照明環境を整えることから始めましょう。自然光の下で撮影するか、十分に明るい室内照明を使用することで、文字がくっきりと映った写真を撮ることができます。<br>
+レシートを平らな面に置き、真上から垂直に撮影することも大切なポイントです。斜めからの撮影では文字が歪んで見え、認識精度が低下する可能性があります。また、レシート全体が画面内に収まるよう、適度な距離を保って撮影してください。<br>
+影が文字にかからないよう注意し、可能であれば無地の背景の上にレシートを置くことで、よりクリアな画像が得られます。スマートフォンのカメラ機能を使用する場合は、手ブレ防止機能をオンにし、フォーカスが合ってから撮影するようにしましょう。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">基本的な使用方法</h2>
+<p>Claudeを使ったレシート読み取りの基本的な流れは非常にシンプルです。まず、Claudeのインターフェースにアクセスし、画像アップロード機能を選択します。撮影したレシート写真をアップロードし、「このレシートの内容を家計簿データとして整理してください」といったプロンプトを入力します。<br>
+すると、Claudeはレシート画像を解析し、店舗名、日付、購入商品、金額などの情報を抽出して、表形式やCSV形式などの構造化されたデータとして出力します。この出力されたデータは、ExcelやGoogle スプレッドシート、家計簿アプリなどに直接コピーして活用できます。<br>
+処理時間は通常数秒から数十秒程度で、複数のレシートを同時に処理することも可能です。ただし、一度に処理する画像数が多い場合は、処理時間が長くなる場合があります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%81%AE%E5%B7%A5%E5%A4%AB%E3%81%A8%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA.jpg" alt="プロンプトの工夫とカスタマイズ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-4" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">プロンプトの工夫とカスタマイズ</h2>
+<p>Claudeから最適な結果を得るためには、プロンプトの工夫が重要です。基本的な指示に加えて、具体的な出力形式や必要な情報項目を明確に指定することで、より使いやすいデータを生成できます。<br>
+例えば、「このレシートの情報を以下の形式で整理してください：日付、店舗名、カテゴリ、商品名、金額、税込み/税抜きの区別」といった具体的な指示を行うことで、統一された形式でデータを得られます。<br>
+また、商品のカテゴリ分類を自動化したい場合は、「食費、日用品、衣類、その他に分類してください」といった指示を追加することも可能です。これにより、後の集計作業がさらに効率化されます。<br>
+さらに、複数のレシートを処理する際は、「各レシートごとに区切って整理し、最後に合計金額も算出してください」といった指示により、より包括的な家計簿データを作成できます。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">カテゴリ分類の自動化</h2>
+<p>家計簿管理において、支出のカテゴリ分類は重要な要素です。Claudeは商品名や店舗名から支出カテゴリを自動的に判断し、適切に分類することができます。<br>
+食料品店での購入であれば「食費」、ドラッグストアでの日用品購入であれば「日用品費」といった具合に、文脈を理解した分類が行われます。また、一つのレシート内に複数カテゴリの商品が含まれている場合も、商品ごとに適切なカテゴリを割り当てることが可能です。<br>
+独自のカテゴリ分類ルールがある場合は、事前にそのルールをプロンプトで指定することで、個人の家計管理スタイルに合わせたカテゴリ分類を実現できます。これにより、一貫性のある家計簿データを維持できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%82%A8%E3%83%A9%E3%83%BC%E5%AF%BE%E5%87%A6%E3%81%A8%E7%B2%BE%E5%BA%A6%E5%90%91%E4%B8%8A%E3%81%AE%E3%82%B3%E3%83%84.jpg" alt="エラー対処と精度向上のコツ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">エラー対処と精度向上のコツ</h2>
+<p>Claudeの認識精度は非常に高いものの、完璧ではありません。特に、レシートの状態や撮影条件により、認識エラーが発生する場合があります。よくあるエラーパターンとその対処法を理解しておくことが重要です。<br>
+数字の認識ミスが発生した場合は、出力されたデータを必ず確認し、明らかに不自然な金額がないかチェックしましょう。また、商品名の認識が不完全な場合は、レシートの該当部分を拡大撮影して再度処理することで、精度を向上させることができます。<br>
+感熱紙のレシートで文字が薄くなっている場合は、コントラストを調整した画像を使用することも有効です。スマートフォンの画像編集機能を活用して、文字がより鮮明に見える状態にしてからClaudeに処理させることで、認識精度の向上が期待できます。</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">データの整理と管理</h2>
+<p>Claudeで生成された家計簿データは、さらなる整理と管理が必要です。まず、出力されたデータを家計簿アプリやスプレッドシートに取り込み、月別や年別の集計を行います。<br>
+データの一貫性を保つため、店舗名や商品名の表記ゆれを統一することも重要です。例えば、「セブン-イレブン」と「セブンイレブン」といった微細な違いを統一し、正確な分析ができるよう整備します。<br>
+また、定期的なバックアップを取ることも忘れずに行いましょう。クラウドストレージサービスを活用することで、データの安全性を確保しながら、複数デバイスからのアクセスも可能になります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E5%BF%9C%E7%94%A8%E6%B4%BB%E7%94%A8%E6%B3%95.jpg" alt="応用活用法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">応用活用法</h2>
+<p>Claudeを使った家計簿データ作成は、基本的な支出記録を超えた応用活用も可能です。例えば、月末に全てのレシートをまとめて処理し、支出パターンの分析を行うことができます。<br>
+特定の期間の支出傾向を把握したり、無駄な支出を特定したりする際に、Claudeに「この月の支出データから、節約できそうなポイントを分析してください」といった指示を行うことも可能です。<br>
+また、複数人世帯の場合は、家族それぞれがレシートを撮影し、Claudeで一括処理することで、世帯全体の支出状況を効率的に把握できます。これにより、家計の透明性向上と、効果的な節約計画の立案が可能になります。</p>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティと注意点</h2>
+<p>レシート画像には個人情報や購買履歴といった機密性の高い情報が含まれているため、セキュリティ面での注意が必要です。Claudeを使用する際は、信頼できるプラットフォームを選択し、データの取り扱いポリシーを確認しておきましょう。<br>
+また、クレジットカード情報や会員番号などの重要な情報が写っている場合は、事前にマスキングするなどの対策を検討することも重要です。必要に応じて、画像編集ツールを使って機密情報を隠してから処理を行います。<br>
+生成されたデータの保存場所についても十分な配慮が必要で、パスワード保護やアクセス制限を適切に設定し、第三者によるデータへの不正アクセスを防ぐことが大切です。</p>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claudeを活用したレシート写真からの家計簿データ作成は、従来の手動入力作業を革新的に効率化する画期的な方法です。適切な撮影技術とプロンプトの工夫により、高精度なデータ抽出が可能となり、家計管理の質を大幅に向上させることができます。<br>
+この技術を日常的に活用することで、家計簿記録の負担が軽減され、より多くの時間を家計分析や節約計画の検討に充てることができるようになります。AI技術の進歩とともに、個人の家計管理もより効率的で正確なものへと進化を続けています。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">AI生成ツール · 画像認識 · レシート · 節約 · 家計簿 · データ処理 · OCR · 家計管理 · Claude</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-artifacts%E3%81%A7%E3%83%86%E3%83%88%E3%83%AA%E3%82%B9%E8%87%AA%E4%BD%9C%EF%BC%81%E5%88%9D%E5%BF%83%E8%80%85%E3%81%A7%E3%82%82%E3%81%A7%E3%81%8D%E3%82%8B%E6%89%8B%E9%A0%86%E8%A7%A3%E8%AA%AC/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Artifactsでテトリス自作！初心者でもできる手順解説</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude%E6%B4%BB%E7%94%A8%E8%A1%93%EF%BC%812%E6%B3%8A3%E6%97%A5%E6%97%85%E8%A1%8C%E3%83%97%E3%83%A9%E3%83%B3%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E5%AE%9F/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude活用術！2泊3日旅行プランを効率的に作成する実践プロンプト集</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

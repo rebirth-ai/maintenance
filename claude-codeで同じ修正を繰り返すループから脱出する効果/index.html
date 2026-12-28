@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeで同じ修正を繰り返すループから脱出する効果的な指示方法</title>
+<meta name="description" content="Claude Codeが同じエラーや修正を繰り返してしまう問題を解決する方法を詳しく解説。効果的な指示の出し方、ループの原因分析、具体的な対策方法まで、トラブルシューティングに必要な知識を網羅的に紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7%E5%90%8C%E3%81%98%E4%BF%AE%E6%AD%A3%E3%82%92%E7%B9%B0%E3%82%8A%E8%BF%94%E3%81%99%E3%83%AB%E3%83%BC%E3%83%97%E3%81%8B%E3%82%89%E8%84%B1%E5%87%BA%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Codeで同じ修正を繰り返すループから脱出する効果的な指示方法">
+<meta property="og:description" content="Claude Codeが同じエラーや修正を繰り返してしまう問題を解決する方法を詳しく解説。効果的な指示の出し方、ループの原因分析、具体的な対策方法まで、トラブルシューティングに必要な知識を網羅的に紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7%E5%90%8C%E3%81%98%E4%BF%AE%E6%AD%A3%E3%82%92%E7%B9%B0%E3%82%8A%E8%BF%94%E3%81%99%E3%83%AB%E3%83%BC%E3%83%97%E3%81%8B%E3%82%89%E8%84%B1%E5%87%BA%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7%E5%90%8C%E3%81%98%E4%BF%AE%E6%AD%A3%E3%82%92%E7%B9%B0%E3%82%8A%E8%BF%94%E3%81%99%E3%83%AB%E3%83%BC%E3%83%97%E3%81%8B%E3%82%89%E8%84%B1%E5%87%BA%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E6%8C%87%E7%A4%BA%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeで同じ修正を繰り返すループから脱出する効果的な指示方法", "datePublished": "2026-02-27T09:33:19+09:00", "dateModified": "2026-02-27T09:33:19+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7%E5%90%8C%E3%81%98%E4%BF%AE%E6%AD%A3%E3%82%92%E7%B9%B0%E3%82%8A%E8%BF%94%E3%81%99%E3%83%AB%E3%83%BC%E3%83%97%E3%81%8B%E3%82%89%E8%84%B1%E5%87%BA%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7%E5%90%8C%E3%81%98%E4%BF%AE%E6%AD%A3%E3%82%92%E7%B9%B0%E3%82%8A%E8%BF%94%E3%81%99%E3%83%AB%E3%83%BC%E3%83%97%E3%81%8B%E3%82%89%E8%84%B1%E5%87%BA%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E6%8C%87%E7%A4%BA%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-27T09:33:19+09:00">2026年2月27日</time></p><h1>Claude Codeで同じ修正を繰り返すループから脱出する効果的な指示方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%A7%E5%90%8C%E3%81%98%E4%BF%AE%E6%AD%A3%E3%82%92%E7%B9%B0%E3%82%8A%E8%BF%94%E3%81%99%E3%83%AB%E3%83%BC%E3%83%97%E3%81%8B%E3%82%89%E8%84%B1%E5%87%BA%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E6%8C%87%E7%A4%BA%E6%96%B9%E6%B3%95.jpg" alt="Claude Codeで同じ修正を繰り返すループから脱出する効果的な指示方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeが同じエラーや修正を繰り返してしまう問題を解決する方法を詳しく解説。効果的な指示の出し方、ループの原因分析、具体的な対策方法まで、トラブルシューティングに必要な知識を網羅的に紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude Codeの同じ修正ループ問題とは</a></li><li class="rtoc-item"><a href="#rtoc-2">ループが発生する主な原因分析</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">文脈の理解不足</a></li><li class="rtoc-item"><a href="#rtoc-4">指示の曖昧性</a></li><li class="rtoc-item"><a href="#rtoc-5">修正履歴の認識限界</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">効果的なループ回避指示方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">具体的で詳細な指示の提供</a></li><li class="rtoc-item"><a href="#rtoc-8">段階的修正アプローチ</a></li><li class="rtoc-item"><a href="#rtoc-9">文脈情報の充実</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">ループ発生時の対処法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">問題の再定義</a></li><li class="rtoc-item"><a href="#rtoc-12">修正履歴の整理</a></li><li class="rtoc-item"><a href="#rtoc-13">代替アプローチの提案要求</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">予防策と長期的改善方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">コミュニケーションパターンの確立</a></li><li class="rtoc-item"><a href="#rtoc-16">定期的な進捗確認</a></li><li class="rtoc-item"><a href="#rtoc-17">学習と改善の継続</a></li></ul></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeの同じ修正ループ問題とは</h2>
+<p>AI生成ツールとして注目を集めているClaude Codeですが、使用中に「同じ修正を何度も繰り返す」という問題に遭遇することがあります。これは開発者にとって非常に frustrating な体験で、作業効率の大幅な低下を招く原因となっています。<br>
+この問題は、Claude Codeが以前の修正内容を適切に理解できず、同じエラーパターンや修正手順を延々と繰り返してしまう現象です。例えば、構文エラーの修正を依頼したにも関わらず、毎回同じ箇所で同様のミスを犯し、修正後も再び同じ問題が発生するといったケースが典型的です。<br>
+この現象が発生する背景には、AIの文脈理解の限界や、指示の曖昧さ、そして過去の修正履歴の認識不足などが複合的に関わっています。特に複雑なコード構造や、複数の修正が必要な場合において顕著に現れる傾向があります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%AB%E3%83%BC%E3%83%97%E3%81%8C%E7%99%BA%E7%94%9F%E3%81%99%E3%82%8B%E4%B8%BB%E3%81%AA%E5%8E%9F%E5%9B%A0%E5%88%86%E6%9E%90.jpg" alt="ループが発生する主な原因分析" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ループが発生する主な原因分析</h2>
+<h3 id="rtoc-3">文脈の理解不足</h3>
+<p>Claude Codeがループに陥る最も一般的な原因は、プロジェクト全体の文脈や修正の背景を十分に理解できていないことです。AIは与えられた情報の範囲内で判断を行うため、部分的な情報しか提供されていない場合、全体最適ではなく局所的な修正に固執してしまいます。<br>
+例えば、データベース接続エラーが発生している場合、Claude Codeは接続文字列の修正のみに焦点を当て、実際の原因であるファイアウォール設定や権限問題を見落とす可能性があります。このような状況では、表面的な修正を繰り返すことになり、根本的な解決に至らないのです。</p>
+<h3 id="rtoc-4">指示の曖昧性</h3>
+<p>開発者からの指示が曖昧だったり、具体性に欠けていたりする場合も、ループの原因となります。「エラーを修正してください」という漠然とした指示では、Claude Codeは自身の推測に基づいて修正を行うため、期待する結果と異なる修正を繰り返す可能性があります。<br>
+特に、複数の修正候補がある場合や、修正の優先順位が明確でない場合に、この問題は顕著に現れます。AIは人間のように「おそらくこれが意図されている修正だろう」という推測を適切に行うことが困難なため、明確で具体的な指示が不可欠です。</p>
+<h3 id="rtoc-5">修正履歴の認識限界</h3>
+<p>Claude Codeは過去の修正履歴を完全に記憶・理解することには限界があります。長時間の会話や複雑な修正プロセスにおいて、以前に試行した修正内容や、その結果生じた問題を忘れてしまうことがあります。<br>
+これにより、既に試行済みの修正方法を再度提案したり、以前に問題を引き起こした修正パターンを繰り返したりする現象が発生します。特に大規模なプロジェクトや、長期間にわたる開発プロセスにおいて、この問題は深刻化する傾向があります。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的なループ回避指示方法</h2>
+<h3 id="rtoc-7">具体的で詳細な指示の提供</h3>
+<p>ループを回避するための最も効果的な方法は、具体的で詳細な指示を提供することです。単に「エラーを修正してください」ではなく、「line 23のNullPointerExceptionを、オブジェクトの初期化チェックを追加することで修正してください」といった具体的な指示を行います。<br>
+また、修正の文脈も併せて提供することが重要です。「ユーザー登録機能の実装において、メールアドレスの検証処理でNullPointerExceptionが発生しているため、適切なnullチェックを追加してください」のように、機能の目的や発生箇所を明確に伝えることで、Claude Codeはより適切な修正を行うことができます。<br>
+さらに、期待する結果や避けるべき修正方法についても明示することが効果的です。「パフォーマンスを低下させるような修正は避け、可能な限りシンプルな解決策を採用してください」といった制約条件を追加することで、不適切な修正の繰り返しを防ぐことができます。</p>
+<h3 id="rtoc-8">段階的修正アプローチ</h3>
+<p>複雑な問題を一度に解決しようとすると、Claude Codeが混乱してループに陥る可能性が高くなります。そのため、問題を小さな単位に分割し、段階的に修正を進めるアプローチが有効です。<br>
+例えば、ログイン機能に複数の問題がある場合、「まず認証処理のエラーハンドリングのみを修正し、その後にセッション管理の問題に取り組む」といったように、修正の順序を明確に指定します。これにより、Claude Codeは一つの問題に集中でき、より確実な修正を行うことができます。<br>
+各段階での成功基準も明確に定義することが重要です。「認証処理の修正が完了したら、テストケースを実行して正常にログインできることを確認してください」のように、各ステップの完了条件を明示することで、修正の進捗を適切に管理できます。</p>
+<h3 id="rtoc-9">文脈情報の充実</h3>
+<p>Claude Codeに十分な文脈情報を提供することで、より適切な修正判断を支援できます。プロジェクトの概要、使用している技術スタック、関連するファイルやモジュール、そして修正が他の部分に与える可能性のある影響について詳しく説明します。<br>
+「このプロジェクトはSpring Bootを使用したWebアプリケーションで、MySQL データベースと連携しています。現在修正を依頼している部分は、ユーザー管理モジュールのUserServiceクラスで、UserRepositoryインターフェースを通じてデータベースにアクセスしています」といった包括的な情報提供が効果的です。<br>
+また、制約条件や要件についても詳しく伝えることが重要です。パフォーマンス要件、セキュリティ考慮事項、既存コードとの互換性など、修正時に考慮すべき要素を明確に伝えることで、Claude Codeはより適切な判断を行うことができます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%AB%E3%83%BC%E3%83%97%E7%99%BA%E7%94%9F%E6%99%82%E3%81%AE%E5%AF%BE%E5%87%A6%E6%B3%95.jpg" alt="ループ発生時の対処法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ループ発生時の対処法</h2>
+<h3 id="rtoc-11">問題の再定義</h3>
+<p>ループが発生した場合の最初の対処法は、問題を再定義することです。Claude Codeが同じ修正を繰り返している場合、おそらく問題の本質を正しく理解していない可能性があります。この時点で、問題をより明確かつ具体的に再定義し、新しい視点からアプローチします。<br>
+「先ほどから同じエラーの修正を繰り返していますが、根本的な原因を特定するために、エラーが発生する条件とその前後の処理フローを詳しく分析してください」といったように、分析の観点を変更することが効果的です。<br>
+また、問題の優先度や影響範囲についても再評価を依頼します。「このエラーがシステム全体に与える影響を評価し、最も重要な修正ポイントを特定してください」のように、全体的な視点での問題整理を求めることで、ループから脱出できる場合があります。</p>
+<h3 id="rtoc-12">修正履歴の整理</h3>
+<p>ループが発生している場合、これまでに試行した修正方法とその結果を整理することが重要です。Claude Codeに対して、「これまでに試行した修正方法をリストアップし、それぞれの結果と問題点を整理してください」といった指示を出します。<br>
+この整理作業により、Claude Codeは自身の修正パターンを客観的に見直すことができ、新しいアプローチを見つけるきっかけとなります。また、開発者自身も修正プロセスの全体像を把握でき、より効果的な指示を出すための参考情報を得ることができます。<br>
+修正履歴の整理では、成功した部分と失敗した部分を明確に分類し、失敗の原因について詳しく分析することが重要です。これにより、同じ失敗を繰り返すことを防ぎ、より効率的な修正プロセスを構築できます。</p>
+<h3 id="rtoc-13">代替アプローチの提案要求</h3>
+<p>ループに陥った場合、Claude Codeに代替アプローチの提案を明示的に要求することが効果的です。「現在の修正方法では解決できていないようですので、全く異なるアプローチを3つ提案してください」といった指示により、新しい解決策の発見を促進できます。<br>
+代替アプローチを検討する際は、技術的な制約だけでなく、実装コストや保守性なども考慮するよう指示します。「パフォーマンス重視のアプローチ、保守性重視のアプローチ、実装コスト重視のアプローチをそれぞれ提案し、各々のメリット・デメリットを説明してください」のように、多角的な検討を求めることが重要です。</p>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">予防策と長期的改善方法</h2>
+<h3 id="rtoc-15">コミュニケーションパターンの確立</h3>
+<p>Claude Codeとの効果的なコミュニケーションパターンを確立することで、ループの発生を未然に防ぐことができます。定型的な情報提供フォーマットを作成し、修正依頼時に必要な情報を漏れなく伝える仕組みを構築します。<br>
+例えば、「問題の概要」「発生条件」「期待する結果」「制約条件」「関連ファイル」といった項目を含むテンプレートを作成し、毎回これらの情報を提供することで、Claude Codeの理解度を向上させることができます。<br>
+また、修正完了時の確認プロセスも標準化することが重要です。「修正が完了したら、テストケースの実行結果と、修正内容の説明、そして他の機能への影響評価を提供してください」といった確認手順を定めることで、修正の品質と完全性を担保できます。</p>
+<h3 id="rtoc-16">定期的な進捗確認</h3>
+<p>長期的なプロジェクトにおいては、定期的な進捗確認を行うことでループの早期発見と対処が可能になります。一定の修正回数や時間が経過した時点で、修正の進捗状況と効果を評価し、必要に応じてアプローチの変更を検討します。<br>
+「過去5回の修正で具体的にどのような進展があったか、残っている問題は何か、そして次に取るべきアクションを整理してください」といった定期的な振り返りを実施することで、ループの兆候を早期に発見できます。<br>
+進捗確認時には、目標達成度の測定も重要です。当初設定した修正目標に対する達成度を定量的に評価し、必要に応じて目標の再設定や修正戦略の見直しを行います。</p>
+<h3 id="rtoc-17">学習と改善の継続</h3>
+<p>Claude Codeとの協働体験を蓄積し、継続的に改善を図ることが長期的な成功につながります。成功した修正パターンや効果的だった指示方法を記録し、今後の開発に活用できるナレッジベースを構築します。<br>
+また、失敗事例についても詳しく分析し、同様の問題の再発防止に活用します。「どのような状況でループが発生しやすいか」「どのような指示が混乱を招くか」といった知見を蓄積することで、より効率的な AI との協働が可能になります。<br>
+技術的な知識の更新も重要です。Claude Codeの機能向上や新しい使用方法について定期的に情報収集を行い、より効果的な活用方法を模索し続けることが、長期的な生産性向上につながります。<br>
+Claude Codeの同じ修正ループ問題は、適切な理解と対策により確実に改善できる問題です。具体的で詳細な指示、段階的なアプローチ、そして継続的な改善により、AI生成ツールとしてのClaude Codeの真価を最大限に活用することが可能になります。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">ループ問題 · 修正指示 · AI開発 · コード修正 · プログラミング支援 · AI生成ツール · Claude Code · 問題解決 · トラブルシューティング</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%8C%E9%87%8D%E3%81%84%E6%99%82%E3%81%AE%E5%AF%BE%E5%87%A6%E6%B3%95%EF%BD%9C%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9%E9%80%9F%E5%BA%A6%E6%94%B9%E5%96%84%E3%81%AE%E5%AE%8C%E5%85%A8/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Codeが重い時の対処法｜レスポンス速度改善の完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%81%AE%E4%BE%9D%E5%AD%98%E9%96%A2%E4%BF%82%E3%82%A8%E3%83%A9%E3%83%BC%E3%82%92%E5%AE%8C%E5%85%A8%E8%A7%A3%E6%B1%BA%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Codeの依存関係エラーを完全解決する方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成AIの自動化ツールを販売する前に｜仕様・検収・保守の準備票</title>
+<meta name="description" content="生成AIの自動化ツールを販売する前に、入力と出力、外部操作、API費用、検収、保守を整理。架空の分類ツールを使い、提供範囲の決め方と準備票を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/generative-ai-automation-tool-sales-preparation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="生成AIの自動化ツールを販売する前に｜仕様・検収・保守の準備票">
+<meta property="og:description" content="生成AIの自動化ツールを販売する前に、入力と出力、外部操作、API費用、検収、保守を整理。架空の分類ツールを使い、提供範囲の決め方と準備票を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/generative-ai-automation-tool-sales-preparation/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-csv84-7c5c6eee214983c81c5c.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "生成AIの自動化ツールを販売する前に｜仕様・検収・保守の準備票", "datePublished": "2026-11-19T09:00:00+09:00", "dateModified": "2026-11-16T14:44:46+09:00", "mainEntityOfPage": "https://re-birth-ai.com/generative-ai-automation-tool-sales-preparation/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-csv84-7c5c6eee214983c81c5c.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-19T09:00:00+09:00">2026年11月19日</time></p><h1>生成AIの自動化ツールを販売する前に｜仕様・検収・保守の準備票</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rebirth-csv84-7c5c6eee214983c81c5c.jpg" alt="生成AIの自動化ツールを販売する前に｜仕様・検収・保守の準備票" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>生成AIを使った自動化ツールを販売するなら、まず「何を受け取り、何を返し、どこまで責任を持つか」を説明できる形にします。自分の環境で一度動いたことと、購入者へ提供できる状態であることは分けて確かめてください。</p>
+<p>最初の検討では外部へ送信したり、本番データを書き換えたりしない小さな用途に絞る方法を提案します。以下は販売準備を考えるためのガイドです。架空のツール仕様と検査例を用いており、実際に開発・販売した製品、受注実績、実測した性能を示すものではありません。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">入力と出力を仕様に書く</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">入力・出力と対象外の定義</a></li><li class="rtoc-item"><a href="#rtoc-3">分類候補の扱いと販売説明</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-4">提供する形と費用の担当を決める</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">提供方法と必要な環境</a></li><li class="rtoc-item"><a href="#rtoc-6">API費用と保守の範囲</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">APIキーを商品へ同梱しない</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">配布物と画面に含めない情報</a></li><li class="rtoc-item"><a href="#rtoc-9">設定する人と保存する場所</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">架空の入力で検収条件を作る</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">検収の目的と正常な入力</a></li><li class="rtoc-item"><a href="#rtoc-12">空欄・曖昧な入力・接続失敗</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">販売準備票のテンプレート</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">準備票の記入項目</a></li><li class="rtoc-item"><a href="#rtoc-15">説明書・販売ページと試験</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-16">配布するコードと利用条件を確認する</a></li><li class="rtoc-item"><a href="#rtoc-17">参照資料</a></li></ol></div><h2 id="rtoc-1">入力と出力を仕様に書く</h2>
+<figure class="wp-block-image size-full rebirth-reader-diagram"><img src="/wp-content/uploads/2026/11/rebirth-reader-post9942-input-55b51b1c1a9d.png" alt="ツールの入力、出力、対象外を分けて記す図" width="1200" height="1380" style="max-width:100%;height:auto" loading="lazy" decoding="async"></figure>
+<h3 id="rtoc-2">入力・出力と対象外の定義</h3>
+<p>「業務を自動化します」だけでは、購入者は必要な環境や残る作業を判断できません。入力するファイル、必要な項目、対象の件数、出力形式を決めます。扱えない入力と、分からないときの表示も同じ仕様に記載します。</p>
+<p>架空例として、問い合わせ文のCSVを読み、行ごとに分類候補と理由を返すツールを考えます。ここでは顧客へ回答を送らず、元のCSVも変更しない仕様にします。出力は担当者が確認するための別ファイルです。この段階では実装していないので、対応件数や処理時間を確定した製品仕様として公表しません。</p>
+<h3 id="rtoc-3">分類候補の扱いと販売説明</h3>
+<p>分類名を「操作」「契約」「その他」とする場合、境目が曖昧な問い合わせをどう扱うかを決めます。複数の内容があるなら複数候補にするのか、人の確認へ回すのかを、販売説明と検査の両方へ反映します。</p>
+<p>すべての問い合わせを自動解決する製品と、この分類補助では、求められる機能が違います。実際に返すものを「分類候補」と決めたなら、販売ページでも「自動対応」「解決済み」と言い換えないようにしてください。</p>
+<h2 id="rtoc-4">提供する形と費用の担当を決める</h2>
+<h3 id="rtoc-5">提供方法と必要な環境</h3>
+<p>ソースコードを渡す、実行用のファイルを渡す、提供者が管理する画面を使ってもらうなど、提供する形によって作業が変わります。どの環境を自分が管理し、どの設定を購入者が行うのかを一覧にします。</p>
+<h3 id="rtoc-6">API費用と保守の範囲</h3>
+<p>外部のAI APIを使うなら、APIの契約者と利用料を負担する人を決めます。販売代金に利用料を含むのか、購入者が別に支払うのかは、購入前に伝える条件です。現行料金を確認していない状態で、月額費用や一件あたりの費用を固定しないでください。</p>
+<p>再実行や失敗した処理で費用がどう扱われるかも、提供元の資料や実装で確認します。「一回の操作」と「外部APIへの一回の送信」が同じとは限りません。未確認なら料金を断定せず、試験で確認する項目に残します。</p>
+<p>保守では質問への回答、設定の変更、プログラムの修正、外部APIの変更対応を分けます。売り切りのファイルと継続サービスでは、販売後の責任が違います。「ずっと使えます」「更新にすべて対応」といった約束を、確認せずに付け加えないようにします。</p>
+<h2 id="rtoc-7">APIキーを商品へ同梱しない</h2>
+<h3 id="rtoc-8">配布物と画面に含めない情報</h3>
+<p>APIキーは外部サービスを利用するための秘密情報です。販売用ファイル、サンプルコード、操作説明の画面に、自分や顧客のキーを入れないでください。説明用の画像も確認し、設定画面やログにキーが写り込んでいないかを確かめます。</p>
+<p>OpenAIの公式ヘルプはAPIキーの共有を認めず、ブラウザやモバイルアプリなど利用者側の環境にキーを配置しないよう案内しています。コードを保存するリポジトリへキーを書き込まないことも示しています［1］。同社APIを使う構成ではこの条件を設計に反映します。</p>
+<h3 id="rtoc-9">設定する人と保存する場所</h3>
+<p>購入者が自分の環境で管理する形を検討する場合も、キーを販売者へ送らせる手順を当然のものにしません。誰がどこへ設定し、どの権限で使い、終了時に何を止めるかを確認してください。具体的な安全設計を説明できない状態なら、実データを扱う販売へ進めません。</p>
+<p>画面にキーを表示しないだけでは確認が終わりません。配布するファイル、保存するログ、エラー表示、操作説明を対象に含めます。試験用の秘密情報を使った場合も、試験後の無効化と記録の扱いを決めておきます。</p>
+<h2 id="rtoc-10">架空の入力で検収条件を作る</h2>
+<figure class="wp-block-image size-full rebirth-reader-diagram"><img src="/wp-content/uploads/2026/11/rebirth-reader-post9942-check-115d38a10815.png" alt="正常な入力、曖昧な入力、接続失敗を検収に含める図" width="1200" height="1380" style="max-width:100%;height:auto" loading="lazy" decoding="async"></figure>
+<h3 id="rtoc-11">検収の目的と正常な入力</h3>
+<p>検収は決めた納品条件を満たしたか確かめる作業です。購入者と合意する前に、正常な入力だけでなく、不足や失敗がある入力も用意します。次は編集者が作った検査設計で、ツールを実行した結果ではありません。</p>
+<p>一つ目は、必須の問い合わせ本文がある架空のCSVです。出力の行数と入力の行数が対応し、どの行を分類したか追えることを確認する案です。分類の正しさとは別に、入力の取りこぼしや重複がないかを見る項目です。</p>
+<h3 id="rtoc-12">空欄・曖昧な入力・接続失敗</h3>
+<p>二つ目は、本文が空欄の行です。内容を推測して分類せず、入力不足として確認対象へ回す仕様を考えます。空欄のまま外部へ送るか、送る前に止めるかも決めます。</p>
+<p>三つ目は、分類の判断が難しい内容です。正解を一つに決められない場合は、「確認が必要」と残すことを期待する条件にします。曖昧な例を無理に正解へ寄せ、成功率をよく見せる検査にはしません。</p>
+<p>四つ目は外部APIに接続できない場合です。処理済みと未処理の範囲を区別し、再実行で同じ行を二重に処理しないかを確認します。実装による動作を試したうえで、再開方法を説明書へ記載します。</p>
+<p>これらの条件は仮の設計です。製品の安全性や正確性を証明する試験一式ではありません。提供する用途に合わせて、検査入力、期待する扱い、実際の結果、未解決事項を残してください。</p>
+<h2 id="rtoc-13">販売準備票のテンプレート</h2>
+<h3 id="rtoc-14">準備票の記入項目</h3>
+<pre><code>ツールの用途と想定利用者：
+受け取る入力と必須項目：
+返す出力と人が確認する点：
+対応しない入力や作業：
+外部送信する情報と送信先：
+書き換えるデータ：なし／具体的な対象
+提供する形と必要な動作環境：
+外部APIの契約者と費用負担：
+APIキーを管理する人と場所：
+試験入力、期待する扱い、実際の結果：
+未処理や失敗時の表示と再開方法：
+納品物と検収条件：
+説明書と問い合わせ方法：
+保守の期間、対象、対象外：
+販売前に未確認の項目：</code></pre>
+<h3 id="rtoc-15">説明書・販売ページと試験</h3>
+<p>準備票は販売ページと説明書の確認にも使います。販売ページで「すべて自動」、説明書で「担当者の確認が必要」と書くような食い違いを残さないためです。検査していない件数や環境も、対応済みとして記載しません。</p>
+<p>別の人が使う試験では、説明書だけで入力を用意し、結果を確認できるかを見ます。開発者が横で毎回設定する状態なら、その支援を納品や保守に含めるのかを検討します。想定外の作業を購入者の責任として後から追加しないようにしてください。</p>
+<p>問い合わせ対応でログを受け取る場合は、必要な項目と受け取り方も説明します。失敗した画面を丸ごと送ってもらう方法では、問い合わせ本文や秘密情報まで含まれるおそれがあります。架空の入力で問題を再現できるかを先に確かめ、実データが必要なら取り扱う範囲を合意してください。説明書には、送ってよい情報と伏せる情報を分けて記載します。</p>
+<h2 id="rtoc-16">配布するコードと利用条件を確認する</h2>
+<p>他人のコードやライブラリを含める場合は、利用するバージョンとライセンスを確認します。GitHubの公式資料は、ライセンスがソースコードに対して可能な利用を示すと説明しています。公開されているコードでも、ライセンスがない場合に自由に複製・配布できるとは案内していません［2］。</p>
+<p>販売できるかどうかはコード、AIサービス、素材、販売先それぞれの条件を照合して判断します。自分が付ける利用条件だけで、他者の条件を消すことはできません。権利や契約の判断が必要な場合は、条件を整理して専門家など適切な確認先へ相談してください。</p>
+<p>仕事の見本を提示する段階では、<a href="/generative-ai-sidejob-beginner-start-guide/">生成AI副業を初心者が始める手順</a>も参考になります。ただし、文章の見本と動作するツールでは、検収や保守で確認すべき項目が違います。</p>
+<p>販売を急ぐ前に、架空入力を使って「説明どおりに扱えた範囲」と「まだ未確認の範囲」を分けましょう。最初に準備票を埋めると、機能を追加する前に、提供条件として不足している項目を確認できます。</p>
+<h2 id="rtoc-17">参照資料</h2>
+<ul>
+<li>［1］<a href="https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety" target="_blank" rel="noopener noreferrer noopener noreferrer">OpenAI：Best practices for API key safety</a>。2026年11月13日確認。キーの共有、利用者側の環境、リポジトリへの保存に関する注意を参照。</li>
+<li>［2］<a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository" target="_blank" rel="noopener noreferrer noopener noreferrer">GitHub：Licensing a repository</a>。同日確認。ライセンスの役割とライセンス未設定時の注意を参照。</li>
+</ul>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/chatgpt-web-writer-client-revision-workflow/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">WebライターがChatGPTで修正依頼に対応するには｜指摘と改稿の照合手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/generative-ai-chat-types-response-action/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">生成AIチャットの種類を整理するには｜回答の作り方と実行権限で分ける</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeで生成を中止する方法とCtrl+Cの効果的な使い方</title>
+<meta name="description" content="Claude Codeでコード生成中に中断したい時の対処法を詳しく解説。Ctrl+Cによる中止操作の手順、中断後の挙動、継続方法まで実践的なテクニックを網羅。生成プロセスを効率的にコントロールする方法を習得しましょう。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7%E7%94%9F%E6%88%90%E3%82%92%E4%B8%AD%E6%AD%A2%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8ctrlc%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E4%BD%BF%E3%81%84%E6%96%B9/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Codeで生成を中止する方法とCtrl+Cの効果的な使い方">
+<meta property="og:description" content="Claude Codeでコード生成中に中断したい時の対処法を詳しく解説。Ctrl+Cによる中止操作の手順、中断後の挙動、継続方法まで実践的なテクニックを網羅。生成プロセスを効率的にコントロールする方法を習得しましょう。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7%E7%94%9F%E6%88%90%E3%82%92%E4%B8%AD%E6%AD%A2%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8ctrlc%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E4%BD%BF%E3%81%84%E6%96%B9/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7%E7%94%9F%E6%88%90%E3%82%92%E4%B8%AD%E6%AD%A2%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8ctrlc%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E4%BD%BF%E3%81%84%E6%96%B9.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeで生成を中止する方法とCtrl+Cの効果的な使い方", "datePublished": "2026-02-14T19:07:23+09:00", "dateModified": "2026-02-14T19:07:23+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7%E7%94%9F%E6%88%90%E3%82%92%E4%B8%AD%E6%AD%A2%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8ctrlc%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E4%BD%BF%E3%81%84%E6%96%B9/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7%E7%94%9F%E6%88%90%E3%82%92%E4%B8%AD%E6%AD%A2%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8ctrlc%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E4%BD%BF%E3%81%84%E6%96%B9.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-14T19:07:23+09:00">2026年2月14日</time></p><h1>Claude Codeで生成を中止する方法とCtrl+Cの効果的な使い方</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%A7%E7%94%9F%E6%88%90%E3%82%92%E4%B8%AD%E6%AD%A2%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8ctrlc%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E4%BD%BF%E3%81%84%E6%96%B9.jpg" alt="Claude Codeで生成を中止する方法とCtrl+Cの効果的な使い方" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeでコード生成中に中断したい時の対処法を詳しく解説。Ctrl+Cによる中止操作の手順、中断後の挙動、継続方法まで実践的なテクニックを網羅。生成プロセスを効率的にコントロールする方法を習得しましょう。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude Codeの生成中断機能とは</a></li><li class="rtoc-item"><a href="#rtoc-2">Ctrl+Cによる基本的な中止操作</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">具体的な操作手順</a></li><li class="rtoc-item"><a href="#rtoc-4">操作時の注意点</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">中断後の画面表示と挙動の詳細</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">中断完了時の表示内容</a></li><li class="rtoc-item"><a href="#rtoc-7">生成済みコードの取り扱い</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">中断タイミングの判断基準</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">早期中断が推奨されるケース</a></li><li class="rtoc-item"><a href="#rtoc-10">継続を検討すべきケース</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">中断後の再開と継続方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">同じ条件での再生成</a></li><li class="rtoc-item"><a href="#rtoc-13">修正を加えた再生成</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">高度な中断制御テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">段階的生成の活用</a></li><li class="rtoc-item"><a href="#rtoc-16">生成ログの活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">トラブルシューティングと対処法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">Ctrl+Cが効かない場合</a></li><li class="rtoc-item"><a href="#rtoc-19">中断後のデータ消失対策</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">効率的な開発フローの構築</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">計画的な生成アプローチ</a></li><li class="rtoc-item"><a href="#rtoc-22">継続的な改善プロセス</a></li></ul></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeの生成中断機能とは</h2>
+<p>Claude Codeを使用していると、コード生成中に「この方向性では望む結果が得られない」「別のアプローチを試したい」といった場面に遭遇することがあります。そんな時に重要となるのが、生成プロセスの中断機能です。<br>
+Claude Codeでは、実行中のコード生成を任意のタイミングで中止することができます。この機能により、時間の無駄を削減し、より効率的な開発プロセスを実現できるのです。<br>
+特に大規模なコード生成や複雑な処理を実行している際、途中で方針変更が必要になった場合、この中断機能の価値は計り知れません。適切な中断タイミングを見極めることで、開発効率を大幅に向上させることができるでしょう。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/ctrlc%E3%81%AB%E3%82%88%E3%82%8B%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%B8%AD%E6%AD%A2%E6%93%8D%E4%BD%9C.jpg" alt="Ctrl+Cによる基本的な中止操作" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Ctrl+Cによる基本的な中止操作</h2>
+<p>Claude Codeで最も一般的な中断方法は、<strong>Ctrl+C</strong>キーの組み合わせです。この操作は、多くのプログラミング環境で採用されている標準的な中断コマンドであり、Claude Codeでも同様に機能します。</p>
+<h3 id="rtoc-3">具体的な操作手順</h3>
+<p>1. <strong>生成中の画面で中断操作を実行</strong><br>
+コード生成が進行中の状態で、キーボードの「Ctrl」キーを押しながら「C」キーを押します<br>
+2. <strong>中断シグナルの送信</strong><br>
+システムが中断シグナルを受信し、現在実行中の生成プロセスに停止指示を送ります<br>
+3. <strong>プロセスの終了確認</strong><br>
+生成が完全に停止したことを画面表示で確認します</p>
+<h3 id="rtoc-4">操作時の注意点</h3>
+<p>Ctrl+Cを実行するタイミングによって、中断の効果が異なる場合があります。生成の初期段階での中断は即座に反映されますが、処理の終盤では若干の遅延が生じることもあります。<br>
+また、複数の処理が並行して実行されている場合、すべてのプロセスが同時に中断されるとは限りません。個別に確認し、必要に応じて追加の中断操作を行うことが重要です。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">中断後の画面表示と挙動の詳細</h2>
+<p>Claude Codeで生成を中断した後の挙動を理解することは、効果的な開発プロセスを構築する上で不可欠です。中断後の画面には、特定のメッセージやステータス表示が現れ、次のアクションの指針となります。</p>
+<h3 id="rtoc-6">中断完了時の表示内容</h3>
+<p><strong>「Generation stopped by user」</strong>といったメッセージが表示され、ユーザーによる意図的な中断であることが明示されます。この表示により、システムエラーや予期しない停止ではないことが確認できます。<br>
+<strong>進行状況の保存状態</strong>も同時に表示されます。中断時点までの生成内容は一時的に保持され、必要に応じて確認や利用が可能です。</p>
+<h3 id="rtoc-7">生成済みコードの取り扱い</h3>
+<p>中断前に生成されたコードは完全に破棄されるわけではありません。多くの場合、以下のような形で保持されます：<br>
+- <strong>部分的な出力結果の表示</strong><br>
+- <strong>生成途中のコードスニペット</strong><br>
+- <strong>処理ログの記録</strong><br>
+これらの情報は、次回の生成時の参考資料として活用できる貴重なデータとなります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E4%B8%AD%E6%96%AD%E3%82%BF%E3%82%A4%E3%83%9F%E3%83%B3%E3%82%B0%E3%81%AE%E5%88%A4%E6%96%AD%E5%9F%BA%E6%BA%96.jpg" alt="中断タイミングの判断基準" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">中断タイミングの判断基準</h2>
+<p>効果的な中断を行うためには、適切なタイミングの見極めが重要です。以下の状況では、積極的な中断を検討することをお勧めします。</p>
+<h3 id="rtoc-9">早期中断が推奨されるケース</h3>
+<p><strong>生成方向性の誤り</strong>が明確になった時点での中断は、時間とリソースの節約につながります。意図した機能とは異なるコードが生成され始めた場合、継続しても望む結果は得られません。<br>
+<strong>パフォーマンスの問題</strong>が予見される場合も中断の判断材料となります。生成されているコードが明らかに非効率的なアルゴリズムを使用している場合、早期の方針変更が賢明です。</p>
+<h3 id="rtoc-10">継続を検討すべきケース</h3>
+<p>一方で、以下の状況では継続を検討することも重要です：<br>
+<strong>一時的な複雑さ</strong>が見られる場合、最終的に洗練されたコードになる可能性があります。<br>
+<strong>学習目的</strong>での使用時は、完全な生成プロセスを観察することで、AI の思考プロセスを理解できる場合があります。</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">中断後の再開と継続方法</h2>
+<p>Claude Codeで生成を中断した後、作業を効率的に再開するための方法を理解することは、生産性向上の鍵となります。</p>
+<h3 id="rtoc-12">同じ条件での再生成</h3>
+<p>中断した生成を同じ条件で再開したい場合は、以下の手順を実行します：<br>
+1. <strong>前回のプロンプトの確認</strong><br>
+中断前に使用していた指示内容を正確に把握します<br>
+2. <strong>生成条件の復元</strong><br>
+パラメータや設定を前回と同じ状態に調整します<br>
+3. <strong>再実行コマンドの発行</strong><br>
+新たに生成プロセスを開始します</p>
+<h3 id="rtoc-13">修正を加えた再生成</h3>
+<p>より効果的なアプローチとして、中断の原因を分析し、改善されたプロンプトで再生成を行う方法があります：<br>
+<strong>プロンプトの具体化</strong>により、より精密な指示を与えることができます。例えば、「効率的なアルゴリズムを使用して」「エラーハンドリングを含めて」といった具体的な要求を追加します。<br>
+<strong>制約条件の明確化</strong>も重要な改善点です。「100行以内で」「特定のライブラリを使用して」といった制限を設けることで、より制御された生成が可能になります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E9%AB%98%E5%BA%A6%E3%81%AA%E4%B8%AD%E6%96%AD%E5%88%B6%E5%BE%A1%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="高度な中断制御テクニック" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度な中断制御テクニック</h2>
+<p>Claude Codeの中断機能をより効果的に活用するための高度なテクニックをご紹介します。</p>
+<h3 id="rtoc-15">段階的生成の活用</h3>
+<p>大規模なコード生成を行う際は、一度に全体を生成するのではなく、段階的に進める手法が効果的です：<br>
+<strong>機能単位での分割生成</strong>により、各段階で品質を確認しながら進めることができます。問題が発見された時点で即座に中断し、修正を加えることが可能です。<br>
+<strong>依存関係の考慮</strong>も重要な要素です。基礎的な機能から順次生成し、各段階の完成度を確認してから次のステップに進みます。</p>
+<h3 id="rtoc-16">生成ログの活用</h3>
+<p>中断履歴や生成ログを効果的に活用することで、同様の問題の再発防止が図れます：<br>
+<strong>中断理由の記録</strong>を習慣化することで、パターンの分析が可能になります。<br>
+<strong>成功パターンの蓄積</strong>により、効率的なプロンプト設計のノウハウが構築されます。</p>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティングと対処法</h2>
+<p>Claude Codeの中断機能を使用する際に遭遇する可能性のある問題と、その解決策について解説します。</p>
+<h3 id="rtoc-18">Ctrl+Cが効かない場合</h3>
+<p>稀にCtrl+Cによる中断が機能しない状況が発生することがあります。そのような場合の対処法：<br>
+<strong>ブラウザの強制リフレッシュ</strong>（Ctrl+F5）を実行することで、多くの問題が解決されます。<br>
+<strong>別のタブでの新規セッション開始</strong>も有効な手段です。現在のセッションに問題がある場合、新しい環境で作業を再開できます。</p>
+<h3 id="rtoc-19">中断後のデータ消失対策</h3>
+<p>重要なコードが生成途中で中断により失われることを防ぐための予防策：<br>
+<strong>定期的な手動コピー</strong>を実行し、重要な生成結果を別途保存します。<br>
+<strong>段階的な保存</strong>により、各マイルストーンでの成果物を確保します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E6%A7%8B%E7%AF%89.jpg" alt="効率的な開発フローの構築" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効率的な開発フローの構築</h2>
+<p>Claude Codeの中断機能を活用した効率的な開発フローを構築するためのベストプラクティスをご紹介します。</p>
+<h3 id="rtoc-21">計画的な生成アプローチ</h3>
+<p><strong>事前の要件定義</strong>を明確にすることで、不要な中断を減らすことができます。生成前に期待する結果を具体的に定義し、それに基づいてプロンプトを設計します。<br>
+<strong>品質基準の設定</strong>も重要な要素です。どの程度の品質で中断・継続の判断を行うかの基準を明確にしておくことで、一貫した判断が可能になります。</p>
+<h3 id="rtoc-22">継続的な改善プロセス</h3>
+<p><strong>フィードバックループの構築</strong>により、中断・再生成のサイクルを通じて、より良い結果を得ることができます。<br>
+<strong>学習記録の蓄積</strong>を通じて、個人の開発スタイルに最適化された中断タイミングや再生成手法を確立できます。<br>
+Claude Codeの中断機能を適切に活用することで、より効率的で質の高いコード生成が実現できます。Ctrl+Cによる基本的な中断操作から、高度な制御テクニックまでを習得し、自身の開発プロセスに組み込んでいくことをお勧めします。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">AI開発ツール · Ctrl+C · Claude Code · 生成制御 · 中止機能 · 開発プロセス · 中断操作 · 開発効率 · コード生成 · プログラミング支援</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code-%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%E6%93%8D%E4%BD%9C%E3%82%9210%E5%80%8D%E9%AB%98%E9%80%9F%E5%8C%96%E3%81%99%E3%82%8B%E7%88%86%E9%80%9F%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Code ターミナル操作を10倍高速化する爆速ショートカット完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code-claudeconfig%E8%A8%AD%E5%AE%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Code .claudeconfig設定ファイル完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIチャットのログ分析は何から始める？｜8行の例で解決率の分母を確かめる - Re-BIRTH株式会社</title>
+<meta name="description" content="AIチャットのログ分析を始める際に、期間と会話1件の数え方を決める手順。架空の8行から重複・テストを分け、解決率の分母と結果を計算します。解決済み表示と回答の正しさを混同せず、直すべき会話を選ぶ確認例を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-chat-log-analysis/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIチャットのログ分析は何から始める？｜8行の例で解決率の分母を確かめる - Re-BIRTH株式会社">
+<meta property="og:description" content="AIチャットのログ分析を始める際に、期間と会話1件の数え方を決める手順。架空の8行から重複・テストを分け、解決率の分母と結果を計算します。解決済み表示と回答の正しさを混同せず、直すべき会話を選ぶ確認例を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-chat-log-analysis/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/10/stock-article-d57c54b59487188c511d9544-624b323b03a2c428340adf8bfe039a9e3426d5cd42f3636bcbf6aebcb33e88c4.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIチャットのログ分析は何から始める？｜8行の例で解決率の分母を確かめる", "datePublished": "2026-10-20T18:00:00+09:00", "dateModified": "2026-11-16T14:44:16+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-chat-log-analysis/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/10/stock-article-d57c54b59487188c511d9544-624b323b03a2c428340adf8bfe039a9e3426d5cd42f3636bcbf6aebcb33e88c4.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-10-20T18:00:00+09:00">2026年10月20日</time></p><h1>AIチャットのログ分析は何から始める？｜8行の例で解決率の分母を確かめる</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/10/stock-article-d57c54b59487188c511d9544-624b323b03a2c428340adf8bfe039a9e3426d5cd42f3636bcbf6aebcb33e88c4.jpg" alt="AIチャットのログ分析は何から始める？｜8行の例で解決率の分母を確かめる" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>AIチャットのログを分析するときは、まず「1件」を何で数え、どの会話を集計対象にするかを決めます。同じログでも、重複行やテスト会話を混ぜると割合が変わります。また、画面上の「解決済み」が、利用者自身による解決確認なのか、システム側の判定なのかも分けて見ましょう。</p>
+<p>この記事は、社内FAQ用AIチャットの利用状況を報告する担当者向けです。Microsoft Copilot Studioの公式資料を手掛かりに、集計条件から改善箇所を選ぶまでを整理します。掲載する8行は説明用の架空データで、実際の製品から出力したCSVではありません。実機での操作、利用効果、回答精度の測定は行っていません。公式資料の確認日は2026年10月17日です。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">ログを見る前に、期間と「1件」の単位を決める</a></li><li class="rtoc-item"><a href="#rtoc-2">架空の8行を整理し、分母と結果を計算する</a></li><li class="rtoc-item"><a href="#rtoc-3">解決済みでも、回答の正しさは別に確かめる</a></li><li class="rtoc-item"><a href="#rtoc-4">数字を上げる前に、直す会話を一つ選ぶ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">参照資料</a></li></ul></li></ol></div><h2 id="rtoc-1">ログを見る前に、期間と「1件」の単位を決める</h2>
+<p>最初に、質問の数を調べるのか、会話セッションの結果を調べるのかを決めます。ここでのセッションは、製品が分析用に区切った一まとまりです。メッセージ1通を、そのまま1セッションとは数えません。</p>
+<p>Copilot Studioの<a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/analytics-overview">監視の概要</a>では、一つの会話が一つ以上の分析セッションを含む場合があると説明されています。さらに、<a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/analytics-transcripts-studio">セッションデータの公式説明</a>には、セッションを識別するSessionIDや、結果を表すSessionOutcomeなどの項目が載っています。自分の製品でも、出力される項目と区切り方を確認してください。</p>
+<p>集計メモには、次のように条件を残します。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>この例で固定する条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>調べること</td>
+<td>社内FAQチャットのセッション結果</td>
+</tr>
+<tr>
+<td>期間</td>
+<td>2026年10月1日0時以上、10月2日0時未満。いずれもUTC</td>
+</tr>
+<tr>
+<td>数える単位</td>
+<td>一意のセッションIDにつき1件</td>
+</tr>
+<tr>
+<td>対象</td>
+<td>本番用の会話。動作確認用のテストは除外</td>
+</tr>
+<tr>
+<td>結果の区分</td>
+<td>確認済み解決、暗黙解決、担当者へ転送、途中終了、対話なし</td>
+</tr>
+</tbody>
+</table>
+<p>UTCは協定世界時です。例の期間を日本時間に直すと、10月1日9時以上、10月2日9時未満になります。「10月1日分」という言葉だけで日本時間の一日と混ぜないようにします。Microsoftの概要資料も、分析の日時がUTCで表示されると説明しています。</p>
+<p>利用環境と製品の版もメモに加えます。Copilot Studioのモニターには、テストパネルで試した活動が表示されないという制約があります。本稿の「テスト」行は、管理者が別途用意した分析用表へ混ざった場合の教材で、公式CSVにテスト区分列が必ずあるという意味ではありません。</p>
+<h2 id="rtoc-2">架空の8行を整理し、分母と結果を計算する</h2>
+<p>次の表では、各行の開始日時がすべて例の期間内にあるものとします。「No.」は教材の行番号、「テスト」「利用者評価」は説明用に整えた列です。実際のCSVとは列名も値も一致しません。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">No.</th>
+<th>セッションID</th>
+<th>テスト</th>
+<th>結果</th>
+<th style="text-align: right;">利用者評価</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>L01</td>
+<td>いいえ</td>
+<td>確認済み解決</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>L02</td>
+<td>いいえ</td>
+<td>暗黙解決</td>
+<td style="text-align: right;">未回答</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>L02</td>
+<td>いいえ</td>
+<td>暗黙解決</td>
+<td style="text-align: right;">未回答</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>L03</td>
+<td>いいえ</td>
+<td>担当者へ転送</td>
+<td style="text-align: right;">未回答</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>L04</td>
+<td>いいえ</td>
+<td>途中終了</td>
+<td style="text-align: right;">未回答</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>L05</td>
+<td>いいえ</td>
+<td>対話なし</td>
+<td style="text-align: right;">未回答</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>L06</td>
+<td>はい</td>
+<td>確認済み解決</td>
+<td style="text-align: right;">未回答</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>L07</td>
+<td>いいえ</td>
+<td>確認済み解決</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>まずNo.2とNo.3を比べます。この例では、同じセッションの同じ記録が二重に入ったと確認できたため、一方を集計から外します。実データでIDが同じというだけで消すのは早計です。複数行で一つの会話を表す出力なら、行をまとめる処理が必要になります。元データは保存し、外した行と理由を記録します。</p>
+<p>次に、動作確認用のL06を除きます。残った本番セッションは、L01、L02、L03、L04、L05、L07の6件です。L05の「対話なし」も、利用の入口を見るために残します。</p>
+<p>ここから、実際に対話した5件を分母にした結果の割合を計算します。L05を除く対象IDを列挙しておけば、あとから同じ集計を再現できます。</p>
+<blockquote>
+<p>入力8行 → 重複1行を除外 → 一意の7件 → テスト1件を除外 → 本番6件 → 対話なし1件を別枠へ → 対話した5件</p>
+</blockquote>
+<p>この矢印は、今回の教材で使う集計手順です。各製品の標準ダッシュボードが、必ず同じ手順や分母で計算するという説明ではありません。</p>
+<table>
+<thead>
+<tr>
+<th>集計する内容</th>
+<th>対象ID</th>
+<th>計算</th>
+<th style="text-align: right;">結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>対話したセッションのうち解決済み</td>
+<td>L01、L02、L07</td>
+<td>3÷5×100</td>
+<td style="text-align: right;">60％</td>
+</tr>
+<tr>
+<td>対話したセッションのうち確認済み解決</td>
+<td>L01、L07</td>
+<td>2÷5×100</td>
+<td style="text-align: right;">40％</td>
+</tr>
+<tr>
+<td>担当者へ転送</td>
+<td>L03</td>
+<td>1÷5×100</td>
+<td style="text-align: right;">20％</td>
+</tr>
+<tr>
+<td>途中終了</td>
+<td>L04</td>
+<td>1÷5×100</td>
+<td style="text-align: right;">20％</td>
+</tr>
+<tr>
+<td>対話なし</td>
+<td>L05</td>
+<td>件数を別に記録</td>
+<td style="text-align: right;">1件</td>
+</tr>
+</tbody>
+</table>
+<p>「確認済み解決40％」は、解決済み60％の内訳です。両方を足して100％に近づける項目ではありません。結果の全体を確かめるなら、解決済み60％＋転送20％＋途中終了20％＝100％と見ます。</p>
+<p>分母を本番全体の6件にする別の指標なら、解決済みは3÷6＝50％です。60％と50％は、どちらかが単純な計算間違いなのではなく、対象が違います。報告書には「対話した5件中3件」と件数を添えてください。</p>
+<h2 id="rtoc-3">解決済みでも、回答の正しさは別に確かめる</h2>
+<p>Copilot Studioの<a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/analytics-improve-agent-effectiveness">対話エージェントを監視する公式資料</a>は、解決済みを二つに分けています。一つは利用者が成功を確認したもの、もう一つは利用者の確認なしにエージェントのロジックで完了としたものです。暗黙解決の扱いは、クラシックと生成AIの構成で異なります。</p>
+<p>この例でも、L02は利用者の確認がない暗黙解決です。<strong>「解決済み3件」を「3件とも正しい回答を確認した」とは読み替えません。</strong> L01やL07に利用者の確認があっても、業務担当者が根拠資料との一致まで検査した証拠とは別です。</p>
+<p>利用者評価も同じ分母ではありません。この教材で評価を付けたのはL01とL07の2件なので、平均は（5＋3）÷2＝4.0です。未回答を0点に変えて6件で割った約1.33は、回答者による平均評価ではありません。「評価平均4.0、回答2件／本番6件」と記載します。2件だけの平均を、全利用者が満足したという結論にしないでください。</p>
+<p>反対に、転送されたL03も、それだけで失敗とは限りません。本人確認や個別の判断を人へ引き継ぐ運用なら、転送は予定どおりの結果かもしれません。減らすべき転送と、守るべき転送を分けます。</p>
+<p>ログの欠け方にも注意します。Microsoftのセッションデータ資料では、ChatTranscriptに表示するボット応答を1応答あたり512文字までとしています。また、SharePointを知識ソースにした回答が、REDACTEDとして伏せられる場合も説明しています。記録に本文がないことと、利用者へ回答しなかったことは同じではありません。</p>
+<p>本稿では、ログに含まれない部分を推測で埋めません。必要な閲覧権限を持つ管理者へ、確認できる範囲を問い合わせます。回答全文が確認できなければ、その会話の正確性は「未確認」のまま残してください。取得できる日付の範囲や保存条件は、対象環境の現行設定でも確認します。</p>
+<h2 id="rtoc-4">数字を上げる前に、直す会話を一つ選ぶ</h2>
+<p>集計の次は、結果を一つずつ原因へつなぎます。ここで、L02のログを権限のある担当者が読めたと仮定します。利用者は「添付する様式の場所は？」と質問しましたが、回答は保存先を示さず「申請手順をご確認ください」で終わっていた、という架空の状況です。</p>
+<p>この場合、解決率の分母を変えるより先に、様式の置き場所が回答の根拠へ入っているかを調べます。資料に場所がなければ、内容の管理者へ追加を頼みます。資料にはあるのに検索で取れないなら、検索対象や文書の構造を確認します。根拠は取れているのに案内されないなら、回答の作り方を点検します。</p>
+<table>
+<thead>
+<tr>
+<th>入力として見るもの</th>
+<th>確かめる処理</th>
+<th>次に残す結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L02の質問と回答</td>
+<td>様式の場所を示す根拠があるか</td>
+<td>根拠なし／検索できず／回答で省略を区別</td>
+</tr>
+<tr>
+<td>修正した資料や設定</td>
+<td>同じ質問と、言い換えた質問で再確認</td>
+<td>出した案内、根拠の版、未確認箇所</td>
+</tr>
+<tr>
+<td>修正後の同条件の期間</td>
+<td>同じ分母で集計し、対象会話も読む</td>
+<td>件数・割合と、実際に直った内容</td>
+</tr>
+</tbody>
+</table>
+<p>これは修正先を選ぶための手順例です。期間ごとの利用者や質問が変わるため、解決率が上がったことだけで、修正の効果を証明したとはしません。まずは元の質問へ必要な案内を返せるかを確かめ、それから同条件の集計を比較します。</p>
+<p>分析表へ会話本文を丸ごと複製する必要もありません。分析する権限と目的を確かめ、共有用にはセッションID、分類、確認結果など必要な項目を残します。個人情報や機密が含まれる原文は、許可された場所と閲覧範囲で扱ってください。外部AIへ実ログを送る作業は、この記事の手順には含めていません。</p>
+<p>最初の報告は「解決率60％」の一行で終えず、「対話した5件中、確認済み解決2件・暗黙解決1件。L02の様式案内を確認する」と書きます。分母と未確認箇所が分かれば、数字を整えるための集計から、次に直す会話を決める分析へ進めます。</p>
+<h3 id="rtoc-5">参照資料</h3>
+<ul>
+<li>Microsoft Learn：<a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/analytics-overview" target="_blank" rel="noopener noreferrer noopener noreferrer">監視の概要</a>。分析セッション、UTC表示、テストパネルの活動の扱いを確認。取得メタデータのms.dateは2026年6月1日、updated_atは2026年10月14日。</li>
+<li>Microsoft Learn：<a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/analytics-improve-agent-effectiveness" target="_blank" rel="noopener noreferrer noopener noreferrer">対話エージェントを監視する</a>。確認済み／暗黙の解決、転送、評価などの定義を確認。ms.dateは2026年6月1日、updated_atは2026年10月14日。</li>
+<li>Microsoft Learn：<a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/analytics-transcripts-studio" target="_blank" rel="noopener noreferrer noopener noreferrer">Copilot Studioからダウンロードしたセッションデータについて</a>。SessionID、SessionOutcome、本文の省略と取得の前提を確認。ms.dateは2026年8月27日、updated_atは2026年10月16日。いずれも2026年10月17日確認。</li>
+</ul>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/enterprise-ai-chatbot-comparison/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">企業向けAIチャットボットの比較方法｜社内規程を使った4問の確認例</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/generative-ai-subscription-cost/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">生成AIのサブスク代が高いと感じたら｜3契約の例で請求と見直しを整理する</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude CodeとMCPでSlack投稿を自動化する完全ガイド</title>
+<meta name="description" content="Claude CodeとMCP（Model Context Protocol）を活用してSlackへの投稿を自動化する方法を詳しく解説。環境構築から実装まで、コード例付きで初心者にもわかりやすく説明します。業務効率化を実現するAI活用術をマスターしましょう。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A8mcp%E3%81%A7slack%E6%8A%95%E7%A8%BF%E3%82%92%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude CodeとMCPでSlack投稿を自動化する完全ガイド">
+<meta property="og:description" content="Claude CodeとMCP（Model Context Protocol）を活用してSlackへの投稿を自動化する方法を詳しく解説。環境構築から実装まで、コード例付きで初心者にもわかりやすく説明します。業務効率化を実現するAI活用術をマスターしましょう。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A8mcp%E3%81%A7slack%E6%8A%95%E7%A8%BF%E3%82%92%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A8mcp%E3%81%A7slack%E6%8A%95%E7%A8%BF%E3%82%92%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude CodeとMCPでSlack投稿を自動化する完全ガイド", "datePublished": "2026-02-21T09:33:19+09:00", "dateModified": "2026-02-21T09:33:19+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A8mcp%E3%81%A7slack%E6%8A%95%E7%A8%BF%E3%82%92%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A8mcp%E3%81%A7slack%E6%8A%95%E7%A8%BF%E3%82%92%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-21T09:33:19+09:00">2026年2月21日</time></p><h1>Claude CodeとMCPでSlack投稿を自動化する完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%A8mcp%E3%81%A7slack%E6%8A%95%E7%A8%BF%E3%82%92%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="Claude CodeとMCPでSlack投稿を自動化する完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude CodeとMCP（Model Context Protocol）を活用してSlackへの投稿を自動化する方法を詳しく解説。環境構築から実装まで、コード例付きで初心者にもわかりやすく説明します。業務効率化を実現するAI活用術をマスターしましょう。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude CodeとMCPによるSlack自動化の可能性</a></li><li class="rtoc-item"><a href="#rtoc-2">MCP（Model Context Protocol）の基本概念</a></li><li class="rtoc-item"><a href="#rtoc-3">環境構築の準備</a></li><li class="rtoc-item"><a href="#rtoc-4">Slack APIとMCPの連携設定</a></li><li class="rtoc-item"><a href="#rtoc-5">Claude Codeによる投稿自動化の実装</a></li><li class="rtoc-item"><a href="#rtoc-6">高度な自動化機能の開発</a></li><li class="rtoc-item"><a href="#rtoc-7">Slack Blocks UIの活用</a></li><li class="rtoc-item"><a href="#rtoc-8">エラーハンドリングとログ管理</a></li><li class="rtoc-item"><a href="#rtoc-9">セキュリティとパフォーマンスの最適化</a></li><li class="rtoc-item"><a href="#rtoc-10">実用的なユースケース</a></li><li class="rtoc-item"><a href="#rtoc-11">トラブルシューティングとメンテナンス</a></li><li class="rtoc-item"><a href="#rtoc-12">まとめと今後の展望</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude CodeとMCPによるSlack自動化の可能性</h2>
+<p>現代のビジネス環境において、コミュニケーションの効率化は重要な課題です。特にSlackを使用している組織では、定期的な投稿や通知の自動化が業務効率を大きく向上させます。Claude CodeとMCP（Model Context Protocol）を組み合わせることで、従来では困難だった高度なSlack投稿自動化が実現可能になりました。<br>
+MCPは、AI言語モデルと外部システムを安全に接続するための新しいプロトコルです。このプロトコルを通じて、Claude CodeはSlack APIと直接連携し、リアルタイムでのメッセージ投稿や複雑な条件分岐を伴う自動化処理を実行できます。<br>
+従来のSlack Bot開発では、複雑なWebhookの設定やサーバーの構築が必要でしたが、Claude CodeとMCPの組み合わせにより、よりシンプルかつ強力な自動化システムを構築できるようになりました。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/mcp%EF%BC%88model-context-protocol%EF%BC%89%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5.jpg" alt="MCP（Model Context Protocol）の基本概念" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">MCP（Model Context Protocol）の基本概念</h2>
+<p>MCPは、AI言語モデルが外部のリソースやツールと安全にやり取りするためのオープンスタンダードです。このプロトコルの最大の特徴は、AIモデルが実行時に必要な情報やツールにアクセスできる点にあります。<br>
+MCPアーキテクチャは、ホスト（Claude）、サーバー（外部システム）、クライアント（ユーザーアプリケーション）の3層構造で構成されています。Slack連携においては、MCPサーバーがSlack APIとの橋渡し役を担い、Claude CodeがMCPクライアントとして動作します。<br>
+セキュリティ面では、MCPは認証と認可のメカニズムを内蔵しており、Slack APIトークンの管理やアクセス権限の制御を安全に行えます。これにより、企業環境での利用においても十分なセキュリティレベルを確保できます。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">環境構築の準備</h2>
+<p>Claude CodeでSlack MCP連携を始めるには、いくつかの準備作業が必要です。まず、Slack APIトークンの取得から始めましょう。<br>
+Slack App Directoryから新しいアプリケーションを作成し、必要な権限（chat:write、channels:read等）を設定します。生成されたBot User OAuth Tokenを安全に保管してください。<br>
+次に、MCP対応の開発環境を整備します。Node.jsまたはPythonの実行環境を用意し、MCP SDKをインストールします。Claude Codeの場合、以下のパッケージが必要となります：<br>
+- @modelcontextprotocol/sdk<br>
+- @slack/web-api<br>
+- @slack/bolt（高度な機能使用時）<br>
+環境変数の設定も重要です。SLACK_BOT_TOKEN、SLACK_SIGNING_SECRET、MCP_SERVER_URLなどの設定値を適切に管理し、本番環境では環境変数として設定することを推奨します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/slack-api%E3%81%A8mcp%E3%81%AE%E9%80%A3%E6%90%BA%E8%A8%AD%E5%AE%9A.jpg" alt="Slack APIとMCPの連携設定" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-4" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Slack APIとMCPの連携設定</h2>
+<p>MCP サーバーの設定ファイルを作成し、Slack APIとの接続を定義します。設定ファイル（mcp-config.json）では、エンドポイントURL、認証方法、利用可能なリソースを指定します。<br>
+JavaScript/TypeScriptを使用した基本的なMCPサーバーの実装例：<br>
+import { Server } from '@modelcontextprotocol/sdk/server/index.js';<br>
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';<br>
+import { WebClient } from '@slack/web-api';<br>
+const slack = new WebClient(process.env.SLACK_BOT_TOKEN);<br>
+const server = new Server(<br>
+{<br>
+name: 'slack-mcp-server',<br>
+version: '1.0.0',<br>
+},<br>
+{<br>
+capabilities: {<br>
+tools: {},<br>
+},<br>
+}<br>
+);<br>
+この基本構造により、Claude CodeからSlack APIへの安全なアクセスが可能になります。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeによる投稿自動化の実装</h2>
+<p>実際のSlack投稿機能をClaude Code内で実装していきます。基本的なメッセージ投稿から、複雑な条件分岐を伴う自動化まで段階的に構築します。<br>
+シンプルなメッセージ投稿機能の実装：<br>
+server.setRequestHandler(ListToolsRequestSchema, async () => {<br>
+return {<br>
+tools: [<br>
+{<br>
+name: 'post_slack_message',<br>
+description: 'Slackチャンネルにメッセージを投稿します',<br>
+inputSchema: {<br>
+type: 'object',<br>
+properties: {<br>
+channel: {<br>
+type: 'string',<br>
+description: '投稿先チャンネル名またはID'<br>
+},<br>
+message: {<br>
+type: 'string',<br>
+description: '投稿するメッセージ内容'<br>
+}<br>
+},<br>
+required: ['channel', 'message']<br>
+}<br>
+}<br>
+]<br>
+};<br>
+});<br>
+メッセージ投稿の実行部分：<br>
+server.setRequestHandler(CallToolRequestSchema, async (request) => {<br>
+const { name, arguments: args } = request.params;<br>
+if (name === 'post_slack_message') {<br>
+try {<br>
+const result = await slack.chat.postMessage({<br>
+channel: args.channel,<br>
+text: args.message<br>
+});<br>
+return {<br>
+content: [<br>
+{<br>
+type: 'text',<br>
+text: メッセージを投稿しました: ${result.ts}<br>
+}<br>
+]<br>
+};<br>
+} catch (error) {<br>
+return {<br>
+content: [<br>
+{<br>
+type: 'text',<br>
+text: エラーが発生しました: ${error.message}<br>
+}<br>
+],<br>
+isError: true<br>
+};<br>
+}<br>
+}<br>
+});</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E9%AB%98%E5%BA%A6%E3%81%AA%E8%87%AA%E5%8B%95%E5%8C%96%E6%A9%9F%E8%83%BD%E3%81%AE%E9%96%8B%E7%99%BA.jpg" alt="高度な自動化機能の開発" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度な自動化機能の開発</h2>
+<p>基本的な投稿機能を拡張し、より高度な自動化機能を実装しましょう。スケジュール投稿、条件付き投稿、リアクション付き投稿などの機能を追加できます。<br>
+スケジュール投稿機能の実装では、cron記法を使用したタイマー機能と組み合わせます：<br>
+import cron from 'node-cron';<br>
+// 毎日午前9時に定期投稿<br>
+cron.schedule('0 9 * * *', async () => {<br>
+const todayTasks = await getTodayTasks(); // 外部システムからタスク取得<br>
+if (todayTasks.length > 0) {<br>
+const message = formatTaskMessage(todayTasks);<br>
+await slack.chat.postMessage({<br>
+channel: '#daily-tasks',<br>
+text: message,<br>
+blocks: [<br>
+{<br>
+type: 'section',<br>
+text: {<br>
+type: 'mrkdwn',<br>
+text: '*本日のタスク一覧*'<br>
+}<br>
+}<br>
+]<br>
+});<br>
+}<br>
+});<br>
+条件付き投稿機能では、外部データソースとの連携により、特定の条件を満たした場合のみ投稿を実行します。</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Slack Blocks UIの活用</h2>
+<p>単純なテキスト投稿に加え、Slack Blocks UIを使用したリッチなメッセージ投稿も可能です。ボタン、選択肢、画像などの要素を含む対話的なメッセージを作成できます。<br>
+const createRichMessage = (data) => {<br>
+return {<br>
+blocks: [<br>
+{<br>
+type: 'header',<br>
+text: {<br>
+type: 'plain_text',<br>
+text: 'システム通知'<br>
+}<br>
+},<br>
+{<br>
+type: 'section',<br>
+fields: [<br>
+{<br>
+type: 'mrkdwn',<br>
+text: *ステータス:* ${data.status}<br>
+},<br>
+{<br>
+type: 'mrkdwn',<br>
+text: *更新時刻:* ${data.timestamp}<br>
+}<br>
+]<br>
+},<br>
+{<br>
+type: 'actions',<br>
+elements: [<br>
+{<br>
+type: 'button',<br>
+text: {<br>
+type: 'plain_text',<br>
+text: '詳細を確認'<br>
+},<br>
+url: data.detailUrl<br>
+}<br>
+]<br>
+}<br>
+]<br>
+};<br>
+};<br>
+このようなリッチメッセージにより、受信者はより直感的に情報を理解し、適切なアクションを取ることができます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%82%A8%E3%83%A9%E3%83%BC%E3%83%8F%E3%83%B3%E3%83%89%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%AD%E3%82%B0%E7%AE%A1%E7%90%86-1.jpg" alt="エラーハンドリングとログ管理" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">エラーハンドリングとログ管理</h2>
+<p>本番環境での運用を考慮し、適切なエラーハンドリングとログ管理機能を実装することが重要です。<br>
+包括的なエラーハンドリング：<br>
+const handleSlackError = (error, context) => {<br>
+console.error('Slack API Error:', {<br>
+error: error.message,<br>
+context,<br>
+timestamp: new Date().toISOString()<br>
+});<br>
+// エラー種別による処理の分岐<br>
+if (error.data?.error === 'channel_not_found') {<br>
+return '指定されたチャンネルが見つかりません';<br>
+} else if (error.data?.error === 'not_in_channel') {<br>
+return 'Botがチャンネルに参加していません';<br>
+} else {<br>
+return '投稿中にエラーが発生しました';<br>
+}<br>
+};<br>
+ログ管理では、投稿の成功/失敗、処理時間、ユーザーアクションなどの情報を記録し、システムの監視と改善に活用します。</p>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティとパフォーマンスの最適化</h2>
+<p>企業環境での利用において、セキュリティとパフォーマンスは重要な要素です。MCPの認証機能を活用し、APIトークンの安全な管理と適切なアクセス制御を実装します。<br>
+レート制限の実装により、Slack APIの制限を超えない範囲での処理を保証します：<br>
+import { RateLimiter } from 'limiter';<br>
+const limiter = new RateLimiter(1, 'second'); // 1秒に1リクエスト<br>
+const rateLimitedPost = async (channel, message) => {<br>
+return new Promise((resolve, reject) => {<br>
+limiter.removeTokens(1, async (err, remainingRequests) => {<br>
+if (err) {<br>
+reject(err);<br>
+} else {<br>
+try {<br>
+const result = await slack.chat.postMessage({<br>
+channel,<br>
+text: message<br>
+});<br>
+resolve(result);<br>
+} catch (error) {<br>
+reject(error);<br>
+}<br>
+}<br>
+});<br>
+});<br>
+};<br>
+キャッシュ機能の実装により、頻繁にアクセスするデータ（チャンネル情報、ユーザー情報等）の取得効率を向上させることも可能です。</p>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実用的なユースケース</h2>
+<p>Claude CodeとMCP連携によるSlack自動化の実用的な活用例をいくつか紹介します。<br>
+<strong>プロジェクト管理自動化</strong>: GitHubのプルリクエストやイシューの更新を検知し、関連するSlackチャンネルに自動投稿。開発チームのコミュニケーション効率が向上します。<br>
+<strong>営業活動支援</strong>: CRMシステムから重要な商談情報を取得し、営業チャンネルに定期的に投稿。商談の進捗状況をチーム全体で共有できます。<br>
+<strong>インシデント管理</strong>: 監視システムからアラートを受信し、重要度に応じて適切なチャンネルに通知。エスカレーションルールに基づいた自動化も可能です。<br>
+<strong>従業員エンゲージメント</strong>: 誕生日や記念日の自動投稿、アンケートの配信、イベント告知など、社内コミュニケーションの活性化に貢献します。<br>
+これらのユースケースでは、Claude CodeのAI機能により、単純な自動投稿を超えた知的な判断と処理が可能になります。</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティングとメンテナンス</h2>
+<p>運用中に発生する可能性のある問題とその対処法について説明します。<br>
+<strong>接続エラー</strong>: MCP サーバーとSlack APIの接続が切れた場合の自動復旧機能。接続状況の監視とリトライロジックを実装します。<br>
+<strong>認証エラー</strong>: APIトークンの期限切れや権限不足による問題。定期的なトークン検証と更新プロセスを自動化します。<br>
+<strong>パフォーマンス問題</strong>: 大量のメッセージ処理によるレスポンス低下。キューイングシステムやバッチ処理の導入により解決できます。<br>
+定期的なメンテナンスでは、ログの分析、パフォーマンス指標の監視、セキュリティアップデートの適用を行い、システムの健全性を保ちます。</p>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめと今後の展望</h2>
+<p>Claude CodeとMCPを活用したSlack投稿自動化は、従来のBot開発よりもシンプルかつ強力なソリューションを提供します。AI機能との組み合わせにより、単純な自動化を超えた知的なコミュニケーション支援が可能になります。<br>
+今後は、マルチプラットフォーム対応（Teams、Discord等）、音声認識との連携、より高度なAI判断機能の実装など、さらなる発展が期待されます。この技術を活用することで、組織のコミュニケーション効率を大幅に向上させ、より生産性の高い働き方を実現できるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">AI活用 · Claude Code · MCP · Slack · API連携 · 業務効率化 · チャットボット · プログラミング · 開発ツール</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-codexgithub-mcp%E9%80%A3%E6%90%BA%E3%81%A7issue%E6%93%8D%E4%BD%9C%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Code×GitHub MCP連携でIssue操作を効率化する方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%81%A7postgresql-mcp%E9%80%A3%E6%90%BA%EF%BC%9A%E3%82%B9%E3%82%AD%E3%83%BC%E3%83%9E%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%81%BF%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude CodeでPostgreSQL MCP連携：スキーマ読み込みの完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

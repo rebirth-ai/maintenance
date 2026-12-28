@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMで散らかったソースを効率的に整理！フォルダ分け術</title>
+<meta name="description" content="NotebookLMのソース管理で困っていませんか？資料が散らかって見つからない、プロジェクトごとに整理できない悩みを解決。効果的なフォルダ分けと整理術を詳しく解説。AI活用で情報整理を劇的に改善する方法をご紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%A7%E6%95%A3%E3%82%89%E3%81%8B%E3%81%A3%E3%81%9F%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E6%95%B4%E7%90%86%EF%BC%81%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMで散らかったソースを効率的に整理！フォルダ分け術">
+<meta property="og:description" content="NotebookLMのソース管理で困っていませんか？資料が散らかって見つからない、プロジェクトごとに整理できない悩みを解決。効果的なフォルダ分けと整理術を詳しく解説。AI活用で情報整理を劇的に改善する方法をご紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%A7%E6%95%A3%E3%82%89%E3%81%8B%E3%81%A3%E3%81%9F%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E6%95%B4%E7%90%86%EF%BC%81%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E6%95%A3%E3%82%89%E3%81%8B%E3%81%A3%E3%81%9F%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E6%95%B4%E7%90%86%EF%BC%81%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80%E5%88%86%E3%81%91%E8%A1%93.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMで散らかったソースを効率的に整理！フォルダ分け術", "datePublished": "2026-02-11T07:20:29+09:00", "dateModified": "2026-02-11T07:20:29+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%A7%E6%95%A3%E3%82%89%E3%81%8B%E3%81%A3%E3%81%9F%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E6%95%B4%E7%90%86%EF%BC%81%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E6%95%A3%E3%82%89%E3%81%8B%E3%81%A3%E3%81%9F%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E6%95%B4%E7%90%86%EF%BC%81%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80%E5%88%86%E3%81%91%E8%A1%93.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-11T07:20:29+09:00">2026年2月11日</time></p><h1>NotebookLMで散らかったソースを効率的に整理！フォルダ分け術</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E6%95%A3%E3%82%89%E3%81%8B%E3%81%A3%E3%81%9F%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E6%95%B4%E7%90%86%EF%BC%81%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80%E5%88%86%E3%81%91%E8%A1%93.jpg" alt="NotebookLMで散らかったソースを効率的に整理！フォルダ分け術" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMのソース管理で困っていませんか？資料が散らかって見つからない、プロジェクトごとに整理できない悩みを解決。効果的なフォルダ分けと整理術を詳しく解説。AI活用で情報整理を劇的に改善する方法をご紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMのソース整理でよくある悩み</a></li><li class="rtoc-item"><a href="#rtoc-2">効果的なフォルダ分けの基本原則</a></li><li class="rtoc-item"><a href="#rtoc-3">プロジェクト別整理術</a></li><li class="rtoc-item"><a href="#rtoc-4">情報の種類別分類方法</a></li><li class="rtoc-item"><a href="#rtoc-5">NotebookLM特有の整理テクニック</a></li><li class="rtoc-item"><a href="#rtoc-6">定期的なメンテナンス方法</a></li><li class="rtoc-item"><a href="#rtoc-7">整理効率を上げるコツ</a></li><li class="rtoc-item"><a href="#rtoc-8">トラブルシューティング</a></li><li class="rtoc-item"><a href="#rtoc-9">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMのソース整理でよくある悩み</h2>
+<p>NotebookLMを使い始めると、気がついたら大量のソースファイルが散らかってしまい、必要な情報を見つけるのに時間がかかってしまうことがあります。多くのユーザーが抱える共通の悩みとして、以下のような問題があります。<br>
+まず、プロジェクトが増えるにつれて、どのソースがどの案件に関連しているのか分からなくなってしまいます。特に複数の仕事を並行して進めている場合、似たような名前のファイルが混在し、混乱を招きやすくなります。<br>
+また、ソースの種類が多様化することも整理を困難にする要因です。PDFファイル、Webページ、テキストメモ、音声ファイルなど、形式の異なる情報が一箇所にまとまってしまうと、視覚的に把握しづらくなります。<br>
+さらに、時系列での管理も課題となります。古い資料と新しい情報が混在していると、最新の情報を見落としたり、outdatedな情報を参照してしまうリスクが生じます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80%E5%88%86%E3%81%91%E3%81%AE%E5%9F%BA%E6%9C%AC%E5%8E%9F%E5%89%87.jpg" alt="効果的なフォルダ分けの基本原則" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的なフォルダ分けの基本原則</h2>
+<p>NotebookLMでソースを整理する際には、いくつかの基本原則を理解しておくことが重要です。これらの原則に従って整理することで、長期的に使いやすいシステムを構築できます。<br>
+<strong>階層構造の設計</strong><br>
+まず、3段階程度の階層構造を意識してフォルダを作成しましょう。あまり深い階層にすると、かえって目的のファイルにたどり着くまでに時間がかかってしまいます。理想的な構造は、大カテゴリ→中カテゴリ→具体的なプロジェクトという流れです。<br>
+例えば、「業務関連」「個人研究」「学習資料」といった大きな分類から始めて、その下に「マーケティング」「技術調査」「競合分析」などの中カテゴリを設け、最終的に「2024年春季キャンペーン」「AI導入検討」などの具体的なプロジェクト名でフォルダを作成します。<br>
+<strong>命名規則の統一</strong><br>
+フォルダ名やファイル名には一貫した命名規則を適用することが重要です。日付を含める場合は「YYYY-MM-DD」形式で統一し、プロジェクト名は略語ではなく分かりやすい名称を使用します。<br>
+また、優先度や進行状況を示すプレフィックスを使用することも効果的です。「[進行中]」「[完了]」「[保留]」などのタグを付けることで、現在のステータスが一目で分かります。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">プロジェクト別整理術</h2>
+<p>プロジェクトごとにソースを整理する際は、そのプロジェクトのライフサイクルを考慮した構造を作ることが重要です。<br>
+<strong>企画・計画段階での整理</strong><br>
+新しいプロジェクトを開始する際は、まず専用のフォルダを作成し、そこに関連するすべての資料を集約します。この段階では、競合調査資料、市場分析データ、社内の過去事例などが含まれることが多いでしょう。<br>
+NotebookLMの強みを活かして、これらの多様な情報源から共通のテーマや課題を抽出し、プロジェクトの方向性を明確にしていきます。<br>
+<strong>実行段階での管理</strong><br>
+プロジェクトが本格的に始動したら、フェーズごとにサブフォルダを作成します。「要件定義」「設計」「実装」「テスト」「リリース」といった段階に応じて情報を分類することで、現在どの段階にいるのか、次に何をすべきかが明確になります。<br>
+各フェーズで発生する議事録、仕様書、進捗レポートなどを適切な場所に配置し、定期的にNotebookLMのAI機能を使って全体の整合性や抜け漏れをチェックします。<br>
+<strong>振り返り・アーカイブ段階</strong><br>
+プロジェクト完了後は、学びや改善点をまとめた資料を作成し、将来の類似プロジェクトで参照できるよう整理します。成功要因や課題、使用したリソースなどをドキュメント化しておくことで、組織の知識資産として活用できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E6%83%85%E5%A0%B1%E3%81%AE%E7%A8%AE%E9%A1%9E%E5%88%A5%E5%88%86%E9%A1%9E%E6%96%B9%E6%B3%95.jpg" alt="情報の種類別分類方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-4" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">情報の種類別分類方法</h2>
+<p>NotebookLMに取り込む情報は多岐にわたるため、情報の性質に応じた分類も重要です。<br>
+<strong>参考資料とオリジナル資料の分離</strong><br>
+外部から取得した参考資料と、自分たちで作成したオリジナル資料は明確に分けて管理します。参考資料は「Reference」フォルダに、オリジナル資料は「Original」フォルダに分類することで、著作権や情報の信頼性を意識した管理ができます。<br>
+<strong>時系列情報の管理</strong><br>
+ニュース記事や市場レポートなど、時系列が重要な情報については、年月でフォルダを分けて管理します。「2024年第1四半期」「2024年第2四半期」といった形で分類することで、情報の鮮度を保ちながら過去の動向も追跡できます。<br>
+<strong>機密レベルによる分類</strong><br>
+機密性の高い情報とパブリックな情報を区別して管理することも重要です。「Public」「Internal」「Confidential」といったレベルで分類し、情報の取り扱いに注意を払います。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLM特有の整理テクニック</h2>
+<p>NotebookLMならではの機能を活用した整理テクニックを紹介します。<br>
+<strong>タグ機能の活用</strong><br>
+NotebookLMのタグ機能を使って、フォルダ分類とは別の軸でソースを整理できます。「緊急度：高」「関連部署：営業」「情報源：外部」といったタグを付けることで、複数の観点から情報を検索・抽出できます。<br>
+<strong>AIによる自動要約の活用</strong><br>
+長い文書や複雑な資料については、NotebookLMのAI要約機能を使って概要を作成し、その要約をフォルダの先頭に配置します。これにより、フォルダの内容を素早く把握でき、必要な情報へのアクセス時間を短縮できます。<br>
+<strong>関連性の可視化</strong><br>
+NotebookLMは異なるソース間の関連性を分析する能力があります。この機能を活用して、関連する情報同士を同じフォルダやタグでグループ化することで、より深い洞察を得ることができます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%AE%9A%E6%9C%9F%E7%9A%84%E3%81%AA%E3%83%A1%E3%83%B3%E3%83%86%E3%83%8A%E3%83%B3%E3%82%B9%E6%96%B9%E6%B3%95.jpg" alt="定期的なメンテナンス方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">定期的なメンテナンス方法</h2>
+<p>整理システムを長期的に維持するためには、定期的なメンテナンスが不可欠です。<br>
+<strong>週次レビューの実施</strong><br>
+毎週決まった時間に、追加されたソースの整理とフォルダ構造の見直しを行います。新しい情報が適切な場所に配置されているか、古い情報でarchiveが必要なものはないかをチェックします。<br>
+<strong>月次の大掃除</strong><br>
+月に一度は、使用頻度の低いフォルダや重複している情報がないかを確認します。NotebookLMの検索機能を使って、似たような内容のソースがないかをチェックし、必要に応じて統合や削除を行います。<br>
+<strong>四半期ごとの構造見直し</strong><br>
+3ヶ月ごとに、全体的なフォルダ構造が現在の業務に適しているかを評価します。新しいプロジェクトタイプが増えた場合は、それに応じてカテゴリを追加し、使われなくなったカテゴリは統合や削除を検討します。</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">整理効率を上げるコツ</h2>
+<p>NotebookLMでの整理作業をより効率的に行うためのコツを紹介します。<br>
+<strong>バッチ処理の活用</strong><br>
+個々のソースを一つずつ整理するのではなく、同じ種類の情報をまとめて処理します。例えば、一度に複数のPDFファイルをアップロードし、AIに内容を分析させて適切なフォルダを提案してもらいます。<br>
+<strong>テンプレートの作成</strong><br>
+頻繁に発生するプロジェクトタイプについては、標準的なフォルダ構造をテンプレートとして用意します。新しいプロジェクトが始まる際は、このテンプレートを複製して使用することで、初期設定の時間を大幅に短縮できます。<br>
+<strong>自動化ルールの設定</strong><br>
+可能な限り、情報の分類や整理を自動化します。特定のキーワードを含むソースを自動的に特定のフォルダに振り分けるルールを設定することで、手動での作業を減らすことができます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0-1.jpg" alt="トラブルシューティング" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティング</h2>
+<p>整理システムを運用していると、様々な問題が発生することがあります。よくある問題とその解決方法を紹介します。<br>
+<strong>情報が見つからない場合</strong><br>
+目的の情報が見つからない時は、まずNotebookLMの検索機能を使って内容で検索します。ファイル名やフォルダ名だけでなく、文書の中身も検索対象となるため、関連するキーワードで見つかる可能性があります。<br>
+<strong>フォルダ構造が複雑になりすぎた場合</strong><br>
+階層が深くなりすぎたり、フォルダ数が多くなりすぎた場合は、使用頻度や重要度に基づいて統合を行います。3ヶ月以上アクセスされていないフォルダは、アーカイブ用の別領域に移動することを検討します。<br>
+<strong>チームメンバー間での認識のずれ</strong><br>
+複数人でNotebookLMを使用している場合は、整理ルールを文書化し、定期的に共有します。新しいメンバーが参加する際は、オンボーディングの一環として整理システムの説明を行います。</p>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>NotebookLMでソースを効果的に整理するためには、明確な原則に基づいたフォルダ構造の設計、一貫した命名規則の適用、そして定期的なメンテナンスが重要です。プロジェクトのライフサイクルや情報の性質を考慮した分類方法を採用し、NotebookLM特有の機能を最大限に活用することで、散らかった情報を体系的に管理できるようになります。<br>
+最初は完璧を求めすぎず、使いながら徐々に自分に合ったシステムを構築していくことが成功の秘訣です。AIの力を借りて効率的な情報整理を実現し、より生産的な作業環境を作り上げていきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">データ整理 · ソース整理 · 情報管理 · AI生成ツール · ファイル整理 · フォルダ分け · プロジェクト管理 · NotebookLM · 整理術 · 業務効率化</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7%E8%8B%B1%E8%AA%9E%E8%AB%96%E6%96%87%E3%82%92%E8%BE%9E%E6%9B%B8%E3%81%AA%E3%81%97%E3%81%A7%E8%AA%AD%E3%81%BF%E8%A7%A3%E3%81%8F%E5%B0%82%E9%96%80%E7%94%A8%E8%AA%9E%E6%94%BB%E7%95%A5/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMで英語論文を辞書なしで読み解く専門用語攻略法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%A7%E5%A4%A7%E9%87%8F%E8%B3%87%E6%96%99%E3%82%925%E5%88%86%E3%81%A7%E7%90%86%E8%A7%A3%EF%BC%81%E6%99%82%E7%9F%AD%E9%AA%A8%E5%AD%90%E6%8A%8A%E6%8F%A1%E3%81%AE%E7%88%86%E9%80%9F%E8%A1%93/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMで大量資料を5分で理解！時短骨子把握の爆速術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stable Diffusion モデル選定ガイド｜目的別おすすめモデル完全解説 - Re-BIRTH株式会社</title>
+<meta name="description" content="Stable Diffusionのモデル選びで迷っている方必見！本記事では、SD 1.5からSDXLまでの主要…">
+<link rel="canonical" href="https://re-birth-ai.com/stable-diffusion-model-selection-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Stable Diffusion モデル選定ガイド｜目的別おすすめモデル完全解説 - Re-BIRTH株式会社">
+<meta property="og:description" content="Stable Diffusionのモデル選びで迷っている方必見！本記事では、SD 1.5からSDXLまでの主要…">
+<meta property="og:url" content="https://re-birth-ai.com/stable-diffusion-model-selection-guide/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2025/06/stable-diffusion-%E3%83%A2%E3%83%87%E3%83%AB%E9%81%B8%E5%AE%9A%E3%82%AC%E3%82%A4%E3%83%89%EF%BD%9C%E7%9B%AE%E7%9A%84%E5%88%A5%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%83%A2%E3%83%87%E3%83%AB%E5%AE%8C%E5%85%A8%E8%A7%A3%E8%AA%AC.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Stable Diffusion モデル選定ガイド｜目的別おすすめモデル完全解説", "datePublished": "2025-06-10T15:19:31+09:00", "dateModified": "2026-11-16T14:43:51+09:00", "mainEntityOfPage": "https://re-birth-ai.com/stable-diffusion-model-selection-guide/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2025/06/stable-diffusion-%E3%83%A2%E3%83%87%E3%83%AB%E9%81%B8%E5%AE%9A%E3%82%AC%E3%82%A4%E3%83%89%EF%BD%9C%E7%9B%AE%E7%9A%84%E5%88%A5%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%83%A2%E3%83%87%E3%83%AB%E5%AE%8C%E5%85%A8%E8%A7%A3%E8%AA%AC.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog"><header class="entry-header"><p class="entry-meta"><time datetime="2025-06-10T15:19:31+09:00">2025年6月10日</time></p><h1>Stable Diffusion モデル選定ガイド｜目的別おすすめモデル完全解説</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2025/06/stable-diffusion-%E3%83%A2%E3%83%87%E3%83%AB%E9%81%B8%E5%AE%9A%E3%82%AC%E3%82%A4%E3%83%89%EF%BD%9C%E7%9B%AE%E7%9A%84%E5%88%A5%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%83%A2%E3%83%87%E3%83%AB%E5%AE%8C%E5%85%A8%E8%A7%A3%E8%AA%AC.jpg" alt="Stable Diffusion モデル選定ガイド｜目的別おすすめモデル完全解説" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Stable Diffusionのモデル選びで迷っている方必見！本記事では、SD 1.5からSDXLまでの主要モデルの特徴や違いを徹底比較。アニメ調からフォトリアルまで、目的別のおすすめモデルを多数紹介。モデル選定のポイントやカスタマイズ方法も解説し、あなたの理想の画像生成をサポートします。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Stable Diffusionにおけるモデル選びの重要性</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">モデルの基本概念と種類</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">Stable Diffusionモデルの進化と形式</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">モデルの進化：1.5から最新版まで</a></li><li class="rtoc-item"><a href="#rtoc-5">モデルファイル形式の違い</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">主要ベースモデルの比較と特徴</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">SD 1.5系モデル</a></li><li class="rtoc-item"><a href="#rtoc-8">SD 2.0/2.1系モデル</a></li><li class="rtoc-item"><a href="#rtoc-9">SDXL系モデル</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">用途別おすすめモデル紹介</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">アニメ・イラスト系モデル</a></li><li class="rtoc-item"><a href="#rtoc-12">フォトリアル系モデル</a></li><li class="rtoc-item"><a href="#rtoc-13">風景・背景系モデル</a></li><li class="rtoc-item"><a href="#rtoc-14">特殊スタイル・アート系モデル</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">モデル選定のポイントと評価方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">目的に合ったモデル選び</a></li><li class="rtoc-item"><a href="#rtoc-17">リソース（VRAM）制約の考慮</a></li><li class="rtoc-item"><a href="#rtoc-18">モデルの評価とテスト方法</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">モデルのダウンロードと管理方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-20">信頼できるモデル配布サイト</a></li><li class="rtoc-item"><a href="#rtoc-21">モデルの整理と管理のコツ</a></li><li class="rtoc-item"><a href="#rtoc-22">VAE設定の重要性</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-23">モデルのカスタマイズと組み合わせ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-24">LoRAを活用したモデル拡張</a></li><li class="rtoc-item"><a href="#rtoc-25">モデルマージで独自モデルを作る</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-26">最新モデルトレンドと将来展望</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-27">最新のモデル開発動向</a></li><li class="rtoc-item"><a href="#rtoc-28">モデル選びの今後</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-29">まとめ：あなたに最適なモデルを見つけよう</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-30">参考リンク</a></li></ul></li></ol></div><h2 id="rtoc-1" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">Stable Diffusionにおけるモデル選びの重要性</h2>
+<p class="whitespace-normal break-words">Stable Diffusionをローカル環境にインストールしたものの、「どのモデルを使えばいいのか分からない…」という悩みはありませんか？私も最初は同じ悩みを抱えていました。</p>
+<p class="whitespace-normal break-words">実は、Stable Diffusionの魅力の一つはモデルの豊富さにあります。同じプロンプトでも、使用するモデルによって全く異なる画像が生成されるのです。適切なモデルを選ぶことで、理想の画像に近づけることができます。</p>
+<p class="whitespace-normal break-words">「最初は何も考えずにダウンロード数が多いモデルを使っていましたが、目的に合ったモデルを選ぶようになってから、生成結果の満足度が格段に上がりました」というのが私の実体験です。</p>
+<h3 id="rtoc-2" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">モデルの基本概念と種類</h3>
+<p class="whitespace-normal break-words">Stable Diffusionのモデルには大きく分けて以下の種類があります：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>ベースモデル</strong>：Stability AIが公式にリリースした基本モデル</li>
+<li class="whitespace-normal break-words"><strong>チューニングモデル</strong>：ベースモデルを特定のスタイルや目的に調整したもの</li>
+<li class="whitespace-normal break-words"><strong>マージモデル</strong>：複数のモデルを合成して作られたハイブリッドモデル</li>
+</ol>
+<p class="whitespace-normal break-words">「チューニングモデルがこんなにたくさんあるとは思いませんでした。Civitaiを見たときは、その数に圧倒されました」という驚きは多くの初心者が経験することでしょう。</p>
+<h2 id="rtoc-3" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">Stable Diffusionモデルの進化と形式</h2>
+<p class="whitespace-normal break-words">Stable Diffusionモデルは急速に進化しています。主要なバージョンとその特徴を見ていきましょう。</p>
+<h3 id="rtoc-4" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">モデルの進化：1.5から最新版まで</h3>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">モデルバージョン</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">リリース時期</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">主な特徴</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">VRAM要件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">SD 1.4/1.5</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">2022年8-9月</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">初期バージョン、軽量で安定</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">4GB+</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">SD 2.0/2.1</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">2022年11月</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">改良版、特に人物の品質向上</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">6GB+</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">SDXL 0.9/1.0</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">2023年7月</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">大幅な品質向上、高解像度対応</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">8GB+</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">SDXL Turbo</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">2023年11月</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">超高速生成（1ステップ）</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">8GB+</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">SD 3</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">2024年（予定）</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">次世代モデル、開発中</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">未定</td>
+</tr>
+</tbody>
+</table>
+<p class="whitespace-normal break-words">「最初は1.5モデルしか使っていませんでしたが、SDXLに移行してからは特に人物の顔や手の表現が格段に良くなりました」という進化を実感しています。</p>
+<h3 id="rtoc-5" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">モデルファイル形式の違い</h3>
+<p class="whitespace-normal break-words">Stable Diffusionのモデルファイルには主に2つの形式があります：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>.ckpt（チェックポイント）</strong>：
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">古い形式で、モデルの重みとオプティマイザーの状態を含む</li>
+<li class="whitespace-normal break-words">セキュリティリスクがある（悪意あるコードが埋め込まれる可能性）</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>.safetensors</strong>：
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">新しい安全な形式で、純粋なモデルの重みのみを含む</li>
+<li class="whitespace-normal break-words">悪意あるコードが実行されるリスクがない</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「以前は.ckptファイルをよく使っていましたが、セキュリティの観点から今では可能な限り.safetensors形式を選ぶようにしています」というのが最近のトレンドです。</p>
+<h2 id="rtoc-6" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">主要ベースモデルの比較と特徴</h2>
+<p class="whitespace-normal break-words">まずは主要なベースモデルの特徴を比較してみましょう。</p>
+<h3 id="rtoc-7" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">SD 1.5系モデル</h3>
+<p class="whitespace-normal break-words">SD 1.5は最初に広く普及したモデルで、今でも多くのチューニングモデルの基盤となっています。</p>
+<p class="whitespace-normal break-words"><strong>特徴：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">軽量で低スペックPCでも動作可能</li>
+<li class="whitespace-normal break-words">様々なチューニングモデルが豊富に存在</li>
+<li class="whitespace-normal break-words">アニメ調の画像が得意</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>おすすめの公式1.5モデル：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">runwayml/stable-diffusion-v1-5</code>：最も一般的な1.5ベースモデル</li>
+<li class="whitespace-normal break-words"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">dreamlike-art/dreamlike-diffusion-1.0</code>：芸術的な表現が強化された派生モデル</li>
+</ul>
+<p class="whitespace-normal break-words">「1.5系は古いと思われがちですが、特にアニメ調の画像生成では今でも現役です。新しいモデルに必ずしも劣るわけではないんですよ」という声もよく聞きます。</p>
+<h3 id="rtoc-8" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">SD 2.0/2.1系モデル</h3>
+<p class="whitespace-normal break-words">SD 2.0/2.1は1.5の改良版として登場しましたが、一部のケースでは1.5より評価が低いこともあります。</p>
+<p class="whitespace-normal break-words"><strong>特徴：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">人物の顔や手の表現が1.5より向上</li>
+<li class="whitespace-normal break-words">新しいトークナイザーを採用（英語以外の言語対応強化）</li>
+<li class="whitespace-normal break-words">1.5に比べてやや重い</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>おすすめの公式2.0/2.1モデル：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">stabilityai/stable-diffusion-2-1</code>：公式2.1モデル</li>
+<li class="whitespace-normal break-words"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">stabilityai/stable-diffusion-2-1-base</code>：ベースモデル版</li>
+</ul>
+<p class="whitespace-normal break-words">「個人的には2.0/2.1は1.5と比べて大きな進化を感じられず、むしろ一部の表現が苦手になったように感じました。そのため、多くのクリエイターはSDXLへ直接移行したケースも多いです」という評価もあります。</p>
+<h3 id="rtoc-9" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">SDXL系モデル</h3>
+<p class="whitespace-normal break-words">SDXLは大幅な品質向上をもたらした画期的なモデルで、現在の主流となっています。</p>
+<p class="whitespace-normal break-words"><strong>特徴：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">高解像度での生成品質が大幅に向上</li>
+<li class="whitespace-normal break-words">人物の顔、手、体のプロポーションがより自然に</li>
+<li class="whitespace-normal break-words">構図やディテールの表現力が向上</li>
+<li class="whitespace-normal break-words">VRAMを多く必要とする（最低8GB以上推奨）</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>おすすめの公式SDXLモデル：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">stabilityai/stable-diffusion-xl-base-1.0</code>：公式SDXLベースモデル</li>
+<li class="whitespace-normal break-words"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">stabilityai/stable-diffusion-xl-refiner-1.0</code>：詳細を洗練するリファイナーモデル</li>
+</ul>
+<p class="whitespace-normal break-words">「SDXLは特に人物の手の表現が格段に良くなり、以前は悩みの種だった『6本指問題』が大幅に改善されました。写真的なリアルさを求めるならSDXLは必須です」という印象を持っています。</p>
+<h2 id="rtoc-10" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">用途別おすすめモデル紹介</h2>
+<p class="whitespace-normal break-words">実際に使うモデルを選ぶ際は、生成したい画像のスタイルや目的に合わせて選ぶことが重要です。ここでは用途別におすすめのモデルを紹介します。</p>
+<h3 id="rtoc-11" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">アニメ・イラスト系モデル</h3>
+<p class="whitespace-normal break-words">アニメやイラスト風の画像生成に特化したモデルは特に人気があります。</p>
+<p class="whitespace-normal break-words"><strong>おすすめモデル：</strong></p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>Anything V5/Anything XL</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">特徴：汎用的なアニメ風イラスト生成に優れる</li>
+<li class="whitespace-normal break-words">基盤：SD 1.5 / SDXL</li>
+<li class="whitespace-normal break-words">「全体的なバランスが良く、多様なアニメスタイルに対応できる万能選手です」</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>CounterfeitXL</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">特徴：高品質なアニメイラスト、特に人物表現が綺麗</li>
+<li class="whitespace-normal break-words">基盤：SDXL</li>
+<li class="whitespace-normal break-words">「ディテールの細かさと色彩の豊かさが魅力。特に女性キャラクターの表現が素晴らしいです」</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>Waifu Diffusion 1.5/XL</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">特徴：アニメキャラクター特化、プロンプトへの反応性が高い</li>
+<li class="whitespace-normal break-words">基盤：SD 1.5 / SDXL</li>
+<li class="whitespace-normal break-words">「比較的軽量なのに高品質で、特に初心者にもおすすめできるバランスの良さがあります」</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「アニメ系モデルは本当に種類が豊富で迷いますが、まずはAnything V5から始めて、自分の好みに合わせて他のモデルも試すのがおすすめです」という戦略が効果的です。</p>
+<h3 id="rtoc-12" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">フォトリアル系モデル</h3>
+<p class="whitespace-normal break-words">写真のようなリアルな画像生成を求める場合におすすめのモデルです。</p>
+<p class="whitespace-normal break-words"><strong>おすすめモデル：</strong></p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>Realistic Vision XL</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">特徴：高い写実性、特に人物の肌質感が自然</li>
+<li class="whitespace-normal break-words">基盤：SDXL</li>
+<li class="whitespace-normal break-words">「人物ポートレートを生成する際の質感表現が素晴らしく、プロフェッショナルな印象の写真が生成できます」</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>Juggernaut XL</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">特徴：映画のような質感、ドラマチックな光の表現</li>
+<li class="whitespace-normal break-words">基盤：SDXL</li>
+<li class="whitespace-normal break-words">「映画のワンシーンのような雰囲気のある写真が生成できるのが特徴的です」</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>Photoreal XL</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">特徴：現実的な写真表現、ノイズやテクスチャが自然</li>
+<li class="whitespace-normal break-words">基盤：SDXL</li>
+<li class="whitespace-normal break-words">「実際に撮影したかのような自然な写真生成が可能。特に風景写真が得意です」</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「以前はリアルな写真を生成するのは難しいと思っていましたが、最新のXLモデルを使うと本物の写真と見間違えるほどの品質が出せるようになりました」という驚きの声も多いです。</p>
+<h3 id="rtoc-13" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">風景・背景系モデル</h3>
+<p class="whitespace-normal break-words">風景や背景画像の生成に特化したモデルも人気があります。</p>
+<p class="whitespace-normal break-words"><strong>おすすめモデル：</strong></p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>Dreamshaper XL</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">特徴：幻想的かつ写実的な風景表現</li>
+<li class="whitespace-normal break-words">基盤：SDXL</li>
+<li class="whitespace-normal break-words">「ファンタジー世界のような美しい風景から現実的な風景まで幅広く対応できる汎用性の高さが魅力です」</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>OpenWorldXL</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">特徴：広大な自然風景や都市景観の表現に優れる</li>
+<li class="whitespace-normal break-words">基盤：SDXL</li>
+<li class="whitespace-normal break-words">「遠景から近景までのディテールバランスが絶妙で、開放感のある風景を生成できます」</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>Realistic Vision 5.1</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">特徴：写実的な風景、都市、建築物の表現</li>
+<li class="whitespace-normal break-words">基盤：SD 1.5</li>
+<li class="whitespace-normal break-words">「XLモデルではないにも関わらず、リアルな風景写真の品質が高いのが特徴です」</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「風景モデルを使う際は、ネガティブプロンプトで人物を排除するとより美しい風景画像が生成できます」というテクニックも覚えておくと良いでしょう。</p>
+<h3 id="rtoc-14" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">特殊スタイル・アート系モデル</h3>
+<p class="whitespace-normal break-words">特定のアートスタイルや表現に特化したモデルも多数あります。</p>
+<p class="whitespace-normal break-words"><strong>おすすめモデル：</strong></p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>Deliberate</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">特徴：詳細なディテールと芸術的表現のバランス</li>
+<li class="whitespace-normal break-words">基盤：SD 1.5</li>
+<li class="whitespace-normal break-words">「プロンプトの意図を『熟考して(deliberate)』反映するという名前の通り、指示への忠実さが特徴です」</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>DreamShaper</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">特徴：幻想的で芸術的な表現、多様なスタイルに対応</li>
+<li class="whitespace-normal break-words">基盤：SD 1.5</li>
+<li class="whitespace-normal break-words">「様々なスタイルに対応できる汎用性の高さと、独特の美しい色彩表現が魅力です」</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>Analog Diffusion</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">特徴：フィルムカメラで撮影したようなレトロな質感</li>
+<li class="whitespace-normal break-words">基盤：SD 1.5</li>
+<li class="whitespace-normal break-words">「デジタルっぽさを感じさせない、温かみのあるアナログ感が素晴らしいです」</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「特殊スタイルのモデルは、通常のモデルでは表現しづらい独特の雰囲気を簡単に生成できるのが魅力です。特にレトロ感やアーティスティックな表現を求める場合におすすめです」という評価があります。</p>
+<h2 id="rtoc-15" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">モデル選定のポイントと評価方法</h2>
+<p class="whitespace-normal break-words">多数あるモデルの中から自分に合ったものを選ぶためのポイントを解説します。</p>
+<h3 id="rtoc-16" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">目的に合ったモデル選び</h3>
+<p class="whitespace-normal break-words">モデル選びで最も重要なのは、生成したい画像のスタイルや目的に合わせることです。</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>生成したいスタイルの明確化</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">アニメ調？リアル写真風？芸術的？</li>
+<li class="whitespace-normal break-words">キャラクター中心？風景中心？</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>サンプル画像での判断</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">Civitaiなどでのモデルのサンプル画像をチェック</li>
+<li class="whitespace-normal break-words">自分の理想に近いサンプルがあるモデルを選ぶ</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「最初は有名なモデルを片っ端から試していましたが、今は自分が生成したいイメージに近いサンプル画像があるモデルを選ぶようにしています」という経験則は参考になります。</p>
+<h3 id="rtoc-17" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">リソース（VRAM）制約の考慮</h3>
+<p class="whitespace-normal break-words">お使いのGPUのVRAM容量に合わせたモデル選びも重要です。</p>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">VRAM容量</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">推奨モデル</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">生成可能サイズ目安</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">4GB</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">SD 1.5系（軽量）</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">512×512程度</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">6GB</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">SD 1.5系、一部の軽量SD 2.0</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">512×768程度</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">8GB</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">SD 1.5/2.0系全般、一部SDXL</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">768×768程度</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">12GB以上</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">あらゆるモデル、SDXL推奨</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">1024×1024以上</td>
+</tr>
+</tbody>
+</table>
+<p class="whitespace-normal break-words">「私のGTX 1660 Super 6GBでは、XLモデルは重すぎて動かなかったので、SD 1.5ベースのモデルを使っています。VRAMが少ない場合は、--lowvramオプションも有効です」という実体験も参考になるでしょう。</p>
+<h3 id="rtoc-18" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">モデルの評価とテスト方法</h3>
+<p class="whitespace-normal break-words">モデルを比較評価する際の効果的な方法：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>同一プロンプトでのテスト</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">同じプロンプトで複数のモデルを試し、結果を比較</li>
+<li class="whitespace-normal break-words">基本的なシーンとキャラクターを含むプロンプトがおすすめ</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>プロンプト応答性のチェック</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">特定のスタイルやディテールをプロンプトに入れた時の反応を見る</li>
+<li class="whitespace-normal break-words">例：「detailed eyes, freckles, blue dress」などの要素がどう反映されるか</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>苦手な部分の確認</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">手や顔などの細部表現</li>
+<li class="whitespace-normal break-words">複数人物の構図</li>
+<li class="whitespace-normal break-words">テキストの生成能力</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「モデルごとの比較表を作って、それぞれの得意・不得意を整理しておくと、用途に応じた使い分けがしやすくなります」というテクニックも効果的です。</p>
+<h2 id="rtoc-19" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">モデルのダウンロードと管理方法</h2>
+<p class="whitespace-normal break-words">適切なモデルを見つけたら、ダウンロードして管理する方法を見ていきましょう。</p>
+<h3 id="rtoc-20" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">信頼できるモデル配布サイト</h3>
+<p class="whitespace-normal break-words">モデルをダウンロードする際は、信頼できるサイトを利用することが重要です：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong><a class="underline" href="https://civitai.com/" target="_blank" rel="noopener noopener noreferrer">Civitai</a></strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">最も人気のあるモデル共有プラットフォーム</li>
+<li class="whitespace-normal break-words">評価システムやサンプル画像が充実</li>
+<li class="whitespace-normal break-words">コミュニティが活発でレビューも参考になる</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong><a class="underline" href="https://huggingface.co/" target="_blank" rel="noopener noopener noreferrer">Hugging Face</a></strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">公式モデルや学術研究向けモデルが豊富</li>
+<li class="whitespace-normal break-words">メタデータやドキュメントが充実</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>[モデル作者の公式サイト/Discord</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">最新版や特別版が入手可能なことも</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「Civitaiは本当に便利ですが、たまに悪意のあるモデルも紛れているので、評価やダウンロード数をチェックすることをお勧めします」という注意点も覚えておきましょう。</p>
+<h3 id="rtoc-21" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">モデルの整理と管理のコツ</h3>
+<p class="whitespace-normal break-words">多数のモデルをダウンロードすると管理が大変になります。効率的な管理方法を紹介します：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>フォルダ分けによる整理</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">スタイル別（アニメ、リアル、風景など）</li>
+<li class="whitespace-normal break-words">バージョン別（SD 1.5、SDXL）</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>命名規則の統一</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">モデル名_バージョン_特徴.拡張子</li>
+<li class="whitespace-normal break-words">例：<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">realisticvision_v5.1_photorealistic.safetensors</code></li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>モデル情報の記録</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">エクセルやテキストファイルで特徴やおすすめプロンプトをメモ</li>
+<li class="whitespace-normal break-words">サンプル画像も保存しておくと参考になる</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「最初は適当にダウンロードしていましたが、100個以上のモデルを持つようになると探すのが大変になりました。今はフォルダをきちんと分けて管理しています」という経験談は参考になるでしょう。</p>
+<h3 id="rtoc-22" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">VAE設定の重要性</h3>
+<p class="whitespace-normal break-words">モデル選びと同様に重要なのがVAE（Variational Auto-Encoder）の設定です：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>VAEとは</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">画像の復号化に関わる部分で、色彩や細部表現に影響</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>おすすめのVAE</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">vae-ft-mse-840000-ema-pruned.safetensors</code>：汎用的で多くのモデルと相性が良い</li>
+<li class="whitespace-normal break-words"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">sdxl_vae.safetensors</code>：SDXL用の標準VAE</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>VAEの設定方法</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">WebUIの「Settings」→「VAE」→「SD VAE」で選択</li>
+<li class="whitespace-normal break-words">モデル個別に設定することも可能</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「VAEを変更しただけで、肌の色合いや髪の質感が大きく変わることがあります。特に顔のディテールや色彩表現を重視する場合は、適切なVAEの選択が重要です」という点も覚えておきましょう。</p>
+<h2 id="rtoc-23" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">モデルのカスタマイズと組み合わせ</h2>
+<p class="whitespace-normal break-words">基本モデルを選んだ後、さらに細かくカスタマイズする方法も知っておくと便利です。</p>
+<h3 id="rtoc-24" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">LoRAを活用したモデル拡張</h3>
+<p class="whitespace-normal break-words">LoRA（Low-Rank Adaptation）は、少ないリソースで特定のスタイルや被写体を追加できる強力なツールです：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>LoRAの特徴</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">メインモデルに「追加学習」した小さなファイル</li>
+<li class="whitespace-normal break-words">特定のキャラクター、スタイル、衣装などを追加</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>LoRAの使い方</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">ダウンロードして<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">models/Lora</code>フォルダに配置</li>
+<li class="whitespace-normal break-words">プロンプトに<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">&lt;lora:ファイル名:強度&gt;</code>の形式で追加</li>
+<li class="whitespace-normal break-words">例：<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">masterpiece, 1girl, &lt;lora:koreanDollLikeness_v15:0.7&gt;</code></li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>おすすめLoRA</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">キャラクタースタイル：<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">koreanDollLikeness</code>、<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">taiwanDollLikeness</code></li>
+<li class="whitespace-normal break-words">画風：<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">add_detail</code>、<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">emptyScreen</code></li>
+<li class="whitespace-normal break-words">特殊効果：<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">film_grain</code>、<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">blindbox</code></li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「ベースモデルとLoRAの組み合わせは無限大。特にプロンプトだけでは表現しづらい特定のスタイルや被写体をLoRAで追加すると、生成の幅が大きく広がります」という魅力があります。</p>
+<h3 id="rtoc-25" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">モデルマージで独自モデルを作る</h3>
+<p class="whitespace-normal break-words">複数のモデルを合成して、自分だけのカスタムモデルを作ることも可能です：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>モデルマージの基本</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">WebUIの「Checkpoint Merger」タブを使用</li>
+<li class="whitespace-normal break-words">複数のモデルを選択し、比率を設定してマージ</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>効果的なマージの例</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">アニメモデル＋リアルモデル→セミリアルなスタイル</li>
+<li class="whitespace-normal break-words">汎用モデル＋特化モデル→特定の得意分野を強化</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>マージ時の注意点</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">同じベース（SD 1.5同士、SDXL同士）のモデルを使う</li>
+<li class="whitespace-normal break-words">バックアップを取ってから実験する</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「最初はモデルマージに抵抗がありましたが、実際に試してみると予想外の良い結果が得られることも多いです。特に得意分野の異なるモデルを組み合わせると面白いですね」という発見もあります。</p>
+<h2 id="rtoc-26" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">最新モデルトレンドと将来展望</h2>
+<p class="whitespace-normal break-words">Stable Diffusionのモデル開発は急速に進化しています。最新のトレンドと今後の展望を紹介します。</p>
+<h3 id="rtoc-27" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">最新のモデル開発動向</h3>
+<p class="whitespace-normal break-words">2024年現在のトレンドとして注目されているのは：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>SDXL Turboの登場</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">1ステップで高品質な画像生成が可能</li>
+<li class="whitespace-normal break-words">リアルタイム生成に近い速度感</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>特化型SDXLモデルの増加</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">アニメ、リアル写真、特殊効果など多様なSDXLチューニングモデル</li>
+<li class="whitespace-normal break-words">従来のSD 1.5モデルからSDXLへの移行</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>マルチモーダルモデルの発展</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">テキスト生成や動画生成能力の統合</li>
+<li class="whitespace-normal break-words">3Dモデル生成との連携</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「SDXLの登場で一度モデル開発が加速しましたが、現在は次世代のSD 3に向けた動きも見られます。特に動画生成との融合は今後の大きなトレンドになりそうです」という期待が広がっています。</p>
+<h3 id="rtoc-28" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">モデル選びの今後</h3>
+<p class="whitespace-normal break-words">モデル選びの観点からも変化が予想されます：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>汎用性と特化性のバランス</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">あらゆるスタイルをカバーする「万能モデル」と特定分野に特化した「専門モデル」の共存</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>リソース効率の向上</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">より軽量で高品質なモデルの開発</li>
+<li class="whitespace-normal break-words">ローエンドGPUでもXL級の品質を実現する技術</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>AIフィルターとの統合</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">生成後に自動で修正・強化するシステム</li>
+<li class="whitespace-normal break-words">ワンクリックで理想の画像に近づける技術</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「モデル選びの難しさは今後も続きますが、より直感的にモデルを選べるシステムや、自動でベストなモデルを提案するAIシステムも登場するかもしれません」という未来像も考えられます。</p>
+<h2 id="rtoc-29" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">まとめ：あなたに最適なモデルを見つけよう</h2>
+<p class="whitespace-normal break-words">Stable Diffusionのモデル選びは、まさに「千差万別」です。一人ひとりの好みや目的によって最適なモデルは異なります。</p>
+<p class="whitespace-normal break-words">初心者の方には、まず汎用性の高いモデル（Anything V5やRealistic Vision XL、DreamShaperなど）から始めて、徐々に自分の好みや目的に特化したモデルを試していくことをおすすめします。</p>
+<p class="whitespace-normal break-words">「モデル選びは旅のようなもの。色々試して自分のお気に入りを見つける過程も楽しみの一つです」という言葉通り、様々なモデルを試しながら、自分だけの「推しモデル」を見つけてください。</p>
+<p class="whitespace-normal break-words">最後に、モデル選びで悩んだ時は、生成したい画像に近いサンプルを持つモデルを選ぶという原則に立ち返ると良いでしょう。技術的な詳細よりも、実際の生成結果を重視することが、満足のいく画像生成への近道です。</p>
+<p class="whitespace-normal break-words">あなたの創造的なAI画像生成の旅が、素晴らしいものになることを願っています！</p>
+<h3 id="rtoc-30" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">参考リンク</h3>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><a class="underline" href="https://civitai.com/" target="_blank" rel="noopener noreferrer noopener noreferrer">Civitai - モデル共有プラットフォーム</a></li>
+<li class="whitespace-normal break-words"><a class="underline" href="https://huggingface.co/models?pipeline_tag=text-to-image&amp;sort=downloads" target="_blank" rel="noopener noreferrer noopener noreferrer">Hugging Face - Stable Diffusion Models</a></li>
+<li class="whitespace-normal break-words"><a class="underline" href="https://stable-diffusion-jp.github.io/Stable_Diffusion_Changelogs/" target="_blank" rel="noopener noreferrer noopener noreferrer">Stable Diffusion 日本語Wiki</a></li>
+</ul>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a><span class="tags">ツール活用 · AIアート · AIイラスト · モデル選定 · Stable Diffusion · LoRA · 生成AI · SDXL · モデル比較</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/stable-diffusion-local-setup-guide/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Stable Diffusion ローカル環境構築完全ガイド｜初心者でも簡単！</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/midjourney-style-settings-guide/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Midjourney スタイル設定完全ガイド｜圧倒的な画像クオリティを実現！</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

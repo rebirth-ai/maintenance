@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeで思考プロセスを引き出すChain of Thought誘発テクニック</title>
+<meta name="description" content="Claude Codeを活用した開発現場で威力を発揮するChain of Thought（思考の連鎖）誘発テクニック。プロンプトエンジニアリング手法からコード生成品質の向上、デバッグ効率化まで実践的なノウハウを現場目線で詳しく解説します。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7%E6%80%9D%E8%80%83%E3%83%97%E3%83%AD%E3%82%BB%E3%82%B9%E3%82%92%E5%BC%95%E3%81%8D%E5%87%BA%E3%81%99chain-of-thought%E8%AA%98%E7%99%BA%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Codeで思考プロセスを引き出すChain of Thought誘発テクニック">
+<meta property="og:description" content="Claude Codeを活用した開発現場で威力を発揮するChain of Thought（思考の連鎖）誘発テクニック。プロンプトエンジニアリング手法からコード生成品質の向上、デバッグ効率化まで実践的なノウハウを現場目線で詳しく解説します。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7%E6%80%9D%E8%80%83%E3%83%97%E3%83%AD%E3%82%BB%E3%82%B9%E3%82%92%E5%BC%95%E3%81%8D%E5%87%BA%E3%81%99chain-of-thought%E8%AA%98%E7%99%BA%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E3%81%A7%E6%80%9D%E8%80%83%E3%83%97%E3%83%AD%E3%82%BB%E3%82%B9%E3%82%92%E5%BC%95%E3%81%8D%E5%87%BA%E3%81%99chain-of-thought%E8%AA%98%E7%99%BA%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeで思考プロセスを引き出すChain of Thought誘発テクニック", "datePublished": "2026-03-08T07:05:44+09:00", "dateModified": "2026-03-08T07:05:44+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7%E6%80%9D%E8%80%83%E3%83%97%E3%83%AD%E3%82%BB%E3%82%B9%E3%82%92%E5%BC%95%E3%81%8D%E5%87%BA%E3%81%99chain-of-thought%E8%AA%98%E7%99%BA%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E3%81%A7%E6%80%9D%E8%80%83%E3%83%97%E3%83%AD%E3%82%BB%E3%82%B9%E3%82%92%E5%BC%95%E3%81%8D%E5%87%BA%E3%81%99chain-of-thought%E8%AA%98%E7%99%BA%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-08T07:05:44+09:00">2026年3月8日</time></p><h1>Claude Codeで思考プロセスを引き出すChain of Thought誘発テクニック</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude-code%E3%81%A7%E6%80%9D%E8%80%83%E3%83%97%E3%83%AD%E3%82%BB%E3%82%B9%E3%82%92%E5%BC%95%E3%81%8D%E5%87%BA%E3%81%99chain-of-thought%E8%AA%98%E7%99%BA%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="Claude Codeで思考プロセスを引き出すChain of Thought誘発テクニック" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeを活用した開発現場で威力を発揮するChain of Thought（思考の連鎖）誘発テクニック。プロンプトエンジニアリング手法からコード生成品質の向上、デバッグ効率化まで実践的なノウハウを現場目線で詳しく解説します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Chain of Thoughtとは何か</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">なぜChain of Thoughtが重要なのか</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">実践的なChain of Thought誘発テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">1. 段階分解プロンプト</a></li><li class="rtoc-item"><a href="#rtoc-5">2. 比較検討プロンプト</a></li><li class="rtoc-item"><a href="#rtoc-6">3. エラー予測プロンプト</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">コード品質向上への応用</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">デバッグプロセスの可視化</a></li><li class="rtoc-item"><a href="#rtoc-9">コードレビューの効率化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">現場での実践ポイント</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">チーム内での標準化</a></li><li class="rtoc-item"><a href="#rtoc-12">プロジェクト特性に応じたカスタマイズ</a></li><li class="rtoc-item"><a href="#rtoc-13">継続的な改善</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">高度な活用テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">メタ思考の誘発</a></li><li class="rtoc-item"><a href="#rtoc-16">ドメイン知識の活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Chain of Thoughtとは何か</h2>
+<p>Chain of Thought（CoT）は、AI に対して段階的な思考プロセスを促すプロンプティング技法です。単純な質問や指示ではなく、問題解決に至るまでの思考の「道筋」を明示的に求めることで、より論理的で精度の高い回答を引き出せます。<br>
+Claude Code の文脈では、コード生成や問題解決において、AIに「なぜその実装を選んだのか」「どのような手順で問題にアプローチするのか」といった思考プロセスを表出させることが重要です。</p>
+<h3 id="rtoc-2">なぜChain of Thoughtが重要なのか</h3>
+<p>開発現場では、単純にコードが動けばよいというものではありません。保守性、拡張性、可読性といった品質面も重要です。Chain of Thoughtを活用することで：<br>
+- <strong>設計思想の可視化</strong>: なぜその実装方針を選択したかが明確になる<br>
+- <strong>エラーの早期発見</strong>: 論理的な穴や矛盾を事前に特定できる<br>
+- <strong>学習効果の向上</strong>: 思考プロセスを理解することで開発者のスキル向上につながる<br>
+- <strong>レビューの効率化</strong>: コードの意図が明確で、レビューが円滑に進む</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AAchain-of-thought%E8%AA%98%E7%99%BA%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="実践的なChain of Thought誘発テクニック" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的なChain of Thought誘発テクニック</h2>
+<h3 id="rtoc-4">1. 段階分解プロンプト</h3>
+<p>複雑な機能開発において、問題を段階的に分解させる手法です。<br>
+<strong>効果的なプロンプト例:</strong><br>
+以下の要件でWebアプリケーションを実装したいです。まず、実装手順を段階別に整理し、その後各段階のコードを生成してください。<br>
+要件：ユーザー登録とログイン機能<br>
+1. まず全体のアーキテクチャを検討してください<br>
+2. 必要なデータベース設計を検討してください<br>
+3. 各エンドポイントの設計を検討してください<br>
+4. セキュリティ面での考慮事項を整理してください<br>
+5. 最後に実装コードを生成してください<br>
+この手法により、Claude は各段階で思考プロセスを明示し、より体系的なコードを生成します。</p>
+<h3 id="rtoc-5">2. 比較検討プロンプト</h3>
+<p>複数の実装方法を比較させることで、最適解を導き出すテクニックです。<br>
+<strong>実践例:</strong><br>
+React でステート管理を実装する際の選択肢を以下の観点で比較検討してください：<br>
+- useState vs useReducer vs 外部ライブラリ<br>
+- 各手法のメリット・デメリット<br>
+- 今回のユースケースに最適な選択肢<br>
+- 選択した理由を詳しく説明してください<br>
+ユースケース：中規模ECサイトの商品カート機能</p>
+<h3 id="rtoc-6">3. エラー予測プロンプト</h3>
+<p>実装前にエラーや問題点を予測させる手法です。<br>
+<strong>活用例:</strong><br>
+以下のコードを実装する前に、起こりうる問題点とその対策を検討してください：<br>
+機能：ファイルアップロード機能<br>
+検討項目：<br>
+- セキュリティリスク<br>
+- パフォーマンス上の問題<br>
+- エラーハンドリング<br>
+- ユーザビリティの課題<br>
+その後、これらの問題点を解決したコードを生成してください。</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">コード品質向上への応用</h2>
+<h3 id="rtoc-8">デバッグプロセスの可視化</h3>
+<p>従来のデバッグでは「このコードが動かない」という状況に対して、修正されたコードのみが提示されることが多くありました。Chain of Thoughtを活用することで、デバッグの思考プロセスを可視化できます。<br>
+<strong>効果的なデバッグプロンプト:</strong><br>
+以下のコードでエラーが発生しています。デバッグのアプローチを段階的に説明しながら修正してください：<br>
+1. エラーの症状から原因を推測<br>
+2. 考えられる原因の優先順位付け<br>
+3. 検証方法の提案<br>
+4. 修正方針の決定<br>
+5. 修正コードの実装<br>
+6. 今後の再発防止策<br>
+[エラーコード]</p>
+<h3 id="rtoc-9">コードレビューの効率化</h3>
+<p>Chain of Thoughtを活用したコードレビューでは、実装者の意図が明確になり、レビューアーとの認識齟齬を減らせます。<br>
+<strong>レビュー向けプロンプト例:</strong><br>
+以下のコードについて、レビューしやすいように実装意図と設計判断を説明してください：<br>
+1. この実装方針を選択した理由<br>
+2. 他の選択肢と比較した結果<br>
+3. 潜在的な問題点と対策<br>
+4. 将来の拡張性への考慮<br>
+5. パフォーマンスへの影響<br>
+[実装コード]</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E7%8F%BE%E5%A0%B4%E3%81%A7%E3%81%AE%E5%AE%9F%E8%B7%B5%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88.jpg" alt="現場での実践ポイント" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">現場での実践ポイント</h2>
+<h3 id="rtoc-11">チーム内での標準化</h3>
+<p>Chain of Thoughtを個人レベルで活用するだけでなく、チーム全体で標準的なプロンプトテンプレートを作成することが重要です。<br>
+<strong>テンプレート化のメリット:</strong><br>
+- <strong>一貫性の確保</strong>: チームメンバー間でのコード品質のばらつきを減少<br>
+- <strong>教育効果</strong>: 新人メンバーの学習促進<br>
+- <strong>効率性の向上</strong>: 毎回プロンプトを考える時間の削減</p>
+<h3 id="rtoc-12">プロジェクト特性に応じたカスタマイズ</h3>
+<p>プロジェクトの性質や技術スタックに応じて、Chain of Thoughtの誘発方法をカスタマイズすることが効果的です。<br>
+<strong>フロントエンド開発の場合:</strong><br>
+- ユーザビリティの観点<br>
+- パフォーマンスの観点<br>
+- アクセシビリティの観点<br>
+<strong>バックエンド開発の場合:</strong><br>
+- スケーラビリティの観点<br>
+- セキュリティの観点<br>
+- データベース設計の観点</p>
+<h3 id="rtoc-13">継続的な改善</h3>
+<p>Chain of Thoughtの効果を最大化するには、継続的な改善が不可欠です。<br>
+<strong>改善のサイクル:</strong><br>
+1. <strong>プロンプトの効果測定</strong>: 生成されるコードの品質や開発効率の測定<br>
+2. <strong>フィードバックの収集</strong>: チームメンバーからの使用感や改善提案<br>
+3. <strong>プロンプトの最適化</strong>: より効果的な誘発方法の模索<br>
+4. <strong>ベストプラクティスの共有</strong>: 効果的なパターンの文書化と共有</p>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度な活用テクニック</h2>
+<h3 id="rtoc-15">メタ思考の誘発</h3>
+<p>コードそのものだけでなく、「なぜその思考プロセスを選択したか」というメタレベルの思考を誘発することで、さらに高品質な成果物を得られます。<br>
+<strong>メタ思考誘発プロンプト:</strong><br>
+以下の要件について実装を検討する際に、どのような思考フレームワークが最適か検討してください：<br>
+1. 要件分析のアプローチ方法<br>
+2. 技術選定の判断基準<br>
+3. リスク評価の観点<br>
+4. 品質担保の方法<br>
+その上で、最適な思考フレームワークを用いて実装してください。</p>
+<h3 id="rtoc-16">ドメイン知識の活用</h3>
+<p>特定の業界やドメインの知識を前提とした思考プロセスを誘発することで、より実用的なソリューションを得られます。<br>
+<strong>ドメイン特化プロンプト例（金融系）:</strong><br>
+金融業界の規制要件を考慮して、以下の機能を実装してください：<br>
+1. 金融業界特有の制約事項の確認<br>
+2. コンプライアンス要件の整理<br>
+3. セキュリティ要件の分析<br>
+4. 監査対応の考慮<br>
+5. 実装方針の決定<br>
+機能：顧客資産管理システム</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%81%BE%E3%81%A8%E3%82%81-12.jpg" alt="まとめ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude Code におけるChain of Thought誘発は、単なるテクニックを超えて、開発プロセス全体の品質向上に寄与する重要な手法です。適切な誘発テクニックを活用することで、AIとの協働において人間の思考力とAIの処理能力を最大限に活かせます。<br>
+現場での実践においては、チーム内での標準化、プロジェクト特性に応じたカスタマイズ、継続的な改善が成功の鍵となります。これらの観点を意識しながら、自分たちの開発環境に最適なChain of Thought誘発手法を見つけ出し、継続的に改善していくことが重要です。<br>
+技術の進歩とともに、AIとの協働方法も進化し続けています。Chain of Thoughtはその中でも特に実用性が高く、immediate な効果を実感できる手法の一つです。ぜひ実際のプロジェクトで試行錯誤しながら、自分なりの最適解を見つけていってください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">開発効率化 · コードレビュー · プログラミング · AI開発 · Chain of Thought · プロンプトエンジニアリング · 思考プロセス · コード生成 · デバッグ · Claude Code</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%A7%E3%83%9A%E3%82%A2%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%92%E9%9D%A9%E6%96%B0%EF%BC%81%E7%8F%BE%E5%A0%B4%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%E5%AE%9F/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Codeでペアプログラミングを革新！現場で使える実践テクニック</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E7%94%9F%E6%88%90%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E5%93%81%E8%B3%AA%E8%A9%95%E4%BE%A1%EF%BC%9A%E7%8F%BE%E5%A0%B4%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Code生成コードの品質評価：現場で使える実践的な評価手法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

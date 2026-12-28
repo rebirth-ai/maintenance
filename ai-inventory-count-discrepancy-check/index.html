@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIで棚卸差異を調べるには｜実数・帳簿・入出庫記録を照合する手順</title>
+<meta name="description" content="棚卸差異をAIで調べる手順を、実数・帳簿・入出庫記録の基準合わせから解説。架空例で原因候補を分け、証憑確認と修正判断を人が行う方法を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-inventory-count-discrepancy-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIで棚卸差異を調べるには｜実数・帳簿・入出庫記録を照合する手順">
+<meta property="og:description" content="棚卸差異をAIで調べる手順を、実数・帳簿・入出庫記録の基準合わせから解説。架空例で原因候補を分け、証憑確認と修正判断を人が行う方法を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-inventory-count-discrepancy-check/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-inventory-count-discrepancy-check-396d27df6ec6-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIで棚卸差異を調べるには｜実数・帳簿・入出庫記録を照合する手順", "datePublished": "2026-12-07T13:00:00+09:00", "dateModified": "2026-12-04T11:27:15+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-inventory-count-discrepancy-check/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-inventory-count-discrepancy-check-396d27df6ec6-thumbnail.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-07T13:00:00+09:00">2026年12月7日</time></p><h1>AIで棚卸差異を調べるには｜実数・帳簿・入出庫記録を照合する手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-ai-inventory-count-discrepancy-check-396d27df6ec6-thumbnail.jpg" alt="AIで棚卸差異を調べるには｜実数・帳簿・入出庫記録を照合する手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>棚卸差異は、実数と帳簿残高を同じ商品・場所・単位・時点で比べ、入出庫記録で差を説明できるか順に確認します。AIは原因候補の整理や条件の見落とし確認に使い、差異の確定や在庫データの修正は、原記録を確認した人が判断します。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">差異を計算する前に、比較の基準をそろえる</a></li><li class="rtoc-item"><a href="#rtoc-2">帳簿と実数だけで終わらせず、動きの記録をつなぐ</a></li><li class="rtoc-item"><a href="#rtoc-3">架空の数量例で、差異の候補を切り分ける</a></li><li class="rtoc-item"><a href="#rtoc-4">AIの返答は原因の決定ではなく、調査の順番づくりに使う</a></li><li class="rtoc-item"><a href="#rtoc-5">原因候補ごとに、次に開く記録を決める</a></li><li class="rtoc-item"><a href="#rtoc-6">修正前に、確認した事実と未確定の点を記録する</a></li><li class="rtoc-item"><a href="#rtoc-7">差異の行を特定したら、次の集計へ進む</a></li><li class="rtoc-item"><a href="#rtoc-8">参考資料</a></li></ol></div><h2 id="rtoc-1">差異を計算する前に、比較の基準をそろえる</h2>
+<p>最初に決めるのは、何と何を比べるかです。基本の式は<strong>差異数量＝実地棚卸数量－帳簿上の数量</strong>です。プラスなら実数が帳簿より多く、マイナスなら実数が少ない状態を表します。式を使う前に、商品コード、保管場所、数量単位、基準日時を一致させます。</p>
+<p>同じ「商品」でも、箱と個、良品と返品待ち、倉庫Aと倉庫Bを混ぜてしまうと、差の数字が出ても原因は分かりません。棚卸の時刻が17時なら、その時刻までに実際に動いた入庫・出庫・返品・移動だけを対象にします。伝票の登録日時と、物が動いた日時が異なる場合は、両方を別の列に残します。</p>
+<p>比較対象は、たとえば次のように整理できます。</p>
+<table>
+<caption>棚卸差異を調べる前にそろえる基準</caption>
+<thead>
+<tr>
+<th scope="col">項目</th>
+<th scope="col">確認すること</th>
+<th scope="col">ずれた場合の見直し先</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">商品</th>
+<td>商品コード、規格、色などが同じか</td>
+<td>商品台帳、ラベル、入出庫伝票</td>
+</tr>
+<tr>
+<th scope="row">場所</th>
+<td>同じ倉庫・棚・保管区分か</td>
+<td>保管場所、移動記録、仮置き場所</td>
+</tr>
+<tr>
+<th scope="row">単位</th>
+<td>個・箱・セットなどの換算が一致するか</td>
+<td>換算表、包装単位、数え方</td>
+</tr>
+<tr>
+<th scope="row">時点</th>
+<td>実数と帳簿が同じ締め時刻を指すか</td>
+<td>棚卸時刻、実際の移動時刻、登録時刻</td>
+</tr>
+</tbody>
+</table>
+<p>特に見落としやすいのは、棚卸中も入出庫が続く場合です。数え終わった商品と、まだ数えていない商品が混ざらないよう、対象場所の移動を一時停止するか、移動を時刻付きで記録して後から差し引くかを決めます。運用を止められないときほど、いつ・どこで・何が動いたかを記録に残す必要があります。</p>
+<h2 id="rtoc-2">帳簿と実数だけで終わらせず、動きの記録をつなぐ</h2>
+<p>差異が出たら、商品ごとに「期首残」「入庫」「出庫」「返品・移動・調整」「棚卸実数」を並べます。数量を足し引きするだけでなく、各行に取引日時、システム登録日時、伝票番号、保管場所、単位、処理状態を付けると、時点や二重登録の候補を見つけやすくなります。</p>
+<p>記録が複数の表に分かれている場合は、先に商品コードと単位をそろえ、同じ出庫を二重に数えていないか、取消や返品が反映されているかを確認します。合計だけをAIに渡すと、どの記録が差を作ったのかを追えません。集計表は元の伝票へ戻れるIDを残した状態にします。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-inventory-count-discrepancy-check-be50b2b4370f-inline-one.png" alt="棚卸実数、帳簿残高、入出庫記録を同じ商品・場所・時点で照合する図" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<p>AIに頼む前に、元データの範囲と締め時刻を決めます。集計にExcelを使う場合は、商品コードや期間など複数条件に合う行を合計するSUMIFS関数が選択肢になります。Microsoftの公式資料にある構文は、合計範囲の後に条件範囲と条件の組を並べる形です。式を使う場合も、条件の列・開始行・終了行が意図どおりかを元表と照らしてください。<a href="https://support.microsoft.com/en-us/excel/functions/sumifs-function">Microsoft Support：SUMIFS function</a></p>
+<h2 id="rtoc-3">架空の数量例で、差異の候補を切り分ける</h2>
+<p>以下は架空・説明用の例で、実測値や実際のAI出力ではありません。実在する会社・商品・取引を示すものでもありません。</p>
+<p>ある保管場所の商品P-07について、帳簿の始まりは20個、当日10時の入庫は8個、12時の出庫は3個とします。帳簿上の数量は20＋8－3＝25個です。17時の棚卸で数えた実数は24個でした。差異数量は24－25＝マイナス1個です。</p>
+<table>
+<caption>架空のP-07の棚卸時点と記録</caption>
+<thead>
+<tr>
+<th scope="col">時刻</th>
+<th scope="col">記録</th>
+<th scope="col">数量の動き</th>
+<th scope="col">記録上の状態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">9:00</th>
+<td>帳簿の開始数量</td>
+<td>20個</td>
+<td>開始時点の残高</td>
+</tr>
+<tr>
+<th scope="row">10:00</th>
+<td>入庫伝票</td>
+<td>＋8個</td>
+<td>10:05に登録済み</td>
+</tr>
+<tr>
+<th scope="row">12:00</th>
+<td>出庫伝票</td>
+<td>－3個</td>
+<td>12:10に登録済み</td>
+</tr>
+<tr>
+<th scope="row">16:50</th>
+<td>出庫票</td>
+<td>－1個</td>
+<td>12月1日8:10に登録予定</td>
+</tr>
+<tr>
+<th scope="row">17:00</th>
+<td>実地棚卸</td>
+<td>24個</td>
+<td>この時点で数えた実数</td>
+</tr>
+</tbody>
+</table>
+<p>この記録から分かるのは、帳簿残高25個と実数24個の差が1個であること、そして棚卸前の16時50分に出庫票があることです。出庫票が実際の出庫を示し、商品P-07が棚卸対象場所から1個移動したと確認できれば、登録時刻のずれが差異を説明する可能性があります。ただし、表だけでは出庫完了や対象商品の一致までは証明できません。伝票番号、現物、担当者の記録を人が確認するまでは「原因確定」ではなく「確認中」とします。</p>
+<p>AIに相談するなら、実在の顧客名や仕入先名を入れず、必要な列だけを使った架空データで、次のような依頼文を準備できます。これは送信していない依頼文の例です。</p>
+<pre><code>次の表は架空・説明用です。P-07の基準日時は11月30日17時、帳簿残高は25個、実地棚卸は24個です。16時50分の出庫票1個は12月1日8時10分に登録予定と記録されています。差異数量を計算し、原因候補を「記録から確認できること」「追加で確認が必要なこと」に分けてください。出庫完了や伝票の正しさを断定せず、在庫数を修正する指示も出さないでください。</code></pre>
+<p>この例で人が確認する結果は、差がマイナス1個で、16時50分の出庫票が時点差の候補になることです。次に伝票と実際の移動を確認し、事実が一致するか、別の記録漏れがないかを調べます。AIの返答を実行結果や記録の代わりにせず、「何が確認済みで、何が未確認か」を分けて残します。</p>
+<h2 id="rtoc-4">AIの返答は原因の決定ではなく、調査の順番づくりに使う</h2>
+<p>NISTの生成AIリスク資料は、生成AIが誤った内容を自信ありげに提示する現象を「confabulation」と説明しています。これは個別モデルの性能を測った結果ではありませんが、原因候補を確定事項として扱わず、原票へ戻って確認する理由になります。AIには「記録と整合する候補」「候補を否定する確認」「不足している情報」を別々に出させると、担当者が追う順番を整理できます。<a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST AI 600-1, section 2.2</a></p>
+<p>確認用の入力には、商品コードを仮名に置き換える、仕入先名や取引先名を外す、住所・担当者名・価格など不要な情報を削る、といった準備をします。AIサービスへ実データを入力してよいかは、会社の規程と利用環境を別途確認してください。入力できない情報を含む資料は、社内で承認された仕組みを使うか、匿名化した必要最小限の列だけで相談します。</p>
+<p>返答を受け取ったら、候補ごとに根拠となる記録番号と確認者を付けます。「出庫票がある」は記録の存在、「商品が倉庫から出た」は現場の確認です。二つを同じ意味にせず、実際の移動と帳簿反映を分けて調べます。根拠が見つからない場合は、AIの推測を差異調整の理由にせず、再計数や関係者への確認に戻します。</p>
+<h2 id="rtoc-5">原因候補ごとに、次に開く記録を決める</h2>
+<table>
+<caption>差異の候補と確認先</caption>
+<thead>
+<tr>
+<th scope="col">候補</th>
+<th scope="col">確認の手がかり</th>
+<th scope="col">次にすること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">締め時刻のずれ</th>
+<td>移動日時とシステム登録日時が離れている</td>
+<td>棚卸の基準時刻と移動票の時刻を照合する</td>
+</tr>
+<tr>
+<th scope="row">単位・換算の違い</th>
+<td>箱数と個数、セット数の表記が混在する</td>
+<td>商品マスターと換算ルールを確認する</td>
+</tr>
+<tr>
+<th scope="row">記録の漏れ・重複</th>
+<td>伝票がない、同じ伝票番号が複数行にある</td>
+<td>元伝票と取消・返品記録を一件ずつ照合する</td>
+</tr>
+<tr>
+<th scope="row">場所の取り違え</th>
+<td>移動先・仮置き場所・返品区分が異なる</td>
+<td>関連する保管場所を再確認し、場所別に集計する</td>
+</tr>
+<tr>
+<th scope="row">理由が確認できない</th>
+<td>記録同士が一致せず、根拠が足りない</td>
+<td>再計数または担当者確認を行い「未確定」と記録する</td>
+</tr>
+</tbody>
+</table>
+<p>表の分類は、すべての差異に当てはまる原因一覧ではありません。実際の業務で使う理由区分がある場合は、既存の区分を優先し、AIが新しい分類名を作ってもそのまま台帳に追加しないでください。候補が複数あるときは、各候補の根拠と反証材料を並べ、確認できる順に担当者が調べます。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-inventory-count-discrepancy-check-e0372351fa29-inline-two.png" alt="基準時刻と数量を確かめた後、記録を照合し、証拠の確認と修正判断へ進む棚卸差異の確認手順" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-6">修正前に、確認した事実と未確定の点を記録する</h2>
+<p>差異が説明できたら、修正を行う前に、対象商品・場所・基準時刻、帳簿数量、実数、差異、参照した伝票番号、確認した人、判断理由を記録します。原因が確定していない場合は、「原因不明」「確認中」など社内で使う状態を残し、無理に埋めません。あとから見た人が、どの資料を根拠にしたか追えることが大切です。</p>
+<p>調整の要否や入力権限は、会社の棚卸・会計ルールに従います。AIが出した説明をそのまま備考欄に貼ったり、在庫データへ自動反映したりせず、担当者が伝票・実数・承認手順を確認してから処理します。金額や会計処理に影響する差異は、数量確認だけで判断せず、社内の責任者へつなぎます。</p>
+<p>今後の確認を楽にするには、棚卸時点の設定、登録時刻の扱い、単位換算、移動中在庫の取り扱いを手順書に残します。次回の棚卸では、前回起きた種類の差異を数える前に確認し、同じ記録が再びずれた場合にすぐ原票をたどれるようにします。今回の例でも「出庫日時と登録日時を分ける」という確認項目は残せますが、実際に原因が確定したときだけ、再発防止策として採用します。</p>
+<h2 id="rtoc-7">差異の行を特定したら、次の集計へ進む</h2>
+<p>差異の候補を伝票まで絞り込んだあと、該当する行だけを表から抽出したい場合は、公開中の<a href="/excel-filter-function/">「Excelのデータ抽出をAIに頼むプロンプト｜FILTER関数の条件と結果を確かめる」</a>で、条件と期待結果を照合する手順に進めます。先に棚卸の基準時刻と対象商品を確定し、その条件をFILTER関数の抽出条件へ置き換えると、調べる行を限定できます。</p>
+<p>差異調査の要点は、AIの説明を採用することではありません。比較する条件をそろえ、元の記録へ戻れる形で候補を分け、証拠を確認してから人が判断することです。AIは調査の抜けを減らすための整理役として使い、実数・帳簿・記録が一致するまで、未確定の差は未確定のまま扱いましょう。</p>
+<h2 id="rtoc-8">参考資料</h2>
+<ul>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener noreferrer noopener noreferrer">NIST, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1), section 2.2</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/functions/sumifs-function" target="_blank" rel="noopener noreferrer noopener noreferrer">Microsoft Support, SUMIFS function</a></li>
+</ul>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-agent-first-research-task/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AIエージェントに最初に任せる仕事｜26資料を検討メモにした実例</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-meeting-time-slot-timezone-check/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">会議の日程候補をAIで整理するには｜参加者・所要時間・タイムゾーンの確認手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

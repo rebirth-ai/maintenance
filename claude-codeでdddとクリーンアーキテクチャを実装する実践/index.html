@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude CodeでDDDとクリーンアーキテクチャを実装する実践ガイド</title>
+<meta name="description" content="Claude Codeを活用してドメイン駆動設計（DDD）とクリーンアーキテクチャを実装する方法を詳しく解説。効果的な指示の出し方から具体的な実装例まで、実践的なテクニックを紹介します。保守性の高いコードを生成するためのプロンプト設計法も含む完全ガイドです。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7ddd%E3%81%A8%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E3%82%92%E5%AE%9F%E8%A3%85%E3%81%99%E3%82%8B%E5%AE%9F%E8%B7%B5/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude CodeでDDDとクリーンアーキテクチャを実装する実践ガイド">
+<meta property="og:description" content="Claude Codeを活用してドメイン駆動設計（DDD）とクリーンアーキテクチャを実装する方法を詳しく解説。効果的な指示の出し方から具体的な実装例まで、実践的なテクニックを紹介します。保守性の高いコードを生成するためのプロンプト設計法も含む完全ガイドです。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7ddd%E3%81%A8%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E3%82%92%E5%AE%9F%E8%A3%85%E3%81%99%E3%82%8B%E5%AE%9F%E8%B7%B5/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7ddd%E3%81%A8%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E3%82%92%E5%AE%9F%E8%A3%85%E3%81%99%E3%82%8B%E5%AE%9F%E8%B7%B5%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude CodeでDDDとクリーンアーキテクチャを実装する実践ガイド", "datePublished": "2026-02-22T19:16:19+09:00", "dateModified": "2026-02-22T19:16:19+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7ddd%E3%81%A8%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E3%82%92%E5%AE%9F%E8%A3%85%E3%81%99%E3%82%8B%E5%AE%9F%E8%B7%B5/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7ddd%E3%81%A8%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E3%82%92%E5%AE%9F%E8%A3%85%E3%81%99%E3%82%8B%E5%AE%9F%E8%B7%B5%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-22T19:16:19+09:00">2026年2月22日</time></p><h1>Claude CodeでDDDとクリーンアーキテクチャを実装する実践ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%A7ddd%E3%81%A8%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E3%82%92%E5%AE%9F%E8%A3%85%E3%81%99%E3%82%8B%E5%AE%9F%E8%B7%B5%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="Claude CodeでDDDとクリーンアーキテクチャを実装する実践ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeを活用してドメイン駆動設計（DDD）とクリーンアーキテクチャを実装する方法を詳しく解説。効果的な指示の出し方から具体的な実装例まで、実践的なテクニックを紹介します。保守性の高いコードを生成するためのプロンプト設計法も含む完全ガイドです。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude Codeによる設計パターンの実装革命</a></li><li class="rtoc-item"><a href="#rtoc-2">DDDの基本概念とClaude Codeでの表現方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">エンティティの生成指示</a></li><li class="rtoc-item"><a href="#rtoc-4">値オブジェクトの設計指示</a></li><li class="rtoc-item"><a href="#rtoc-5">ドメインサービスの実装指示</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">クリーンアーキテクチャの層構造実装</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">エンタープライズビジネスルール層</a></li><li class="rtoc-item"><a href="#rtoc-8">アプリケーションビジネスルール層</a></li><li class="rtoc-item"><a href="#rtoc-9">インターフェースアダプター層</a></li><li class="rtoc-item"><a href="#rtoc-10">フレームワーク・ドライバー層</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">効果的な指示設計の実践テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">段階的詳細化アプローチ</a></li><li class="rtoc-item"><a href="#rtoc-13">コンテキスト共有の活用</a></li><li class="rtoc-item"><a href="#rtoc-14">制約条件の明確化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">実装品質の向上テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">テスタビリティの確保</a></li><li class="rtoc-item"><a href="#rtoc-17">エラーハンドリングの統一</a></li><li class="rtoc-item"><a href="#rtoc-18">パフォーマンス最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">継続的改善のための指示パターン</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-20">リファクタリング指示</a></li><li class="rtoc-item"><a href="#rtoc-21">設計パターンの適用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-22">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeによる設計パターンの実装革命</h2>
+<p>現代のソフトウェア開発において、ドメイン駆動設計（DDD）とクリーンアーキテクチャは、複雑なビジネスロジックを整理し、保守性の高いシステムを構築するための重要な手法として広く採用されています。しかし、これらの設計パターンを正しく実装するには深い理解と経験が必要です。<br>
+Claude Codeは、AIの力を借りてこれらの高度な設計パターンを効率的に実装できる革新的なツールです。適切な指示を与えることで、従来では熟練した開発者でなければ実現できなかった品質のコードを生成することが可能になります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/ddd%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E3%81%A8claude-code%E3%81%A7%E3%81%AE%E8%A1%A8%E7%8F%BE%E6%96%B9%E6%B3%95.jpg" alt="DDDの基本概念とClaude Codeでの表現方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">DDDの基本概念とClaude Codeでの表現方法</h2>
+<p>ドメイン駆動設計では、ビジネスの複雑さをドメインモデルとして表現し、技術的な関心事から分離することを重視します。Claude CodeでDDDを実装する際は、まずドメインの概念を明確に定義する指示から始めることが重要です。</p>
+<h3 id="rtoc-3">エンティティの生成指示</h3>
+<p>エンティティは、一意の識別子を持つビジネスオブジェクトです。Claude Codeに対して効果的な指示を出すためには、以下の要素を含める必要があります。<br>
+「ユーザーエンティティを作成してください。一意のIDを持ち、名前、メールアドレス、登録日時のプロパティを含む。ビジネスルールとして、メールアドレスの重複チェックとパスワード強度検証のメソッドを実装してください。不変条件の検証も含めてください。」<br>
+このような具体的な指示により、Claude Codeは単純なデータクラスではなく、ビジネスロジックを含んだ真のエンティティを生成します。</p>
+<h3 id="rtoc-4">値オブジェクトの設計指示</h3>
+<p>値オブジェクトは、等価性が値によって決まるオブジェクトです。Claude Codeに値オブジェクトを生成させる際は、不変性と等価性の実装を明確に指示する必要があります。<br>
+「メールアドレス値オブジェクトを作成してください。不変オブジェクトとして実装し、フォーマット検証とドメイン検証を含む。equals、hashCode、toStringメソッドを適切に実装し、無効な値に対しては例外を投げる設計にしてください。」</p>
+<h3 id="rtoc-5">ドメインサービスの実装指示</h3>
+<p>複数のエンティティにまたがるビジネスロジックは、ドメインサービスとして実装します。Claude Codeに対しては、サービスの責務と依存関係を明確に指示することが重要です。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">クリーンアーキテクチャの層構造実装</h2>
+<p>クリーンアーキテクチャは、依存関係の方向を制御し、ビジネスロジックを外部の技術的詳細から独立させる設計手法です。Claude Codeでクリーンアーキテクチャを実装する際は、各層の責務と依存関係のルールを明確に指示する必要があります。</p>
+<h3 id="rtoc-7">エンタープライズビジネスルール層</h3>
+<p>最も内側の層であるエンタープライズビジネスルール層では、最も重要なビジネスルールを実装します。<br>
+「Orderエンティティを作成してください。注文番号、顧客ID、注文項目リスト、注文状態を含む。ビジネスルールとして、注文の状態遷移ロジック、割引計算、税金計算を実装してください。外部依存は一切持たない設計にしてください。」</p>
+<h3 id="rtoc-8">アプリケーションビジネスルール層</h3>
+<p>この層では、アプリケーション固有のユースケースを実装します。Claude Codeには、インターフェースベースの設計を指示することが重要です。<br>
+「注文作成ユースケースを実装してください。入力データの検証、在庫確認、支払い処理、通知送信の一連の流れを含む。リポジトリパターンとドメインサービスのインターフェースを使用し、具体的な実装には依存しない設計にしてください。」</p>
+<h3 id="rtoc-9">インターフェースアダプター層</h3>
+<p>この層では、外部システムとのインターフェースを提供します。Claude Codeには、依存関係逆転の原則に従った実装を指示します。</p>
+<h3 id="rtoc-10">フレームワーク・ドライバー層</h3>
+<p>最も外側の層では、具体的な技術実装を行います。Claude Codeに対しては、この層が内側の層に依存する一方向の依存関係を維持するよう指示します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E6%8C%87%E7%A4%BA%E8%A8%AD%E8%A8%88%E3%81%AE%E5%AE%9F%E8%B7%B5%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="効果的な指示設計の実践テクニック" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的な指示設計の実践テクニック</h2>
+<p>Claude Codeから高品質なコードを生成するためには、指示の設計が極めて重要です。以下のテクニックを組み合わせることで、期待通りの結果を得ることができます。</p>
+<h3 id="rtoc-12">段階的詳細化アプローチ</h3>
+<p>複雑なシステムを一度に生成しようとせず、段階的に詳細化していくアプローチが効果的です。<br>
+第一段階では、全体的なアーキテクチャの骨格を定義します。「ECサイトのクリーンアーキテクチャの基本構造を作成してください。ドメイン層、アプリケーション層、インフラストラクチャ層、プレゼンテーション層の4層構造で、各層の責務と依存関係を明確にしてください。」<br>
+第二段階では、各層の詳細な実装を進めます。「先ほどのドメイン層について、商品管理のドメインモデルを実装してください。Product、Category、Inventoryエンティティと、在庫管理ドメインサービスを含めてください。」</p>
+<h3 id="rtoc-13">コンテキスト共有の活用</h3>
+<p>Claude Codeは会話の文脈を理解するため、前回の出力を踏まえた追加指示が可能です。<br>
+「前回作成したProductエンティティに対して、価格変更の履歴を追跡する機能を追加してください。価格変更はイベントソーシングパターンで実装し、価格変更理由も記録できるようにしてください。」</p>
+<h3 id="rtoc-14">制約条件の明確化</h3>
+<p>ビジネス制約や技術制約を明確に伝えることで、より実用的なコードが生成されます。<br>
+「注文処理システムを作成してください。制約条件として、同時実行性を考慮したロック機構、日次100万件の注文処理性能、障害時の自動復旧機能を含める必要があります。」</p>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実装品質の向上テクニック</h2>
+<p>Claude Codeで生成されたコードの品質を向上させるためには、以下の観点を指示に含めることが重要です。</p>
+<h3 id="rtoc-16">テスタビリティの確保</h3>
+<p>「依存性注入を活用したテスタブルな設計で実装してください。すべてのビジネスロジックに対する単体テストも含めて生成してください。モックオブジェクトを使用したテストケースも作成してください。」</p>
+<h3 id="rtoc-17">エラーハンドリングの統一</h3>
+<p>「例外処理戦略を統一してください。ビジネス例外とシステム例外を区別し、適切なログ出力とユーザーフレンドリーなエラーメッセージを含む包括的なエラーハンドリングを実装してください。」</p>
+<h3 id="rtoc-18">パフォーマンス最適化</h3>
+<p>「データアクセス層では、N+1問題の回避、適切なキャッシュ戦略、バッチ処理の活用を考慮した実装にしてください。具体的な最適化手法も含めて説明してください。」</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E7%B6%99%E7%B6%9A%E7%9A%84%E6%94%B9%E5%96%84%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E6%8C%87%E7%A4%BA%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3.jpg" alt="継続的改善のための指示パターン" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-19" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">継続的改善のための指示パターン</h2>
+<p>Claude Codeを使った開発では、継続的な改善が重要です。以下のパターンで指示を出すことで、コードの品質を段階的に向上させることができます。</p>
+<h3 id="rtoc-20">リファクタリング指示</h3>
+<p>「既存のコードをSOLID原則に従ってリファクタリングしてください。特に単一責任原則と依存関係逆転原則の観点から改善点を特定し、具体的な改善案を実装してください。」</p>
+<h3 id="rtoc-21">設計パターンの適用</h3>
+<p>「現在の実装にファサードパターンとオブザーバーパターンを適用してください。複雑なサブシステムの簡素化と、状態変更の通知機構を実現してください。」</p>
+<h2 id="rtoc-22" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude Codeを活用したDDDとクリーンアーキテクチャの実装は、適切な指示設計により大きな効果を発揮します。段階的詳細化、コンテキスト共有、制約条件の明確化といったテクニックを組み合わせることで、従来では困難だった高品質なコードの生成が可能になります。<br>
+重要なのは、Claude Codeを単なるコード生成ツールとして使うのではなく、設計思考のパートナーとして活用することです。適切な指示により、保守性が高く、拡張可能なシステムアーキテクチャを効率的に構築できるようになります。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">ソフトウェアアーキテクチャ · プロンプト設計 · AI生成ツール · 実践テクニック · 設計パターン · DDD · コード生成 · クリーンアーキテクチャ · Claude Code · ドメイン駆動設計</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%AE%E3%82%B3%E3%83%B3%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E8%82%A5%E5%A4%A7%E5%8C%96%E5%AF%BE%E7%AD%96%EF%BC%81%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E6%96%87%E8%84%88%E7%AE%A1%E7%90%86/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Codeのコンテキスト肥大化対策！効率的な文脈管理術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E5%B7%A8%E5%A4%A7%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%81%A7%E3%81%AE%E5%8A%B9%E7%8E%87%E7%9A%84%E9%81%8B%E7%94%A8%E6%B3%95%E3%81%A8%E5%AE%9F%E8%B7%B5%E3%83%86%E3%82%AF%E3%83%8B/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Code巨大リポジトリでの効率的運用法と実践テクニック</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

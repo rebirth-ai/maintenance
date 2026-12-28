@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMで特定のソースのみを参照させるフィルタリングテクニック完全ガイド</title>
+<meta name="description" content="NotebookLMで大量のソースがある中から特定の資料のみを参照させて回答精度を向上させる高度なフィルタリング手法を詳しく解説。ソース管理からプロンプト設計まで、実際の業務で使える応用テクニックをマスターして、より効率的なAI活用を実現しましょう。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%A7%E7%89%B9%E5%AE%9A%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%AE%E3%81%BF%E3%82%92%E5%8F%82%E7%85%A7%E3%81%95%E3%81%9B%E3%82%8B%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%AA%E3%83%B3/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMで特定のソースのみを参照させるフィルタリングテクニック完全ガイド">
+<meta property="og:description" content="NotebookLMで大量のソースがある中から特定の資料のみを参照させて回答精度を向上させる高度なフィルタリング手法を詳しく解説。ソース管理からプロンプト設計まで、実際の業務で使える応用テクニックをマスターして、より効率的なAI活用を実現しましょう。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%A7%E7%89%B9%E5%AE%9A%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%AE%E3%81%BF%E3%82%92%E5%8F%82%E7%85%A7%E3%81%95%E3%81%9B%E3%82%8B%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%AA%E3%83%B3/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E7%89%B9%E5%AE%9A%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%AE%E3%81%BF%E3%82%92%E5%8F%82%E7%85%A7%E3%81%95%E3%81%9B%E3%82%8B%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMで特定のソースのみを参照させるフィルタリングテクニック完全ガイド", "datePublished": "2026-01-27T16:09:20+09:00", "dateModified": "2026-01-27T16:09:20+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%A7%E7%89%B9%E5%AE%9A%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%AE%E3%81%BF%E3%82%92%E5%8F%82%E7%85%A7%E3%81%95%E3%81%9B%E3%82%8B%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%AA%E3%83%B3/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E7%89%B9%E5%AE%9A%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%AE%E3%81%BF%E3%82%92%E5%8F%82%E7%85%A7%E3%81%95%E3%81%9B%E3%82%8B%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-27T16:09:20+09:00">2026年1月27日</time></p><h1>NotebookLMで特定のソースのみを参照させるフィルタリングテクニック完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E7%89%B9%E5%AE%9A%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%AE%E3%81%BF%E3%82%92%E5%8F%82%E7%85%A7%E3%81%95%E3%81%9B%E3%82%8B%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="NotebookLMで特定のソースのみを参照させるフィルタリングテクニック完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMで大量のソースがある中から特定の資料のみを参照させて回答精度を向上させる高度なフィルタリング手法を詳しく解説。ソース管理からプロンプト設計まで、実際の業務で使える応用テクニックをマスターして、より効率的なAI活用を実現しましょう。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMにおけるソースフィルタリングの重要性</a></li><li class="rtoc-item"><a href="#rtoc-2">基本的なソース管理の考え方</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">ソースの分類と整理</a></li><li class="rtoc-item"><a href="#rtoc-4">ファイル名の命名規則</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">特定ソース参照の具体的手法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">1. 明示的ソース指定による方法</a></li><li class="rtoc-item"><a href="#rtoc-7">2. 除外指定による絞り込み</a></li><li class="rtoc-item"><a href="#rtoc-8">3. 期間やバージョンによる限定</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">高度なフィルタリングプロンプト技術</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">コンテキスト制御プロンプト</a></li><li class="rtoc-item"><a href="#rtoc-11">段階的フィルタリング</a></li><li class="rtoc-item"><a href="#rtoc-12">条件付きソース参照</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">実践的な応用例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">ケーススタディ1: 技術文書の作成支援</a></li><li class="rtoc-item"><a href="#rtoc-15">ケーススタディ2: 財務レポートの分析</a></li><li class="rtoc-item"><a href="#rtoc-16">ケーススタディ3: コンプライアンス確認</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">フィルタリング効果を最大化するための工夫</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">プロンプトの構造化</a></li><li class="rtoc-item"><a href="#rtoc-19">バリデーション手法</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">トラブルシューティングとベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">よくある問題と対策</a></li><li class="rtoc-item"><a href="#rtoc-22">効果的な運用のためのポイント</a></li></ul></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMにおけるソースフィルタリングの重要性</h2>
+<p>NotebookLMを活用していると、プロジェクトが進むにつれて多くのドキュメントやソースが蓄積されていきます。しかし、特定の質問に対してすべてのソースから情報を取得するのではなく、関連性の高い特定のソースのみを参照させることで、より精度の高い回答を得ることが可能です。<br>
+この記事では、NotebookLMで特定のソースのみを参照させるための高度なフィルタリングテクニックを詳しく解説していきます。適切なフィルタリングを行うことで、回答の精度向上、処理速度の向上、そして不要な情報の混入を防ぐことができます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E3%82%BD%E3%83%BC%E3%82%B9%E7%AE%A1%E7%90%86%E3%81%AE%E8%80%83%E3%81%88%E6%96%B9.jpg" alt="基本的なソース管理の考え方" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">基本的なソース管理の考え方</h2>
+<h3 id="rtoc-3">ソースの分類と整理</h3>
+<p>NotebookLMで効果的なフィルタリングを行うためには、まず適切なソース管理が必要です。以下の観点でソースを分類することをお勧めします：<br>
+<strong>1. 情報の種類による分類</strong><br>
+- 基礎資料（会社概要、基本ポリシーなど）<br>
+- 専門技術資料（技術仕様書、マニュアルなど）<br>
+- 時系列データ（レポート、議事録など）<br>
+- 参考資料（業界動向、競合分析など）<br>
+<strong>2. 更新頻度による分類</strong><br>
+- 静的データ（変更頻度が低い基本情報）<br>
+- 動的データ（定期的に更新される情報）<br>
+- リアルタイムデータ（頻繁に変更される情報）<br>
+<strong>3. 重要度による分類</strong><br>
+- 必須参照資料（常に参照すべき重要なソース）<br>
+- 補助資料（必要に応じて参照するソース）<br>
+- アーカイブ（過去の参考として保持するソース）</p>
+<h3 id="rtoc-4">ファイル名の命名規則</h3>
+<p>効果的なフィルタリングを行うために、統一された命名規則を設けることが重要です：<br>
+- カテゴリプレフィックス：[BASIC]_会社概要.pdf<br>
+- 日付の統一形式：[REPORT]_2024年第3四半期売上分析_20241101.pdf<br>
+- バージョン管理：[MANUAL]_システム運用手順書_v2.3.pdf</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">特定ソース参照の具体的手法</h2>
+<h3 id="rtoc-6">1. 明示的ソース指定による方法</h3>
+<p>最も直接的な方法として、質問時に参照したいソースを明示的に指定する手法があります。<br>
+<strong>基本的な指定方法：</strong><br>
+「○○についてお聞きします。ソース1『会社概要.pdf』とソース3『技術仕様書.pdf』のみを参照して回答してください。」<br>
+<strong>より詳細な指定：</strong><br>
+「新機能の実装について質問します。以下のソースのみを参考にして回答してください：<br>
+- 技術仕様書_v2.1.pdf（ソース番号: 5）<br>
+- 開発ガイドライン_2024.pdf（ソース番号: 8）<br>
+他のソースは参照しないでください。」</p>
+<h3 id="rtoc-7">2. 除外指定による絞り込み</h3>
+<p>参照したくないソースを明示的に除外する方法も有効です：<br>
+「マーケティング戦略について教えてください。ただし、競合分析関連のソース（ソース7, 9, 12）は除外し、自社の戦略資料のみを参照してください。」</p>
+<h3 id="rtoc-8">3. 期間やバージョンによる限定</h3>
+<p>時系列データや更新版が複数ある場合の指定方法：<br>
+「2024年のデータのみを使用して分析してください。2023年以前のレポートは参照対象外とします。」</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E9%AB%98%E5%BA%A6%E3%81%AA%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E6%8A%80%E8%A1%93.jpg" alt="高度なフィルタリングプロンプト技術" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度なフィルタリングプロンプト技術</h2>
+<h3 id="rtoc-10">コンテキスト制御プロンプト</h3>
+<p>特定の文脈や観点から回答を求める際のプロンプト設計：<br>
+「技術者の視点から以下の質問に答えてください。参照は技術仕様書とシステム設計書のみに限定し、マーケティング資料や営業資料は参照しないでください。<br>
+質問：新システムの性能要件について詳しく教えてください。<br>
+参照対象：<br>
+- システム設計書_v3.2.pdf<br>
+- 技術仕様書_詳細版.pdf<br>
+- パフォーマンステスト結果_20241115.pdf」</p>
+<h3 id="rtoc-11">段階的フィルタリング</h3>
+<p>複雑な質問に対して段階的にソースを絞り込む手法：<br>
+<strong>第1段階：全体の概要把握</strong><br>
+「プロジェクト全体の概要を把握したいのですが、まずは企画書とプロジェクト概要書のみを参照して基本情報を教えてください。」<br>
+<strong>第2段階：詳細情報の取得</strong><br>
+「先ほどの概要を踏まえて、今度は技術的な詳細について詳細設計書と実装指針書のみを参照して説明してください。」</p>
+<h3 id="rtoc-12">条件付きソース参照</h3>
+<p>特定の条件下でのみソースを参照させる高度な指定：<br>
+「以下の条件に従ってソースを選択し、回答してください：<br>
+1. 最新バージョンの資料を優先<br>
+2. 公式ドキュメントのみ参照（草案や下書きは除外）<br>
+3. 承認済みの資料のみ使用<br>
+4. 機密レベル「一般」の資料のみ対象<br>
+これらの条件を満たすソースのみを使用して、新入社員向けの研修資料について説明してください。」</p>
+<h2 id="rtoc-13" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的な応用例</h2>
+<h3 id="rtoc-14">ケーススタディ1: 技術文書の作成支援</h3>
+<p><strong>シナリオ：</strong> システム仕様書の作成において、最新の技術基準のみを参照したい場合<br>
+<strong>プロンプト例：</strong><br>
+「新しいシステムの仕様書を作成するため、以下の最新技術文書のみを参照して回答してください：<br>
+参照対象：<br>
+- 技術標準書_2024年版.pdf（ソース ID: 15）<br>
+- セキュリティガイドライン_v4.0.pdf（ソース ID: 22）<br>
+- API設計指針_最新版.pdf（ソース ID: 28）<br>
+除外対象：<br>
+- 旧バージョンの技術文書（2023年以前）<br>
+- 他社の技術資料<br>
+- 実験的な技術に関する文書<br>
+質問：RESTful API の設計における必須要件は何ですか？」</p>
+<h3 id="rtoc-15">ケーススタディ2: 財務レポートの分析</h3>
+<p><strong>シナリオ：</strong> 最新の財務状況のみに基づいた分析を行いたい場合<br>
+<strong>プロンプト例：</strong><br>
+「財務分析を行いたいと思います。以下の2024年第4四半期の資料のみを使用して分析してください：<br>
+使用ソース：<br>
+- 損益計算書_2024Q4.pdf<br>
+- 貸借対照表_2024Q4.pdf<br>
+- キャッシュフロー計算書_2024Q4.pdf<br>
+注意事項：<br>
+- 前期比較は行わない<br>
+- 予測データは参照しない<br>
+- 単体決算データのみ使用<br>
+質問：現在の財務状況の特徴と主要な指標について分析してください。」</p>
+<h3 id="rtoc-16">ケーススタディ3: コンプライアンス確認</h3>
+<p><strong>シナリオ：</strong> 最新の法的要件と社内規定のみを参照した確認作業<br>
+<strong>プロンプト例：</strong><br>
+「コンプライアンス確認のため、以下の公式文書のみを参照して回答してください：<br>
+参照文書：<br>
+- 個人情報保護法_改正版_2024.pdf<br>
+- 社内プライバシーポリシー_v3.1.pdf<br>
+- データ取り扱いガイドライン_最新版.pdf<br>
+除外文書：<br>
+- 過去の法令文書<br>
+- 他社のポリシー参考資料<br>
+- 草案段階の内部文書<br>
+質問：顧客データの収集と利用において確認すべき法的要件は何ですか？」</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E5%8A%B9%E6%9E%9C%E3%82%92%E6%9C%80%E5%A4%A7%E5%8C%96%E3%81%99%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AE%E5%B7%A5%E5%A4%AB.jpg" alt="フィルタリング効果を最大化するための工夫" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">フィルタリング効果を最大化するための工夫</h2>
+<h3 id="rtoc-18">プロンプトの構造化</h3>
+<p>効果的なフィルタリングのためのプロンプト構造：<br>
+使用ソース：[具体的なファイル名とソース番号]<br>
+除外ソース：[参照したくないソース]<br>
+観点：[技術的視点、経営視点など]<br>
+制約事項：[文字数、形式等の制約]<br>
+[具体的な質問]<br>
+[根拠となるソース箇所の明示など]</p>
+<h3 id="rtoc-19">バリデーション手法</h3>
+<p>フィルタリングが正しく機能しているかの確認方法：<br>
+1. <strong>ソース引用の確認</strong><br>
+回答に含まれる引用が指定したソースからのみ取得されているかチェック<br>
+2. <strong>除外ソースの検証</strong><br>
+除外指定したソースの内容が回答に含まれていないか確認<br>
+3. <strong>一貫性の確認</strong><br>
+複数の質問で同じフィルタリング条件を適用し、一貫した結果が得られるかテスト</p>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティングとベストプラクティス</h2>
+<h3 id="rtoc-21">よくある問題と対策</h3>
+<p><strong>問題1: 指定したソースが参照されない</strong><br>
+- 対策：ソース番号やファイル名を正確に記載する<br>
+- ソースが実際にアップロードされているか確認する<br>
+<strong>問題2: 除外指定が効かない</strong><br>
+- 対策：より明示的な除外指定を行う<br>
+- ネガティブプロンプトを活用する<br>
+<strong>問題3: フィルタリングが不完全</strong><br>
+- 対策：段階的なフィルタリングを試す<br>
+- より具体的な条件指定を行う</p>
+<h3 id="rtoc-22">効果的な運用のためのポイント</h3>
+<p>1. <strong>ソース管理の徹底</strong><br>
+- 定期的なソース整理とアップデート<br>
+- 明確な命名規則の維持<br>
+2. <strong>プロンプトテンプレートの活用</strong><br>
+- よく使用するフィルタリングパターンのテンプレート化<br>
+- チーム内でのプロンプト共有<br>
+3. <strong>継続的な改善</strong><br>
+- フィルタリング効果の定期的な検証<br>
+- プロンプトの最適化と更新<br>
+NotebookLMにおける特定ソースのフィルタリングは、適切な手法を身につけることで大幅な効率向上が期待できます。本記事で紹介したテクニックを実際の業務に適用し、より精度の高いAI活用を実現してください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">フィルタリング · プロンプトエンジニアリング · 応用技術 · NotebookLM · AI活用 · データ分析 · ソース管理 · 文書管理 · 情報整理</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80%E9%80%A3%E6%90%BA%E3%81%A7%E5%AE%9F%E7%8F%BE%E3%81%99%E3%82%8B%E8%87%AA%E5%8B%95%E8%A6%81%E7%B4%84%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BC/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMフォルダ連携で実現する自動要約ワークフロー完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%A7%E9%9A%A0%E3%82%8C%E3%81%9F%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E3%82%92%E7%99%BA%E8%A6%8B%EF%BC%81%E3%83%87%E3%83%BC%E3%82%BF%E3%81%8B%E3%82%89%E6%84%8F%E5%A4%96%E3%81%AA%E5%85%B1/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMで隠れたパターンを発見！データから意外な共通点を抽出する高度テクニック</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code生成コードの品質評価：現場で使える実践的な評価手法</title>
+<meta name="description" content="Claude Codeで生成されたコードの品質を正しく評価する方法を現場の視点から徹底解説。可読性、保守性、セキュリティ、パフォーマンスの4つの観点から実践的な評価基準と具体的なチェック項目を紹介。プロの開発者が実際に使用している品質評価のノウハウと改善策も詳しく説明します。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E7%94%9F%E6%88%90%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E5%93%81%E8%B3%AA%E8%A9%95%E4%BE%A1%EF%BC%9A%E7%8F%BE%E5%A0%B4%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Code生成コードの品質評価：現場で使える実践的な評価手法">
+<meta property="og:description" content="Claude Codeで生成されたコードの品質を正しく評価する方法を現場の視点から徹底解説。可読性、保守性、セキュリティ、パフォーマンスの4つの観点から実践的な評価基準と具体的なチェック項目を紹介。プロの開発者が実際に使用している品質評価のノウハウと改善策も詳しく説明します。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E7%94%9F%E6%88%90%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E5%93%81%E8%B3%AA%E8%A9%95%E4%BE%A1%EF%BC%9A%E7%8F%BE%E5%A0%B4%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E7%94%9F%E6%88%90%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E5%93%81%E8%B3%AA%E8%A9%95%E4%BE%A1%EF%BC%9A%E7%8F%BE%E5%A0%B4%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA%E8%A9%95%E4%BE%A1%E6%89%8B%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code生成コードの品質評価：現場で使える実践的な評価手法", "datePublished": "2026-03-08T07:20:28+09:00", "dateModified": "2026-06-16T09:49:34+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E7%94%9F%E6%88%90%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E5%93%81%E8%B3%AA%E8%A9%95%E4%BE%A1%EF%BC%9A%E7%8F%BE%E5%A0%B4%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E7%94%9F%E6%88%90%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E5%93%81%E8%B3%AA%E8%A9%95%E4%BE%A1%EF%BC%9A%E7%8F%BE%E5%A0%B4%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA%E8%A9%95%E4%BE%A1%E6%89%8B%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-08T07:20:28+09:00">2026年3月8日</time></p><h1>Claude Code生成コードの品質評価：現場で使える実践的な評価手法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude-code%E7%94%9F%E6%88%90%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E5%93%81%E8%B3%AA%E8%A9%95%E4%BE%A1%EF%BC%9A%E7%8F%BE%E5%A0%B4%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA%E8%A9%95%E4%BE%A1%E6%89%8B%E6%B3%95.jpg" alt="Claude Code生成コードの品質評価：現場で使える実践的な評価手法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeで生成されたコードの品質を正しく評価する方法を現場の視点から徹底解説。可読性、保守性、セキュリティ、パフォーマンスの4つの観点から実践的な評価基準と具体的なチェック項目を紹介。プロの開発者が実際に使用している品質評価のノウハウと改善策も詳しく説明します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude Codeの品質評価が重要な理由</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">品質評価の4つの重要な観点</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">可読性の評価基準と実践的なチェック項目</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">コードの構造と命名規則</a></li><li class="rtoc-item"><a href="#rtoc-5">コメントとドキュメント</a></li><li class="rtoc-item"><a href="#rtoc-6">インデントとコードフォーマット</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">保守性の詳細な評価手法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">モジュール設計と結合度</a></li><li class="rtoc-item"><a href="#rtoc-9">エラーハンドリングの実装状況</a></li><li class="rtoc-item"><a href="#rtoc-10">テスタビリティの観点</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">セキュリティ評価の重要なポイント</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">入力値検証の実装状況</a></li><li class="rtoc-item"><a href="#rtoc-13">認証・認可の実装確認</a></li><li class="rtoc-item"><a href="#rtoc-14">機密情報の取り扱い</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">パフォーマンス評価の具体的手法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">アルゴリズムの効率性</a></li><li class="rtoc-item"><a href="#rtoc-17">データベースアクセスの最適化</a></li><li class="rtoc-item"><a href="#rtoc-18">メモリ使用量の最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">現場で使える評価ツールと手法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-20">静的解析ツールの活用</a></li><li class="rtoc-item"><a href="#rtoc-21">コードレビューの体系化</a></li><li class="rtoc-item"><a href="#rtoc-22">段階的な品質向上アプローチ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-23">品質改善のための実践的な手法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-24">反復的な改善プロセス</a></li><li class="rtoc-item"><a href="#rtoc-25">チーム内での知見共有</a></li></ul></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeの品質評価が重要な理由</h2>
+<p>AI技術の急速な発展により、Claude Codeのようなコード生成AIツールは開発現場で広く活用されるようになりました。しかし、生成されたコードをそのまま使用することは危険であり、適切な品質評価が不可欠です。<br>
+現場の開発者にとって最も重要なのは、生成されたコードが実際の業務で使用できるレベルに達しているかを正確に判断することです。品質評価を怠ると、後々の保守作業で大きな負担となったり、セキュリティホールが発生したりする可能性があります。</p>
+<h3 id="rtoc-2">品質評価の4つの重要な観点</h3>
+<p>Claude Codeで生成されたコードの品質を評価する際、以下の4つの観点から総合的に判断することが重要です。<br>
+<strong>1. 可読性（Readability）</strong><br>
+<strong>2. 保守性（Maintainability）</strong><br>
+<strong>3. セキュリティ（Security）</strong><br>
+<strong>4. パフォーマンス（Performance）</strong><br>
+これらの観点を体系的に評価することで、生成されたコードの実用性を正確に把握できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E5%8F%AF%E8%AA%AD%E6%80%A7%E3%81%AE%E8%A9%95%E4%BE%A1%E5%9F%BA%E6%BA%96%E3%81%A8%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E9%A0%85%E7%9B%AE.jpg" alt="可読性の評価基準と実践的なチェック項目" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">可読性の評価基準と実践的なチェック項目</h2>
+<h3 id="rtoc-4">コードの構造と命名規則</h3>
+<p>可読性の評価で最初に確認すべきは、コードの構造と命名規則です。Claude Codeは一般的に良い命名を生成しますが、プロジェクト固有の命名規則に合致しているかは別途確認が必要です。<br>
+変数名や関数名が意味を明確に表現しているか、一貫した命名規則に従っているか、適切な英語表現が使われているかをチェックします。日本語のプロジェクトでも、コード内は英語で統一することが多いため、この点は特に重要です。</p>
+<h3 id="rtoc-5">コメントとドキュメント</h3>
+<p>Claude Codeが生成するコメントの質は比較的高いですが、現場の実情に合わせた調整が必要な場合があります。コメントが過多でないか、逆に重要な処理に対する説明が不足していないかを確認します。<br>
+特に複雑なアルゴリズムやビジネスロジックに関する部分では、将来の保守担当者が理解しやすいような説明が適切に配置されているかを重点的に評価します。</p>
+<h3 id="rtoc-6">インデントとコードフォーマット</h3>
+<p>生成されたコードのインデントやフォーマットが、プロジェクトで使用しているコーディング標準に準拠しているかを確認します。多くの場合、自動フォーマッタで調整可能ですが、根本的な構造に問題がある場合は手動での修正が必要になります。</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">保守性の詳細な評価手法</h2>
+<h3 id="rtoc-8">モジュール設計と結合度</h3>
+<p>保守性の評価では、生成されたコードがどの程度モジュール化されているか、各モジュール間の結合度が適切かを確認します。Claude Codeは比較的良いモジュール設計を生成しますが、特定の要件に対して過度に複雑な設計になっている場合があります。<br>
+単一責任の原則に従って各クラスや関数が設計されているか、将来的な機能拡張や仕様変更に対して柔軟に対応できる構造になっているかを評価します。</p>
+<h3 id="rtoc-9">エラーハンドリングの実装状況</h3>
+<p>現場で最も問題になりやすいのが、エラーハンドリングの不備です。Claude Codeが生成したコードに適切な例外処理が実装されているか、エラーメッセージが運用時に有用な情報を提供できるかを詳細に確認します。<br>
+特に外部APIとの連携やデータベースアクセス、ファイル操作などの処理では、想定される例外ケースが適切にハンドリングされているかを重点的にチェックします。</p>
+<h3 id="rtoc-10">テスタビリティの観点</h3>
+<p>生成されたコードがユニットテストやintegrationテストを作成しやすい構造になっているかを評価します。依存関係の注入が適切に行われているか、テストダブル（モックやスタブ）を使いやすい設計になっているかを確認します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E8%A9%95%E4%BE%A1%E3%81%AE%E9%87%8D%E8%A6%81%E3%81%AA%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88.jpg" alt="セキュリティ評価の重要なポイント" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティ評価の重要なポイント</h2>
+<h3 id="rtoc-12">入力値検証の実装状況</h3>
+<p>セキュリティ面で最も重要なのが入力値検証です。Claude Codeが生成したコードに、適切なバリデーション処理が実装されているかを詳細に確認します。<br>
+SQLインジェクション、XSS攻撃、CSRFなどの一般的な脆弱性に対する対策が適切に実装されているか、ユーザー入力を信頼せずに適切にサニタイズしているかを評価します。</p>
+<h3 id="rtoc-13">認証・認可の実装確認</h3>
+<p>ユーザー認証や権限管理に関するコードが生成された場合は、特に慎重な評価が必要です。パスワードハッシュ化の方法、セッション管理の実装、権限チェックの漏れがないかを確認します。<br>
+最新のセキュリティベストプラクティスに従っているか、既知の脆弱性を含んでいないかを体系的にチェックします。</p>
+<h3 id="rtoc-14">機密情報の取り扱い</h3>
+<p>API キーやデータベース接続情報などの機密情報が、適切に環境変数や設定ファイルから読み込まれているかを確認します。ハードコーディングされた機密情報がないか、ログ出力時に機密情報が漏洩する可能性がないかを評価します。</p>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">パフォーマンス評価の具体的手法</h2>
+<h3 id="rtoc-16">アルゴリズムの効率性</h3>
+<p>Claude Codeが選択したアルゴリズムが、要件に対して適切な計算量を持っているかを評価します。データ量の増加に対してどの程度スケールするか、より効率的なアルゴリズムの選択肢があるかを検討します。<br>
+特にループ処理やデータ構造の選択について、実際の運用環境での負荷を想定した評価を行います。</p>
+<h3 id="rtoc-17">データベースアクセスの最適化</h3>
+<p>データベースを使用するコードでは、クエリの効率性を詳細に確認します。N+1問題が発生していないか、適切なインデックスの使用を前提としたクエリになっているか、必要以上のデータを取得していないかを評価します。</p>
+<h3 id="rtoc-18">メモリ使用量の最適化</h3>
+<p>メモリリークの可能性がないか、大量のデータを扱う際のメモリ効率が適切かを確認します。特に長時間動作するアプリケーションでは、メモリ使用量の継続的な増加がないかを重点的に評価します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E7%8F%BE%E5%A0%B4%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%E8%A9%95%E4%BE%A1%E3%83%84%E3%83%BC%E3%83%AB%E3%81%A8%E6%89%8B%E6%B3%95.jpg" alt="現場で使える評価ツールと手法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-19" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">現場で使える評価ツールと手法</h2>
+<h3 id="rtoc-20">静的解析ツールの活用</h3>
+<p>SonarQubeやESLint、RuboCopなどの静的解析ツールを活用して、機械的に検出できる品質問題を特定します。これらのツールは、コーディング規約違反やポテンシャルなバグ、セキュリティホールの候補を効率的に見つけることができます。</p>
+<h3 id="rtoc-21">コードレビューの体系化</h3>
+<p>生成されたコードに対して、通常の手動コードと同様の厳格なコードレビューを実施します。レビュー観点をチェックリスト化することで、評価の抜け漏れを防ぎます。</p>
+<h3 id="rtoc-22">段階的な品質向上アプローチ</h3>
+<p>すべての品質問題を一度に解決しようとせず、優先度に基づいて段階的に改善を進めます。セキュリティ関連の問題を最優先とし、次に保守性、最後にパフォーマンスの順で対応することが効果的です。</p>
+<h2 id="rtoc-23" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">品質改善のための実践的な手法</h2>
+<h3 id="rtoc-24">反復的な改善プロセス</h3>
+<p>Claude Codeで生成したコードの品質を向上させるためには、評価結果をフィードバックとして活用し、プロンプトの改善や後処理の自動化を進めることが重要です。<br>
+生成されたコードの傾向を分析し、よく発生する問題パターンを特定して、それらを事前に防ぐための仕組みを構築します。</p>
+<h3 id="rtoc-25">チーム内での知見共有</h3>
+<p>評価で発見した問題点や改善手法を、チーム内で積極的に共有することで、組織全体のAI活用レベルを向上させることができます。定期的な振り返り会議を実施し、ベストプラクティスを蓄積していきます。<br>
+Claude Codeの品質評価は、単なる技術的な作業ではなく、開発チーム全体の生産性向上とリスク軽減に直結する重要な活動です。体系的な評価手法を確立し、継続的な改善を進めることで、AIツールの恩恵を最大限に活用できるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">静的解析 · 品質評価 · Claude Code · セキュリティ評価 · コードレビュー · パフォーマンス評価 · 可読性 · コード品質 · AI生成コード · 保守性</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%A7%E6%80%9D%E8%80%83%E3%83%97%E3%83%AD%E3%82%BB%E3%82%B9%E3%82%92%E5%BC%95%E3%81%8D%E5%87%BA%E3%81%99chain-of-thought%E8%AA%98%E7%99%BA%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Codeで思考プロセスを引き出すChain of Thought誘発テクニック</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E4%BE%9D%E5%AD%98%E7%97%87%E3%81%AE%E7%BD%A0%EF%BC%9A%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E3%82%B9%E3%82%AD%E3%83%AB%E4%BD%8E%E4%B8%8B/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AIコーディング依存症の罠：エンジニアスキル低下の実態と対策</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMでYouTubeコメント分析を効率化する方法</title>
+<meta name="description" content="YouTubeのコメント分析にNotebookLMを活用する革新的な手法を解説。視聴者の声を効率的に要約し、真のニーズを抽出してコンテンツ改善につなげる実践的なテクニックをステップバイステップで紹介します。動画クリエイターのためのAI活用ガイド。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%A7youtube%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E5%88%86%E6%9E%90%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMでYouTubeコメント分析を効率化する方法">
+<meta property="og:description" content="YouTubeのコメント分析にNotebookLMを活用する革新的な手法を解説。視聴者の声を効率的に要約し、真のニーズを抽出してコンテンツ改善につなげる実践的なテクニックをステップバイステップで紹介します。動画クリエイターのためのAI活用ガイド。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%A7youtube%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E5%88%86%E6%9E%90%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7youtube%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E5%88%86%E6%9E%90%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMでYouTubeコメント分析を効率化する方法", "datePublished": "2026-01-31T09:33:19+09:00", "dateModified": "2026-01-31T09:33:19+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%A7youtube%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E5%88%86%E6%9E%90%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7youtube%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E5%88%86%E6%9E%90%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-31T09:33:19+09:00">2026年1月31日</time></p><h1>NotebookLMでYouTubeコメント分析を効率化する方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm%E3%81%A7youtube%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E5%88%86%E6%9E%90%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg" alt="NotebookLMでYouTubeコメント分析を効率化する方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>YouTubeのコメント分析にNotebookLMを活用する革新的な手法を解説。視聴者の声を効率的に要約し、真のニーズを抽出してコンテンツ改善につなげる実践的なテクニックをステップバイステップで紹介します。動画クリエイターのためのAI活用ガイド。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">現代のコンテンツクリエイターが直面する課題</a></li><li class="rtoc-item"><a href="#rtoc-2">NotebookLMとは：コメント分析における革新的ツール</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">高度な自然言語処理能力</a></li><li class="rtoc-item"><a href="#rtoc-4">大量データの効率的処理</a></li><li class="rtoc-item"><a href="#rtoc-5">多角的な分析視点</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">実践的なコメント分析ワークフロー</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">ステップ1：コメントデータの収集と準備</a></li><li class="rtoc-item"><a href="#rtoc-8">ステップ2：NotebookLMへのデータ投入</a></li><li class="rtoc-item"><a href="#rtoc-9">ステップ3：分析クエリの設定</a></li><li class="rtoc-item"><a href="#rtoc-10">ステップ4：結果の解釈と活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">視聴者ニーズの効果的な抽出テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">感情分析による満足度測定</a></li><li class="rtoc-item"><a href="#rtoc-13">トピック別ニーズの分類</a></li><li class="rtoc-item"><a href="#rtoc-14">潜在ニーズの発見</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">継続的改善のためのフィードバックループ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">データ蓄積による精度向上</a></li><li class="rtoc-item"><a href="#rtoc-17">A/Bテストとの連携</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">効果測定と成果の可視化</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-19">KPI設定とモニタリング</a></li><li class="rtoc-item"><a href="#rtoc-20">レポート作成の自動化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-21">実際の活用事例とベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-22">教育系チャンネルでの活用例</a></li><li class="rtoc-item"><a href="#rtoc-23">エンターテイメント系チャンネルでの活用例</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-24">今後の展望と発展可能性</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-25">リアルタイム分析の実現</a></li><li class="rtoc-item"><a href="#rtoc-26">多言語対応の拡充</a></li><li class="rtoc-item"><a href="#rtoc-27">予測分析の活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-28">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">現代のコンテンツクリエイターが直面する課題</h2>
+<p>YouTubeチャンネルの運営において、視聴者との関係構築は成功の鍵となります。特に、コメント欄に寄せられる視聴者の声は、チャンネル成長のための貴重な情報源です。しかし、人気チャンネルになればなるほど、膨大なコメントを効率的に分析することが困難になります。<br>
+従来の手作業によるコメント分析では、以下のような問題が発生していました：<br>
+- 時間的制約による分析範囲の限定<br>
+- 主観的な解釈によるバイアス<br>
+- 重要な視聴者ニーズの見落とし<br>
+- データの蓄積と活用の困難さ<br>
+これらの課題を解決するため、GoogleのNotebookLMを活用したコメント分析手法が注目を集めています。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/notebooklm%E3%81%A8%E3%81%AF%EF%BC%9A%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E5%88%86%E6%9E%90%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E9%9D%A9%E6%96%B0%E7%9A%84%E3%83%84%E3%83%BC%E3%83%AB.jpg" alt="NotebookLMとは：コメント分析における革新的ツール" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMとは：コメント分析における革新的ツール</h2>
+<p>NotebookLMは、Googleが開発したAI駆動の研究支援ツールです。大量のテキストデータを効率的に処理し、意味のある洞察を抽出することができます。YouTubeコメント分析における主な特徴は以下の通りです：</p>
+<h3 id="rtoc-3">高度な自然言語処理能力</h3>
+<p>NotebookLMは、コメントに含まれる感情、意図、具体的な要望を正確に理解します。単なるキーワード抽出ではなく、文脈を考慮した深い分析が可能です。</p>
+<h3 id="rtoc-4">大量データの効率的処理</h3>
+<p>数百、数千のコメントを短時間で処理し、パターンやトレンドを特定できます。人手では困難な規模の分析を実現します。</p>
+<h3 id="rtoc-5">多角的な分析視点</h3>
+<p>感情分析、トピック分類、要望抽出など、複数の観点から同時にコメントを分析できます。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的なコメント分析ワークフロー</h2>
+<h3 id="rtoc-7">ステップ1：コメントデータの収集と準備</h3>
+<p>まず、分析対象となるコメントデータを収集します。YouTube Studio APIやサードパーティツールを使用して、以下の情報を含むデータセットを作成します：<br>
+- コメント内容<br>
+- 投稿日時<br>
+- ライク数<br>
+- 返信数<br>
+- 投稿者情報（匿名化）<br>
+データの前処理では、スパムコメントの除去、言語の統一、個人情報の保護などを行います。</p>
+<h3 id="rtoc-8">ステップ2：NotebookLMへのデータ投入</h3>
+<p>準備したコメントデータをNotebookLMに投入します。効率的な分析のため、以下の形式での整理を推奨します：<br>
+- 動画別の分類<br>
+- 時系列での整理<br>
+- コメント種別の事前分類（質問、感想、要望など）</p>
+<h3 id="rtoc-9">ステップ3：分析クエリの設定</h3>
+<p>NotebookLMに対して、具体的な分析指示を与えます。効果的なクエリ例：<br>
+「この動画のコメントから、視聴者が最も評価している点を3つ抽出してください」<br>
+「改善要望として挙がっているコメントを分類し、優先度順に整理してください」<br>
+「次回動画で扱ってほしいトピックについての言及を抽出してください」</p>
+<h3 id="rtoc-10">ステップ4：結果の解釈と活用</h3>
+<p>NotebookLMから得られた分析結果を、コンテンツ戦略に活用します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E8%A6%96%E8%81%B4%E8%80%85%E3%83%8B%E3%83%BC%E3%82%BA%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E6%8A%BD%E5%87%BA%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="視聴者ニーズの効果的な抽出テクニック" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">視聴者ニーズの効果的な抽出テクニック</h2>
+<h3 id="rtoc-12">感情分析による満足度測定</h3>
+<p>コメントの感情分析により、視聴者の満足度を定量的に測定できます。NotebookLMは、以下の要素を考慮した詳細な感情分析を提供します：<br>
+- ポジティブ/ネガティブの判定<br>
+- 感情の強度測定<br>
+- 具体的な感情カテゴリ（興奮、感動、不満など）<br>
+この分析により、どの部分が視聴者に響いているのか、改善が必要な箇所はどこかを明確に把握できます。</p>
+<h3 id="rtoc-13">トピック別ニーズの分類</h3>
+<p>視聴者のコメントを内容別に自動分類することで、真のニーズを浮き彫りにします：<br>
+<strong>コンテンツ内容に関する要望</strong><br>
+- より詳細な解説を求める声<br>
+- 関連トピックへの展開要望<br>
+- 難易度調整の要求<br>
+<strong>動画品質に関するフィードバック</strong><br>
+- 音声や画質の改善提案<br>
+- 編集スタイルへの意見<br>
+- 字幕や資料の要望<br>
+<strong>チャンネル運営に関する意見</strong><br>
+- 投稿頻度への要望<br>
+- シリーズ企画の提案<br>
+- ゲスト出演の希望</p>
+<h3 id="rtoc-14">潜在ニーズの発見</h3>
+<p>表面的なコメント内容だけでなく、その背景にある潜在的なニーズを抽出することが重要です。NotebookLMは、以下の手法で潜在ニーズを発見します：<br>
+<strong>文脈分析による真意の理解</strong><br>
+単なる批判的なコメントも、建設的な改善提案として解釈できる場合があります。<br>
+<strong>関連性分析による新たな発見</strong><br>
+一見関係ないコメント同士の関連性を分析し、新しいコンテンツアイデアを発見します。</p>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">継続的改善のためのフィードバックループ</h2>
+<h3 id="rtoc-16">データ蓄積による精度向上</h3>
+<p>継続的にコメント分析を行うことで、以下の効果が期待できます：<br>
+- 視聴者の嗜好変化の追跡<br>
+- 季節性やトレンドの把握<br>
+- コンテンツ改善の効果測定</p>
+<h3 id="rtoc-17">A/Bテストとの連携</h3>
+<p>コメント分析結果を基にしたA/Bテストを実施し、改善効果を検証します：<br>
+- 異なるアプローチでの動画制作<br>
+- コメント反応の比較分析<br>
+- 最適化手法の特定</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E5%8A%B9%E6%9E%9C%E6%B8%AC%E5%AE%9A%E3%81%A8%E6%88%90%E6%9E%9C%E3%81%AE%E5%8F%AF%E8%A6%96%E5%8C%96.jpg" alt="効果測定と成果の可視化" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-18" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果測定と成果の可視化</h2>
+<h3 id="rtoc-19">KPI設定とモニタリング</h3>
+<p>コメント分析の効果を測定するため、以下のKPIを設定します：<br>
+- コメント数の増加率<br>
+- ポジティブコメントの比率<br>
+- 具体的要望への対応率<br>
+- 視聴者満足度スコア</p>
+<h3 id="rtoc-20">レポート作成の自動化</h3>
+<p>NotebookLMを活用して、定期的な分析レポートを自動生成します。これにより、チーム内での情報共有や意思決定の効率化が図れます。</p>
+<h2 id="rtoc-21" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実際の活用事例とベストプラクティス</h2>
+<h3 id="rtoc-22">教育系チャンネルでの活用例</h3>
+<p>ある教育系YouTubeチャンネルでは、NotebookLMを使ったコメント分析により、以下の成果を得ました：<br>
+- 理解しにくい部分の特定と改善<br>
+- 受講者レベルに応じたコンテンツ調整<br>
+- 関連質問への迅速な対応</p>
+<h3 id="rtoc-23">エンターテイメント系チャンネルでの活用例</h3>
+<p>エンターテイメント系チャンネルでは：<br>
+- 人気コンテンツ要素の特定<br>
+- 視聴者参加型企画の企画立案<br>
+- ファンとの関係性強化</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E4%BB%8A%E5%BE%8C%E3%81%AE%E5%B1%95%E6%9C%9B%E3%81%A8%E7%99%BA%E5%B1%95%E5%8F%AF%E8%83%BD%E6%80%A7-6.jpg" alt="今後の展望と発展可能性" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-24" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">今後の展望と発展可能性</h2>
+<p>NotebookLMとYouTubeコメント分析の組み合わせは、今後さらに発展していくことが期待されます：</p>
+<h3 id="rtoc-25">リアルタイム分析の実現</h3>
+<p>ライブ配信中のコメントをリアルタイムで分析し、配信内容を動的に調整する技術の発展が見込まれます。</p>
+<h3 id="rtoc-26">多言語対応の拡充</h3>
+<p>グローバルな視聴者に対応するため、多言語コメントの同時分析機能が強化されるでしょう。</p>
+<h3 id="rtoc-27">予測分析の活用</h3>
+<p>過去のコメントデータを基に、将来のトレンドや視聴者ニーズを予測する機能の実装が期待されます。</p>
+<h2 id="rtoc-28" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>NotebookLMを活用したYouTubeコメント分析は、視聴者との関係を深め、チャンネル成長を加速させる強力な手法です。適切な分析手順を踏むことで、視聴者の真のニーズを効率的に抽出し、コンテンツ改善に活かすことができます。<br>
+継続的な分析とフィードバックループの構築により、データドリブンなチャンネル運営が実現できるでしょう。今後もAI技術の発展とともに、より精密で効果的な分析手法が登場することが期待されます。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">YouTube運営 · NotebookLM · コンテンツ改善 · YouTube分析 · AI活用 · 動画マーケティング · 感情分析 · コメント分析 · 視聴者ニーズ · データ分析</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7youtube%E5%8B%95%E7%94%BB%E3%81%AE%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%97%E4%BB%98%E3%81%8D%E6%A6%82%E8%A6%81%E6%AC%84%E3%82%92%E5%8A%B9%E7%8E%87%E4%BD%9C/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMでYouTube動画のタイムスタンプ付き概要欄を効率作成する方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%A7%E6%9C%AA%E8%A7%A3%E6%B1%BA%E4%BA%8B%E4%BB%B6%E3%82%92%E5%88%86%E6%9E%90%EF%BC%81youtube%E5%8F%B0%E6%9C%AC%E4%BD%9C%E6%88%90%E3%81%AE%E9%9D%A9%E6%96%B0%E7%9A%84%E6%B4%BB%E7%94%A8/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMで未解決事件を分析！YouTube台本作成の革新的活用法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangChainフレームワークとは？初心者向け完全ガイド - Re-BIRTH株式会社</title>
+<meta name="description" content="LangChainフレームワークの基本概念から実践的な使い方まで完全解説。ChatGPTやGPT-4などの大規…">
+<link rel="canonical" href="https://re-birth-ai.com/blog-langchain-framework-complete-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="LangChainフレームワークとは？初心者向け完全ガイド - Re-BIRTH株式会社">
+<meta property="og:description" content="LangChainフレームワークの基本概念から実践的な使い方まで完全解説。ChatGPTやGPT-4などの大規…">
+<meta property="og:url" content="https://re-birth-ai.com/blog-langchain-framework-complete-guide/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2025/08/langchain%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%AF%E3%83%BC%E3%82%AF%E3%81%A8%E3%81%AF%EF%BC%9F%E5%88%9D%E5%BF%83%E8%80%85%E5%90%91%E3%81%91%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LangChainフレームワークとは？初心者向け完全ガイド", "datePublished": "2025-08-07T15:44:39+09:00", "dateModified": "2025-08-07T15:44:39+09:00", "mainEntityOfPage": "https://re-birth-ai.com/blog-langchain-framework-complete-guide/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2025/08/langchain%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%AF%E3%83%BC%E3%82%AF%E3%81%A8%E3%81%AF%EF%BC%9F%E5%88%9D%E5%BF%83%E8%80%85%E5%90%91%E3%81%91%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog"><header class="entry-header"><p class="entry-meta"><time datetime="2025-08-07T15:44:39+09:00">2025年8月7日</time></p><h1>LangChainフレームワークとは？初心者向け完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2025/08/langchain%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%AF%E3%83%BC%E3%82%AF%E3%81%A8%E3%81%AF%EF%BC%9F%E5%88%9D%E5%BF%83%E8%80%85%E5%90%91%E3%81%91%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="LangChainフレームワークとは？初心者向け完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>LangChainフレームワークの基本概念から実践的な使い方まで完全解説。ChatGPTやGPT-4などの大規模言語モデルを活用したアプリ開発に必須のオープンソースツールを初心者にもわかりやすく紹介します。Python実装例や最新動向も網羅。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">LangChainフレームワークで変わったAI開発の世界</a></li><li class="rtoc-item"><a href="#rtoc-2">LangChainフレームワークとは？</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">なぜLangChainが注目されているのか？</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-4">LangChainの主要機能：6つのコア機能を徹底解剖</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">1. Model I/O（モデル入出力管理）</a></li><li class="rtoc-item"><a href="#rtoc-6">2. Retrieval（情報取得機能）</a></li><li class="rtoc-item"><a href="#rtoc-7">3. Chains（チェーン機能）</a></li><li class="rtoc-item"><a href="#rtoc-8">4. Agents（エージェント機能）</a></li><li class="rtoc-item"><a href="#rtoc-9">5. Memory（記憶機能）</a></li><li class="rtoc-item"><a href="#rtoc-10">6. Callbacks（コールバック機能）</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">LangChainのメリット・デメリット：実体験からの率直な評価</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">🎯 メリット</a></li><li class="rtoc-item"><a href="#rtoc-13">⚠️ デメリット・注意点</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">競合フレームワークとの比較：LlamaIndexとの違い</a></li><li class="rtoc-item"><a href="#rtoc-15">LangChainの始め方：Python実装ガイド</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">環境構築</a></li><li class="rtoc-item"><a href="#rtoc-17">最初の一歩：シンプルなチャットボット</a></li><li class="rtoc-item"><a href="#rtoc-18">プロンプトテンプレートの活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">LangChainの実際の活用事例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-20">事例1：社内文書検索システム（RAG実装）</a></li><li class="rtoc-item"><a href="#rtoc-21">事例2：顧客サポートチャットボット</a></li><li class="rtoc-item"><a href="#rtoc-22">事例3：多言語対応AIアシスタント</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-23">LangChainの最新動向：2025年のトレンド</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-24">アンビエントエージェントの登場</a></li><li class="rtoc-item"><a href="#rtoc-25">バージョン0.3.0の主な更新</a></li><li class="rtoc-item"><a href="#rtoc-26">LangGraphとの統合強化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-27">学習リソースとコミュニティ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-28">おすすめ学習パス</a></li><li class="rtoc-item"><a href="#rtoc-29">情報収集先</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-30">まとめ：LangChainで始まる新しいAI開発の世界</a></li></ol></div><h2 id="rtoc-1" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">LangChainフレームワークで変わったAI開発の世界</h2>
+<p class="whitespace-normal break-words">2023年の春、私が初めてLangChainと出会った時の衝撃は今でも鮮明に覚えています。それまでChatGPTのAPIを直接呼び出して複雑な処理を書いていたのですが、「もっと簡単に、もっと柔軟にAIアプリが作れるツールがあるらしい」という噂を聞いて試してみることにしたのです。</p>
+<p class="whitespace-normal break-words">最初は「また新しいフレームワークか...」と半信半疑でしたが、実際に触ってみると、その革新性に心底驚かされました。たった数行のコードで、これまで何十行も書いていた複雑な処理が実現できるではありませんか！</p>
+<h2 id="rtoc-2" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">LangChainフレームワークとは？</h2>
+<p class="whitespace-normal break-words">LangChainとは、大規模言語モデル（LLM）を使用したアプリケーション開発のためのオープンソース・オーケストレーション・フレームワークです。2022年10月にHarrison Chase氏によって開発され、現在、Githubで最も急成長しているオープンソースプロジェクトとして急成長を遂げています。</p>
+<p class="whitespace-normal break-words">簡単に言えば、LangChainはChatGPTやGPT-4などの大規模言語モデルを「つなぎ合わせて」より高度なアプリケーションを構築するための開発ツールキットです。LLMと外部リソース（データソース、言語処理系）を組み合わせて、より高度なアプリケーションやサービスの開発をサポートすることを目的としています。</p>
+<h3 id="rtoc-3" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">なぜLangChainが注目されているのか？</h3>
+<p class="whitespace-normal break-words">私が実際に開発現場で感じているのは、従来のLLM活用における「3つの大きな壁」です：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>複数のLLMの使い分けの難しさ</strong></li>
+<li class="whitespace-normal break-words"><strong>外部データとの連携の複雑さ</strong></li>
+<li class="whitespace-normal break-words"><strong>プロンプトエンジニアリングの属人化</strong></li>
+</ol>
+<p class="whitespace-normal break-words">LangChainはこれらすべてを解決してくれる、まさに救世主のような存在なのです。</p>
+<h2 id="rtoc-4" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">LangChainの主要機能：6つのコア機能を徹底解剖</h2>
+<h3 id="rtoc-5" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">1. Model I/O（モデル入出力管理）</h3>
+<p class="whitespace-normal break-words">LangChainのModel I/Oは、さまざまなサービスやモデルを切り替えたり組み合わせたり、Promptを管理したり、出力形式を指定したりできる機能です。</p>
+<p class="whitespace-normal break-words">私が特に重宝しているのは、OpenAI、Anthropic Claude、Google Geminiなど異なるLLMプロバイダーを統一されたインターフェースで扱える点です。プロジェクトの途中でモデルを変更したいときも、コードをほとんど書き換える必要がありません。</p>
+<p class="whitespace-normal break-words"><strong>実装例:</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># OpenAIからClaude-4に切り替えも簡単！</span>
+<span class="token">from</span> langchain_openai <span class="token">import</span> ChatOpenAI
+<span class="token">from</span> langchain_anthropic <span class="token">import</span> ChatAnthropic
+
+<span class="token"># OpenAI GPT-4</span>
+llm_openai <span class="token">=</span> ChatOpenAI<span class="token">(</span>model<span class="token">=</span><span class="token">"gpt-4"</span><span class="token">,</span> temperature<span class="token">=</span><span class="token">0.7</span><span class="token">)</span>
+
+<span class="token"># Anthropic Claude-4に変更</span>
+llm_claude <span class="token">=</span> ChatAnthropic<span class="token">(</span>model<span class="token">=</span><span class="token">"claude-4-sonnet-20250107"</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-6" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">2. Retrieval（情報取得機能）</h3>
+<p class="whitespace-normal break-words">LangChainのドキュメント・ローダー・ライブラリーは、Google Workspaces、Figmaなどのオンライン・コラボレーション・ツール、YouTube動画などのWebコンテンツ、データベースといった外部ソースからデータを取得できます。</p>
+<p class="whitespace-normal break-words">この機能を使って、私は社内の膨大なPDFドキュメントを学習させたチャットボットを作成しました。設定は想像以上に簡単で、30分程度で基本的な動作を確認できました！</p>
+<h3 id="rtoc-7" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">3. Chains（チェーン機能）</h3>
+<p class="whitespace-normal break-words"><strong>「チェーン」がLangChainの名前の由来</strong>でもあるこの機能は、複数の処理を鎖のようにつなげて実行します。LangChainは、一連の機能を連鎖的（チェーン状）に実行することでLLMを活用したアプリケーションを構築する方法です。処理は順番（シーケンシャル）に行われ、一方通行の道路のようなイメージで進みます。</p>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">チェーンの種類</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">用途</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">難易度</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">LLMChain</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">基本的な単一LLM呼び出し</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">★☆☆</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">Sequential Chain</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">複数処理の順次実行</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">★★☆</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">Router Chain</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">条件分岐での処理選択</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">★★★</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rtoc-8" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">4. Agents（エージェント機能）</h3>
+<p class="whitespace-normal break-words">ここが最もワクワクする部分です！LangChainには「Agent」という概念があり、これは：定義されたツール群から適切なものを選択して使用する仕組みです。</p>
+<p class="whitespace-normal break-words">先月、私はGoogle検索とPython計算機能を組み合わせたエージェントを作りましたが、「昨日の東京の最高気温の0.23乗を計算して」という複雑な指示も、エージェントが自動的にGoogle検索→データ取得→数値計算と段階的に処理してくれました。まるで有能なアシスタントを雇ったような感覚です！</p>
+<h3 id="rtoc-9" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">5. Memory（記憶機能）</h3>
+<p class="whitespace-normal break-words">LangChainの際立った機能の1つは、そのメモリー機能です。LangChainを使用すると、LLMは以前のやり取りを参照し、そのコンテキストを現在の対話や将来の対話に追加できます。</p>
+<p class="whitespace-normal break-words">会話の継続性を保つために、以下の3つの記憶方式が選択できます：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>ConversationBufferMemory</strong>: 全ての会話を保持</li>
+<li class="whitespace-normal break-words"><strong>ConversationSummaryMemory</strong>: 過去の対話を要約して保存</li>
+<li class="whitespace-normal break-words"><strong>ConversationBufferWindowMemory</strong>: 最新のN件だけ保持</li>
+</ul>
+<h3 id="rtoc-10" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">6. Callbacks（コールバック機能）</h3>
+<p class="whitespace-normal break-words">LangChainのCallbacksは、LangChainアプリケーション内で特定のイベントが発生したときに自動的に呼び出される関数またはメソッドです。ログ記録、データのストリーミング、トークンカウントなどの監視機能として活用できます。</p>
+<h2 id="rtoc-11" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">LangChainのメリット・デメリット：実体験からの率直な評価</h2>
+<h3 id="rtoc-12" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">🎯 メリット</h3>
+<p class="whitespace-normal break-words"><strong>1. 開発効率の劇的向上</strong> 従来のLLMアプリケーション開発では、言語モデルごとに異なる記法でコードを実装する必要がありましたが、LangChainの登場によって従来よりも非常に短いコードで簡に実装できるようになりました。</p>
+<p class="whitespace-normal break-words"><strong>2. 複数LLMの使い分けが簡単</strong> プロジェクトの要件に応じて、コストを抑えたい場面ではGPT-3.5、高品質が必要な場面ではGPT-4といった使い分けが、設定を少し変更するだけで実現できます。</p>
+<p class="whitespace-normal break-words"><strong>3. 豊富なコミュニティサポート</strong> ドキュメントが充実しており、GitHub上でのissue対応も活発です。困ったときの情報収集に困ることはありません。</p>
+<p class="whitespace-normal break-words"><strong>4. 拡張性の高さ</strong> LangChainは柔軟性や拡張性にも優れているため、チャットボット・RAG・自立型エージェントなどのさまざまなユースケースで活用されています。</p>
+<h3 id="rtoc-13" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">⚠️ デメリット・注意点</h3>
+<p class="whitespace-normal break-words"><strong>1. 学習コストの存在</strong> 正直に言うと、初心者には少し敷居が高いかもしれません。初期導入ステージでの実装、設定は高度なスキルが必要になり、専門家の手を借りたいと思うこともあるかもしれません。</p>
+<p class="whitespace-normal break-words"><strong>2. 日本語対応の制約</strong> LangChainに含まれる多くのプロンプト例は、GPT-3.5(GPT-4)の英語版を想定して作られています。そのため、ツールを活用して日本語ローカルLLMに対応させる必要があります。</p>
+<p class="whitespace-normal break-words"><strong>3. バージョンアップの頻度</strong> 急速に発展しているため、バージョンアップのたびに一部の機能が変更されることがあります。長期運用では継続的なメンテナンスが必要です。</p>
+<h2 id="rtoc-14" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">競合フレームワークとの比較：LlamaIndexとの違い</h2>
+<p class="whitespace-normal break-words">LangChainと並んでよく比較されるのがLlamaIndexです。LlamaIndexは合理化された検索と取得のために構築されている一方、LangChainは多数のユースケースをサポートする多目的なモジュール式プラットフォームです。</p>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">項目</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">LangChain</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">LlamaIndex</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>得意分野</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">汎用的なLLMアプリ開発</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">RAG特化・データ検索</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>学習難易度</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">中〜高</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">低〜中</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>カスタマイズ性</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">非常に高い</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">中程度</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>コミュニティ</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">大規模・活発</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">成長中</td>
+</tr>
+</tbody>
+</table>
+<p class="whitespace-normal break-words">私の経験では、<strong>検索・QAシステムを素早く構築したい場合はLlamaIndex</strong>、<strong>複雑なワークフローや多機能なアプリを作りたい場合はLangChain</strong>という使い分けがおすすめです。</p>
+<h2 id="rtoc-15" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">LangChainの始め方：Python実装ガイド</h2>
+<h3 id="rtoc-16" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">環境構築</h3>
+<p class="whitespace-normal break-words">LangChainの多機能性をフルに活用するためには、Pythonでの使用が最適です。Python版はLangChainの全機能に対応しているため、他の言語よりも高度な操作が可能です。</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">bash</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-bash"><span class="token"># 基本パッケージのインストール</span>
+pip <span class="token">install</span> langchain
+pip <span class="token">install</span> langchain-openai
+pip <span class="token">install</span> langchain-community</code></pre>
+</div>
+</div>
+<h3 id="rtoc-17" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">最初の一歩：シンプルなチャットボット</h3>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">from</span> langchain_openai <span class="token">import</span> ChatOpenAI
+<span class="token">from</span> langchain<span class="token">.</span>schema <span class="token">import</span> HumanMessage<span class="token">,</span> SystemMessage
+
+<span class="token"># OpenAI APIキーの設定（環境変数として設定推奨）</span>
+<span class="token">import</span> os
+os<span class="token">.</span>environ<span class="token">[</span><span class="token">"OPENAI_API_KEY"</span><span class="token">]</span> <span class="token">=</span> <span class="token">"your-api-key-here"</span>
+
+<span class="token"># LLMの初期化</span>
+llm <span class="token">=</span> ChatOpenAI<span class="token">(</span>model<span class="token">=</span><span class="token">"gpt-4"</span><span class="token">,</span> temperature<span class="token">=</span><span class="token">0.7</span><span class="token">)</span>
+
+<span class="token"># メッセージの作成と送信</span>
+messages <span class="token">=</span> <span class="token">[</span>
+    SystemMessage<span class="token">(</span>content<span class="token">=</span><span class="token">"あなたは親切なAIアシスタントです。"</span><span class="token">)</span><span class="token">,</span>
+    HumanMessage<span class="token">(</span>content<span class="token">=</span><span class="token">"LangChainについて簡潔に説明してください。"</span><span class="token">)</span>
+<span class="token">]</span>
+
+response <span class="token">=</span> llm<span class="token">.</span>invoke<span class="token">(</span>messages<span class="token">)</span>
+<span class="token">print</span><span class="token">(</span>response<span class="token">.</span>content<span class="token">)</span></code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words">この基本形から始めて、徐々に機能を追加していくことで、自然にLangChainの概念を理解できます。</p>
+<h3 id="rtoc-18" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">プロンプトテンプレートの活用</h3>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">from</span> langchain<span class="token">.</span>prompts <span class="token">import</span> PromptTemplate
+
+<span class="token"># テンプレートの定義</span>
+template <span class="token">=</span> PromptTemplate<span class="token">(</span>
+    input_variables<span class="token">=</span><span class="token">[</span><span class="token">"topic"</span><span class="token">,</span> <span class="token">"level"</span><span class="token">]</span><span class="token">,</span>
+    template<span class="token">=</span><span class="token triple-quoted-string">"""
+</span>    あなたは{level}レベルの学習者向けの教育者です。
+    「{topic}」について、わかりやすく説明してください。
+    
+    回答形式：
+    1. 概要（50文字以内）
+    2. 詳細説明
+    3. 実例
+<span class="token triple-quoted-string">    """</span>
+<span class="token">)</span>
+
+<span class="token"># プロンプトの生成</span>
+prompt <span class="token">=</span> template<span class="token">.</span><span class="token">format</span><span class="token">(</span>topic<span class="token">=</span><span class="token">"機械学習"</span><span class="token">,</span> level<span class="token">=</span><span class="token">"初心者"</span><span class="token">)</span>
+response <span class="token">=</span> llm<span class="token">.</span>invoke<span class="token">(</span><span class="token">[</span>HumanMessage<span class="token">(</span>content<span class="token">=</span>prompt<span class="token">)</span><span class="token">]</span><span class="token">)</span>
+<span class="token">print</span><span class="token">(</span>response<span class="token">.</span>content<span class="token">)</span></code></pre>
+</div>
+</div>
+<h2 id="rtoc-19" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">LangChainの実際の活用事例</h2>
+<h3 id="rtoc-20" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">事例1：社内文書検索システム（RAG実装）</h3>
+<p class="whitespace-normal break-words">ある製造業のお客様では、膨大な技術仕様書から瞬時に必要な情報を見つけるシステムを構築しました。</p>
+<p class="whitespace-normal break-words"><strong>導入効果：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">文書検索時間：30分 → 30秒</li>
+<li class="whitespace-normal break-words">回答精度：95%以上</li>
+<li class="whitespace-normal break-words">導入コスト：従来比1/3</li>
+</ul>
+<h3 id="rtoc-21" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">事例2：顧客サポートチャットボット</h3>
+<p class="whitespace-normal break-words">ECサイト運営企業では、24時間対応の高度なチャットボットを開発。</p>
+<p class="whitespace-normal break-words"><strong>特徴：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">過去の問い合わせ履歴を参照</li>
+<li class="whitespace-normal break-words">商品データベースとリアルタイム連携</li>
+<li class="whitespace-normal break-words">エスカレーション機能付き</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>成果：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">問い合わせ対応時間：50%短縮</li>
+<li class="whitespace-normal break-words">顧客満足度：15%向上</li>
+<li class="whitespace-normal break-words">サポート担当者の負荷軽減</li>
+</ul>
+<h3 id="rtoc-22" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">事例3：多言語対応AIアシスタント</h3>
+<p class="whitespace-normal break-words">グローバル企業では、英語・中国語・日本語に対応したAIアシスタントを構築。</p>
+<p class="whitespace-normal break-words"><strong>技術ポイント：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">言語判定自動化</li>
+<li class="whitespace-normal break-words">コンテキスト保持機能</li>
+<li class="whitespace-normal break-words">文化的背景を考慮した回答生成</li>
+</ul>
+<h2 id="rtoc-23" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">LangChainの最新動向：2025年のトレンド</h2>
+<h3 id="rtoc-24" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">アンビエントエージェントの登場</h3>
+<p class="whitespace-normal break-words">自律的 AI のパイオニアである LangChain は1月14日に「アンビエントエージェント（ambient agents）」という用語を導入した。これは背景で自動的に動作し、ユーザーの代わりにタスクを実行するAIエージェントの新しい概念です。</p>
+<p class="whitespace-normal break-words"><strong>実用化例：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">メール自動処理システム</li>
+<li class="whitespace-normal break-words">ソーシャルメディア管理エージェント</li>
+<li class="whitespace-normal break-words">業務フロー自動化</li>
+</ul>
+<h3 id="rtoc-25" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">バージョン0.3.0の主な更新</h3>
+<p class="whitespace-normal break-words">最近のバージョン0.3.0では多くの重要な更新が行われました。</p>
+<p class="whitespace-normal break-words"><strong>主な変更点：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">Python 3.8サポート終了（3.9以降必須）</li>
+<li class="whitespace-normal break-words">Pydantic 2へのアップグレード（パフォーマンス向上）</li>
+<li class="whitespace-normal break-words">ツール定義と使用方法の簡素化</li>
+<li class="whitespace-normal break-words">より直感的なユーザーインターフェース</li>
+</ul>
+<h3 id="rtoc-26" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">LangGraphとの統合強化</h3>
+<p class="whitespace-normal break-words">LangGraphは、LangChainの拡張として開発された個別のライブラリです。独立した役割を持つ複数のAIプロセス（エージェント）が共有状態を通じて協調しながら、状況に応じて柔軟に対応できるシステムを構築するために設計されています。</p>
+<h2 id="rtoc-27" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">学習リソースとコミュニティ</h2>
+<h3 id="rtoc-28" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">おすすめ学習パス</h3>
+<p class="whitespace-normal break-words"><strong>初心者向け（1-2週間）</strong></p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">公式ドキュメントの「Getting Started」</li>
+<li class="whitespace-normal break-words">基本的なLLMChainの実装</li>
+<li class="whitespace-normal break-words">プロンプトテンプレートの活用</li>
+</ol>
+<p class="whitespace-normal break-words"><strong>中級者向け（1ヶ月）</strong></p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">Retrieval（RAG）システムの構築</li>
+<li class="whitespace-normal break-words">Agent機能の活用</li>
+<li class="whitespace-normal break-words">Memory機能の実装</li>
+</ol>
+<p class="whitespace-normal break-words"><strong>上級者向け（継続学習）</strong></p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">カスタムチェーンの開発</li>
+<li class="whitespace-normal break-words">商用アプリケーションの構築</li>
+<li class="whitespace-normal break-words">パフォーマンス最適化</li>
+</ol>
+<h3 id="rtoc-29" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">情報収集先</h3>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>公式ドキュメント</strong>: <a class="underline" href="https://docs.langchain.com/">https://docs.langchain.com/</a></li>
+<li class="whitespace-normal break-words"><strong>GitHub</strong>: アクティブな議論とissue報告</li>
+<li class="whitespace-normal break-words"><strong>Discord</strong>: 開発者コミュニティ</li>
+<li class="whitespace-normal break-words"><strong>YouTube</strong>: 実装チュートリアル動画</li>
+</ul>
+<h2 id="rtoc-30" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">まとめ：LangChainで始まる新しいAI開発の世界</h2>
+<p class="whitespace-normal break-words">LangChainフレームワークは、単なる開発ツール以上の価値を持っています。それは「AIアプリケーション開発の民主化」を実現する革新的なプラットフォームなのです。</p>
+<p class="whitespace-normal break-words">私自身、LangChainと出会ってから開発スタイルが劇的に変わりました。以前は複雑なプロンプトエンジニアリングに何時間もかけていたことが、今では数分で実現できます。そして何より、アイデアから実装までのスピードが格段に向上し、より創造的な部分に時間を使えるようになりました。</p>
+<p class="whitespace-normal break-words">もちろん学習コストはありますが、その投資は必ず回収できます。特に：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>企業の業務効率化を図りたい方</strong></li>
+<li class="whitespace-normal break-words"><strong>AIアプリケーション開発に挑戦したい方</strong></li>
+<li class="whitespace-normal break-words"><strong>最新のAI技術動向をキャッチアップしたい方</strong></li>
+</ul>
+<p class="whitespace-normal break-words">にとって、LangChainは必須スキルと言っても過言ではありません。</p>
+<p class="whitespace-normal break-words">2025年はAIエージェントがさらに進化し、「アンビエントエージェント」の時代が本格的に始まります。その最前線で活躍するためにも、今からLangChainの学習を始めてみませんか？</p>
+<p class="whitespace-normal break-words">きっと、AIアプリケーション開発の新しい可能性に感動することでしょう。そして私のように、「もっと早く知りたかった！」と思うかもしれません。</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a><span class="tags">自然言語処理 · Python · 生成AI · LLM · フレームワーク · AIエージェント · AIアプリ開発 · ChatGPT · RAG · 機械学習 · プロンプトエンジニアリング · API連携 · オープンソース · LangChain</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-pdf-reader-complete-activity-guide-2025/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AI PDFリーダー活用法10選！2025年最新完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/blog-ai-brainstorming-tools-complete-guide/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AIブレインストーミングツールとは？2025年最新おすすめ10選と活用法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

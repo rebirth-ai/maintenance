@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude API Python SDKで始める実践的AI連携開発</title>
+<meta name="description" content="Claude API Python SDKを使った実践的な開発手法を徹底解説。環境構築からAPI連携、サンプルコード実装まで、初心者でも分かりやすく説明します。実用的なサンプルコードと詳細な設定方法で、効率的なAI機能の実装を学びましょう。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-api-python-sdk%E3%81%A7%E5%A7%8B%E3%82%81%E3%82%8B%E5%AE%9F%E8%B7%B5%E7%9A%84ai%E9%80%A3%E6%90%BA%E9%96%8B%E7%99%BA/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude API Python SDKで始める実践的AI連携開発">
+<meta property="og:description" content="Claude API Python SDKを使った実践的な開発手法を徹底解説。環境構築からAPI連携、サンプルコード実装まで、初心者でも分かりやすく説明します。実用的なサンプルコードと詳細な設定方法で、効率的なAI機能の実装を学びましょう。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-api-python-sdk%E3%81%A7%E5%A7%8B%E3%82%81%E3%82%8B%E5%AE%9F%E8%B7%B5%E7%9A%84ai%E9%80%A3%E6%90%BA%E9%96%8B%E7%99%BA/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude-api-python-sdk%E3%81%A7%E5%A7%8B%E3%82%81%E3%82%8B%E5%AE%9F%E8%B7%B5%E7%9A%84ai%E9%80%A3%E6%90%BA%E9%96%8B%E7%99%BA.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude API Python SDKで始める実践的AI連携開発", "datePublished": "2026-03-16T19:07:27+09:00", "dateModified": "2026-03-16T19:07:27+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-api-python-sdk%E3%81%A7%E5%A7%8B%E3%82%81%E3%82%8B%E5%AE%9F%E8%B7%B5%E7%9A%84ai%E9%80%A3%E6%90%BA%E9%96%8B%E7%99%BA/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude-api-python-sdk%E3%81%A7%E5%A7%8B%E3%82%81%E3%82%8B%E5%AE%9F%E8%B7%B5%E7%9A%84ai%E9%80%A3%E6%90%BA%E9%96%8B%E7%99%BA.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-uncategorized"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-16T19:07:27+09:00">2026年3月16日</time></p><h1>Claude API Python SDKで始める実践的AI連携開発</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude-api-python-sdk%E3%81%A7%E5%A7%8B%E3%82%81%E3%82%8B%E5%AE%9F%E8%B7%B5%E7%9A%84ai%E9%80%A3%E6%90%BA%E9%96%8B%E7%99%BA.jpg" alt="Claude API Python SDKで始める実践的AI連携開発" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude API Python SDKを使った実践的な開発手法を徹底解説。環境構築からAPI連携、サンプルコード実装まで、初心者でも分かりやすく説明します。実用的なサンプルコードと詳細な設定方法で、効率的なAI機能の実装を学びましょう。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude API Python SDKとは</a></li><li class="rtoc-item"><a href="#rtoc-2">環境構築と初期設定</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">必要な環境</a></li><li class="rtoc-item"><a href="#rtoc-4">SDKのインストール</a></li><li class="rtoc-item"><a href="#rtoc-5">APIキーの設定</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">基本的なAPI連携の実装</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">クライアントの初期化</a></li><li class="rtoc-item"><a href="#rtoc-8">基本的なメッセージ送信</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">実践的なサンプルコード</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">チャットボットの実装</a></li><li class="rtoc-item"><a href="#rtoc-11">文書要約システム</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">エラーハンドリングとベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">堅牢なエラーハンドリング</a></li><li class="rtoc-item"><a href="#rtoc-14">パフォーマンス最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">応用的な活用例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">コード解析ツール</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">デプロイメントと運用</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">本番環境での設定</a></li></ul></li></ol></div><h2 id="rtoc-1">Claude API Python SDKとは</h2>
+<p>Claude API Python SDKは、Anthropic社が提供するAI言語モデル「Claude」をPythonアプリケーションから簡単に利用できるようにするソフトウェア開発キットです。このSDKを使用することで、複雑なHTTPリクエストを直接扱うことなく、直感的なPythonコードでClaude AIの高度な自然言語処理機能を活用できます。<br>
+SDKの最大の利点は、開発者が低レベルなAPI通信の詳細を意識することなく、AI機能をアプリケーションに統合できることです。エラーハンドリング、レート制限の管理、リトライ機能なども内包されているため、堅牢なAI連携システムを効率的に構築できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%81%A8%E5%88%9D%E6%9C%9F%E8%A8%AD%E5%AE%9A.jpg" alt="環境構築と初期設定" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2">環境構築と初期設定</h2>
+<h3 id="rtoc-3">必要な環境</h3>
+<p>Claude API Python SDKを使用するには、Python 3.7以上の環境が必要です。また、Anthropic社からAPIキーを取得する必要があります。以下の手順で環境を準備しましょう。<br>
+まず、Pythonの仮想環境を作成することをお勧めします。これにより、プロジェクト固有の依存関係を管理できます：<br>
+python -m venv claude_env<br>
+source claude_env/bin/activate  # Linux/Mac<br>
+claude_env\Scripts\activate     # Windows</p>
+<h3 id="rtoc-4">SDKのインストール</h3>
+<p>pipを使用してClaude API Python SDKをインストールします：<br>
+pip install anthropic<br>
+インストールが完了したら、必要に応じて追加のライブラリもインストールしておきましょう：<br>
+pip install python-dotenv requests</p>
+<h3 id="rtoc-5">APIキーの設定</h3>
+<p>セキュリティを考慮して、APIキーは環境変数として設定します。プロジェクトルートに.envファイルを作成し、以下のように記載します：<br>
+ANTHROPIC_API_KEY=your_api_key_here<br>
+Pythonコードでは、python-dotenvを使用して環境変数を読み込みます：<br>
+import os<br>
+from dotenv import load_dotenv<br>
+load_dotenv()<br>
+api_key = os.getenv("ANTHROPIC_API_KEY")</p>
+<h2 id="rtoc-6">基本的なAPI連携の実装</h2>
+<h3 id="rtoc-7">クライアントの初期化</h3>
+<p>Claude API Python SDKを使用する際は、まずAnthropicクライアントを初期化します。以下が基本的な実装例です：<br>
+import anthropic<br>
+import os<br>
+from dotenv import load_dotenv<br>
+load_dotenv()<br>
+client = anthropic.Anthropic(<br>
+api_key=os.getenv("ANTHROPIC_API_KEY")<br>
+)</p>
+<h3 id="rtoc-8">基本的なメッセージ送信</h3>
+<p>初期化したクライアントを使用して、Claudeに対してメッセージを送信できます：<br>
+def send_message(message_content):<br>
+try:<br>
+message = client.messages.create(<br>
+model="claude-3-sonnet-20240229",<br>
+max_tokens=1000,<br>
+temperature=0,<br>
+messages=[<br>
+{<br>
+"role": "user",<br>
+"content": message_content<br>
+}<br>
+]<br>
+)<br>
+return message.content[0].text<br>
+except Exception as e:<br>
+print(f"エラーが発生しました: {e}")<br>
+return None<br>
+# 使用例<br>
+response = send_message("Pythonの基本的な文法について教えてください。")<br>
+print(response)</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%89.jpg" alt="実践的なサンプルコード" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-9">実践的なサンプルコード</h2>
+<h3 id="rtoc-10">チャットボットの実装</h3>
+<p>以下は、会話履歴を保持する簡単なチャットボットの実装例です：<br>
+class ClaudeChatBot:<br>
+def __init__(self, api_key):<br>
+self.client = anthropic.Anthropic(api_key=api_key)<br>
+self.conversation_history = []<br>
+def add_message(self, role, content):<br>
+self.conversation_history.append({<br>
+"role": role,<br>
+"content": content<br>
+})<br>
+def chat(self, user_message):<br>
+# ユーザーメッセージを履歴に追加<br>
+self.add_message("user", user_message)<br>
+try:<br>
+response = self.client.messages.create(<br>
+model="claude-3-sonnet-20240229",<br>
+max_tokens=1500,<br>
+temperature=0.7,<br>
+messages=self.conversation_history<br>
+)<br>
+assistant_message = response.content[0].text<br>
+self.add_message("assistant", assistant_message)<br>
+return assistant_message<br>
+except Exception as e:<br>
+print(f"エラー: {e}")<br>
+return "申し訳ありません。エラーが発生しました。"<br>
+def clear_history(self):<br>
+self.conversation_history = []<br>
+# 使用例<br>
+chatbot = ClaudeChatBot(os.getenv("ANTHROPIC_API_KEY"))<br>
+print("チャットボットを開始します。'quit'で終了します。")<br>
+while True:<br>
+user_input = input("あなた: ")<br>
+if user_input.lower() == 'quit':<br>
+break<br>
+response = chatbot.chat(user_input)<br>
+print(f"Claude: {response}")</p>
+<h3 id="rtoc-11">文書要約システム</h3>
+<p>長文の文書を要約するシステムの実装例です：<br>
+class DocumentSummarizer:<br>
+def __init__(self, api_key):<br>
+self.client = anthropic.Anthropic(api_key=api_key)<br>
+def summarize_text(self, text, summary_length="medium"):<br>
+length_instructions = {<br>
+"short": "3-5文程度の短い要約",<br>
+"medium": "10文程度の中程度の要約",<br>
+"long": "段落形式の詳細な要約"<br>
+}<br>
+instruction = length_instructions.get(summary_length, length_instructions["medium"])<br>
+prompt = f"""<br>
+以下の文書を{instruction}で要約してください。<br>
+重要なポイントを漏らさず、簡潔にまとめてください。<br>
+文書:<br>
+{text}<br>
+要約:<br>
+"""<br>
+try:<br>
+response = self.client.messages.create(<br>
+model="claude-3-sonnet-20240229",<br>
+max_tokens=2000,<br>
+temperature=0.3,<br>
+messages=[<br>
+{<br>
+"role": "user",<br>
+"content": prompt<br>
+}<br>
+]<br>
+)<br>
+return response.content[0].text<br>
+except Exception as e:<br>
+print(f"要約エラー: {e}")<br>
+return None<br>
+def summarize_file(self, file_path, summary_length="medium"):<br>
+try:<br>
+with open(file_path, 'r', encoding='utf-8') as file:<br>
+text = file.read()<br>
+return self.summarize_text(text, summary_length)<br>
+except FileNotFoundError:<br>
+print(f"ファイルが見つかりません: {file_path}")<br>
+return None<br>
+except Exception as e:<br>
+print(f"ファイル読み込みエラー: {e}")<br>
+return None<br>
+# 使用例<br>
+summarizer = DocumentSummarizer(os.getenv("ANTHROPIC_API_KEY"))<br>
+sample_text = """<br>
+人工知能（AI）の発展により、私たちの生活は大きく変化しています。<br>
+機械学習やディープラーニングの技術進歩により、<br>
+画像認識、自然言語処理、予測分析などの分野で<br>
+革新的な成果が生まれています。<br>
+特に、大規模言語モデルの登場は、<br>
+人間と機械の対話を根本的に変える可能性を秘めています。<br>
+"""<br>
+summary = summarizer.summarize_text(sample_text, "short")<br>
+print(f"要約結果: {summary}")</p>
+<h2 id="rtoc-12">エラーハンドリングとベストプラクティス</h2>
+<h3 id="rtoc-13">堅牢なエラーハンドリング</h3>
+<p>実運用では、様々なエラー状況に対応できるように適切なエラーハンドリングを実装する必要があります：<br>
+import time<br>
+from anthropic import APIError, APIConnectionError, RateLimitError<br>
+class RobustClaudeClient:<br>
+def __init__(self, api_key, max_retries=3):<br>
+self.client = anthropic.Anthropic(api_key=api_key)<br>
+self.max_retries = max_retries<br>
+def send_message_with_retry(self, message_content, model="claude-3-sonnet-20240229"):<br>
+for attempt in range(self.max_retries):<br>
+try:<br>
+response = self.client.messages.create(<br>
+model=model,<br>
+max_tokens=1000,<br>
+messages=[<br>
+{<br>
+"role": "user",<br>
+"content": message_content<br>
+}<br>
+]<br>
+)<br>
+return response.content[0].text<br>
+except RateLimitError as e:<br>
+wait_time = 2 ** attempt  # 指数バックオフ<br>
+print(f"レート制限エラー。{wait_time}秒待機します...")<br>
+time.sleep(wait_time)<br>
+continue<br>
+except APIConnectionError as e:<br>
+print(f"接続エラー (試行 {attempt + 1}/{self.max_retries}): {e}")<br>
+if attempt == self.max_retries - 1:<br>
+raise<br>
+time.sleep(1)<br>
+continue<br>
+except APIError as e:<br>
+print(f"APIエラー: {e}")<br>
+raise<br>
+except Exception as e:<br>
+print(f"予期しないエラー: {e}")<br>
+raise<br>
+raise Exception("最大試行回数に達しました")</p>
+<h3 id="rtoc-14">パフォーマンス最適化</h3>
+<p>大量のリクエストを効率的に処理するための最適化手法です：<br>
+import asyncio<br>
+import aiohttp<br>
+from concurrent.futures import ThreadPoolExecutor<br>
+class BatchProcessor:<br>
+def __init__(self, api_key, max_workers=5):<br>
+self.client = anthropic.Anthropic(api_key=api_key)<br>
+self.max_workers = max_workers<br>
+def process_single_message(self, message_data):<br>
+message_content, identifier = message_data<br>
+try:<br>
+response = self.client.messages.create(<br>
+model="claude-3-sonnet-20240229",<br>
+max_tokens=1000,<br>
+messages=[<br>
+{<br>
+"role": "user",<br>
+"content": message_content<br>
+}<br>
+]<br>
+)<br>
+return {<br>
+"id": identifier,<br>
+"success": True,<br>
+"result": response.content[0].text<br>
+}<br>
+except Exception as e:<br>
+return {<br>
+"id": identifier,<br>
+"success": False,<br>
+"error": str(e)<br>
+}<br>
+def process_batch(self, messages):<br>
+with ThreadPoolExecutor(max_workers=self.max_workers) as executor:<br>
+results = list(executor.map(self.process_single_message, messages))<br>
+return results</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E5%BF%9C%E7%94%A8%E7%9A%84%E3%81%AA%E6%B4%BB%E7%94%A8%E4%BE%8B.jpg" alt="応用的な活用例" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-15">応用的な活用例</h2>
+<h3 id="rtoc-16">コード解析ツール</h3>
+<p>Pythonコードを解析し、改善提案を行うツールの実装例です：<br>
+class CodeAnalyzer:<br>
+def __init__(self, api_key):<br>
+self.client = anthropic.Anthropic(api_key=api_key)<br>
+def analyze_code(self, code):<br>
+prompt = f"""<br>
+以下のPythonコードを解析し、以下の観点から評価してください：<br>
+1. コードの品質と可読性<br>
+2. パフォーマンスの問題<br>
+3. セキュリティの懸念<br>
+4. ベストプラクティスからの逸脱<br>
+5. 改善提案<br>
+コード:<br>
+python<br>
+{code}<br>
+解析結果を構造化してお答えください。<br>
+"""<br>
+try:<br>
+response = self.client.messages.create(<br>
+model="claude-3-sonnet-20240229",<br>
+max_tokens=2000,<br>
+temperature=0.2,<br>
+messages=[<br>
+{<br>
+"role": "user",<br>
+"content": prompt<br>
+}<br>
+]<br>
+)<br>
+return response.content[0].text<br>
+except Exception as e:<br>
+print(f"コード解析エラー: {e}")<br>
+return None<br>
+# 使用例<br>
+analyzer = CodeAnalyzer(os.getenv("ANTHROPIC_API_KEY"))<br>
+sample_code = """<br>
+def calculate_total(items):<br>
+total = 0<br>
+for i in range(len(items)):<br>
+total = total + items[i]<br>
+return total<br>
+"""<br>
+analysis = analyzer.analyze_code(sample_code)<br>
+print(analysis)</p>
+<h2 id="rtoc-17">デプロイメントと運用</h2>
+<h3 id="rtoc-18">本番環境での設定</h3>
+<p>本番環境では、セキュリティとパフォーマンスを重視した設定が重要です：<br>
+import logging<br>
+from functools import wraps<br>
+# ロギング設定<br>
+logging.basicConfig(<br>
+level=logging.INFO,<br>
+format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',<br>
+handlers=[<br>
+logging.FileHandler('claude_api.log'),<br>
+logging.StreamHandler()<br>
+]<br>
+)<br>
+def log_api_calls(func):<br>
+@wraps(func)<br>
+def wrapper(*args, **kwargs):<br>
+start_time = time.time()<br>
+try:<br>
+result = func(*args, **kwargs)<br>
+execution_time = time.time() - start_time<br>
+logging.info(f"{func.__name__} 成功 - 実行時間: {execution_time:.2f}秒")<br>
+return result<br>
+except Exception as e:<br>
+execution_time = time.time() - start_time<br>
+logging.error(f"{func.__name__} エラー - 実行時間: {execution_time:.2f}秒 - エラー: {str(e)}")<br>
+raise<br>
+return wrapper<br>
+class ProductionClaudeClient:<br>
+def __init__(self, api_key):<br>
+self.client = anthropic.Anthropic(api_key=api_key)<br>
+self.logger = logging.getLogger(__name__)<br>
+@log_api_calls<br>
+def secure_message_send(self, message_content, user_id=None):<br>
+# ユーザー入力の検証<br>
+if not message_content or len(message_content.strip()) == 0:<br>
+raise ValueError("メッセージ内容が空です")<br>
+if len(message_content) > 10000:<br>
+raise ValueError("メッセージが長すぎます")<br>
+# API呼び出し<br>
+response = self.client.messages.create(<br>
+model="claude-3-sonnet-20240229",<br>
+max_tokens=1000,<br>
+temperature=0.7,<br>
+messages=[<br>
+{<br>
+"role": "user",<br>
+"content": message_content<br>
+}<br>
+]<br>
+)<br>
+# レスポンスのログ記録（個人情報は除く）<br>
+self.logger.info(f"API呼び出し成功 - ユーザーID: {user_id} - レスポンス長: {len(response.content[0].text)}")<br>
+return response.content[0].text<br>
+Claude API Python SDKを使用することで、高品質なAI機能を効率的にアプリケーションに統合できます。適切なエラーハンドリング、セキュリティ対策、パフォーマンス最適化を実装することで、実用的なAIアプリケーションの開発が可能になります。</p>
+</div><footer class="entry-footer"><a href="/category/uncategorized/" rel="category tag">Uncategorized</a><span class="tags">機械学習 · Claude · API · SDK · Anthropic · Python · 自然言語処理 · プログラミング · チャットボット · AI開発</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-api%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%892026%E7%89%88%EF%BD%9C%E5%8F%96%E5%BE%97%E6%96%B9%E6%B3%95%E3%81%A8%E6%96%99%E9%87%91%E3%83%97%E3%83%A9%E3%83%B3%E3%82%92%E5%BE%B9%E5%BA%95/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude API完全ガイド2026版｜取得方法と料金プランを徹底解説</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-api-vs-openai-api-%E6%96%99%E9%87%91%E5%BE%B9%E5%BA%95%E6%AF%94%E8%BC%83%EF%BC%81%E3%82%B3%E3%82%B9%E3%83%88%E5%89%8A%E6%B8%9B%E3%81%AE%E6%B1%BA%E5%AE%9A%E7%89%88%E3%82%AC%E3%82%A4%E3%83%89/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude API vs OpenAI API 料金徹底比較！コスト削減の決定版ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

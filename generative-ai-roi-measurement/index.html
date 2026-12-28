@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成AIの投資対効果を測る方法｜時間・品質・費用を同じ条件で比べる - Re-BIRTH株式会社</title>
+<meta name="description" content="生成AIの投資対効果を、下書き時間だけでなく確認・修正まで含めて測る方法。同じ仕事・品質・単位で導入前後を比べ、総時間と費用を記録します。仮定と実測を分けた計算式と、小さく試す際に続行条件を決める手順を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/generative-ai-roi-measurement/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="生成AIの投資対効果を測る方法｜時間・品質・費用を同じ条件で比べる - Re-BIRTH株式会社">
+<meta property="og:description" content="生成AIの投資対効果を、下書き時間だけでなく確認・修正まで含めて測る方法。同じ仕事・品質・単位で導入前後を比べ、総時間と費用を記録します。仮定と実測を分けた計算式と、小さく試す際に続行条件を決める手順を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/generative-ai-roi-measurement/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/10/stock-article-7680178cb29b9f483f91ecfc-a270fd8b0b0a461ad58cf4d95894ef8a2a0b73c129ffeb6ce75eb3ff5ae8948b.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "生成AIの投資対効果を測る方法｜時間・品質・費用を同じ条件で比べる", "datePublished": "2026-10-25T18:00:00+09:00", "dateModified": "2026-11-16T14:44:18+09:00", "mainEntityOfPage": "https://re-birth-ai.com/generative-ai-roi-measurement/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/10/stock-article-7680178cb29b9f483f91ecfc-a270fd8b0b0a461ad58cf4d95894ef8a2a0b73c129ffeb6ce75eb3ff5ae8948b.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-10-25T18:00:00+09:00">2026年10月25日</time></p><h1>生成AIの投資対効果を測る方法｜時間・品質・費用を同じ条件で比べる</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/10/stock-article-7680178cb29b9f483f91ecfc-a270fd8b0b0a461ad58cf4d95894ef8a2a0b73c129ffeb6ce75eb3ff5ae8948b.jpg" alt="生成AIの投資対効果を測る方法｜時間・品質・費用を同じ条件で比べる" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>生成AIを業務に試したあと、「便利そうだった」で導入を決めるのは早計です。見るべきなのは、AIを使った作業が速くなったかだけではありません。人の確認や差し戻し、準備・保守にかかった時間を含めても、同じ品質の成果をより少ない総費用で出せたかです。</p>
+<p>この記事では、小さな試行から効果を測る手順を紹介します。末尾の公式資料は、リスクや評価条件、継続的な監視を考えるための参考です。以下の表とROIの試算は本稿の説明用で、各機関が指定した計算式や実績ではありません。数値例は計算方法を示すための仮定であり、実測結果や収益の保証ではありません。まず測る対象を絞り、導入前後を同じ条件で比べてから、続けるかを判断しましょう。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">先に決めるのは「どの仕事を、何と比べるか」</a></li><li class="rtoc-item"><a href="#rtoc-2">導入前後を同じ単位で記録する</a></li><li class="rtoc-item"><a href="#rtoc-3">計算式を決め、仮定と実測を分ける</a></li><li class="rtoc-item"><a href="#rtoc-4">小さく試し、続ける条件を先に決める</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">まとめ</a></li><li class="rtoc-item"><a href="#rtoc-6">参考にした公式資料</a></li></ul></li></ol></div><h2 id="rtoc-1">先に決めるのは「どの仕事を、何と比べるか」</h2>
+<p>投資対効果を測る前に、仕事の範囲を固定します。たとえば「問い合わせ返信の下書き」なら、受付から内容確認、返信案の作成、担当者の確認、修正、送信可能な状態になるまでを一つの作業として定義します。AIが文章を出すまでの秒数だけを測ると、人が後から直す時間が抜けてしまいます。</p>
+<p>比較対象は、導入前の通常手順です。対象の種類や難しさ、完成条件、担当者の経験が大きく違うと、差がAIによるものか分かりません。最初の試行では同じ種類の仕事を一定数選び、従来手順とAIを使う手順を記録します。件数が少ない場合は、結論を急がず「次に確かめる仮説」として扱います。</p>
+<p>記録項目は、作業時間だけでなく、確認時間、差し戻し回数、修正時間、未完了・誤りの件数も含めます。品質の基準は事前に決めましょう。例として、必須情報の抜けがないこと、事実誤認がないこと、社内の承認基準を満たすことなどです。基準を後から緩めて成功扱いにするのは避けます。</p>
+<h2 id="rtoc-2">導入前後を同じ単位で記録する</h2>
+<p>一件あたりの時間は、準備から利用可能な成果になるまでを合算します。AI利用側では、入力整理、指示文の調整、出力確認、誤りの修正、承認にかかった時間を含めます。初期設定や教育の時間は一度だけの費用、毎月の運用保守は継続費用として別に記録します。同じ時間を作業時間と保守費の両方に重ねて入れないでください。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th style="text-align: right;">導入前</th>
+<th style="text-align: right;">AI利用時</th>
+<th>記録の注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作業の実処理</td>
+<td style="text-align: right;">分</td>
+<td style="text-align: right;">分</td>
+<td>同じ開始点・終了点にする</td>
+</tr>
+<tr>
+<td>確認・承認</td>
+<td style="text-align: right;">分</td>
+<td style="text-align: right;">分</td>
+<td>人が読んだ時間を含める</td>
+</tr>
+<tr>
+<td>修正・差し戻し</td>
+<td style="text-align: right;">分</td>
+<td style="text-align: right;">分</td>
+<td>再作業を除外しない</td>
+</tr>
+<tr>
+<td>品質基準を満たした件数</td>
+<td style="text-align: right;">件</td>
+<td style="text-align: right;">件</td>
+<td>分母は処理対象の全件数</td>
+</tr>
+<tr>
+<td>ツール等の現金支出</td>
+<td style="text-align: right;">円</td>
+<td style="text-align: right;">円</td>
+<td>請求期間と対象範囲をそろえる</td>
+</tr>
+</tbody>
+</table>
+<p>時間短縮と現金削減は別の指標です。担当者の時間が浮いても、給与や外注費が実際に減らなければ、ただちに現金支出が減ったとはいえません。空いた時間を別の仕事に回す価値を評価する場合は「時間価値」として計算し、現金の節約額とは区別して表示します。</p>
+<h2 id="rtoc-3">計算式を決め、仮定と実測を分ける</h2>
+<p>同じ対象の仕事が同じ品質基準を満たすまでにかかった総時間を比べます。不合格だった試行や差し戻しの作業時間も残し、都合のよい成功分だけを抜き出さないようにします。</p>
+<p><strong>一件あたり短縮時間（分）＝（導入前の総時間 − AI利用時の総時間）÷ 同じ対象件数</strong></p>
+<p><strong>月間の時間価値（円・試算）＝ 一件あたり短縮時間（分）× 月間件数 ÷ 60 × 時間単価（円／時）</strong></p>
+<p>時間単価は社内で合意した評価用の単価を使います。これは会計上の現金削減と同じ意味ではありません。月間の継続費用には、ツール料金だけでなく、運用・保守にかかる時間の評価額も含めます。初期設定や教育など一度だけの費用は、継続費用と分けます。</p>
+<p>次の例は、件数・時間・単価をすべて説明用に置いた仮定です。実際の作業記録や製品の料金ではありません。同じ10件を従来手順で処理する総時間が120分、AI利用時は下書き50分、確認40分、差し戻し修正10分で、総時間が100分だったとします。両方とも10件すべてが同じ品質基準で最終合格になる条件です。10件の差20分を10で割ると、一件あたり2分の短縮になります。</p>
+<table>
+<thead>
+<tr>
+<th>架空の計算項目</th>
+<th>計算式</th>
+<th style="text-align: right;">結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同じ10件の総時間差</td>
+<td>120分 −（50分＋40分＋10分）</td>
+<td style="text-align: right;">20分</td>
+</tr>
+<tr>
+<td>一件あたり短縮時間</td>
+<td>20分 ÷ 10件</td>
+<td style="text-align: right;">2分／件</td>
+</tr>
+<tr>
+<td>月300件での時間差</td>
+<td>2分 × 300件 ÷ 60</td>
+<td style="text-align: right;">10時間／月</td>
+</tr>
+<tr>
+<td>月間の時間価値</td>
+<td>10時間 × 架空単価3000円／時</td>
+<td style="text-align: right;">3万円／月</td>
+</tr>
+<tr>
+<td>月間の継続費用</td>
+<td>架空ツール費8000円 ＋ 保守2時間 × 3000円</td>
+<td style="text-align: right;">1万4000円／月</td>
+</tr>
+<tr>
+<td>一度だけの初期費用</td>
+<td>準備5時間 × 3000円</td>
+<td style="text-align: right;">1万5000円</td>
+</tr>
+<tr>
+<td>初年度の時間価値</td>
+<td>3万円 × 12か月</td>
+<td style="text-align: right;">36万円</td>
+</tr>
+<tr>
+<td>初年度の費用</td>
+<td>1万5000円 ＋ 1万4000円 × 12か月</td>
+<td style="text-align: right;">18万3000円</td>
+</tr>
+<tr>
+<td>初年度の便益と費用の差</td>
+<td>36万円 − 18万3000円</td>
+<td style="text-align: right;">17万7000円</td>
+</tr>
+</tbody>
+</table>
+<p>評価単価の3000円は試算用の仮定であり、実際の給与や外注単価を確認した数字ではありません。ツール費8000円も架空です。この表の便益は、空いた時間の評価額であって、現金支出が月3万円減ったという意味ではありません。保守の2時間は処理時間と重複しない作業を想定し、初期準備の5時間は初年度に一度だけ加えています。</p>
+<p>ただし、この試算は、300件すべてで同じ品質と短縮が続き、稼働率や件数が変わらないと仮定しています。実際には月ごとに処理件数、品質合格率、保守時間を測り直します。数値を埋める際は、請求書や作業記録など確認可能な資料を使い、見積もりは見積もりと明記してください。</p>
+<p><strong>ROI（投資対効果）＝（評価した便益 − 対象期間の費用）÷ 対象期間の費用 × 100</strong></p>
+<p>上の例では、（36万円 − 18万3000円）÷ 18万3000円 × 100 ＝ 約96.72％です。これは架空の条件を式に入れた結果であり、実績・将来予測・導入効果の保証ではありません。同じ10件のうち品質未達が残るなら、その件数と費やした時間も報告し、合格した仕事だけの平均で月300件へ広げないようにします。現金収支で評価する場合は時間価値を便益に混ぜず、実際に減った支出や増えた収入を別途集計します。</p>
+<h2 id="rtoc-4">小さく試し、続ける条件を先に決める</h2>
+<p>試行は、影響範囲を限定でき、結果を人が確認できる仕事から始めます。導入前に、対象件数、比較期間、品質条件、許容できる誤り、停止・見直しの条件を決めておくと、都合のよい結果だけを選びにくくなります。個人情報や機密情報を扱う場合は、利用するサービスの規約・社内ルール・入力可能範囲を先に確認してください。</p>
+<p>測定後は、時間だけでなく品質と費用を合わせて判断します。品質が下がったなら短縮時間を成果として数えず、原因を調べます。処理件数が少ない、担当者が偏っている、繁忙期だけを比べているなど、比較条件に差があれば追加試行が必要です。期待した効果が出なくても、対象業務や手順を見直す材料になります。</p>
+<p>導入を続ける基準は、たとえば「品質基準を維持し、総時間が一定以上短縮し、継続費用が社内で合意した上限内」といった形で明文化します。基準を満たさない場合は対象を縮小する、別の手順を試す、利用を止めるなどの選択肢も用意します。測定の目的はAI導入を正当化することではなく、続ける価値があるかを判断できる記録を作ることです。</p>
+<h3 id="rtoc-5">まとめ</h3>
+<p>生成AIの投資対効果は、出力速度だけでは測れません。導入前後で仕事の範囲と品質条件をそろえ、準備・確認・修正・保守まで含めた時間と費用を記録します。時間価値は現金削減と分け、仮定の試算を実績のように扱わないことも大切です。小さく試し、事前に決めた基準で継続・見直しを判断しましょう。</p>
+<h3 id="rtoc-6">参考にした公式資料</h3>
+<ul>
+<li>NIST, AI Risk Management Framework — AI利用のリスク管理枠組み。測定手順を直接指定する資料ではなく、試行時にリスクや評価条件を明確にする参考として確認。 <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer noopener noreferrer">https://www.nist.gov/itl/ai-risk-management-framework</a> （確認日: 2026-10-17）</li>
+<li>U.S. Government Accountability Office, Artificial Intelligence: An Accountability Framework for Federal Agencies and Other Entities — AIの責任ある利用を評価する枠組み。ROIの実績値ではなく、管理・評価観点の参考として確認。 <a href="https://www.gao.gov/products/gao-21-519sp" target="_blank" rel="noopener noreferrer noopener noreferrer">https://www.gao.gov/products/gao-21-519sp</a> （確認日: 2026-10-17）</li>
+<li>UK Government Digital Service, AI Playbook for the UK Government — 公共部門での安全・効果的なAI利用ガイダンス。特定企業の費用や効果を裏付ける資料ではない。 <a href="https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government" target="_blank" rel="noopener noreferrer noopener noreferrer">https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government</a> （確認日: 2026-10-17）</li>
+</ul>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/local-ai-hardware-memory-estimate/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">ローカルAIの実行スペックを見積もるには｜RAM・VRAM・ディスクを分ける計算例</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/open-source-llm-upgrade-rollback/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">オープンソースLLMの未来にどう備える？モデル更新と切り戻しの準備票</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

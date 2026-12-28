@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeでデザインを忠実再現！フロントエンジニア必見のテクニック</title>
+<meta name="description" content="Claude Codeを使ってデザインカンプを完璧にコード化する方法を解説。フロントエンジニアが知るべきレスポンシブ対応、コンポーネント化、CSS最適化のテクニックから、デザインシステム構築まで実践的なノウハウを紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%82%92%E5%BF%A0%E5%AE%9F%E5%86%8D%E7%8F%BE%EF%BC%81%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E5%BF%85/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Codeでデザインを忠実再現！フロントエンジニア必見のテクニック">
+<meta property="og:description" content="Claude Codeを使ってデザインカンプを完璧にコード化する方法を解説。フロントエンジニアが知るべきレスポンシブ対応、コンポーネント化、CSS最適化のテクニックから、デザインシステム構築まで実践的なノウハウを紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%82%92%E5%BF%A0%E5%AE%9F%E5%86%8D%E7%8F%BE%EF%BC%81%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E5%BF%85/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E3%81%A7%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%82%92%E5%BF%A0%E5%AE%9F%E5%86%8D%E7%8F%BE%EF%BC%81%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E5%BF%85%E8%A6%8B%E3%81%AE%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeでデザインを忠実再現！フロントエンジニア必見のテクニック", "datePublished": "2026-03-02T16:09:25+09:00", "dateModified": "2026-03-02T16:09:25+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%82%92%E5%BF%A0%E5%AE%9F%E5%86%8D%E7%8F%BE%EF%BC%81%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E5%BF%85/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E3%81%A7%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%82%92%E5%BF%A0%E5%AE%9F%E5%86%8D%E7%8F%BE%EF%BC%81%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E5%BF%85%E8%A6%8B%E3%81%AE%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-02T16:09:25+09:00">2026年3月2日</time></p><h1>Claude Codeでデザインを忠実再現！フロントエンジニア必見のテクニック</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude-code%E3%81%A7%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%82%92%E5%BF%A0%E5%AE%9F%E5%86%8D%E7%8F%BE%EF%BC%81%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E5%BF%85%E8%A6%8B%E3%81%AE%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="Claude Codeでデザインを忠実再現！フロントエンジニア必見のテクニック" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeを使ってデザインカンプを完璧にコード化する方法を解説。フロントエンジニアが知るべきレスポンシブ対応、コンポーネント化、CSS最適化のテクニックから、デザインシステム構築まで実践的なノウハウを紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude Codeがフロントエンドに革命をもたらす理由</a></li><li class="rtoc-item"><a href="#rtoc-2">デザイン忠実再現のための基本戦略</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">1. デザインの詳細分析から始める</a></li><li class="rtoc-item"><a href="#rtoc-4">2. プロンプトエンジニアリングの活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">レスポンシブデザイン実装の最適化</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">モバイルファーストアプローチの徹底</a></li><li class="rtoc-item"><a href="#rtoc-7">フレキシブルグリッドシステムの構築</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">コンポーネント化とモジュラー設計</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">再利用可能なコンポーネント設計</a></li><li class="rtoc-item"><a href="#rtoc-10">デザイントークンの活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">CSS最適化とパフォーマンス向上</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">セマンティックなHTML構造の重要性</a></li><li class="rtoc-item"><a href="#rtoc-13">効率的なCSS記述テクニック</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">アニメーションとインタラクションの実装</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">マイクロインタラクションの重要性</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-16">デザインシステム構築への応用</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-17">スケーラブルなアーキテクチャ設計</a></li><li class="rtoc-item"><a href="#rtoc-18">バリエーションとステート管理</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">実践的なワークフローの確立</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-20">デザイン→コード変換の効率化</a></li><li class="rtoc-item"><a href="#rtoc-21">品質管理と継続的改善</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-22">今後の展望と課題</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeがフロントエンドに革命をもたらす理由</h2>
+<p>AI技術の急速な進歩により、フロントエンド開発の現場は大きく変化しています。特に<strong>Claude Code</strong>は、デザインからコードへの変換において驚異的な精度を誇り、多くのフロントエンジニアから注目を集めています。<br>
+従来のデザインカンプからのコーディング作業は、デザイナーの意図を正確に読み取り、それをピクセルパーフェクトに再現する高度なスキルが要求されました。しかし、Claude Codeを活用することで、この作業効率は飛躍的に向上し、より創造的な部分に時間を集中できるようになります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E5%BF%A0%E5%AE%9F%E5%86%8D%E7%8F%BE%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%88%A6%E7%95%A5.jpg" alt="デザイン忠実再現のための基本戦略" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">デザイン忠実再現のための基本戦略</h2>
+<h3 id="rtoc-3">1. デザインの詳細分析から始める</h3>
+<p>Claude Codeで高品質なコードを生成するためには、まずデザインカンプの詳細な分析が不可欠です。単純に画像をアップロードするだけでなく、以下の要素を明確に整理しましょう。<br>
+<strong>レイアウト構造の把握</strong><br>
+- グリッドシステムの理解<br>
+- セクション間の余白設定<br>
+- コンテンツ階層の整理<br>
+<strong>色彩とタイポグラフィの確認</strong><br>
+- 使用されている色のHEXコード<br>
+- フォントファミリーと文字サイズ<br>
+- 行間や文字間隔の設定<br>
+<strong>インタラクション要素の特定</strong><br>
+- ホバーエフェクトの仕様<br>
+- アニメーションの動作<br>
+- レスポンシブ時の振る舞い</p>
+<h3 id="rtoc-4">2. プロンプトエンジニアリングの活用</h3>
+<p>Claude Codeで理想的な結果を得るには、適切なプロンプトの設計が重要です。曖昧な指示ではなく、具体的で詳細な要求を伝えることで、期待通りのコードが生成されます。<br>
+<strong>効果的なプロンプト例</strong><br>
+「このデザインをReactコンポーネントとして実装してください。CSS-in-JSライブラリはstyled-componentsを使用し、レスポンシブ対応（768px、1024pxのブレークポイント）を含めて、アクセシビリティにも配慮したコードを生成してください。」<br>
+このように、使用技術、レスポンシブ要件、アクセシビリティ配慮まで明記することで、より実用的なコードが得られます。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">レスポンシブデザイン実装の最適化</h2>
+<p>現代のフロントエンド開発において、レスポンシブ対応は必須要件です。Claude Codeを活用したレスポンシブ実装では、以下のテクニックが効果的です。</p>
+<h3 id="rtoc-6">モバイルファーストアプローチの徹底</h3>
+<p>Claude Codeにレスポンシブデザインを依頼する際は、必ずモバイルファーストアプローチを明記しましょう。これにより、パフォーマンスに優れたCSSが生成されます。<br>
+&lt;style&gt;<br>
+.responsive-container {<br>
+width: 100%;<br>
+padding: 1rem;<br>
+}<br>
+@media (min-width: 768px) {<br>
+.responsive-container {<br>
+padding: 2rem;<br>
+max-width: 1200px;<br>
+margin: 0 auto;<br>
+}<br>
+}<br>
+&lt;/style&gt;</p>
+<h3 id="rtoc-7">フレキシブルグリッドシステムの構築</h3>
+<p>Claude Codeは、CSS GridやFlexboxを使った柔軟なレイアウトシステムの生成に優れています。特に複雑なグリッドレイアウトの場合、従来の手作業では時間がかかる部分も、正確に再現してくれます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%82%B3%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%8D%E3%83%B3%E3%83%88%E5%8C%96%E3%81%A8%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%A9%E3%83%BC%E8%A8%AD%E8%A8%88.jpg" alt="コンポーネント化とモジュラー設計" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">コンポーネント化とモジュラー設計</h2>
+<h3 id="rtoc-9">再利用可能なコンポーネント設計</h3>
+<p>フロントエンド開発の効率化には、適切なコンポーネント化が欠かせません。Claude Codeでは、デザインシステムの概念を理解した上で、再利用性の高いコンポーネントを生成できます。<br>
+<strong>ボタンコンポーネントの例</strong><br>
+&lt;button className="btn btn--primary"&gt;<br>
+プライマリボタン<br>
+&lt;/button&gt;<br>
+&lt;style&gt;<br>
+.btn {<br>
+padding: 0.75rem 1.5rem;<br>
+border: none;<br>
+border-radius: 0.375rem;<br>
+font-weight: 600;<br>
+cursor: pointer;<br>
+transition: all 0.2s ease-in-out;<br>
+}<br>
+.btn--primary {<br>
+background-color: #3b82f6;<br>
+color: white;<br>
+}<br>
+.btn--primary:hover {<br>
+background-color: #2563eb;<br>
+transform: translateY(-1px);<br>
+}<br>
+&lt;/style&gt;</p>
+<h3 id="rtoc-10">デザイントークンの活用</h3>
+<p>Claude Codeを使用する際は、デザイントークン（色、余白、フォントサイズなどの設計変数）を明確に定義することで、一貫性のあるコンポーネントが生成されます。</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">CSS最適化とパフォーマンス向上</h2>
+<h3 id="rtoc-12">セマンティックなHTML構造の重要性</h3>
+<p>Claude Codeは、SEOとアクセシビリティを考慮したセマンティックなHTML構造を生成する能力に優れています。適切なHTMLタグの使用により、検索エンジンの理解度も向上します。<br>
+&lt;article className="blog-post"&gt;<br>
+&lt;header&gt;<br>
+&lt;h1&gt;記事タイトル&lt;/h1&gt;<br>
+&lt;time dateTime="2024-03-01"&gt;2024年3月1日&lt;/time&gt;<br>
+&lt;/header&gt;<br>
+&lt;main&gt;<br>
+&lt;p&gt;記事本文...&lt;/p&gt;<br>
+&lt;/main&gt;<br>
+&lt;/article&gt;</p>
+<h3 id="rtoc-13">効率的なCSS記述テクニック</h3>
+<p>Claude Codeが生成するCSSは、カスケードとスペシフィシティを適切に考慮した構造になっています。無駄な記述を避け、メンテナンス性の高いコードを実現します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%82%A2%E3%83%8B%E3%83%A1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A8%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%A9%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%AE%E5%AE%9F%E8%A3%85.jpg" alt="アニメーションとインタラクションの実装" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">アニメーションとインタラクションの実装</h2>
+<h3 id="rtoc-15">マイクロインタラクションの重要性</h3>
+<p>ユーザーエクスペリエンスを向上させるマイクロインタラクションの実装も、Claude Codeの得意分野です。適切なタイミングとイージング関数を使用したアニメーションを生成できます。<br>
+&lt;style&gt;<br>
+.card {<br>
+transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);<br>
+}<br>
+.card:hover {<br>
+transform: scale(1.05);<br>
+}<br>
+.loading-spinner {<br>
+animation: spin 1s linear infinite;<br>
+}<br>
+@keyframes spin {<br>
+from { transform: rotate(0deg); }<br>
+to { transform: rotate(360deg); }<br>
+}<br>
+&lt;/style&gt;</p>
+<h2 id="rtoc-16" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">デザインシステム構築への応用</h2>
+<h3 id="rtoc-17">スケーラブルなアーキテクチャ設計</h3>
+<p>大規模なプロジェクトでは、デザインシステムの構築が重要になります。Claude Codeを活用することで、一貫性のあるコンポーネントライブラリを効率的に作成できます。</p>
+<h3 id="rtoc-18">バリエーションとステート管理</h3>
+<p>同一コンポーネントの複数バリエーション（サイズ、色、状態）を体系的に管理する仕組みも、Claude Codeなら短時間で構築可能です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E7%A2%BA%E7%AB%8B.jpg" alt="実践的なワークフローの確立" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-19" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的なワークフローの確立</h2>
+<h3 id="rtoc-20">デザイン→コード変換の効率化</h3>
+<p>実際の開発現場では、以下のワークフローが効果的です：<br>
+1. <strong>デザインカンプの分析と整理</strong><br>
+2. <strong>コンポーネント単位での分割</strong><br>
+3. <strong>Claude Codeでの初期コード生成</strong><br>
+4. <strong>手動による微調整と最適化</strong><br>
+5. <strong>テストとレビュー</strong></p>
+<h3 id="rtoc-21">品質管理と継続的改善</h3>
+<p>生成されたコードは必ずレビューを行い、プロジェクトの品質基準に合わせて調整することが重要です。Claude Codeは強力なツールですが、人間の判断と経験が加わることで、より優れた成果物が生まれます。</p>
+<h2 id="rtoc-22" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">今後の展望と課題</h2>
+<p>AI技術の進歩により、デザインからコードへの変換精度は今後さらに向上していくでしょう。しかし、フロントエンジニアの役割は単純なコーディングから、より戦略的で創造的な領域へとシフトしていきます。<br>
+Claude Codeのようなツールを効果的に活用し、従来の手作業では困難だった高度なデザイン再現を実現することで、フロントエンド開発の可能性は大きく広がります。技術の進歩を味方につけ、より良いユーザーエクスペリエンスの創造に注力していきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">デザイン再現 · AI開発ツール · コンポーネント化 · プロンプトエンジニアリング · フロントエンド · Claude Code · ウェブ開発 · CSS最適化 · レスポンシブデザイン · デザインシステム</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/2026%E5%B9%B4ai%E9%96%8B%E7%99%BA%E3%81%AE%E8%A6%87%E6%A8%A9%E4%BA%89%E3%81%84%EF%BC%9Aide-vs-cli%E3%80%81%E7%9C%9F%E3%81%AE%E7%B5%B1%E5%90%88%E7%8E%8B%E8%80%85%E3%81%AF%EF%BC%9F/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">2026年AI開発の覇権争い：IDE vs CLI、真の統合王者は？</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%81%A7%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E6%A7%8B%E6%88%90%E7%AE%A1%E7%90%86%E3%82%92%E9%9D%A9%E6%96%B0%EF%BC%81%E3%83%90%E3%83%83%E3%82%AF%E3%82%A8%E3%83%B3%E3%83%89%E8%87%AA%E5%8B%95/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Codeでインフラ構成管理を革新！バックエンド自動化の実践ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

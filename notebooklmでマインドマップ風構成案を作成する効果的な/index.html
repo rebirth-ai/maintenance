@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMでマインドマップ風構成案を作成する効果的な手法</title>
+<meta name="description" content="GoogleのNotebookLMを使ってマインドマップのような視覚的な構成案を作成する方法を詳しく解説。学習・研究での思考整理に役立つ実践的なテクニックと具体的な活用事例を紹介し、情報の体系化と理解促進を実現する手順を説明します。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%A7%E3%83%9E%E3%82%A4%E3%83%B3%E3%83%89%E3%83%9E%E3%83%83%E3%83%97%E9%A2%A8%E6%A7%8B%E6%88%90%E6%A1%88%E3%82%92%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMでマインドマップ風構成案を作成する効果的な手法">
+<meta property="og:description" content="GoogleのNotebookLMを使ってマインドマップのような視覚的な構成案を作成する方法を詳しく解説。学習・研究での思考整理に役立つ実践的なテクニックと具体的な活用事例を紹介し、情報の体系化と理解促進を実現する手順を説明します。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%A7%E3%83%9E%E3%82%A4%E3%83%B3%E3%83%89%E3%83%9E%E3%83%83%E3%83%97%E9%A2%A8%E6%A7%8B%E6%88%90%E6%A1%88%E3%82%92%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E3%83%9E%E3%82%A4%E3%83%B3%E3%83%89%E3%83%9E%E3%83%83%E3%83%97%E9%A2%A8%E6%A7%8B%E6%88%90%E6%A1%88%E3%82%92%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E6%89%8B%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMでマインドマップ風構成案を作成する効果的な手法", "datePublished": "2026-01-25T19:16:18+09:00", "dateModified": "2026-01-25T19:16:18+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%A7%E3%83%9E%E3%82%A4%E3%83%B3%E3%83%89%E3%83%9E%E3%83%83%E3%83%97%E9%A2%A8%E6%A7%8B%E6%88%90%E6%A1%88%E3%82%92%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E3%83%9E%E3%82%A4%E3%83%B3%E3%83%89%E3%83%9E%E3%83%83%E3%83%97%E9%A2%A8%E6%A7%8B%E6%88%90%E6%A1%88%E3%82%92%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E6%89%8B%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-25T19:16:18+09:00">2026年1月25日</time></p><h1>NotebookLMでマインドマップ風構成案を作成する効果的な手法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E3%83%9E%E3%82%A4%E3%83%B3%E3%83%89%E3%83%9E%E3%83%83%E3%83%97%E9%A2%A8%E6%A7%8B%E6%88%90%E6%A1%88%E3%82%92%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E6%89%8B%E6%B3%95.jpg" alt="NotebookLMでマインドマップ風構成案を作成する効果的な手法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>GoogleのNotebookLMを使ってマインドマップのような視覚的な構成案を作成する方法を詳しく解説。学習・研究での思考整理に役立つ実践的なテクニックと具体的な活用事例を紹介し、情報の体系化と理解促進を実現する手順を説明します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMとマインドマップの融合による新しい思考整理</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">NotebookLMの基本機能と特徴</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">マインドマップ風構成案作成の準備段階</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">情報源の選定と準備</a></li><li class="rtoc-item"><a href="#rtoc-5">NotebookLMへの情報アップロード</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">段階的な構成案作成プロセス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">第1段階：中心テーマの明確化</a></li><li class="rtoc-item"><a href="#rtoc-8">第2段階：主要ブランチの構築</a></li><li class="rtoc-item"><a href="#rtoc-9">第3段階：詳細な枝葉の展開</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">視覚化と構造化のテクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">階層的整理の実践</a></li><li class="rtoc-item"><a href="#rtoc-12">関連性の可視化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">学習・研究における具体的活用事例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">文献レビューでの活用</a></li><li class="rtoc-item"><a href="#rtoc-15">プロジェクト企画での応用</a></li><li class="rtoc-item"><a href="#rtoc-16">学習計画の策定</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">効率性と精度向上のコツ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">質問の最適化</a></li><li class="rtoc-item"><a href="#rtoc-19">反復的な改善プロセス</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">制約事項と対応策</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">情報源の制限への対処</a></li><li class="rtoc-item"><a href="#rtoc-22">AI生成内容の検証</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-23">まとめと今後の展望</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMとマインドマップの融合による新しい思考整理</h2>
+<p>学習や研究において、複雑な情報を整理し、理解を深めることは重要な課題です。GoogleのNotebookLMは、AI技術を活用した革新的なツールとして、従来のマインドマップ作成プロセスを大幅に改善できる可能性を秘めています。<br>
+NotebookLMの最大の特徴は、複数の情報源から知識を統合し、それらの関連性を自動的に分析できることです。これにより、手動でマインドマップを作成する際の時間と労力を大幅に削減しながら、より包括的で体系的な構成案を作成することが可能になります。</p>
+<h3 id="rtoc-2">NotebookLMの基本機能と特徴</h3>
+<p>NotebookLMは、PDFファイル、Webページ、テキストドキュメントなど、様々な形式の情報源を取り込み、それらを統合的に分析できます。単なる情報の集約ツールではなく、情報間の関連性を理解し、新たな洞察を提供するAIアシスタントとして機能します。<br>
+このツールの特筆すべき点は、単一の情報源に依存せず、複数のソースから得られた知識を組み合わせて回答を生成することです。これにより、より多角的で客観的な視点からの分析が可能になり、マインドマップのような構造化された思考整理に大いに役立ちます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%83%9E%E3%82%A4%E3%83%B3%E3%83%89%E3%83%9E%E3%83%83%E3%83%97%E9%A2%A8%E6%A7%8B%E6%88%90%E6%A1%88%E4%BD%9C%E6%88%90%E3%81%AE%E6%BA%96%E5%82%99%E6%AE%B5%E9%9A%8E.jpg" alt="マインドマップ風構成案作成の準備段階" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">マインドマップ風構成案作成の準備段階</h2>
+<h3 id="rtoc-4">情報源の選定と準備</h3>
+<p>効果的なマインドマップ風構成案を作成するためには、まず適切な情報源の選定が重要です。研究テーマに関連する学術論文、書籍の該当章、信頼できるWebサイトの記事などを収集し、NotebookLMに投入する準備を行います。<br>
+情報の質と多様性のバランスを取ることが成功の鍵となります。同一の視点からの情報ばかりでは偏った構成案になってしまう可能性があるため、異なる立場や観点からの資料を意識的に含めることが重要です。</p>
+<h3 id="rtoc-5">NotebookLMへの情報アップロード</h3>
+<p>NotebookLMでは、最大で50個のソースまでアップロードすることが可能です。ただし、多ければ良いというものではなく、テーマに直接関連する質の高い情報源を10-20個程度選択することを推奨します。<br>
+アップロード時には、各ソースに分かりやすい名前を付けることで、後の作業効率を向上させることができます。例えば、「論文_気候変動_2023」「書籍_第3章_持続可能性」のように、内容と出典が一目で分かるような命名規則を設けると良いでしょう。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">段階的な構成案作成プロセス</h2>
+<h3 id="rtoc-7">第1段階：中心テーマの明確化</h3>
+<p>マインドマップの中心となるテーマを明確に定義することから始めます。NotebookLMに対して、「アップロードした資料から、[研究テーマ]に関する主要な論点を3-5つ抽出してください」といった質問を投げかけます。<br>
+この段階では、広すぎず狭すぎない適切なスコープの設定が重要です。NotebookLMのAI機能を活用して、複数の情報源から共通して言及されている要素を特定し、それらを中心テーマとして採用することで、バランスの取れた構成案の基盤を作ることができます。</p>
+<h3 id="rtoc-8">第2段階：主要ブランチの構築</h3>
+<p>中心テーマが決まったら、そこから派生する主要なブランチ（分岐）を構築します。「[中心テーマ]について、主要な側面や観点を階層的に整理してください。それぞれの観点について、重要度と関連性も示してください」といった具体的な指示をNotebookLMに与えます。<br>
+この段階では、論理的な階層構造を意識することが重要です。第1階層（主要カテゴリ）、第2階層（サブカテゴリ）、第3階層（具体的要素）といった形で、情報を段階的に整理していきます。</p>
+<h3 id="rtoc-9">第3段階：詳細な枝葉の展開</h3>
+<p>主要ブランチが確立されたら、より詳細な情報を追加していきます。「[主要ブランチ名]について、具体例、関連理論、実践事例などを含めて詳しく展開してください」といった質問を通じて、マインドマップの枝葉部分を充実させます。<br>
+NotebookLMの特徴である引用機能を活用し、どの情報源からどの情報が得られたかを明確にしながら構成案を作成することで、後の検証や深掘りが容易になります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E8%A6%96%E8%A6%9A%E5%8C%96%E3%81%A8%E6%A7%8B%E9%80%A0%E5%8C%96%E3%81%AE%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="視覚化と構造化のテクニック" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">視覚化と構造化のテクニック</h2>
+<h3 id="rtoc-11">階層的整理の実践</h3>
+<p>NotebookLMから得られた情報を、実際のマインドマップ形式に変換する際の技術について説明します。AIが生成したテキストベースの構成案を、視覚的に理解しやすい形式に変換するためには、適切な階層化とグルーピングが必要です。<br>
+関連性の高い要素同士を近くに配置し、異なるカテゴリに属する要素間には適切な距離を設けることで、情報の構造が一目で理解できるような配置を心がけます。色分けやアイコンの使用も、情報の分類と理解促進に有効です。</p>
+<h3 id="rtoc-12">関連性の可視化</h3>
+<p>NotebookLMは、情報源間の関連性を分析する能力に長けています。「これまでに抽出した要素間の関連性や相互作用について分析してください」といった質問を投げかけることで、単純な階層構造だけでは表現しきれない複雑な関係性を明らかにすることができます。<br>
+この分析結果を基に、異なるブランチ間を結ぶ連結線や、特に重要な関係性を示す強調線を追加することで、より立体的で理解しやすいマインドマップ風構成案を作成できます。</p>
+<h2 id="rtoc-13" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">学習・研究における具体的活用事例</h2>
+<h3 id="rtoc-14">文献レビューでの活用</h3>
+<p>学術研究における文献レビューは、NotebookLMのマインドマップ風構成案作成機能が最も威力を発揮する分野の一つです。複数の学術論文をアップロードし、研究テーマに関する既存知識の体系的な整理を行うことができます。<br>
+例えば、「持続可能な都市開発」をテーマとした研究の場合、関連する30本の論文をNotebookLMにアップロードし、「持続可能な都市開発に関する主要な研究領域を特定し、それぞれの領域における重要な発見や課題を整理してください」といった質問を通じて、包括的な文献レビュー構成案を作成できます。</p>
+<h3 id="rtoc-15">プロジェクト企画での応用</h3>
+<p>ビジネスや学術プロジェクトの企画段階でも、NotebookLMのマインドマップ風構成案作成機能は有用です。市場調査報告書、競合分析資料、技術文書などをアップロードし、プロジェクトの全体像と必要な要素を体系的に整理できます。<br>
+「新サービス開発プロジェクトにおいて、検討すべき主要な要素と、それらの優先順位を明確にした構成案を作成してください」といった具体的な指示により、実践的で行動指向の構成案を得ることができます。</p>
+<h3 id="rtoc-16">学習計画の策定</h3>
+<p>個人の学習計画策定においても、NotebookLMのマインドマップ風構成案は効果的です。学習したい分野の教科書、参考書、オンライン教材などをアップロードし、効率的な学習順序と重要ポイントを明確にした構成案を作成できます。<br>
+「機械学習の基礎から応用まで学ぶための最適な学習パスと、各段階で重点的に学ぶべき内容を整理してください」といった質問を通じて、個人の学習スタイルに合わせた体系的な学習構成案を得られます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E5%8A%B9%E7%8E%87%E6%80%A7%E3%81%A8%E7%B2%BE%E5%BA%A6%E5%90%91%E4%B8%8A%E3%81%AE%E3%82%B3%E3%83%84.jpg" alt="効率性と精度向上のコツ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効率性と精度向上のコツ</h2>
+<h3 id="rtoc-18">質問の最適化</h3>
+<p>NotebookLMから最良の結果を得るためには、質問の仕方が重要です。曖昧で広範囲な質問よりも、具体的で焦点を絞った質問の方が、有用な構成案を得られる可能性が高くなります。<br>
+「詳しく説明してください」ではなく、「3つの主要な観点から分析し、それぞれについて具体例を2つずつ挙げながら説明してください」といった具体的な指示を与えることで、より構造化された回答を得ることができます。</p>
+<h3 id="rtoc-19">反復的な改善プロセス</h3>
+<p>一度の質問で完璧な構成案を得ようとするのではなく、段階的に詳細化していく反復的なアプローチが効果的です。まず大枠を作成し、その後で各部分を詳細化していくことで、より精緻で実用的な構成案を作成できます。<br>
+「先ほどの構成案の第2番目の要素について、さらに詳しく分析してください」「この分析結果を踏まえて、全体の構成案を再調整してください」といった継続的な対話を通じて、構成案の質を向上させていきます。</p>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">制約事項と対応策</h2>
+<h3 id="rtoc-21">情報源の制限への対処</h3>
+<p>NotebookLMにはファイルサイズやページ数の制限があるため、大容量の資料を扱う際には事前の準備が必要です。重要な章や節を抜粋したり、要約版を作成したりすることで、制限内で最大限の情報を活用できます。<br>
+また、定期的に古い情報源を整理し、最新かつ最も関連性の高い情報に入れ替えることで、常に高品質な構成案を作成できる環境を維持することが重要です。</p>
+<h3 id="rtoc-22">AI生成内容の検証</h3>
+<p>NotebookLMが生成した構成案は、必ず人間の目で検証し、必要に応じて修正を加えることが重要です。AIは強力なツールですが、完璧ではないため、専門知識を持つ人間による最終的な判断が不可欠です。<br>
+特に、異なる情報源間で矛盾する内容がある場合や、重要な要素が欠落している可能性がある場合には、追加的な調査や専門家への相談を検討することが賢明です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%81%BE%E3%81%A8%E3%82%81%E3%81%A8%E4%BB%8A%E5%BE%8C%E3%81%AE%E5%B1%95%E6%9C%9B-2.jpg" alt="まとめと今後の展望" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-23" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめと今後の展望</h2>
+<p>NotebookLMを活用したマインドマップ風構成案の作成は、学習・研究における思考整理の効率性と質を大幅に向上させる可能性を持っています。適切な情報源の準備、段階的な構成案作成プロセス、効果的な質問技術などを組み合わせることで、従来の手法では困難だった包括的で体系的な構成案を短時間で作成できます。<br>
+今後、AI技術の発展に伴い、NotebookLMのような知識統合ツールはさらに高度化していくと予想されます。現時点での制約事項も次第に改善され、より大規模で複雑な情報の処理が可能になることでしょう。<br>
+重要なのは、AIツールを盲目的に信頼するのではなく、人間の判断力と組み合わせて活用することです。NotebookLMが提供する構成案を出発点として、自らの専門知識と批判的思考を加えることで、真に価値のある思考整理を実現できるのです。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">構成案 · AI生成ツール · 知識管理 · 情報整理 · 思考整理 · マインドマップ · NotebookLM · 学習効率 · 研究手法 · Google AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7%E3%82%B0%E3%83%A9%E3%83%95%E5%88%86%E6%9E%90%E3%82%92%E9%9D%A9%E6%96%B0%EF%BC%81%E7%B5%B1%E8%A8%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E8%AA%AD%E3%81%BF%E8%A7%A3%E3%81%8D%E5%AE%8C/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMでグラフ分析を革新！統計データの読み解き完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%A7%E8%AB%96%E7%90%86%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%EF%BC%81%E7%9F%9B%E7%9B%BE%E7%82%B9%E3%82%92%E7%99%BA%E8%A6%8B%E3%81%97%E7%A0%94%E7%A9%B6%E3%81%AE%E8%B3%AA%E3%82%92%E5%90%91/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMで論理チェック！矛盾点を発見し研究の質を向上させる方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeで障害復旧手順書を自動作成｜SRE必携ツール</title>
+<meta name="description" content="SREの障害対応を劇的に効率化するClaude Codeを活用した手順書自動生成術を解説。監視設定から復旧手順まで、AI支援によりヒューマンエラーを削減し、システムの可用性向上を実現する実践的手法を詳しく紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7%E9%9A%9C%E5%AE%B3%E5%BE%A9%E6%97%A7%E6%89%8B%E9%A0%86%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E4%BD%9C%E6%88%90%EF%BD%9Csre%E5%BF%85%E6%90%BA%E3%83%84%E3%83%BC%E3%83%AB/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Codeで障害復旧手順書を自動作成｜SRE必携ツール">
+<meta property="og:description" content="SREの障害対応を劇的に効率化するClaude Codeを活用した手順書自動生成術を解説。監視設定から復旧手順まで、AI支援によりヒューマンエラーを削減し、システムの可用性向上を実現する実践的手法を詳しく紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7%E9%9A%9C%E5%AE%B3%E5%BE%A9%E6%97%A7%E6%89%8B%E9%A0%86%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E4%BD%9C%E6%88%90%EF%BD%9Csre%E5%BF%85%E6%90%BA%E3%83%84%E3%83%BC%E3%83%AB/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E3%81%A7%E9%9A%9C%E5%AE%B3%E5%BE%A9%E6%97%A7%E6%89%8B%E9%A0%86%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E4%BD%9C%E6%88%90%EF%BD%9Csre%E5%BF%85%E6%90%BA%E3%83%84%E3%83%BC%E3%83%AB.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeで障害復旧手順書を自動作成｜SRE必携ツール", "datePublished": "2026-03-02T19:07:24+09:00", "dateModified": "2026-03-02T19:07:24+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7%E9%9A%9C%E5%AE%B3%E5%BE%A9%E6%97%A7%E6%89%8B%E9%A0%86%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E4%BD%9C%E6%88%90%EF%BD%9Csre%E5%BF%85%E6%90%BA%E3%83%84%E3%83%BC%E3%83%AB/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E3%81%A7%E9%9A%9C%E5%AE%B3%E5%BE%A9%E6%97%A7%E6%89%8B%E9%A0%86%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E4%BD%9C%E6%88%90%EF%BD%9Csre%E5%BF%85%E6%90%BA%E3%83%84%E3%83%BC%E3%83%AB.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-02T19:07:24+09:00">2026年3月2日</time></p><h1>Claude Codeで障害復旧手順書を自動作成｜SRE必携ツール</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude-code%E3%81%A7%E9%9A%9C%E5%AE%B3%E5%BE%A9%E6%97%A7%E6%89%8B%E9%A0%86%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E4%BD%9C%E6%88%90%EF%BD%9Csre%E5%BF%85%E6%90%BA%E3%83%84%E3%83%BC%E3%83%AB.jpg" alt="Claude Codeで障害復旧手順書を自動作成｜SRE必携ツール" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>SREの障害対応を劇的に効率化するClaude Codeを活用した手順書自動生成術を解説。監視設定から復旧手順まで、AI支援によりヒューマンエラーを削減し、システムの可用性向上を実現する実践的手法を詳しく紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">SREにとって障害復旧手順書の重要性</a></li><li class="rtoc-item"><a href="#rtoc-2">Claude Codeとは何か</a></li><li class="rtoc-item"><a href="#rtoc-3">障害復旧手順書自動作成のメリット</a></li><li class="rtoc-item"><a href="#rtoc-4">実装手順の詳細解説</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">1. 環境準備とセットアップ</a></li><li class="rtoc-item"><a href="#rtoc-6">2. システム構成情報の整備</a></li><li class="rtoc-item"><a href="#rtoc-7">3. 障害パターンの分類と定義</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">具体的な活用シナリオ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">Webサービス障害の復旧手順生成</a></li><li class="rtoc-item"><a href="#rtoc-10">クラウドインフラ障害対応</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">監視システムとの連携</a></li><li class="rtoc-item"><a href="#rtoc-12">実装時の注意点と課題</a></li><li class="rtoc-item"><a href="#rtoc-13">今後の展望と発展可能性</a></li><li class="rtoc-item"><a href="#rtoc-14">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">SREにとって障害復旧手順書の重要性</h2>
+<p>現代のクラウド環境において、SRE（Site Reliability Engineering）は企業のビジネス継続性を支える重要な役割を担っています。システム障害が発生した際、迅速かつ正確な復旧作業を実行するためには、詳細で実用的な手順書が不可欠です。<br>
+しかし、従来の手順書作成は時間がかかり、また人的ミスによる記載漏れや更新遅れが頻繁に発生していました。特に複雑なマイクロサービス環境では、システム間の依存関係を正確に把握し、適切な復旧手順を文書化することは困難を極めています。<br>
+Claude Codeの登場により、これらの課題を解決する新たなアプローチが可能になりました。AIの支援を受けることで、SREは効率的かつ正確な障害復旧手順書を自動生成し、システムの可用性向上に集中できるようになります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/claude-code%E3%81%A8%E3%81%AF%E4%BD%95%E3%81%8B.jpg" alt="Claude Codeとは何か" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeとは何か</h2>
+<p>Claude Codeは、Anthropic社が開発したAIコーディングアシスタントです。自然言語による指示から高品質なコードやドキュメントを生成する能力に優れており、SREの業務においても強力な支援ツールとして活用できます。<br>
+特に障害復旧の分野では、Claude Codeの以下の特徴が大きなメリットをもたらします：<br>
+<strong>コンテキスト理解能力</strong><br>
+システム構成や過去の障害事例を学習し、状況に応じた最適な復旧手順を提案できます。<br>
+<strong>自然言語処理</strong><br>
+技術的な要件を日本語で伝えるだけで、詳細な手順書や実行スクリプトを生成します。<br>
+<strong>継続的学習</strong><br>
+過去の障害対応実績を反映し、より精度の高い手順書を作成できます。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">障害復旧手順書自動作成のメリット</h2>
+<p>Claude Codeを活用した手順書自動作成は、SREチームに以下のメリットをもたらします。<br>
+<strong>作成時間の大幅短縮</strong><br>
+従来数時間から数日かかっていた手順書作成が、数分から数十分で完了します。これにより、SREは本来の業務である信頼性向上施策により多くの時間を割けます。<br>
+<strong>品質の標準化</strong><br>
+AIによる生成により、手順書の記載内容や形式が統一され、担当者による品質のばらつきがなくなります。<br>
+<strong>ヒューマンエラーの削減</strong><br>
+手作業による記載漏れやタイポを防止し、正確な復旧手順を確保できます。<br>
+<strong>継続的な改善</strong><br>
+過去の障害事例や復旧結果を学習し、手順書の精度を継続的に向上させます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E5%AE%9F%E8%A3%85%E6%89%8B%E9%A0%86%E3%81%AE%E8%A9%B3%E7%B4%B0%E8%A7%A3%E8%AA%AC.jpg" alt="実装手順の詳細解説" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-4" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実装手順の詳細解説</h2>
+<h3 id="rtoc-5">1. 環境準備とセットアップ</h3>
+<p>Claude Codeを活用した障害復旧手順書生成システムの構築には、適切な環境準備が重要です。<br>
+まず、Claude CodeのAPIキーを取得し、開発環境にセットアップします。Python環境でのライブラリインストールと、必要な設定ファイルの準備を行います。<br>
+次に、既存の監視システムやログ管理ツールとの連携設定を実施します。Prometheus、Grafana、ELK StackなどのメトリクスデータをClaude Codeが参照できるよう、適切なAPIエンドポイントを設定します。</p>
+<h3 id="rtoc-6">2. システム構成情報の整備</h3>
+<p>効果的な手順書生成には、システム構成の詳細情報が必要です。サーバー構成、ネットワーク図、アプリケーション依存関係などの情報を構造化データとして整備します。<br>
+Infrastructure as Code（IaC）を導入している場合は、TerraformやAnsibleの設定ファイルから自動的に構成情報を抽出できます。これらの情報をClaude Codeが理解しやすい形式で保存し、手順書生成時に参照できるようにします。</p>
+<h3 id="rtoc-7">3. 障害パターンの分類と定義</h3>
+<p>過去の障害事例を分析し、典型的な障害パターンを分類します。例えば、データベース接続障害、アプリケーションサーバーのメモリ不足、ネットワーク分断など、頻繁に発生する障害タイプごとに基本的な対応フローを定義します。<br>
+これらのパターンをClaude Codeが学習することで、類似の障害発生時に適切な復旧手順を自動生成できるようになります。</p>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">具体的な活用シナリオ</h2>
+<h3 id="rtoc-9">Webサービス障害の復旧手順生成</h3>
+<p>ECサイトにおいて、決済システムの応答遅延が発生した場合を想定します。Claude Codeに「決済API応答時間が10秒を超過している」という情報を入力すると、以下のような詳細な復旧手順書が自動生成されます。<br>
+<strong>初期診断フェーズ</strong><br>
+- アプリケーションログの確認方法<br>
+- データベース接続状況の確認手順<br>
+- ネットワーク接続性の検証方法<br>
+<strong>詳細調査フェーズ</strong><br>
+- SQLクエリ実行計画の分析<br>
+- サーバーリソース使用状況の確認<br>
+- 外部API依存関係の検証<br>
+<strong>復旧実行フェーズ</strong><br>
+- 段階的なサービス復旧手順<br>
+- ロールバック計画<br>
+- 確認テストの実施方法</p>
+<h3 id="rtoc-10">クラウドインフラ障害対応</h3>
+<p>AWS環境でのEC2インスタンス障害を例に、Claude Codeがどのような手順書を生成するか見てみましょう。<br>
+「本番環境のWebサーバーEC2インスタンスがヘルスチェックに応答しない」という状況に対し、以下の要素を含む詳細な手順書が作成されます：<br>
+<strong>自動復旧の確認</strong><br>
+Auto Scaling Groupの動作状況確認と新しいインスタンスの起動状況をモニタリングする手順が含まれます。<br>
+<strong>手動切り替え手順</strong><br>
+Load Balancerからの切り離しと、バックアップインスタンスへの切り替え手順が詳細に記載されます。<br>
+<strong>データ整合性確認</strong><br>
+RDSデータベースとの接続確認、セッション情報の整合性チェック手順も自動的に含まれます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E7%9B%A3%E8%A6%96%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%81%A8%E3%81%AE%E9%80%A3%E6%90%BA.jpg" alt="監視システムとの連携" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">監視システムとの連携</h2>
+<p>Claude Codeによる手順書自動生成の真価は、監視システムとの連携により発揮されます。<br>
+<strong>アラート連動型手順書生成</strong><br>
+Prometheusから特定のアラートが発生した際、その内容を自動的にClaude Codeに送信し、該当する復旧手順書をリアルタイムで生成します。<br>
+<strong>ログ分析に基づく手順カスタマイズ</strong><br>
+ELK Stackから収集されたエラーログを分析し、具体的なエラー内容に応じてカスタマイズされた復旧手順を提供します。<br>
+<strong>メトリクス情報の活用</strong><br>
+CPU使用率、メモリ使用量、ディスク容量などの具体的な数値に基づき、最適な復旧アプローチを選択した手順書を生成します。</p>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実装時の注意点と課題</h2>
+<p>Claude Codeを活用した障害復旧手順書の自動作成には、いくつかの重要な注意点があります。<br>
+<strong>セキュリティ考慮事項</strong><br>
+システムの機密情報や認証情報が手順書に含まれないよう、適切なフィルタリング機能を実装する必要があります。また、生成された手順書の保存場所やアクセス権限も慎重に設計すべきです。<br>
+<strong>生成内容の検証体制</strong><br>
+AIが生成した手順書は必ず人間による検証を経るべきです。特に本番環境に影響を与える可能性がある手順については、SREの専門知識による確認が不可欠です。<br>
+<strong>継続的な改善プロセス</strong><br>
+手順書の実行結果をフィードバックし、Claude Codeの学習データに反映させる仕組みを構築することで、生成精度の向上を図ります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E4%BB%8A%E5%BE%8C%E3%81%AE%E5%B1%95%E6%9C%9B%E3%81%A8%E7%99%BA%E5%B1%95%E5%8F%AF%E8%83%BD%E6%80%A7.jpg" alt="今後の展望と発展可能性" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-13" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">今後の展望と発展可能性</h2>
+<p>Claude Codeを活用した障害復旧手順書の自動生成は、今後さらなる発展が期待されます。<br>
+<strong>予防保全への拡張</strong><br>
+現在の障害対応中心の手順書生成から、予防保全のための定期メンテナンス手順書の自動作成へと機能拡張が可能です。<br>
+<strong>多言語対応</strong><br>
+グローバル企業での活用を想定し、英語や中国語など多言語での手順書生成に対応することで、国際的なSREチームでの活用が広がります。<br>
+<strong>機械学習との連携強化</strong><br>
+過去の障害パターンと復旧時間の相関関係を学習し、最も効率的な復旧手順の提案精度を向上させることができます。</p>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude Codeを活用した障害復旧手順書の自動作成は、SREチームの業務効率化と品質向上に大きく貢献します。適切な実装と運用により、システムの可用性向上とMTTR（平均復旧時間）の短縮を実現できます。<br>
+今後も技術の進歩に合わせて機能拡張を続け、より高度なSRE業務の自動化を目指すことが重要です。Claude Codeの力を最大限に活用し、信頼性の高いシステム運用を実現していきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">手順書自動作成 · ClaudeCode · サイトリライアビリティエンジニアリング · AI生成ツール · DevOps · システム運用 · インフラ管理 · SRE · 障害復旧</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%A7%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E6%A7%8B%E6%88%90%E7%AE%A1%E7%90%86%E3%82%92%E9%9D%A9%E6%96%B0%EF%BC%81%E3%83%90%E3%83%83%E3%82%AF%E3%82%A8%E3%83%B3%E3%83%89%E8%87%AA%E5%8B%95/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Codeでインフラ構成管理を革新！バックエンド自動化の実践ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%81%A7pandas%E3%82%92%E6%B4%BB%E7%94%A8%EF%BC%81%E3%83%87%E3%83%BC%E3%82%BF%E5%87%A6%E7%90%86%E9%AB%98%E9%80%9F%E5%8C%96%E3%81%AE%E5%AE%9F%E8%B7%B5%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude CodeでPandasを活用！データ処理高速化の実践テクニック</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

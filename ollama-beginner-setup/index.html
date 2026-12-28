@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ollamaの使い方を初心者向けに整理｜ローカル実行前に確かめること - Re-BIRTH株式会社</title>
+<meta name="description" content="Ollamaを初めて試す人向けに、ローカル実行とクラウド利用の違い、PCとモデルの条件、公式ページからの導入を整理。架空の質問で起動と応答を確かめます。画面やコマンドが同じでも、処理やデータがPC内で完結するかは別に確認します。">
+<link rel="canonical" href="https://re-birth-ai.com/ollama-beginner-setup/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Ollamaの使い方を初心者向けに整理｜ローカル実行前に確かめること - Re-BIRTH株式会社">
+<meta property="og:description" content="Ollamaを初めて試す人向けに、ローカル実行とクラウド利用の違い、PCとモデルの条件、公式ページからの導入を整理。架空の質問で起動と応答を確かめます。画面やコマンドが同じでも、処理やデータがPC内で完結するかは別に確認します。">
+<meta property="og:url" content="https://re-birth-ai.com/ollama-beginner-setup/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/10/stock-article-804bcc3ef0fe6f31cd70dc2d-7eefb718b3204cd681a3e1461c8f20468ff5acefda0d2f82d0fb48b2a2cfec27.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ollamaの使い方を初心者向けに整理｜ローカル実行前に確かめること", "datePublished": "2026-10-19T13:00:00+09:00", "dateModified": "2026-11-16T14:44:11+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ollama-beginner-setup/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/10/stock-article-804bcc3ef0fe6f31cd70dc2d-7eefb718b3204cd681a3e1461c8f20468ff5acefda0d2f82d0fb48b2a2cfec27.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-10-19T13:00:00+09:00">2026年10月19日</time></p><h1>Ollamaの使い方を初心者向けに整理｜ローカル実行前に確かめること</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/10/stock-article-804bcc3ef0fe6f31cd70dc2d-7eefb718b3204cd681a3e1461c8f20468ff5acefda0d2f82d0fb48b2a2cfec27.jpg" alt="Ollamaの使い方を初心者向けに整理｜ローカル実行前に確かめること" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>Ollamaを試す前に、まず「モデルを自分のPCで動かすのか、Ollamaのクラウドで動かすのか」を決めます。Ollamaの画面やコマンドを使うことと、すべての処理がローカルで完結することは同じではありません。</p>
+<p>この記事では、公式Quickstartに載る現行例を使って、PC条件の確認から最初のテストまでを順に説明します。ここでは実機を使った動作確認をしていません。対応状況や操作は、利用するOS・モデル・バージョンの公式情報で確かめてください。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">最初にローカルモデルかクラウドモデルかを選ぶ</a></li><li class="rtoc-item"><a href="#rtoc-2">使うPCとモデルの条件を先に照合する</a></li><li class="rtoc-item"><a href="#rtoc-3">公式ページからOSに合う版を入れる</a></li><li class="rtoc-item"><a href="#rtoc-4">架空の質問で動作を確かめ、出力と負荷を確認する</a></li><li class="rtoc-item"><a href="#rtoc-5">起動しない・遅いときは、モデル名と対応条件から調べる</a></li><li class="rtoc-item"><a href="#rtoc-6">業務データを入れる前に実行先と通信を確認する</a></li><li class="rtoc-item"><a href="#rtoc-7">公式情報を見ながら小さく試す</a></li><li class="rtoc-item"><a href="#rtoc-8">参考資料</a></li></ol></div><h2 id="rtoc-1">最初にローカルモデルかクラウドモデルかを選ぶ</h2>
+<p>ローカルモデルは、モデルを自分のコンピューターで実行する使い方です。クラウドモデルはOllama側のサーバーで処理します。公式Quickstartでは、セットアップ時にサインインしてクラウドモデルを使う方法と、ローカルモデルを選ぶ方法が分けて案内されています。</p>
+<p>ローカルを選んでも、すべてのネットワーク通信がなくなるわけではありません。確認する場面を分けて考えます。</p>
+<ul>
+<li>アプリの導入、モデルの初回取得、更新</li>
+<li>クラウドモデルを選んだ場合の推論先</li>
+<li>連携アプリや追加機能の接続先</li>
+</ul>
+<p>モデルをまだ取得していない場合、初回取得にはネットワーク通信が発生します。クラウドモデルの入力はOllama側のサーバーで処理されます。機密情報を扱う前に、実行先と組織の利用ルールを確認してください。通信を遮断した環境が必要なら、ネットワークの実測は別工程です。</p>
+<h2 id="rtoc-2">使うPCとモデルの条件を先に照合する</h2>
+<p>ダウンロード前に、PCのOS、空き容量、メモリ、GPUの種類とドライバーを確認します。モデル一覧にはサイズや種類の異なる候補があり、必要条件も一律ではありません。利用するモデルのページで名前・タグ・サイズの目安を確認し、利用条件は配布元のライセンスと説明を個別に読みます。実行条件はOSとGPU対応表も照合してください。</p>
+<p>GPUを使う予定なら、Ollamaの公式ハードウェア対応表でGPUの型番とドライバー条件を確認します。対応情報はベンダーやバージョンで変わるため、「このメモリ量なら必ず動く」といった共通の最低基準は置けません。公式案内も、大きなモデルは強いGPUがないPCで遅くなる可能性を示しています。最初は候補を絞り、実機で応答や負荷を見てください。</p>
+<h2 id="rtoc-3">公式ページからOSに合う版を入れる</h2>
+<p>OllamaのダウンロードページでmacOS・Windows・Linuxのうち自分のOSを選び、案内に沿って導入します。職場のPCでは、インストール権限やソフトウェア利用ルールも先に確認してください。端末でコマンドを使う場合も、公式手順と実行対象を確認してから進めます。</p>
+<p>導入後は、公式Quickstartにあるローカル実行例を確認します。2026年10月17日の確認時点では、次のコマンドが掲載されていました。</p>
+<pre><code class="language-shell">ollama run gemma4:e2b
+</code></pre>
+<p>この例では、モデルが未取得ならダウンロードし、PC上のチャットを開始すると案内されています。モデル名は現行の例で、将来も同じとは限りません。別のモデルを使う場合は、モデルライブラリで名前とタグを確認してから指定します。ここに示したコマンドは公式ページの内容を紹介したもので、この記事の執筆環境で実行した結果ではありません。</p>
+<p>チャットを終える操作は、Quickstartでは /bye と案内されています。モデルの初回取得や更新にはネットワークが使われるため、オフライン前提のPCでは先に管理者へ相談してください。</p>
+<h2 id="rtoc-4">架空の質問で動作を確かめ、出力と負荷を確認する</h2>
+<p>最初の入力には架空の題材を使い、社内文書や個人情報は避けます。たとえば「架空の図書館の返却案内を、利用者向けに二文で作ってください」と依頼します。応答が表示され、指定した条件に沿うかを確認してください。この試験で分かるのは、起動と応答の状態です。性能や業務利用の安全性は別途評価します。</p>
+<p>回答の誤りを確かめるなら、架空の前提と照合できる正解を先に用意します。正解を確かめられない質問だけを投げて、返答が自然だからと採用しないでください。実際の応答時間もPC上で測ります。モデルや環境が異なるため、他の人の速度をそのまま目安にしないようにします。</p>
+<p>モデル実行中に端末で <code>ollama ps</code>を使うと、公式FAQによれば、モデルがCPU・GPUのどちらに読み込まれたかを確認できます。これは処理先を見るための手がかりです。速さや回答品質の保証にはなりません。</p>
+<h2 id="rtoc-5">起動しない・遅いときは、モデル名と対応条件から調べる</h2>
+<p>モデルが見つからないときは、入力した名前やタグを公式ライブラリと照合します。ダウンロードが進まない場合は、ネットワークや社内プロキシ、空き容量を確認します。エラーを解消するために、検索で見つけた出所不明の修正コマンドをそのまま実行しないでください。</p>
+<p>応答が遅い、またはGPUが使われていないように見えるときは、<code>ollama ps</code>の表示、モデルのサイズ、GPUとドライバーの公式対応表を順に確認します。PCが対応条件を満たすか判断できなければ、無理に設定を変えず、小さいモデル候補を選び直すか管理者へ相談してください。設定変更やGPUの追加をすれば必ず改善する、と決めつけないことも大切です。</p>
+<p>アップデート方法はOSによって異なるため、公式FAQの現行手順を参照します。作業や検証で使ったOllamaの版とモデル名も記録しておくと、後から条件を確認できます。</p>
+<h2 id="rtoc-6">業務データを入れる前に実行先と通信を確認する</h2>
+<p>最初は架空データで操作を試し、ローカルモデルとクラウドモデルの選択状態を確認します。ローカル推論はPC上で行う使い方ですが、そこから「アプリが一切通信しない」「常に安全」とは判断できません。インストールやモデル取得、更新、連携機能の通信は別に確認が必要です。</p>
+<p>会社の情報を入力する場合は、利用するモデル、実行先、通信条件が組織のルールに合うかを先に確かめます。隔離環境や通信遮断が必要なら、接続状況を担当者と実測し、許可されるまで業務データを入れないでください。</p>
+<h2 id="rtoc-7">公式情報を見ながら小さく試す</h2>
+<p>まず実行先とPC条件を決め、公式手順で導入します。架空データで出力・負荷を確かめ、業務利用前には通信条件も確認してください。モデル名や対応環境は更新されるため、実機で確かめていない点は未確認として扱いましょう。</p>
+<h2 id="rtoc-8">参考資料</h2>
+<ul>
+<li>Ollama「Quickstart」：<a href="https://docs.ollama.com/quickstart" target="_blank" rel="noopener noreferrer noopener noreferrer">https://docs.ollama.com/quickstart</a></li>
+<li>Ollama「Download」：<a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer noopener noreferrer">https://ollama.com/download</a></li>
+<li>Ollama「Hardware support」：<a href="https://docs.ollama.com/gpu" target="_blank" rel="noopener noreferrer noopener noreferrer">https://docs.ollama.com/gpu</a></li>
+<li>Ollama「FAQ」：<a href="https://docs.ollama.com/faq" target="_blank" rel="noopener noreferrer noopener noreferrer">https://docs.ollama.com/faq</a></li>
+<li>Ollama「Model library」：<a href="https://ollama.com/library" target="_blank" rel="noopener noreferrer noopener noreferrer">https://ollama.com/library</a></li>
+</ul>
+<p>各ページ確認日：2026年10月17日</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-presentation-script/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AIでプレゼン台本を作る手順｜スライドと話す言葉を分けて確認</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/chatgpt-excel-sumifs/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">ChatGPTでExcelの関数を作る手順｜SUMIFSの例と検算ポイント</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

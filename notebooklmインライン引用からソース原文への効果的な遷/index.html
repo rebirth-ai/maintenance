@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMインライン引用からソース原文への効果的な遷移テク</title>
+<meta name="description" content="NotebookLMのインライン引用機能を活用して、ソース原文への効率的な遷移を実現する方法を詳しく解説。出典精度を高め、情報の信頼性を向上させる応用テクニックをマスターしましょう。引用から原文へのスムーズな参照方法、エラー回避のコツ、ワークフロー最適化の手順まで、実践的なノウハウを完全網羅。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%82%A4%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E5%BC%95%E7%94%A8%E3%81%8B%E3%82%89%E3%82%BD%E3%83%BC%E3%82%B9%E5%8E%9F%E6%96%87%E3%81%B8%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E9%81%B7/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMインライン引用からソース原文への効果的な遷移テク">
+<meta property="og:description" content="NotebookLMのインライン引用機能を活用して、ソース原文への効率的な遷移を実現する方法を詳しく解説。出典精度を高め、情報の信頼性を向上させる応用テクニックをマスターしましょう。引用から原文へのスムーズな参照方法、エラー回避のコツ、ワークフロー最適化の手順まで、実践的なノウハウを完全網羅。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%82%A4%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E5%BC%95%E7%94%A8%E3%81%8B%E3%82%89%E3%82%BD%E3%83%BC%E3%82%B9%E5%8E%9F%E6%96%87%E3%81%B8%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E9%81%B7/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%82%A4%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E5%BC%95%E7%94%A8%E3%81%8B%E3%82%89%E3%82%BD%E3%83%BC%E3%82%B9%E5%8E%9F%E6%96%87%E3%81%B8%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E9%81%B7%E7%A7%BB%E3%83%86%E3%82%AF.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMインライン引用からソース原文への効果的な遷移テク", "datePublished": "2026-02-08T07:05:43+09:00", "dateModified": "2026-02-08T07:05:43+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%82%A4%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E5%BC%95%E7%94%A8%E3%81%8B%E3%82%89%E3%82%BD%E3%83%BC%E3%82%B9%E5%8E%9F%E6%96%87%E3%81%B8%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E9%81%B7/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%82%A4%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E5%BC%95%E7%94%A8%E3%81%8B%E3%82%89%E3%82%BD%E3%83%BC%E3%82%B9%E5%8E%9F%E6%96%87%E3%81%B8%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E9%81%B7%E7%A7%BB%E3%83%86%E3%82%AF.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-08T07:05:43+09:00">2026年2月8日</time></p><h1>NotebookLMインライン引用からソース原文への効果的な遷移テク</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/notebooklm%E3%82%A4%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E5%BC%95%E7%94%A8%E3%81%8B%E3%82%89%E3%82%BD%E3%83%BC%E3%82%B9%E5%8E%9F%E6%96%87%E3%81%B8%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E9%81%B7%E7%A7%BB%E3%83%86%E3%82%AF.jpg" alt="NotebookLMインライン引用からソース原文への効果的な遷移テク" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMのインライン引用機能を活用して、ソース原文への効率的な遷移を実現する方法を詳しく解説。出典精度を高め、情報の信頼性を向上させる応用テクニックをマスターしましょう。引用から原文へのスムーズな参照方法、エラー回避のコツ、ワークフロー最適化の手順まで、実践的なノウハウを完全網羅。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMのインライン引用機能とは</a></li><li class="rtoc-item"><a href="#rtoc-2">インライン引用からソース原文への基本的な遷移方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">引用番号からの直接遷移</a></li><li class="rtoc-item"><a href="#rtoc-4">サイドパネルでの同期表示</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">出典精度を高める応用テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">複数ソース間での情報照合</a></li><li class="rtoc-item"><a href="#rtoc-7">文脈の拡張確認</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">ワークフロー最適化のための実践手法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">段階的検証プロセス</a></li><li class="rtoc-item"><a href="#rtoc-10">ショートカットの活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">よくある問題とその対処法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">引用リンクが機能しない場合</a></li><li class="rtoc-item"><a href="#rtoc-13">ソース原文の表示がずれる場合</a></li><li class="rtoc-item"><a href="#rtoc-14">複数の引用が重複する場合</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">高度な活用シナリオ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">学術研究での活用</a></li><li class="rtoc-item"><a href="#rtoc-17">ビジネス文書作成での活用</a></li><li class="rtoc-item"><a href="#rtoc-18">教育現場での活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">今後の展望と改善点</a></li><li class="rtoc-item"><a href="#rtoc-20">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMのインライン引用機能とは</h2>
+<p>NotebookLMは、Googleが開発したAI駆動のノート取りツールとして、研究者や学者、ビジネスパーソンから注目を集めています。その中でも特に重要な機能の一つが、インライン引用機能です。<br>
+インライン引用機能とは、NotebookLMがソースドキュメントから情報を抽出し、その内容を要約や回答として提示する際に、具体的な出典箇所を明示する機能のことです。この機能により、AIが生成した情報の信頼性と検証可能性が大幅に向上します。<br>
+従来のAIツールでは、生成された情報の出典が曖昧になりがちでした。しかし、NotebookLMのインライン引用機能を使用することで、情報の根拠となるソース原文へダイレクトにアクセスできるため、研究や業務における情報の正確性を担保できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%82%A4%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E5%BC%95%E7%94%A8%E3%81%8B%E3%82%89%E3%82%BD%E3%83%BC%E3%82%B9%E5%8E%9F%E6%96%87%E3%81%B8%E3%81%AE%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E9%81%B7%E7%A7%BB%E6%96%B9%E6%B3%95.jpg" alt="インライン引用からソース原文への基本的な遷移方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">インライン引用からソース原文への基本的な遷移方法</h2>
+<h3 id="rtoc-3">引用番号からの直接遷移</h3>
+<p>NotebookLMでは、生成されたテキスト内に「[1]」「[2]」といった引用番号が表示されます。これらの番号をクリックすることで、該当するソース原文の箇所に直接ジャンプできます。<br>
+遷移の手順は以下の通りです：<br>
+1. 生成されたテキスト内の引用番号を特定<br>
+2. 引用番号をクリック<br>
+3. ソースパネルが開き、該当箇所がハイライト表示<br>
+4. 前後の文脈も含めて原文を確認<br>
+この基本的な操作により、AIが参考にした具体的な情報源を即座に確認できるため、情報の妥当性を効率的に検証できます。</p>
+<h3 id="rtoc-4">サイドパネルでの同期表示</h3>
+<p>NotebookLMの優れた点は、メインの作業画面とソースパネルが同期して動作することです。インライン引用をクリックすると、サイドパネルに該当のソースドキュメントが表示され、引用された箇所が自動的にハイライトされます。<br>
+この同期機能により、作業の流れを中断することなく、必要な情報の確認と検証を行えます。特に複数のソースを扱う研究作業や、詳細な分析が必要なビジネス資料の作成において、この機能の価値は計り知れません。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">出典精度を高める応用テクニック</h2>
+<h3 id="rtoc-6">複数ソース間での情報照合</h3>
+<p>NotebookLMで複数のドキュメントをソースとして登録している場合、同一の事実や概念について複数の引用が存在することがあります。このような場合は、以下の手順で情報の精度を高められます：<br>
+1. 関連する全ての引用番号を確認<br>
+2. 各引用をクリックして、ソース原文を比較<br>
+3. 情報の一貫性や矛盾点を特定<br>
+4. 最も信頼性の高いソースを基準として採用<br>
+この照合プロセスにより、単一のソースに依存することなく、多角的な視点から情報の妥当性を検証できます。</p>
+<h3 id="rtoc-7">文脈の拡張確認</h3>
+<p>インライン引用は特定の箇所を示していますが、その前後の文脈を理解することで、より深い洞察を得られます。ソース原文に遷移した際は、以下の点に注意して文脈を拡張確認しましょう：<br>
+- 引用箇所の前段落で述べられている前提条件<br>
+- 後段落での補足説明や例外事項<br>
+- 章全体での位置づけと重要度<br>
+- 他の関連情報との関係性<br>
+この拡張確認により、部分的な情報の切り取りによる誤解を防ぎ、より正確な理解を促進できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BC%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%AE%9F%E8%B7%B5%E6%89%8B%E6%B3%95.jpg" alt="ワークフロー最適化のための実践手法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ワークフロー最適化のための実践手法</h2>
+<h3 id="rtoc-9">段階的検証プロセス</h3>
+<p>効率的なインライン引用の活用には、段階的な検証プロセスの構築が重要です。以下のワークフローを推奨します：<br>
+<strong>第1段階：全体把握</strong><br>
+- 生成されたテキスト全体を読み、引用の分布を確認<br>
+- 重要度の高い情報の引用から優先的にチェック<br>
+<strong>第2段階：重点検証</strong><br>
+- 論文や報告書の核心となる主張の引用を詳細確認<br>
+- 数値データや統計情報の出典を特に慎重に検証<br>
+<strong>第3段階：補完確認</strong><br>
+- 疑問点や不明点がある箇所の引用を追加調査<br>
+- 必要に応じてソース原文の関連箇所も参照</p>
+<h3 id="rtoc-10">ショートカットの活用</h3>
+<p>NotebookLMの効率的な使用には、キーボードショートカットの活用が欠かせません。インライン引用とソース原文間の遷移を高速化する主なショートカットは以下の通りです：<br>
+- Ctrl+クリック：新しいタブでソース原文を開く<br>
+- Alt+←：前の引用に戻る<br>
+- Alt+→：次の引用に進む<br>
+- Ctrl+F：ソース内での検索機能<br>
+これらのショートカットを習得することで、大量の情報を扱う際の作業効率を大幅に向上させられます。</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">よくある問題とその対処法</h2>
+<h3 id="rtoc-12">引用リンクが機能しない場合</h3>
+<p>インライン引用をクリックしてもソース原文に遷移しない場合は、以下の対処法を試してください：<br>
+1. ブラウザのリロード（Ctrl+F5）<br>
+2. NotebookLMからの一時ログアウト・再ログイン<br>
+3. 別のブラウザでの動作確認<br>
+4. ソースドキュメントの再アップロード<br>
+多くの場合、これらの基本的な対処法で問題は解決します。</p>
+<h3 id="rtoc-13">ソース原文の表示がずれる場合</h3>
+<p>引用番号をクリックしても、ハイライト箇所が正確に表示されない場合があります。この問題の主な原因と対処法は：<br>
+<strong>原因1：ドキュメント形式の問題</strong><br>
+- 対処法：可能であればテキスト形式やPDF形式で再アップロード<br>
+<strong>原因2：文書の内容更新</strong><br>
+- 対処法：最新版のドキュメントを使用し、古いバージョンを削除<br>
+<strong>原因3：システムの処理遅延</strong><br>
+- 対処法：少し時間を置いてから再試行</p>
+<h3 id="rtoc-14">複数の引用が重複する場合</h3>
+<p>同一の情報に対して複数の引用番号が付与される場合があります。この状況では：<br>
+1. 全ての引用番号を確認<br>
+2. 最も関連性の高い引用を特定<br>
+3. 他の引用も参考情報として活用<br>
+4. 必要に応じて情報の統合・整理</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E9%AB%98%E5%BA%A6%E3%81%AA%E6%B4%BB%E7%94%A8%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA.jpg" alt="高度な活用シナリオ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度な活用シナリオ</h2>
+<h3 id="rtoc-16">学術研究での活用</h3>
+<p>学術研究においてNotebookLMのインライン引用機能を活用する際は、以下の点に注意します：<br>
+- 先行研究の引用において、原文の正確な表現を確認<br>
+- 統計データの出典元と調査方法を詳細に検証<br>
+- 理論的背景の文献における定義や概念の正確な把握</p>
+<h3 id="rtoc-17">ビジネス文書作成での活用</h3>
+<p>企業でのレポート作成や企画書作成では：<br>
+- 市場データの信頼性確認<br>
+- 競合他社情報の出典明確化<br>
+- 法規制や業界動向の正確性担保</p>
+<h3 id="rtoc-18">教育現場での活用</h3>
+<p>教育関係者がNotebookLMを使用する場合：<br>
+- 教材の信頼性確認<br>
+- 学生への情報リテラシー教育<br>
+- 引用の適切性指導</p>
+<h2 id="rtoc-19" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">今後の展望と改善点</h2>
+<p>NotebookLMのインライン引用機能は継続的に改善されています。今後期待される機能向上には以下があります：<br>
+- より精密な引用箇所の特定<br>
+- 多言語ソースでの引用精度向上<br>
+- リアルタイム協作機能での引用共有<br>
+- 外部データベースとの連携強化<br>
+これらの改善により、インライン引用からソース原文への遷移はさらにスムーズになり、研究や業務の効率化が進むことが期待されます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%81%BE%E3%81%A8%E3%82%81-5.jpg" alt="まとめ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>NotebookLMのインライン引用機能を適切に活用することで、AI生成コンテンツの信頼性と検証可能性を大幅に向上させることができます。ソース原文への効率的な遷移テクニックをマスターすることで、情報の正確性を担保しながら、生産性の高い作業環境を構築できるでしょう。<br>
+継続的な機能改善と共に、ユーザー側のスキル向上も重要です。本記事で紹介したテクニックを実践し、自身のワークフローに最適化することで、NotebookLMの真価を最大限に活用してください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">出典精度 · 情報検証 · AI生成ツール · 応用テクニック · 引用機能 · ワークフロー最適化 · Google AI · NotebookLM · インライン引用 · ソース原文</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%AE%E9%9F%B3%E5%A3%B0%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%93%E3%83%A5%E3%83%BC%E3%82%92%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5%EF%BC%81%E3%83%9D%E3%83%83%E3%83%89%E3%82%AD%E3%83%A3/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMの音声オーバービューを完全攻略！ポッドキャスト風スクリプト編集術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm-2026%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%EF%BC%81%E3%82%BD%E3%83%BC%E3%82%B9%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%81%BF%E5%84%AA%E5%85%88%E9%A0%86%E4%BD%8D%E8%A8%AD%E5%AE%9A%E5%AE%8C%E5%85%A8/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLM 2026年最新版！ソース読み込み優先順位設定完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

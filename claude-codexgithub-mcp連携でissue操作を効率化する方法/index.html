@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code×GitHub MCP連携でIssue操作を効率化する方法</title>
+<meta name="description" content="Claude CodeのMCP（Model Context Protocol）機能を使ってGitHubと連携し、Issue操作を自動化・効率化する方法を詳しく解説します。開発者必見の実践的なワークフロー改善術をお届けします。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-codexgithub-mcp%E9%80%A3%E6%90%BA%E3%81%A7issue%E6%93%8D%E4%BD%9C%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Code×GitHub MCP連携でIssue操作を効率化する方法">
+<meta property="og:description" content="Claude CodeのMCP（Model Context Protocol）機能を使ってGitHubと連携し、Issue操作を自動化・効率化する方法を詳しく解説します。開発者必見の実践的なワークフロー改善術をお届けします。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-codexgithub-mcp%E9%80%A3%E6%90%BA%E3%81%A7issue%E6%93%8D%E4%BD%9C%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%C3%97github-mcp%E9%80%A3%E6%90%BA%E3%81%A7issue%E6%93%8D%E4%BD%9C%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code×GitHub MCP連携でIssue操作を効率化する方法", "datePublished": "2026-02-21T07:20:30+09:00", "dateModified": "2026-02-21T07:20:30+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-codexgithub-mcp%E9%80%A3%E6%90%BA%E3%81%A7issue%E6%93%8D%E4%BD%9C%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%C3%97github-mcp%E9%80%A3%E6%90%BA%E3%81%A7issue%E6%93%8D%E4%BD%9C%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-21T07:20:30+09:00">2026年2月21日</time></p><h1>Claude Code×GitHub MCP連携でIssue操作を効率化する方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%C3%97github-mcp%E9%80%A3%E6%90%BA%E3%81%A7issue%E6%93%8D%E4%BD%9C%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg" alt="Claude Code×GitHub MCP連携でIssue操作を効率化する方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude CodeのMCP（Model Context Protocol）機能を使ってGitHubと連携し、Issue操作を自動化・効率化する方法を詳しく解説します。開発者必見の実践的なワークフロー改善術をお届けします。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude CodeとGitHub MCPの可能性を探る</a></li><li class="rtoc-item"><a href="#rtoc-2">MCP（Model Context Protocol）とは何か</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">MCPの主要な特徴</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-4">Claude CodeとGitHubの連携設定</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">GitHub Personal Access Tokenの取得</a></li><li class="rtoc-item"><a href="#rtoc-6">Claude Codeでの連携設定</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">Issue操作の基本機能</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">Issue一覧の取得と確認</a></li><li class="rtoc-item"><a href="#rtoc-9">新規Issue作成</a></li><li class="rtoc-item"><a href="#rtoc-10">Issueの更新と状態管理</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">高度なIssue操作テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">条件付きIssue操作</a></li><li class="rtoc-item"><a href="#rtoc-13">バッチ処理による一括操作</a></li><li class="rtoc-item"><a href="#rtoc-14">レポート生成</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">ワークフローの最適化</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">定型作業の自動化</a></li><li class="rtoc-item"><a href="#rtoc-17">チーム協力の促進</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">セキュリティとベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-19">アクセス権限の管理</a></li><li class="rtoc-item"><a href="#rtoc-20">監査とログ管理</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-21">実践的な活用事例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-22">スタートアップ企業での活用</a></li><li class="rtoc-item"><a href="#rtoc-23">大規模開発プロジェクトでの導入</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-24">将来の展望と発展可能性</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-25">AI支援による高度化</a></li><li class="rtoc-item"><a href="#rtoc-26">エコシステムの拡張</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-27">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude CodeとGitHub MCPの可能性を探る</h2>
+<p>現代の開発現場では、プロジェクト管理の効率化が重要な課題となっています。特にGitHub Issueの管理は、チーム開発において欠かせない要素でありながら、手動での操作には多くの時間と労力が必要です。<br>
+Claude CodeのMCP（Model Context Protocol）連携機能は、この課題に対する革新的なソリューションとして注目されています。本記事では、Claude CodeとGitHubのMCP連携を活用したIssue操作の自動化と効率化について、実践的な観点から詳しく解説していきます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/mcp%EF%BC%88model-context-protocol%EF%BC%89%E3%81%A8%E3%81%AF%E4%BD%95%E3%81%8B.jpg" alt="MCP（Model Context Protocol）とは何か" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">MCP（Model Context Protocol）とは何か</h2>
+<p>MCP（Model Context Protocol）は、AI言語モデルと外部システムを効率的に連携させるためのプロトコルです。従来のAPI呼び出しとは異なり、MCPはより自然で柔軟な方法で外部サービスとの統合を可能にします。</p>
+<h3 id="rtoc-3">MCPの主要な特徴</h3>
+<p><strong>コンテキストの共有</strong><br>
+MCPでは、AI言語モデルが外部システムのコンテキストを理解し、適切な判断を下すことができます。これにより、単純な命令実行ではなく、状況に応じた知的な操作が可能になります。<br>
+<strong>双方向通信</strong><br>
+従来の一方向的なAPI呼び出しとは異なり、MCPは双方向の通信を可能にします。これにより、より複雑で柔軟な操作フローを実現できます。<br>
+<strong>セキュリティの確保</strong><br>
+MCPは、適切な認証と認可メカニズムを内蔵しており、安全な外部システム連携を提供します。</p>
+<h2 id="rtoc-4" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude CodeとGitHubの連携設定</h2>
+<p>Claude CodeでGitHubのMCP連携を開始するには、いくつかの準備手順が必要です。以下、具体的な設定方法を説明していきます。</p>
+<h3 id="rtoc-5">GitHub Personal Access Tokenの取得</h3>
+<p>まず、GitHubのPersonal Access Token（PAT）を取得する必要があります。これは、Claude CodeがGitHubのAPIにアクセスするための認証情報として使用されます。<br>
+1. GitHubにログインし、Settings → Developer settings → Personal access tokensを選択<br>
+2. 「Generate new token」をクリック<br>
+3. 必要な権限（repo、issues、pull_requestsなど）を選択<br>
+4. トークンを生成し、安全に保存</p>
+<h3 id="rtoc-6">Claude Codeでの連携設定</h3>
+<p>Claude Codeにおけるセットアップは以下の手順で行います：<br>
+1. Claude Codeを起動し、設定画面にアクセス<br>
+2. MCP連携の項目でGitHubを選択<br>
+3. 先ほど取得したPATを入力<br>
+4. 接続テストを実行し、正常に連携できることを確認</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/issue%E6%93%8D%E4%BD%9C%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%A9%9F%E8%83%BD.jpg" alt="Issue操作の基本機能" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Issue操作の基本機能</h2>
+<p>GitHubとの連携が完了すると、Claude Code経由で様々なIssue操作が可能になります。以下、主要な機能について説明します。</p>
+<h3 id="rtoc-8">Issue一覧の取得と確認</h3>
+<p>Claude Codeを使用すると、自然言語でGitHub Issueの情報を取得できます。例えば：<br>
+「プロジェクトXの未解決Issue一覧を教えて」<br>
+「優先度高のIssueを表示して」<br>
+「今週作成されたIssueの概要を見たい」<br>
+このような問い合わせに対して、Claude CodeはGitHubから適切な情報を取得し、整理された形で表示します。</p>
+<h3 id="rtoc-9">新規Issue作成</h3>
+<p>新しいIssueの作成も、自然言語での指示で行うことができます：<br>
+「バグ報告のIssueを作成して。タイトルは『ログイン機能の不具合』、説明には再現手順を含めて」<br>
+Claude Codeは、提供された情報を基に適切なフォーマットでIssueを作成し、GitHubに登録します。</p>
+<h3 id="rtoc-10">Issueの更新と状態管理</h3>
+<p>既存Issueの更新作業も効率化されます：<br>
+「Issue #123のステータスをIn Progressに変更して、担当者を田中さんに割り当てて」<br>
+このような指示により、複数の操作を一度に実行することが可能です。</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度なIssue操作テクニック</h2>
+<p>基本的な操作に加えて、Claude CodeのMCP連携では、より高度で複雑な操作も実現できます。</p>
+<h3 id="rtoc-12">条件付きIssue操作</h3>
+<p>「3日以上更新されていないIn ProgressのIssueがあれば、担当者にリマインドコメントを追加して」<br>
+このような条件付きの操作により、プロジェクト管理の自動化が可能になります。</p>
+<h3 id="rtoc-13">バッチ処理による一括操作</h3>
+<p>「優先度低のクローズ済みIssueを一括でアーカイブして」<br>
+大量のIssueに対する一括処理も、Claude Codeなら効率的に実行できます。</p>
+<h3 id="rtoc-14">レポート生成</h3>
+<p>「今月のIssue対応状況をまとめたレポートを作成して」<br>
+Issue情報を基にした各種レポートの自動生成も可能です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E6%9C%80%E9%81%A9%E5%8C%96.jpg" alt="ワークフローの最適化" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ワークフローの最適化</h2>
+<p>Claude CodeのGitHub MCP連携を最大限活用するためのワークフロー最適化について説明します。</p>
+<h3 id="rtoc-16">定型作業の自動化</h3>
+<p>プロジェクト管理において頻繁に発生する定型作業を自動化することで、大幅な効率化が期待できます。<br>
+<strong>リリース準備時のIssue整理</strong><br>
+「次回リリース予定のIssueのうち、未着手のものがあれば一覧表示して、各担当者に進捗確認コメントを追加して」<br>
+<strong>週次進捗レビュー</strong><br>
+「今週完了したIssue数と未完了Issue数を集計し、主要な未完了課題をピックアップして」</p>
+<h3 id="rtoc-17">チーム協力の促進</h3>
+<p>Claude CodeのMCP連携は、チーム内のコミュニケーション促進にも貢献します。<br>
+<strong>自動的な情報共有</strong><br>
+重要なIssueの更新時に、関連メンバーへの自動通知機能を設定できます。<br>
+<strong>知識の蓄積と活用</strong><br>
+過去のIssue履歴から類似問題を検索し、解決策の提案を行うことも可能です。</p>
+<h2 id="rtoc-18" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティとベストプラクティス</h2>
+<p>GitHub MCP連携を安全に活用するためのセキュリティ考慮事項とベストプラクティスについて説明します。</p>
+<h3 id="rtoc-19">アクセス権限の管理</h3>
+<p><strong>最小権限の原則</strong><br>
+Personal Access Tokenには、必要最小限の権限のみを付与することが重要です。Issue操作のみを行う場合は、repository全体への書き込み権限は不要です。<br>
+<strong>トークンの定期更新</strong><br>
+セキュリティ維持のため、使用するトークンは定期的に更新することを推奨します。</p>
+<h3 id="rtoc-20">監査とログ管理</h3>
+<p><strong>操作履歴の記録</strong><br>
+Claude Code経由で実行されたGitHub操作については、適切なログ記録を維持することが重要です。<br>
+<strong>異常検知</strong><br>
+通常とは異なるパターンの操作が検知された場合の警告システムを構築することを検討してください。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA%E6%B4%BB%E7%94%A8%E4%BA%8B%E4%BE%8B-4.jpg" alt="実践的な活用事例" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-21" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的な活用事例</h2>
+<p>実際の開発現場でのClaude CodeとGitHub MCP連携の活用事例を紹介します。</p>
+<h3 id="rtoc-22">スタートアップ企業での活用</h3>
+<p>あるスタートアップ企業では、限られた開発リソースを最大限活用するため、Claude CodeのMCP連携を導入しました。<br>
+<strong>成果</strong><br>
+- Issue管理時間を60%削減<br>
+- バグ対応の平均時間を30%短縮<br>
+- チーム内の情報共有効率が大幅に向上</p>
+<h3 id="rtoc-23">大規模開発プロジェクトでの導入</h3>
+<p>複数チームが関わる大規模プロジェクトでは、Issue管理の複雑さが課題となっていました。Claude CodeのMCP連携導入により、以下の改善が実現されました。<br>
+<strong>効果</strong><br>
+- クロスチーム間の課題追跡精度向上<br>
+- プロジェクト管理者の作業負荷軽減<br>
+- 品質管理プロセスの標準化</p>
+<h2 id="rtoc-24" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">将来の展望と発展可能性</h2>
+<p>Claude CodeとGitHubのMCP連携は、今後さらなる発展が期待される分野です。</p>
+<h3 id="rtoc-25">AI支援による高度化</h3>
+<p>機械学習技術の進歩により、より知的なIssue分析と予測が可能になることが期待されます。<br>
+<strong>予測機能</strong><br>
+過去のデータを基に、Issue解決時間の予測やボトルネック分析が可能になるでしょう。<br>
+<strong>自動化の拡張</strong><br>
+コードレビューやデプロイメントとの連携により、開発プロセス全体の自動化が進むと予想されます。</p>
+<h3 id="rtoc-26">エコシステムの拡張</h3>
+<p>GitHub以外の開発ツールとの連携拡張により、より包括的な開発環境支援が実現される可能性があります。</p>
+<h2 id="rtoc-27" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude CodeのGitHub MCP連携による Issue操作の効率化は、現代の開発現場における重要な技術革新です。適切な設定と活用により、開発チームの生産性向上と品質改善の両立が可能になります。<br>
+セキュリティ面での配慮を怠らず、チームの特性に合わせたワークフローの最適化を行うことで、Claude CodeとGitHubの連携は開発プロセスの強力な支援ツールとなるでしょう。<br>
+今後も技術の進歩とともに、より高度で便利な機能が追加されることが期待されます。開発効率の向上を目指す方は、ぜひこの革新的な連携機能の導入を検討してみてください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">MCP · AI連携 · Issue操作 · プロジェクト管理 · 開発ツール · ワークフロー · GitHub · Claude Code · 開発効率化</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code-x-google-search-mcp%E9%80%A3%E6%90%BA%E3%81%A7%E5%8A%B9%E7%8E%87%E5%8C%96%E3%82%92%E5%AE%9F%E7%8F%BE%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Code × Google Search MCP連携で効率化を実現する方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%81%A8mcp%E3%81%A7slack%E6%8A%95%E7%A8%BF%E3%82%92%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude CodeとMCPでSlack投稿を自動化する完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

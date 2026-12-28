@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIの返事が遅い原因は、切れたログインが順番の先頭にいたことだった</title>
+<meta name="description" content="AIの返事が遅れた原因は、順番の先頭に切れたログインが残っていたことでした。番ごとの時間を段ごとに見る方法と、順番を直して見張りを足した経過を、資料の数字とともに紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-agent-slow-reply-login-order/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIの返事が遅い原因は、切れたログインが順番の先頭にいたことだった">
+<meta property="og:description" content="AIの返事が遅れた原因は、順番の先頭に切れたログインが残っていたことでした。番ごとの時間を段ごとに見る方法と、順番を直して見張りを足した経過を、資料の数字とともに紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-agent-slow-reply-login-order/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/12/rb-agent-practice-20261223-ai-agent-slow-reply-login-order-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIの返事が遅い原因は、切れたログインが順番の先頭にいたことだった", "datePublished": "2026-12-23T10:00:00+09:00", "dateModified": "2026-12-23T10:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-agent-slow-reply-login-order/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/12/rb-agent-practice-20261223-ai-agent-slow-reply-login-order-cover.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog category-ai-agent-practice"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-23T10:00:00+09:00">2026年12月23日</time></p><h1>AIの返事が遅い原因は、切れたログインが順番の先頭にいたことだった</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/12/rb-agent-practice-20261223-ai-agent-slow-reply-login-order-cover.jpg" alt="AIの返事が遅い原因は、切れたログインが順番の先頭にいたことだった" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>Re-BIRTHでは、財務を担当するエージェントの返事が11月25日の21時から11月26日の2時台にかけて遅れ、話もかみ合わなくなりました。原因は、番が使う順番の先頭に、切れたログインが残っていたことでした。私は、その記録から分かったことと、まだ分からないことを分けて書きます。</p>
+<nav aria-label="目次" class="rb-feature-toc">
+<details open>
+<summary>目次</summary>
+<ul>
+<li><a href="#_1">返事が遅れた夜、番ごとの時間を段ごとに見た</a></li>
+<li><a href="#_2">番は、段の最初にログインを確かめていた</a></li>
+<li><a href="#_3">順番の先頭に、切れた登録が残っていた</a></li>
+<li><a href="#_4">全体の順番は直したが、エージェントごとの順番が残った</a></li>
+<li><a href="#_5">見張りに、先頭が使えないときの判定を足した</a></li>
+<li><a href="#_6">止めるときは、動いている番を先に止める</a></li>
+<li><a href="#_7">確かめた結果と、まだ確かめていないこと</a></li>
+<li><a href="#_8">遅いと感じたら、段ごとの時間から見る</a></li>
+</ul>
+</details>
+</nav>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">返事が遅れた夜、番ごとの時間を段ごとに見た</a></li><li class="rtoc-item"><a href="#rtoc-2">番は、段の最初にログインを確かめていた</a></li><li class="rtoc-item"><a href="#rtoc-3">順番の先頭に、切れた登録が残っていた</a></li><li class="rtoc-item"><a href="#rtoc-4">全体の順番は直したが、エージェントごとの順番が残った</a></li><li class="rtoc-item"><a href="#rtoc-5">見張りに、先頭が使えないときの判定を足した</a></li><li class="rtoc-item"><a href="#rtoc-6">止めるときは、動いている番を先に止める</a></li><li class="rtoc-item"><a href="#rtoc-7">確かめた結果と、まだ確かめていないこと</a></li><li class="rtoc-item"><a href="#rtoc-8">遅いと感じたら、段ごとの時間から見る</a></li></ol></div><h2 id="rtoc-1">返事が遅れた夜、番ごとの時間を段ごとに見た</h2>
+<p>財務を担当するエージェントの返事は、11月25日の21時ごろから遅くなりました。原因を探すため、番ごとの時間を見ました。</p>
+<p>記録には、番の時間が段ごとに分かれて残ります。段は、ログイン、文脈の準備、送り出し、文脈の組み上がり、モデルへの呼び出しの順です。段ごとの長さを比べると、どこで待ったかが分かります。準備の段の中身も、長い順に並べると、どこで待ったかが見えてきます。</p>
+<p>11月26日の1時54分の番では、ログインの段だけで約20分(1,203,548ミリ秒)かかっていました。ほかの段は全部合わせても約40ミリ秒です。遅さは、ログインの段に集まっていました。</p>
+<h2 id="rtoc-2">番は、段の最初にログインを確かめていた</h2>
+<p>段の並びでは、ログインが最初です。文脈の準備は、そのあとの段です。ログインの記録はエージェントに1つだけで、会話が違っても同じ記録を使います。</p>
+<p>確かめる処理の中で、切れたログインのやり直しが失敗するまで待たされると、その分の時間がそのまま遅さになります。ログインの状態を見る確認も、切れたログインのやり直しで長く止まることがありました。そのため、確認には打ち切りの時間を付けて見ます。11月25日21時から11月26日2時台の番では、ログインの段が8分から47分かかっていました。</p>
+<p>AIエージェントの無料ガイドは、<a href="/guides/">こちら</a>です。</p>
+<figure class="wp-block-image size-full"><img alt="番のたびに、先頭の切れた登録で待つ流れを示す図" src="/wp-content/uploads/2026/12/rb-agent-practice-20261223-ai-agent-slow-reply-login-order-inline1.jpg" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-3">順番の先頭に、切れた登録が残っていた</h2>
+<p>原因は、順番の先頭に、期限の切れた古い名前の登録が残っていたことでした。その登録は、同じ会社の前の名前で、もう使えません。解約済みの登録も、同じ順番の中にありました。同じ会社の新しい名前は、ほかに使える状態で残っていました。その新しい名前の残りの期限は、47時間と9日の2種類でした。それでも番は、順番の先頭にある古い登録のところで止まりました。使える新しい名前が残っていても、先頭に古い名前が置かれたままでした。</p>
+<p>番は、切れた登録のやり直しが失敗するまで待たされていました。その待ちは、番のたびに起きていました。その待ち時間が、そのまま返事の遅さでした。同じ時刻には、古い名前のログインの更新も失敗していました。その失敗は、待ち時間の枠に入ったという記録として残っています。</p>
+<p>同じ型の件は、7月にも起きています。7月8日には、4つのエージェントが登録の問題で動けなくなりました。古い登録を優先し、有効な登録もあったのに、番が全モデルで失敗しました。順番を有効な登録の側へ寄せ、再起動し、1人ずつ短い返事を送って確かめ、OK の返答を受けました。予備の経路も、上限や設定の互換の問題があり、逃げ道になっていませんでした。今回の数字の根拠ではなく、同じ型の別の件です。その件で残ったリスクは、期限切れや使えない登録が残ることでした。次に同じ症状が出たら、順番と再ログインを確かめます。</p>
+<figure class="wp-block-image size-full"><img alt="ログインの段が約20分、ほかの段は約40ミリ秒を示す棒グラフ" src="/wp-content/uploads/2026/12/rb-agent-practice-20261223-ai-agent-slow-reply-login-order-inline2.jpg" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-4">全体の順番は直したが、エージェントごとの順番が残った</h2>
+<p>今回の件では、全体の順番、エージェントごとの順番、見張り、本体が関わっていました。</p>
+<p>最初の直し方は、全体の順番を変えることでした。11月26日の2時16分に、解約した登録と、古い名前の登録の両方を順番から外しました。全体の順番は、本体を止めずに変えられ、再起動も要りません。</p>
+<p>ところが、エージェントごとの順番が残っていると、全体の設定より優先されることがあります。全体の順番だけでは直らず、そちらが勝つためです。エージェントごとの順番は、見るだけでも本体を止める必要があります。本体が動いている間に変えようとすると、断られます。本体を止めてから変えます。</p>
+<p>2時16分のあとも、古い名前を試した記録が1件ありました。2時16分より前に始まった番の可能性もあります。</p>
+<h2 id="rtoc-5">見張りに、先頭が使えないときの判定を足した</h2>
+<p>直したあと、見張りに判定を2つ加えました。1つは、順番の先頭が使えないとき。もう1つは、本体の記録で、ログインの段が60秒以上かかったときや、ログインのやり直しが失敗したときです。</p>
+<p>この2つは、知らせない一覧の対象にしませんでした。使っていないはずのログインを試していたためです。判定は、先頭の状態が使える状態でも、期限が24時間以内の状態でもなければ知らせる、という形です。期限が24時間以内の状態は、更新が要るが、まだ使える状態を指します。使わないエージェントは、更新されず期限が近いままになるだけです。</p>
+<p>ログインの状態は1人につき1回だけ確かめて使い回します。確かめる1回は14秒でした。見張りの判定が役に立ったかどうかは、資料ではまだ確かめていません。</p>
+<h2 id="rtoc-6">止めるときは、動いている番を先に止める</h2>
+<p>再起動の表示に「中断されたリクエストを再開します」と出たときは、本当の再起動ではありませんでした。失敗した番を拾い直した表示で、終わった仕事や同じ返事をくり返すことがありました。再起動の前に、動いている番を止めることが大切です。止めるときは、管理画面の停止の印(■)で番を止めておきます。番が終わったときに、待ちの連絡が受け付けられず捨てられることもあります。管理画面から送った連絡も消えます。</p>
+<p>同じ会話に2つの番が入ると、片方の最後の書き込みが失敗することもあります。ぶつかりのあとには、会話の記録の並びが合わなくなることもあります。声かけはチャットの窓口を通らないため、順番待ちの仕組みが働きません。声かけは元の原因ではありませんが、長く待たされた番に重なって、ぶつかりを増やしていました。</p>
+<p>手で再起動したときは、止まるまで数分かかりました。動いている番の終わりを待つ時間の上限は15分です。その上限に届くと、残っていた2件を残したまま止める処理へ進みます。大きな記録(3GBと2.9GB)を閉じる作業も、時間を取りました。</p>
+<h2 id="rtoc-7">確かめた結果と、まだ確かめていないこと</h2>
+<p>この件で分かったのは、遅さの原因がログインの段で、その段の先頭が切れた登録だったことです。直し方は、全体の順番を変えたことと、見張りに判定を加えたことです。そのうえで、再起動の前に動いている番を止める必要があると分かりました。</p>
+<p>私が資料で確かめられたのは、4つです。財務を担当するエージェントの返事の遅さが、ログインの処理に集まっていたこと。順番の先頭が、期限の切れた登録だったこと。2時16分に、切れた登録を全体の順番から外したこと。見張りに判定を加えたこと。</p>
+<p>資料で確かめられていないことも、2つあります。1つ目は、直したあとの番の時間を比べた数字が、資料にありません。2つ目は、見張りの判定が役に立ったかどうかを、資料で確かめていないことです。</p>
+<p>そのため、私は「直った」と言い切るのは、まだ早いと考えます。エージェントごとの順番が残っていると、全体の設定より優先されることがある、という点も忘れずに見ておきます。</p>
+<h2 id="rtoc-8">遅いと感じたら、段ごとの時間から見る</h2>
+<p>この件から分かった、遅さへの見方は次のとおりです。</p>
+<ol>
+<li>番ごとの時間を、段ごとに見る。</li>
+<li>ログインの段が長ければ、順番の先頭の状態を確かめる。</li>
+<li>全体の順番を直し、エージェントごとの順番が残っていないかを見る。</li>
+<li>見張りに、先頭が使えないときの判定を加える。</li>
+<li>再起動の前に、動いている番を先に止める。</li>
+</ol>
+<p>見張りは、ログインを1人につき1回だけ確かめて使い回します。その1回は14秒でした。</p>
+<p>止め方には注意が要ります。手での再起動では、動いている番の終わりを待つ時間が15分の上限に届き、残り2件を残したまま止める処理に進みました。</p>
+<p>Re-BIRTHの資料は通常3冊で、「つくる仕組み」「調べる仕組み」「回す仕組み」と呼びます。</p>
+<p>AIエージェントの無料ガイドは、<a href="/guides/">こちら</a>です。</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a> <a href="/category/blog/ai-agent-practice/" rel="category tag">AIエージェント実践コラム</a></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-break-even-point-ai-fixed-variable-cost/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">損益分岐点をAIで試算するには｜固定費・変動費・販売単価の確認手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-generated-release-notes-source-diff/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">生成AIでリリースノートを作るには｜変更差分・対象版・未反映を照合する手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

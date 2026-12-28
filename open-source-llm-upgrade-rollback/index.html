@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>オープンソースLLMの未来にどう備える？モデル更新と切り戻しの準備票 - Re-BIRTH株式会社</title>
+<meta name="description" content="オープンソースLLMの更新に備え、必要な入出力と旧版へ戻す条件を整理する準備票。モデル名だけでなく接続・会話形式・データ型を確認します。同じ課題で新旧を比べ、採用か見送りかの判断と、切り戻せる範囲を記録する手順を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/open-source-llm-upgrade-rollback/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="オープンソースLLMの未来にどう備える？モデル更新と切り戻しの準備票 - Re-BIRTH株式会社">
+<meta property="og:description" content="オープンソースLLMの更新に備え、必要な入出力と旧版へ戻す条件を整理する準備票。モデル名だけでなく接続・会話形式・データ型を確認します。同じ課題で新旧を比べ、採用か見送りかの判断と、切り戻せる範囲を記録する手順を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/open-source-llm-upgrade-rollback/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/10/stock-article-93f85946144650debc55c207-858b1b56381da3b9badeb1e71c0860e1e722e061f5a3d8550c73af49663adfb9.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "オープンソースLLMの未来にどう備える？モデル更新と切り戻しの準備票", "datePublished": "2026-10-26T09:00:00+09:00", "dateModified": "2026-11-16T14:44:18+09:00", "mainEntityOfPage": "https://re-birth-ai.com/open-source-llm-upgrade-rollback/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/10/stock-article-93f85946144650debc55c207-858b1b56381da3b9badeb1e71c0860e1e722e061f5a3d8550c73af49663adfb9.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-10-26T09:00:00+09:00">2026年10月26日</time></p><h1>オープンソースLLMの未来にどう備える？モデル更新と切り戻しの準備票</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/10/stock-article-93f85946144650debc55c207-858b1b56381da3b9badeb1e71c0860e1e722e061f5a3d8550c73af49663adfb9.jpg" alt="オープンソースLLMの未来にどう備える？モデル更新と切り戻しの準備票" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="rb-summary-box" role="region" aria-label="この記事の要点" style="margin:0 0 28px;padding:20px 22px;border:1px solid #a4c8ce;border-left:5px solid #246875;border-radius:8px;background:#eef7f7;color:#18343b;overflow-wrap:anywhere;">
+<p style="font-weight:700;margin:0 0 12px;">この記事の要点</p>
+<ul style="margin:0 0 14px;padding-left:1.4em;">
+<li>モデル名の新しさではなく、利用条件と自社の課題で候補を比べます。</li>
+<li>同じ入力・設定で、回答の正確さ、出力形式、実機の負荷を確かめます。</li>
+<li>切り替え前に旧モデルと設定を保全し、戻した後も同じテストを行います。</li>
+</ul>
+<p style="margin:0;"><a href="#rb-references" style="color:#17566b;text-decoration:underline;">参考資料と確認範囲を見る</a></p>
+</div>
+<p>オープンソースの大規模言語モデル（LLM）の将来を考えるとき、次の勝者を予測するより、自社の課題で候補を比較し、切り替え前に元へ戻す手順まで確かめる方が実務的です。2026年10月に確認した公式資料には、小型モデル、画像や音声を扱うモデル、量子化して手元の機器で推論する方法が示されています。ただし、提供元の仕様だけでは実業務の品質や必要な機器、運用費は決まりません。公開範囲と利用条件を確かめ、同じ課題を使って比較してください。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">公開範囲と利用条件</a></li><li class="rtoc-item"><a href="#rtoc-2">小型モデルと量子化</a></li><li class="rtoc-item"><a href="#rtoc-3">同じ課題で候補を比べる</a></li><li class="rtoc-item"><a href="#rtoc-4">更新と切り戻し</a></li><li class="rtoc-item"><a href="#rtoc-5">採用前に決めること</a></li><li class="rtoc-item"><a href="#rtoc-6">参考資料</a></li></ol></div><h2 id="rtoc-1">公開範囲と利用条件</h2>
+<p>「オープンウェイト」は学習済みモデルの重みを取得できる形で公開することを指します。重みを入手できても、学習データや訓練コード、データの来歴、利用条件まで同じ範囲で公開されているとは限りません。<strong>「オープンソース」と「オープンウェイト」を同じ意味で扱わず</strong>、モデルごとにライセンス本文、追加の利用規約、商用利用や再配布の条件、公開ファイルを確認しましょう。この記事では呼称だけで法的な適合性を判断しません。</p>
+<p>モデルカード（提供元が用途や制約などをまとめた説明書）も読みます。Hugging FaceのModel cardsガイドでは、想定用途や限界などをモデルカードに記すよう案内されています。記載された用途は候補を絞る手掛かりですが、自社で使ってよいか、社内規程や取引先との契約に合うかは別の確認です。ライセンス名だけで判断せず、実際に取得するモデルのバージョンに適用される条件を確認してください。</p>
+<h2 id="rtoc-2">小型モデルと量子化</h2>
+<p>小型モデルや複数の入力形式を扱うモデル、量子化して手元の機器で動かす方法が公開されています。具体的な仕様は後の表にまとめ、ここでは選定時の注意点を確認します。</p>
+<p>量子化はモデルの重みをより低い精度で表し、ファイルを小さくする方法です。llama.cppの公式資料は、<span class="rb-key-underline" style="text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.18em;">量子化で推論が速くなる場合がある一方、精度が落ちる可能性</span>も説明しています。種類だけで品質や速度を決めつけず、使うモデル、実行ソフト、機器、入力の長さをそろえて測ります。手元の機器で実行するなら、データを外部へ送らずに済むかだけでなく、機器の管理、更新、アクセス制御、監視の担当も整理してください。</p>
+<h2 id="rtoc-3">同じ課題で候補を比べる</h2>
+<p>2026年10月26日に確認した2つのカードには、次の違いがあります。ここに示す値や機能はカード上の記載で、実測性能や採用実績を意味しません。</p>
+<table>
+<thead>
+<tr>
+<th>候補</th>
+<th>公式カードにある情報</th>
+<th>自社で確かめること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3.5-0.8B</td>
+<td>Apache-2.0。カードは0.8Bパラメーター、コンテキスト長262,144トークン、プロトタイピングや研究開発などの用途を記載</td>
+<td>日本語の業務課題で必要な正確さを満たすか。カード記載の長いコンテキストが業務に要るか</td>
+</tr>
+<tr>
+<td>Gemma 4 E2B-it</td>
+<td>Apache 2.0。E2Bはテキスト・画像・音声に対応。小型モデルのコンテキスト長は128Kトークン</td>
+<td>必要な入力形式に対応するか。実行環境やライセンス条件が業務に合うか</td>
+</tr>
+</tbody>
+</table>
+<p>カードにあるコンテキスト長は提供元が示す上限です。実際の入力や出力に使える長さ、必要なメモリー、業務上の品質を保証する数字ではありません。トークンはモデルが文章を扱う単位です。トークン数は日本語の文字数と一対一で対応するとは限りません。</p>
+<p>比較ではまず業務で実際に判断したい課題を選びます。承認済みの入力例と期待する判定基準を固定し、<strong>同じ入力文、システム指示、生成設定</strong>で各候補を試します。回答の正確さだけでなく、誤回答や拒否が必要な場面、JSONの構文と項目の型、修正にかかる人手も記録してください。</p>
+<p>実機ではモデルのバージョンと量子化方式を固定したうえで、メモリー使用量、応答時間、同時利用時の処理量、稼働の安定性を測ります。必要なGPUメモリー（VRAM）や速度は、重みのサイズだけから算出できません。ここではモデルを実行していません。性能、VRAM、費用、成果の数値も掲載していません。</p>
+<h2 id="rtoc-4">更新と切り戻し</h2>
+<p>モデル名だけでは、同じ結果を再現できるとは限りません。Hugging Face Hubの資料では、revision（取得対象の改訂指定）としてブランチ、タグ、コミットを選べます。ブランチやタグは参照先が変わる可能性があるため、<strong>固定した取得状態には完全なコミットハッシュを使います。</strong>ハッシュを記録するだけでは、モデルファイルを保全したことにはなりません。配布元が将来もファイルを提供することや、同じ環境で動くことまで保証するものでもありません。</p>
+<p>トークナイザーは文字列をトークン列へ変換する処理です。チャットテンプレートは発言者や発言の区切りをモデルに伝える整形規則です。Hugging Face TransformersのChat templatesガイドでは、モデルごとに会話形式や制御トークンが異なる場合があると説明されています。</p>
+<p>次は<code>config.json</code>だけを取得する説明用のコードです。<code>repo_id</code>とrevisionはプレースホルダーで、このコードは実行していません。モデルの重みも取得していません。</p>
+<pre><code class="language-python">from hashlib import sha256
+from pathlib import Path
+from huggingface_hub import hf_hub_download
+
+repo_id = &quot;&lt;repo_id&gt;&quot;
+revision = &quot;&lt;完全なコミットハッシュ&gt;&quot;
+path = hf_hub_download(
+    repo_id=repo_id,
+    filename=&quot;config.json&quot;,
+    revision=revision,
+)
+file_hash = sha256(Path(path).read_bytes()).hexdigest()
+print({&quot;repo_id&quot;: repo_id, &quot;revision&quot;: revision, &quot;file&quot;: &quot;config.json&quot;, &quot;sha256&quot;: file_hash})</code></pre>
+<p>更新前後の設定は現行版と候補版で別々のマニフェストに記録します。次の例にある山括弧内は実際の値に置き換えてください。重みのハッシュを取得していない場合は、空欄ではなく「未取得」と記録してください。</p>
+<pre><code class="language-json">{
+  &quot;repo_id&quot;: &quot;&lt;repo_id&gt;&quot;,
+  &quot;revision&quot;: &quot;&lt;完全なコミットハッシュ&gt;&quot;,
+  &quot;file_hashes&quot;: {
+    &quot;config.json&quot;: &quot;&lt;SHA-256&gt;&quot;
+  },
+  &quot;weights_status&quot;: &quot;未取得&quot;,
+  &quot;quantization&quot;: &quot;&lt;方式またはなし&gt;&quot;,
+  &quot;runtime&quot;: &quot;&lt;実行ソフト名とバージョン&gt;&quot;,
+  &quot;chat_template_id&quot;: &quot;&lt;IDまたは版&gt;&quot;,
+  &quot;output_schema_id&quot;: &quot;&lt;IDまたは版&gt;&quot;,
+  &quot;generation_settings_id&quot;: &quot;&lt;IDまたは版&gt;&quot;
+}</code></pre>
+<p>実運用では、取得ファイルごとのハッシュに加え、トークナイザーとチャットテンプレートの識別情報、実行ソフトとバージョン、生成設定、アプリ側の出力形式も残します。</p>
+<p><span id="_3"></span>アプリが受け取る出力形式もバージョン管理します。JSON（項目名と値を組み合わせるデータ形式）を使う場合は、必須キー、値の型、許容する追加項目を先に定め、受信後に構文と型を検証します。たとえば真偽値のtrueと文字列の「true」は別の値です。型が違う出力を自動で読み替えるのか、エラーとして扱うのかも決めておきます。<strong>モデルへの指示文だけに形式の維持を任せず</strong>、アプリ側で不適合を検出してください。</p>
+<div class="rb-decision-box" style="margin:26px 0;padding:18px 20px;border-left:4px solid #416b8a;border-radius:4px;background:#f1f6fa;color:#1b3447;overflow-wrap:anywhere;">
+<p style="font-weight:700;margin:0 0 10px;">切り替える前の確認</p>
+<p>切り替え前に、現行モデルの重みと設定をライセンス・保存方針に従って保全し、現行マニフェストと固定テストの結果を保存します。候補は現行版と分けて用意し、同じテストを通った場合だけ呼び出し先を切り替えます。</p>
+</div>
+<p>切り替え後に出力形式や業務上の判定が基準を外れたら、記録した旧版の<code>repo_id</code>と<code>revision</code>を指定し、旧モデルの重み、量子化方式、実行環境、チャットテンプレート、生成設定、出力処理を旧マニフェストに合わせて戻します。そのうえで同じ固定テストを再実行し、基準を満たすか確かめます。<span class="rb-key-underline" style="text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.18em;">旧モデルが保存先にあるだけでは復旧確認になりません。</span>切り戻しは事故ゼロや完全復旧を保証しません。公開・送信済みの文章や保存データは自動で元に戻らないため、モデル設定とは分けて扱いを決めてください。</p>
+<h2 id="rtoc-5">採用前に決めること</h2>
+<p>今できるのは、比較に使う課題と合格基準を決めること、アプリとモデルの接続を分けること、バージョンと出力形式を記録すること、旧モデルへ戻す練習をすることです。候補のライセンスと利用条件は、採用するバージョンごとに確認します。</p>
+<p><strong>編集上の見解:</strong> 将来どのモデルが主流になるかを断言する必要はありません。自社の課題で改善が確認できず、運用負荷や利用条件も見合わないなら、更新を見送る判断にも根拠があります。モデルの新しさだけで機器を買い替えたり、量子化すれば同じ品質を保てると見込んだりせず、必要な条件が実測でそろってから採用してください。</p>
+<div id="rb-references" class="rb-reference-box" tabindex="-1" role="region" aria-label="参考資料" style="margin:34px 0 20px;padding:20px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#203448;overflow-wrap:anywhere;">
+<h2 id="rtoc-6">参考資料</h2>
+<p class="rb-reference-role">2つのモデルカードは比較表の公開仕様、llama.cppは量子化、Hugging Faceの各ガイドは取得バージョン・会話形式・モデルカードの記載内容を確認するための資料です。これらの資料だけでは、自社業務の性能や必要な機器は判断できません。</p>
+<p>参考にした公式資料は2026年10月26日に確認しました。この記事ではモデルを実行しておらず、比較表は提供元の公開仕様です。</p>
+<ul>
+<li><a href="https://huggingface.co/Qwen/Qwen3.5-0.8B" target="_blank" rel="noopener noreferrer noopener noreferrer">Qwen3.5-0.8B model card</a></li>
+<li><a href="https://huggingface.co/google/gemma-4-E2B-it" target="_blank" rel="noopener noreferrer noopener noreferrer">Gemma 4 E2B-it model card</a></li>
+<li><a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md" target="_blank" rel="noopener noreferrer noopener noreferrer">llama.cpp quantization guide</a></li>
+<li><a href="https://huggingface.co/docs/huggingface_hub/guides/download" target="_blank" rel="noopener noreferrer noopener noreferrer">Hugging Face Hub: Download files from the Hub</a></li>
+<li><a href="https://huggingface.co/docs/transformers/chat_templating" target="_blank" rel="noopener noreferrer noopener noreferrer">Hugging Face Transformers: Chat templates</a></li>
+<li><a href="https://huggingface.co/docs/hub/model-cards" target="_blank" rel="noopener noreferrer noopener noreferrer">Hugging Face Hub: Model cards</a></li>
+</ul>
+</div>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/generative-ai-roi-measurement/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">生成AIの投資対効果を測る方法｜時間・品質・費用を同じ条件で比べる</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-workflow-handover-responsibility/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AI業務の引き継ぎ票｜未完了と戻し方を残す手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Googleへの記事紹介をAIに任せるには？既存投稿と1件の公開を照合する</title>
+<meta name="description" content="Googleに会社の記事を紹介する前に、会社と既存投稿と記事リンクを照合。紹介1件だけを公開し、LIVE状態・本文・写真・リンク・既存投稿の保持を確かめた。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-agent-google-post-deduplication/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Googleへの記事紹介をAIに任せるには？既存投稿と1件の公開を照合する">
+<meta property="og:description" content="Googleに会社の記事を紹介する前に、会社と既存投稿と記事リンクを照合。紹介1件だけを公開し、LIVE状態・本文・写真・リンク・既存投稿の保持を確かめた。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-agent-google-post-deduplication/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-agent-practice-20261204-ai-agent-google-post-deduplication-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Googleへの記事紹介をAIに任せるには？既存投稿と1件の公開を照合する", "datePublished": "2026-12-04T10:00:00+09:00", "dateModified": "2026-12-06T13:01:29+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-agent-google-post-deduplication/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-agent-practice-20261204-ai-agent-google-post-deduplication-cover.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog category-ai-agent-practice"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-04T10:00:00+09:00">2026年12月4日</time></p><h1>Googleへの記事紹介をAIに任せるには？既存投稿と1件の公開を照合する</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-agent-practice-20261204-ai-agent-google-post-deduplication-cover.jpg" alt="Googleへの記事紹介をAIに任せるには？既存投稿と1件の公開を照合する" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>Re-BIRTHでは、公開した記事をGoogleの会社プロフィールでも紹介しています。AIに任せるときは、紹介文を作る前に、対象の会社と記事、すでに紹介した内容をそろえます。</p>
+<p>2026年11月26日の紹介1件では、<strong>既存の4投稿に対象記事がないことを確かめてから、1件だけ公開しました。</strong> 送信後もGoogle側の公開状態と本文、写真、記事へのリンクを照合しています。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">公開済みの記事から紹介する1本を決める</a></li><li class="rtoc-item"><a href="#rtoc-2">会社と既存投稿を確かめてから送る</a></li><li class="rtoc-item"><a href="#rtoc-3">送信の返事だけで終わりにしない</a></li><li class="rtoc-item"><a href="#rtoc-4">次の紹介で同じ記事を選ばないようにする</a></li><li class="rtoc-item"><a href="#rtoc-5">AIを使った仕事を組み立てる無料ガイド</a></li><li class="rtoc-item"><a href="#rtoc-6">実例の出典</a></li></ol></div><h2 id="rtoc-1">公開済みの記事から紹介する1本を決める</h2>
+<p>このとき紹介したのは、当社のAIエージェント実践特集で公開していた記事です。サイトの記事や予約を作り直すのではなく、すでに読める記事をGoogleから案内する仕事として任せました。</p>
+<p>紹介するものは、短い紹介文、記事の既存表紙、記事へのリンクです。AIが別の画像や似た記事へのリンクを用意する必要はありません。記事と表紙とリンクを、同じ1本にそろえます。</p>
+<p>先に公開していた紹介もあったため、台帳に何が書かれているかだけでなく、Google上に何があるかを確かめる必要がありました。準備済みの文章があっても、それだけで新しく送ってよいとは決められません。</p>
+<figure class="wp-block-image size-full"><img alt="対象会社、公開済みの記事、Googleの既存投稿を照合して紹介する流れ" src="/wp-content/uploads/2026/11/rb-agent-practice-20261204-ai-agent-google-post-deduplication-inline1.jpg" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-2">会社と既存投稿を確かめてから送る</h2>
+<p>私たちは、対象が当社のプロフィールであることを確かめたうえで、既存の投稿を読みました。この時点の投稿は4件で、今回紹介する記事への投稿はありませんでした。</p>
+<p><strong>投稿する会社が合っていることと、同じ記事をまだ紹介していないことを、送信前の条件にします。</strong> 会社の選択や紹介済みかどうかを曖昧にしたまま、文章だけを先に送る手順にはしません。</p>
+<p>公開する内容と対象がそろったところで、AIに紹介1件の投稿を実行させました。今回の操作で記事本文やWordPressの予約を変更することはありません。</p>
+<p>AIへ渡す作業と確認する結果を分けたい方には、無料ガイドの「つくる仕組み」「調べる仕組み」「回す仕組み」も用意しています。</p>
+<p><a href="/guides/">3冊の内容と試し読みを見る</a></p>
+<h2 id="rtoc-3">送信の返事だけで終わりにしない</h2>
+<p>投稿後は、Google側からその投稿を読み戻し、公開状態が「LIVE」になっていることを確かめました。送る処理が返事をしたことと、紹介が公開されていることは、分けて見ます。</p>
+<p>本文と記事へのリンクが用意したものと一致するか、配信された写真が採用した表紙かも確認しています。文字だけが合っていても、リンクや写真が別の記事では、読者を正しく案内できません。</p>
+<table>
+<thead>
+<tr>
+<th>確認したもの</th>
+<th>この1件の結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公開状態</td>
+<td>Google側でLIVEを確認</td>
+</tr>
+<tr>
+<td>本文と記事リンク</td>
+<td>用意した内容と一致</td>
+</tr>
+<tr>
+<td>写真</td>
+<td>採用した記事表紙と一致</td>
+</tr>
+<tr>
+<td>対象記事の紹介数</td>
+<td>1件だけ存在</td>
+</tr>
+<tr>
+<td>既存の4投稿</td>
+<td>変更せず保持</td>
+</tr>
+</tbody>
+</table>
+<p>この投稿を確認した時点で、全体の件数は4件から5件になりました。これは11月26日の紹介1件についての数字です。後の紹介まで含む現在の総数としては使いません。</p>
+<figure class="wp-block-image size-full"><img alt="既存4件を保持し、新しい紹介1件を加えて5件になった確認結果" src="/wp-content/uploads/2026/11/rb-agent-practice-20261204-ai-agent-google-post-deduplication-inline2.jpg" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-4">次の紹介で同じ記事を選ばないようにする</h2>
+<p>公開を確かめた記事は、紹介済みとして台帳へ残します。紹介文を作った日と、実際に公開できた日を混同しないためにも、完了した投稿と準備中のものを分けて扱います。</p>
+<p>次の1本を選ぶときには、その台帳とGoogle上の投稿を合わせて見ます。前回の作業メモだけを信じて同じ記事を送るのではなく、すでに出ている紹介を選定の対象から外します。</p>
+<p>もし送信の結果が分からない状態になったら、同じ内容をもう一度送る前に、Google上に出ているかを確かめます。返事がないことを、未投稿の証拠にしないためです。</p>
+<p>この例で完了したのは、紹介1件の公開と、その本文・写真・リンク・重複の確認です。紹介文を用意する仕事だけでなく、何を読んで投稿を決め、公開後に何を確かめるかまで、1本分の仕事として組み立てています。</p>
+<h2 id="rtoc-5">AIを使った仕事を組み立てる無料ガイド</h2>
+<p>Re-BIRTHでは、AIへ任せる仕事と確認する結果を整理するために、3冊の無料ガイド「つくる仕組み」「調べる仕組み」「回す仕組み」を用意しています。</p>
+<p>今回のように、既存の情報を調べること、文章を用意すること、外部へ送ることを分けたいときにお役立てください。</p>
+<p><a href="/guides/">無料ガイドの内容と受け取り方法を見る</a></p>
+<p>試し読みは登録不要です。全編PDFはメールの本人確認、または公式LINEから受け取れます。</p>
+<h2 id="rtoc-6">実例の出典</h2>
+<p>Re-BIRTHが2026年11月26日に行った、Googleの会社プロフィールへの記事紹介1件を取り上げました。既存投稿との照合、公開後の本文・写真・記事リンク、対象記事の紹介が1件だけであることを確認した実例です。</p>
+<ul>
+<li><a href="/ai-agent-note-auth-error/">このとき紹介したRe-BIRTHの実践記事</a></li>
+<li><a href="/category/blog/ai-agent-practice/">Re-BIRTHのAIエージェント実践特集</a></li>
+</ul>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a> <a href="/category/blog/ai-agent-practice/" rel="category tag">AIエージェント実践コラム</a></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-agent-internal-doc-answer-hold-criteria/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AIエージェントが社内文書から答えるとき｜根拠が曖昧な場合の保留基準</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-web-form-error-message-review/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AIでWebフォームのエラー表示を見直すには｜原因・入力欄・次の操作を照合する</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

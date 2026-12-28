@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェントの認証エラーをどう直すか｜note連携の読み取り方を切り分ける</title>
+<meta name="description" content="Re-BIRTHでは、AIから認証エラーが返ってきても、すぐにログイン設定を変えません。まず、いつも使う読み取り処理と、エラーが出た呼び出し方を比べます。調べる方法の違いだけで、記事を読めなくなることもあるからです。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-agent-note-auth-error/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIエージェントの認証エラーをどう直すか｜note連携の読み取り方を切り分ける">
+<meta property="og:description" content="Re-BIRTHでは、AIから認証エラーが返ってきても、すぐにログイン設定を変えません。まず、いつも使う読み取り処理と、エラーが出た呼び出し方を比べます。調べる方法の違いだけで、記事を読めなくなることもあるからです。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-agent-note-auth-error/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-agent-practice-20261124-ai-agent-note-auth-error-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIエージェントの認証エラーをどう直すか｜note連携の読み取り方を切り分ける", "datePublished": "2026-11-24T10:00:00+09:00", "dateModified": "2026-12-06T13:01:40+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-agent-note-auth-error/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-agent-practice-20261124-ai-agent-note-auth-error-cover.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog category-ai-agent-practice"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-24T10:00:00+09:00">2026年11月24日</time></p><h1>AIエージェントの認証エラーをどう直すか｜note連携の読み取り方を切り分ける</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-agent-practice-20261124-ai-agent-note-auth-error-cover.jpg" alt="AIエージェントの認証エラーをどう直すか｜note連携の読み取り方を切り分ける" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>Re-BIRTHでは、AIから認証エラーが返ってきても、すぐにログイン設定を変えません。まず、いつも使う読み取り処理と、エラーが出た呼び出し方を比べます。調べる方法の違いだけで、記事を読めなくなることもあるからです。</p>
+<p><strong>私たちは設定を直す前に、AIへ何をどう読ませているかを切り分けます。</strong> 読めるようになったあとは、対象の記事が合っているかを照合し、その先に残る仕事へ進めます。</p>
+<p>以下は2026年11月14日の法人noteの例です。記事数と結果はその日のもので、現在のnoteの本数とは異なります。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">エラー番号と読み取り方を一緒に調べる</a></li><li class="rtoc-item"><a href="#rtoc-2">同じ下書きを既存の処理で読み直す</a></li><li class="rtoc-item"><a href="#rtoc-3">読めるようになったら重複の照合へ進む</a></li><li class="rtoc-item"><a href="#rtoc-4">調査の依頼には使う処理も書く</a></li><li class="rtoc-item"><a href="#rtoc-5">AIを使った仕事を組み立てる無料ガイド</a></li><li class="rtoc-item"><a href="#rtoc-6">実例の出典</a></li></ol></div><h2 id="rtoc-1">エラー番号と読み取り方を一緒に調べる</h2>
+<p>公開前の記事を調べるときは、自社の下書きとして保存されているか、用意した内容と一致するかをAIに照合させます。</p>
+<p>11月14日の調査では、担当AIからHTTP401が返る状態です。この番号だけでは、noteのログイン設定に問題があるのか、AIが使う方法に問題があるのかは決まりません。調査を任せる側で、実際の呼び出し方と既存の処理を比べます。</p>
+<p>この例で違うのは、認証用情報の付け方です。担当AIが直接記事を取得しようとする呼び出しには、既存の連携処理で必要な情報が欠けています。</p>
+<p>私たちは読む対象の記事と、読むための方法を分けて扱います。ここで直すのは読み取り方で、記事の本文やアカウントの認証設定を変更する仕事には進みません。</p>
+<h2 id="rtoc-2">同じ下書きを既存の処理で読み直す</h2>
+<p>既存の連携処理で同じ記事を読む場合、この例の応答はHTTP200です。取得できた記事についても自社のものか、調べる予定の下書きかを見て、題名と本文を照合します。</p>
+<p>200が返ることだけで仕事を終えず、記事の持ち主、対象、内容、下書きという状態まで確かめる手順です。</p>
+<table>
+<thead>
+<tr>
+<th>比べるもの</th>
+<th>11月14日の違い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>調査用の呼び出し</td>
+<td>必要な認証用情報が欠け、HTTP401</td>
+</tr>
+<tr>
+<td>既存の読み取り処理</td>
+<td>同じ記事を取得でき、HTTP200</td>
+</tr>
+<tr>
+<td>取得した記事</td>
+<td>自社の下書きで、題名と本文も一致</td>
+</tr>
+</tbody>
+</table>
+<p><strong>アカウントの認証設定を変えずに、使う方法を比べて対象を読み取ります。</strong> 設定そのものを疑う前に、どの処理が何を送っているかを調べるための進め方です。</p>
+<figure class="wp-block-image size-full"><img alt="認証用情報が欠けた読み取りでは401、既存の方法で同じ下書きを読むと200となった比較" src="/wp-content/uploads/2026/11/rb-agent-practice-20261124-ai-agent-note-auth-error-inline1.jpg" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<p>調査を誰に任せ、どの結果を受け取るかは無料ガイド「つくる仕組み」「調べる仕組み」「回す仕組み」にもまとめています。<a href="/guides/">3冊の内容と試し読みを見る</a></p>
+<h2 id="rtoc-3">読めるようになったら重複の照合へ進む</h2>
+<p>対象の下書きを読めることと、その記事を公開してよいことは別です。私たちは出典や題名、本文が既存の記事と重なっていないかを、続きの仕事として調べます。</p>
+<p>11月14日の照合対象は公開記事1,372件と下書き46件、計1,418件です。残る照合を担当へ引き継ぎ、対象を全件調べます。この例では出典、表記をそろえた題名、本文のいずれかが別の記事と一致するものは0件です。</p>
+<p>下書きを読めること、重複の照合を終えること、公開を実行することは、作業メモでも分けます。この調査では公開操作をせず、日次の公開処理が最後まで動くことも別の確認として残します。</p>
+<p><strong>次の担当には済んだ照合と、まだ実行していない公開を区別して渡します。</strong> そうすることで、同じ調査を繰り返したり、下書きを公開済みと取り違えたりせずに続きを進められます。</p>
+<figure class="wp-block-image size-full"><img alt="公開記事1372件と下書き46件の計1418件を照合し、読取り・重複確認と公開操作を分けた結果" src="/wp-content/uploads/2026/11/rb-agent-practice-20261124-ai-agent-note-auth-error-inline2.jpg" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-4">調査の依頼には使う処理も書く</h2>
+<p>この切り分けを次の調査に生かすなら、私たちは対象の記事と、使う既存の処理を一緒に指定します。誰に任せるかと同じように、どの方法で読むかも具体的に渡す書き方です。</p>
+<p>エラーが出たら、番号と行った操作、変更した対象を返してもらいます。比較に必要なのは、何をどう呼び出したかです。認証情報の値を報告に貼る必要はありません。</p>
+<p>受け取る側では記事を取得できたか、既存記事との照合まで終わったか、公開を実行したかをそれぞれ見ます。どこまで進んだかが分かれば、設定を変える必要があるかも、次に誰が何をするかも判断しやすくなります。</p>
+<p>私たちはエラーを返したAIだけに復旧を任せきりにせず、依頼する側でも方法と残る仕事を見ながら運用しています。</p>
+<h2 id="rtoc-5">AIを使った仕事を組み立てる無料ガイド</h2>
+<p>Re-BIRTHでは「つくる仕組み」「調べる仕組み」「回す仕組み」の3冊を用意しています。調査の依頼と結果の受け取り方を整理する際の参考にしてください。</p>
+<p><a href="/guides/">無料ガイドの内容と受け取り方法を見る</a></p>
+<p>試し読みは登録不要です。全編PDFはメールの本人確認、または公式LINEから受け取れます。</p>
+<h2 id="rtoc-6">実例の出典</h2>
+<p>自社の運用例には2026年11月14日の法人noteの下書き取得と、公開記事・下書きの照合を取り上げています。接続先や認証情報、非公開記事の内容は掲載していません。</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a> <a href="/category/blog/ai-agent-practice/" rel="category tag">AIエージェント実践コラム</a></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-work-manual-procedure-exception-review/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">業務マニュアルをAIで作るには｜実際の手順・例外・承認者を残す書き方</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-agent-homepage-consultation-copy/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AIにホームページの案内文を直してもらうには？相談ボタンを整えた実例</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

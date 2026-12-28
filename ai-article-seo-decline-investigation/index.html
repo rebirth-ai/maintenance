@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI記事のSEO評価が下がったと感じたら｜Search Consoleで変化を切り分ける手順</title>
+<meta name="description" content="AI記事の流入が減ったときの調査手順を解説。Search Consoleで期間・語句・ページの条件をそろえ、クリック数・表示回数・平均掲載順位、通知や技術的な状態を分けて確認します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-article-seo-decline-investigation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AI記事のSEO評価が下がったと感じたら｜Search Consoleで変化を切り分ける手順">
+<meta property="og:description" content="AI記事の流入が減ったときの調査手順を解説。Search Consoleで期間・語句・ページの条件をそろえ、クリック数・表示回数・平均掲載順位、通知や技術的な状態を分けて確認します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-article-seo-decline-investigation/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-csv443-4d1e8608c5cf448bf335.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI記事のSEO評価が下がったと感じたら｜Search Consoleで変化を切り分ける手順", "datePublished": "2026-11-16T18:00:00+09:00", "dateModified": "2026-11-16T14:44:46+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-article-seo-decline-investigation/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-csv443-4d1e8608c5cf448bf335.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-16T18:00:00+09:00">2026年11月16日</time></p><h1>AI記事のSEO評価が下がったと感じたら｜Search Consoleで変化を切り分ける手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rebirth-csv443-4d1e8608c5cf448bf335.jpg" alt="AI記事のSEO評価が下がったと感じたら｜Search Consoleで変化を切り分ける手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>AI記事の検索流入が減ったときは、クリック数、表示回数、平均掲載順位を分け、同じ条件で比較してください。「AIを使ったから評価が下がった」と決める前に、どのページで、どの検索語句がいつから変わったかを調べます。</p>
+<p>Googleの公式資料は、検索流入が減る要因として、アルゴリズムの更新、技術的な問題、セキュリティやスパムの問題、季節性や関心の変化などを挙げています［1］。この記事は、すでに流入があった記事の変化を調べる担当者向けの確認手順です。個別サイトの制裁や検索順位の原因を判定するものではありません。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">評価の変化と比較条件</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">三つの指標を分ける</a></li><li class="rtoc-item"><a href="#rtoc-3">比較条件をそろえる</a></li><li class="rtoc-item"><a href="#rtoc-4">比較条件の記録テンプレート</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">減った指標に合わせて調べる</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">表示回数とクリック数が減った場合</a></li><li class="rtoc-item"><a href="#rtoc-7">表示回数は近いままクリック数が減った場合</a></li><li class="rtoc-item"><a href="#rtoc-8">掲載順位が大きく変わった場合</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">架空の調査メモで判断を確かめる</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">観察と原因の候補を分ける</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">通知と技術的な状態を確認する</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">登録状態と公開前方針の参照先</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">本文を直すときの記録</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">参考資料</a></li></ul></li></ol></div><h2 id="rtoc-1">評価の変化と比較条件</h2>
+<figure class="wp-block-image size-full rebirth-reader-diagram"><img src="/wp-content/uploads/2026/11/rebirth-reader-post9928-input-3536ce25f4fa.png" alt="更新前後の検索データで比較条件をそろえる図" width="1200" height="1380" style="max-width:100%;height:auto" loading="lazy" decoding="async"></figure>
+<h3 id="rtoc-2">三つの指標を分ける</h3>
+<p>「SEO評価が下がった」という表現だけでは、何が変わったのかが分かりません。検索結果に表示される回数が減ったのか、表示はあるのにクリックされにくくなったのか、検索結果での位置が変わったのかを分けましょう。</p>
+<p>Search Consoleの検索パフォーマンスでは、クリック数、表示回数、平均掲載順位などを確認できます［1］。これらの数字は調査の手掛かりです。一つの数値を、記事の価値やサイトへの制裁を直接示す点数として扱わないようにします。</p>
+<p>Googleは絶対的な順位だけに注目しすぎず、表示回数やクリック数も見るよう案内しています［1］。たとえば流入が減っていても、記事が以前と同じ検索語句で表示されているとは限りません。対象の語句とページを絞り、同じ条件で読み比べてください。</p>
+<p>AIを使った記事だけの合計と、サイト全体の合計をそのまま比べる方法にも注意が必要です。記事の公開時期、テーマ、以前の流入、季節性が違えば、制作方法以外の条件も変わっています。その比較だけでAI利用の影響を測れたことにはなりません。</p>
+<h3 id="rtoc-3">比較条件をそろえる</h3>
+<p>最初に対象のサイト、検索の種類、期間、ページ、検索語句の条件を記録します。ウェブ検索の結果を調べているのか、画像検索なども含めているのかが変わると、別の数字を比べてしまいます。Googleは検索の種類を分け、国、デバイス、検索での見え方などにも変化がないか確認するよう案内しています［1］。</p>
+<p>期間は、落ち込みが見えた時点の前後を比べるだけでなく、長い期間でも確認します。公式資料では過去16か月の表示や、前年の同時期との比較が紹介されています［1］。利用できる過去データがない場合は、その範囲の制限を記録し、季節性を確認できたことにはしません。</p>
+<h3 id="rtoc-4">比較条件の記録テンプレート</h3>
+<p>次は編集上の記録テンプレートです。空欄には実際に確認した値だけを入れてください。画面へアクセスできない項目は「未確認」とします。</p>
+<pre><code class="language-text">確認日：
+対象サイト・プロパティ：
+検索の種類：
+比較する期間A／期間B：
+対象ページのURL：
+検索語句の条件：
+国・デバイスなどの条件：
+クリック数A／B：
+表示回数A／B：
+平均掲載順位A／B：
+記事やサイトを変更した日と内容：
+まだ確認していない項目：
+</code></pre>
+<p>途中で条件を変えた場合は、どの条件を変えたかも残します。ページ単位の結果を見ていたのに、次の確認ではサイト全体の数字へ戻っていれば、同じ対象の経過としてつながりません。画面の記録やエクスポートを残す際も、対象と期間を一緒に記載すると照合しやすくなります。</p>
+<h2 id="rtoc-5">減った指標に合わせて調べる</h2>
+<figure class="wp-block-image size-full rebirth-reader-diagram"><img src="/wp-content/uploads/2026/11/rebirth-reader-post9928-check-c00b5407a6fa.png" alt="表示、クリック、順位の変化に応じた調査先の比較図" width="1200" height="1380" style="max-width:100%;height:auto" loading="lazy" decoding="async"></figure>
+<h3 id="rtoc-6">表示回数とクリック数が減った場合</h3>
+<p>Googleは表示回数とクリック数の両方が落ちた場合、流入減少の主な原因を確認するよう案内しています［1］。まずページ別に見て、サイト全体の問題か、一部のテーマか、特定の一記事かを調べます。</p>
+<p>一部の記事だけなら、対象ページと検索語句を絞って変化を確認します。サイト全体で広く減っているなら、個々の記事の言い回しを直す前に、サイトの稼働状況やインデックスの問題なども確認する必要があります。変化の範囲は調査先を選ぶ材料であり、それだけで原因が確定するわけではありません。</p>
+<p>検索需要の変化を調べる場合は、関連する検索語句をGoogle Trendsでも確認する方法があります［1］。自サイトの数字と、検索する人の関心の変化を同じものとして扱わず、それぞれの情報を分けて残してください。</p>
+<h3 id="rtoc-7">表示回数は近いままクリック数が減った場合</h3>
+<p>Googleは表示回数が変わらずクリック数が減るとき、ページタイトルやスニペットが内容を十分に伝えていない可能性や、他サイトの検索結果の見え方などを挙げています［1］。記事の本文を全部書き直す前に、どの語句とページでクリックが減ったかを確認しましょう。</p>
+<p>タイトルを変えるなら、本文で答えている疑問を正確に示す案にします。「必ず」「最短」といった未確認の強い表現を足す方法は避けてください。検索結果の表示は自分で設定したタイトルや説明文だけを見れば済むものとして扱わず、実際の見え方も確認対象にします。</p>
+<h3 id="rtoc-8">掲載順位が大きく変わった場合</h3>
+<p>公式資料は、順位が大きく下がった場合、個々のページだけでなくサイト全体が有用で信頼できる内容になっているかを自己評価するよう案内しています［1］。一方、もともと良好なページの小さな順位変動で、大幅な変更を急がないことも勧めています。</p>
+<p>順位の変化に対応する際は、どの検索語句に影響があり、その変化が続いているかを調べます。ある日の一回の検索だけで決めず、同じ条件の記録で確認してください。改善後に順位が戻る時期や、回復そのものは保証できません。</p>
+<h2 id="rtoc-9">架空の調査メモで判断を確かめる</h2>
+<p>次の表は説明用の架空例です。実在サイトの計測値、Re-BIRTHの成果、Googleの判定結果ではありません。数値の実測や、施策による効果検証は行っていません。</p>
+<table>
+<thead>
+<tr>
+<th>仮の観察</th>
+<th>この段階で記録できること</th>
+<th>次に確認すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>記事Aで表示回数は近いままクリックが減った</td>
+<td>対象の期間・条件でクリックが減った</td>
+<td>語句別の変化、タイトルと検索結果の見え方</td>
+</tr>
+<tr>
+<td>複数の記事で表示回数とクリックが減った</td>
+<td>複数ページに変化がある</td>
+<td>対象の範囲、技術的な問題、需要の変化</td>
+</tr>
+<tr>
+<td>一記事で平均掲載順位が動いた</td>
+<td>指定した条件の平均値が変わった</td>
+<td>語句を絞った変化、期間を広げた経過</td>
+</tr>
+<tr>
+<td>記事更新と同じ頃に流入が減った</td>
+<td>二つの出来事の時期が近い</td>
+<td>更新内容、他ページの変化、ほかの要因</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rtoc-10">観察と原因の候補を分ける</h3>
+<p>最後の例で、記事更新と流入減少の時期が近くても、更新が原因とはまだいえません。同時期にサイト全体の設定を変えていたり、検索需要が変わっていたりする可能性を調べます。調査メモには「観察したこと」と「原因の候補」を別に記入してください。</p>
+<p>たとえば「更新後にクリックが減少した」は観察です。「AIの文章にしたことが原因」は、この観察だけでは確認されていません。担当者への報告でも、確認できた範囲と未確認の範囲を分けます。</p>
+<h2 id="rtoc-11">通知と技術的な状態を確認する</h2>
+<p>Googleの調査ガイドは手動による対策のレポート、セキュリティの問題、ページのインデックス登録やクロールの状況も確認先に挙げています［1］。通知がある場合は、その内容に沿って調べます。通知を読んでいない段階で、制裁があったとも、なかったとも判断しないでください。</p>
+<h3 id="rtoc-12">登録状態と公開前方針の参照先</h3>
+<p>確認は閲覧から始めます。状況が分からないまま記事を削除したり、検索から除外する設定を変えたりせず、まず現状を記録しましょう。インデックスの状態を調べる具体的な手順は、<a href="/ai-generated-content-indexing-strategies/">生成AI記事のインデックス対策</a>に整理しています。この記事では、流入が減った対象を絞る作業と、登録状態を調べる作業を分けます。</p>
+<p>AI利用に関する公開前の方針を確認したい場合は、<a href="/google-ai-content-penalty-guidance/">AI生成記事とGoogleのペナルティに関する公式方針</a>も参照してください。公開前の確認と、公開後の計測値に基づく調査では、用意する記録が異なります。</p>
+<h2 id="rtoc-13">本文を直すときの記録</h2>
+<p>内容を見直す段階では読者の疑問への答え、出典、説明の正確さ、独自に加えた価値を確認します。Googleの有用なコンテンツに関する資料には、独自情報や分析があるか、他の情報を単に書き換えただけでないか、タイトルが誇張していないかといった自己評価の問いがあります［2］。</p>
+<p>修正する場合は「どの不足を、どの根拠で直したか」を残します。「AIらしさを消した」だけでは、読者にとって何が変わったかが分かりません。手順の不足を補った、古い仕様を公式資料に合わせた、本文にない断定をタイトルから外した、といった変更内容を記録してください。</p>
+<p>公開日や文章量だけを変えて、内容が改善したと判断しないようにします。まず対象ページと比較条件を一組保存し、確認できた問題から直しましょう。変更後も同じ条件で経過を見て、観察した変化と、まだ分からない原因を分けて報告します。</p>
+<h3 id="rtoc-14">参考資料</h3>
+<p>［1］<a href="https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops" target="_blank" rel="noopener noreferrer noopener noreferrer">Google検索セントラル：Debugging drops in Google Search traffic</a>。流入減少の要因、Search Consoleでの比較、指標別の確認方法。</p>
+<p>［2］<a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noopener noreferrer noopener noreferrer">Google検索セントラル：Creating helpful, reliable, people-first content</a>。独自性、正確性、タイトル、読者への価値を自己評価する問い。</p>
+<p>資料確認日：2026年11月13日。調査テンプレートと架空例は編集上の提案です。個別サイトのアカウント調査、検索順位の測定、原因の確定、順位回復の検証は実施していません。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/excel-ai-template-loan-register-check/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">ExcelテンプレートをAIに頼むには｜備品貸出表の列・入力規則・確認例</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/openai-claude-api-integration-comparison-checklist/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">ChatGPT・ClaudeのAPIを比較するには｜認証・入力・応答・エラーの確認票</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

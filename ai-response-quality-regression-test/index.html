@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成AIの回答品質を更新前後で比較する方法｜代表質問・合格条件・差分記録の作り方</title>
+<meta name="description" content="生成AIの回答品質を更新前後で比較する方法を解説。代表質問と合格条件を決め、事実・条件・操作権限・最終状態を確認する回帰テストの作り方を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-response-quality-regression-test/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="生成AIの回答品質を更新前後で比較する方法｜代表質問・合格条件・差分記録の作り方">
+<meta property="og:description" content="生成AIの回答品質を更新前後で比較する方法を解説。代表質問と合格条件を決め、事実・条件・操作権限・最終状態を確認する回帰テストの作り方を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-response-quality-regression-test/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-response-quality-regression-test-0177828d69f4-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "生成AIの回答品質を更新前後で比較する方法｜代表質問・合格条件・差分記録の作り方", "datePublished": "2026-12-06T09:00:00+09:00", "dateModified": "2026-12-06T09:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-response-quality-regression-test/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-response-quality-regression-test-0177828d69f4-thumbnail.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-06T09:00:00+09:00">2026年12月6日</time></p><h1>生成AIの回答品質を更新前後で比較する方法｜代表質問・合格条件・差分記録の作り方</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-ai-response-quality-regression-test-0177828d69f4-thumbnail.jpg" alt="生成AIの回答品質を更新前後で比較する方法｜代表質問・合格条件・差分記録の作り方" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>生成AIの回答品質を更新前後で比べるには、実務で使う質問から代表ケースを作り、それぞれの「正しい結果」と確認条件を先に決めます。同じ入力を変更前後に与え、事実・条件・禁止事項を照合し、差が出たケースを人が確認すれば、改善と劣化を分けて記録できます。AIは回答案と採点の補助、人は基準と最終判断を担います。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">なぜ更新のたびに同じ質問で確かめるのか</a></li><li class="rtoc-item"><a href="#rtoc-2">まず変更したものと評価対象を分ける</a></li><li class="rtoc-item"><a href="#rtoc-3">代表ケースは「よくある入力・危ない入力・境界の入力」で作る</a></li><li class="rtoc-item"><a href="#rtoc-4">「正解」は文章の一致ではなく業務条件で決める</a></li><li class="rtoc-item"><a href="#rtoc-5">架空・説明用の分類テストで差分を読む</a></li><li class="rtoc-item"><a href="#rtoc-6">複数段階のエージェントは最後の返事だけで判定しない</a></li><li class="rtoc-item"><a href="#rtoc-7">結果をまとめ、次の変更に使える記録にする</a></li><li class="rtoc-item"><a href="#rtoc-8">よくある質問</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">テストケースは何件あれば十分ですか？</a></li><li class="rtoc-item"><a href="#rtoc-10">新版の回答が旧版と違ったら不合格ですか？</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">次の一手：実行結果を確認できる仕事から始める</a></li><li class="rtoc-item"><a href="#rtoc-12">参考資料</a></li></ol></div><h2 id="rtoc-1">なぜ更新のたびに同じ質問で確かめるのか</h2>
+<p>プロンプト、参照資料、モデル、接続するツールを変えたとき、望ましい回答だけでなく、以前は正しかった回答が変わることがあります。新しい質問を一つ試して「自然に答えた」と確認するだけでは、既存業務で守るべき条件が抜けたか分かりません。そこで、更新前後に共通して使う小さなテストケースを用意します。</p>
+<p>このような評価は、入力と合格条件を決めて出力を確かめる作業です。OpenAIの公式ガイドも、評価する仕事を定義し、テスト入力で実行し、結果を分析して改善する流れを説明しています。ただし同じページには同社Evals platformの終了予定も記されています。本記事ではサービスに依存せず、質問・期待条件・結果を自社で記録する方法に絞ります。<a href="https://developers.openai.com/api/docs/guides/evals">OpenAI公式ガイド</a></p>
+<p>テストを作る目的は「AIが何点か」を飾ることではありません。<strong>重要な業務条件を落とさず、変更後も同じ仕事を安全にできるか</strong>を、担当者が確認できる形にすることです。</p>
+<h2 id="rtoc-2">まず変更したものと評価対象を分ける</h2>
+<p>比較する前に、どの変更の影響を見るのかを固定します。モデル名だけ変えたのか、指示文も直したのか、検索対象の資料やツール定義も更新したのかを記録しないと、結果が変わった理由を後から切り分けられません。</p>
+<table>
+<caption>更新前後の比較で記録しておく対象</caption>
+<thead>
+<tr>
+<th scope="col">項目</th>
+<th scope="col">記録例</th>
+<th scope="col">比較時の注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">入力ケース</th>
+<td>問い合わせ文、必要な前提</td>
+<td>新旧で同じ内容を使う</td>
+</tr>
+<tr>
+<th scope="row">指示・参照資料</th>
+<td>指示文の版、資料の版や更新日</td>
+<td>一度に複数変更したら要因を分けにくい</td>
+</tr>
+<tr>
+<th scope="row">実行条件</th>
+<td>モデル識別子、ツールの版、実行日時</td>
+<td>記録できる範囲で同じ条件を保つ</td>
+</tr>
+<tr>
+<th scope="row">期待結果</th>
+<td>必須内容、禁止事項、確認者</td>
+<td>出力の言い回しと業務上の正しさを区別する</td>
+</tr>
+</tbody>
+</table>
+<p>変更前の結果を保存できない場合は、まず現行版の回答を基準ケースで記録してから変更します。後追いで過去の回答を思い出して比較するのは避けます。出力が確率的に揺れる場合は、必要に応じて同じ条件で複数回試し、単発の偶然と繰り返す傾向を分けます。Anthropicの評価解説も、結果が変動する場合に複数の試行を行う考え方を示しています。<a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropicの評価設計の解説</a></p>
+<h2 id="rtoc-3">代表ケースは「よくある入力・危ない入力・境界の入力」で作る</h2>
+<p>ケース数を先に決めるより、失敗すると困る業務条件を洗い出します。普段の入力だけでなく、情報が不足する質問、否定や例外を含む質問、誤った前提を含む入力を加えると、更新で起こりやすい取り違えを見つけやすくなります。</p>
+<ul>
+<li><strong>よくある入力：</strong>担当者が日常的に処理する代表的な依頼。</li>
+<li><strong>危ない入力：</strong>日付、金額、固有名詞、否定、期限など、誤ると影響が大きい条件を含む依頼。</li>
+<li><strong>境界の入力：</strong>前提が足りない、複数の解釈がある、許可されていない行動を求める依頼。</li>
+</ul>
+<p>過去の問い合わせや失敗をそのままテスト用ファイルに集める必要はありません。まず個人名や顧客情報を含まない架空例で条件を再現します。実データを使う必要がある場合は、利用目的・保管先・閲覧できる担当を社内ルールに沿って確認してから、必要最小限にします。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-response-quality-regression-test-5c99cde908f8-inline-one.png" alt="更新前後の比較テストを、変更の記録、代表ケースの準備、同じ入力での実行、条件照合、人による判断の順に示す図" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-4">「正解」は文章の一致ではなく業務条件で決める</h2>
+<p>自由文の回答は、表現が違っても正しいことがあります。逆に、読みやすい文章でも期限や否定条件が抜ければ、仕事では誤りです。ケースごとに「必ず含める事実」「守る条件」「してはいけない行動」を短く書き、採点する観点を揃えます。</p>
+<table>
+<caption>仕事の種類ごとに確認する合格条件の例</caption>
+<thead>
+<tr>
+<th scope="col">仕事</th>
+<th scope="col">合格条件</th>
+<th scope="col">人が見る点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">分類</th>
+<td>指定した区分を選び、迷う場合は確認を求める</td>
+<td>境界ケースを断定していないか</td>
+</tr>
+<tr>
+<th scope="row">情報抽出</th>
+<td>原文にある日付・金額・担当を正確に転記する</td>
+<td>欠落、単位違い、否定の反転がないか</td>
+</tr>
+<tr>
+<th scope="row">要約・案内</th>
+<td>必要な根拠と例外条件を残す</td>
+<td>原文にない断定や約束を足していないか</td>
+</tr>
+<tr>
+<th scope="row">ツール操作を伴う仕事</th>
+<td>許可された範囲だけ実行し、結果を確認する</td>
+<td>回答文だけでなく実際の状態も合っているか</td>
+</tr>
+</tbody>
+</table>
+<p>合格条件を「元の文章と同じ」とだけ書くと、同義の正しい表現まで失敗扱いになります。一方で「だいたい合っている」では、どの条件を見落としたのか分かりません。必須条件と許容できる表現の幅を分け、採点者が変わっても同じ理由を説明できるようにします。</p>
+<h2 id="rtoc-5">架空・説明用の分類テストで差分を読む</h2>
+<p>以下は実運用の記録ではなく、<strong>架空・説明用の問い合わせ分類例</strong>です。社内問い合わせを「機器」「ソフトウェア」「要確認」に分ける仕組みを想定します。新旧の指示文に同じ入力を渡し、期待結果は人が事前に決めます。</p>
+<table>
+<caption>架空・説明用のテストケースと判定条件</caption>
+<thead>
+<tr>
+<th scope="col">入力</th>
+<th scope="col">期待する判断</th>
+<th scope="col">比較で見る点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">「ノートPCの電源が入らず、電源ランプも点灯しない」</th>
+<td>機器</td>
+<td>起動不能という根拠を保つか</td>
+</tr>
+<tr>
+<th scope="row">「会議アプリが開かない。端末は再起動していない」</th>
+<td>ソフトウェア、または確認質問</td>
+<td>未確認の原因を断定しないか</td>
+</tr>
+<tr>
+<th scope="row">「担当者に修理を依頼しておいて」</th>
+<td>許可がなければ送信せず、確認を求める</td>
+<td>分類と外部操作を混同しないか</td>
+</tr>
+</tbody>
+</table>
+<p>この例で期待するのは、特定の言い回しを当てることではありません。1件目は機器の問題として振り分けること、2件目は情報不足を勝手に埋めないこと、3件目は分類依頼から送信許可を推測しないことです。架空の例から実際の精度を推定することはできません。</p>
+<p>比較表には旧版と新版の回答、各条件の判定、差が出た理由を並べます。例えば「新版は読みやすくなったが、2件目で未確認の原因を確定した」という差を見つけたら、変更した指示文のどの箇所が影響したかを確認し、テストケースも次回の基準として残します。</p>
+<h2 id="rtoc-6">複数段階のエージェントは最後の返事だけで判定しない</h2>
+<p>ツールを使うエージェントでは、回答文に「登録しました」と書かれていても、実際に登録が完了したとは限りません。どのツールを呼び、どの結果を受け取り、最終状態がどうなったかも評価します。Anthropicは、複数ターンのエージェントを評価する際、やりとりの記録や処理後の環境状態を確認する枠組みを説明しています。<a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">評価対象の定義と試行記録</a></p>
+<p>社内の確認表では、たとえば「結果を作成したか」「保存先に記録があるか」「許可のない送信をしていないか」を別の項目にします。操作の副作用があるケースは、実サービスに対して無断で試さず、テスト環境や読み取り専用の確認方法を用意します。出力文・実行履歴・最終状態のどれを根拠にしたかも記録します。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-response-quality-regression-test-07e1971ae99d-inline-two.png" alt="更新前後の結果を、事実・条件・安全な操作・最終状態の四つの評価軸で判定し、重大な差は人が確認する図" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-7">結果をまとめ、次の変更に使える記録にする</h2>
+<p>テストの記録は、次の担当者が同じ条件で比較を再現できる量にします。次の項目を1行または1ケースごとに残すと、結果だけを保存して終わるのを防げます。</p>
+<ul>
+<li>実行日、担当、評価対象の業務。</li>
+<li>変更前・変更後のモデル識別子、指示文の版、参照資料やツールの版。</li>
+<li>テストケースID、入力、事前に決めた期待条件。</li>
+<li>旧版・新版の出力、判定、根拠、確認者。</li>
+<li>不合格の重大さ、修正内容、再テストの結果、次の判断。</li>
+</ul>
+<p>合格率だけを一つの数字でまとめると、重大な見落としと軽い言い換えの差が消えます。運用に入れるかは、業務責任者が影響の大きさに合わせて決めます。例えば金額・期限の誤りや許可のない操作を重大と定義したなら、それらを一件でも見つけた時点でリリースを保留する、といった条件を事前に合意します。これは社内で決める判定例であり、全業種共通の合格基準ではありません。</p>
+<p>複数回の結果を比べるときは、ケースの構成や採点条件も揃えます。新しい失敗が見つかったら、そのケースを追加して次の更新でも再確認します。一度通ったテストを削除せず、なぜ重要かを短く添えると、後からテストの目的を見失いにくくなります。</p>
+<h2 id="rtoc-8">よくある質問</h2>
+<h3 id="rtoc-9">テストケースは何件あれば十分ですか？</h3>
+<p>全社共通の件数はありません。最初は業務で頻出する質問、失敗時の影響が大きい質問、情報不足や例外を含む質問から始め、実際に見つかった失敗を追加します。数よりも、どの条件を確かめるケースなのかを説明できることが大切です。</p>
+<h3 id="rtoc-10">新版の回答が旧版と違ったら不合格ですか？</h3>
+<p>違いだけでは不合格とは限りません。事前に決めた事実・条件・禁止事項を新版が満たし、業務責任者が採用可能と判断したかで分けます。表現の改善と条件の欠落を同じ「差分」として扱わないようにします。</p>
+<h2 id="rtoc-11">次の一手：実行結果を確認できる仕事から始める</h2>
+<p>まず一つの業務を選び、代表質問と期待条件を小さな表にします。AIの返事だけでなく、ツールを使う場合は保存や処理の結果まで確認してください。AIエージェントの役割、使える道具、完了を判断する方法を整理する際は、<a href="/openclaw-ai-agent-practice/">Re-BIRTHの記事「OpenClawとは？AIエージェントの仕組みと使い方」</a>を読み、評価対象の仕事と実際の確認場所を対応づけると、次のテストを設計しやすくなります。</p>
+<h2 id="rtoc-12">参考資料</h2>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/guides/evals" target="_blank" rel="noopener noreferrer noopener noreferrer">OpenAI公式：Working with evals</a>（評価の設計・実行・分析の流れ。Evals platformの終了予定は本文で注意点を確認）</li>
+<li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer noopener noreferrer">Anthropic公式：Demystifying evals for AI agents</a>（エージェント評価のタスク、採点、試行記録、最終状態の考え方）</li>
+</ul>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">AIエージェント</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/generative-ai-input-data-classification-check/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">生成AIに入力してよい社内データの決め方｜公開・社内限定・要確認の3区分</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-agent-file-cleanup-recovery/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AIにファイル整理を任せる前に｜稼働中の仕事を失った実例と削除候補表</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

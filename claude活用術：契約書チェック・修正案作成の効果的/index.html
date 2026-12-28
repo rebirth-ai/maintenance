@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude活用術：契約書チェック・修正案作成の効果的プロンプト集</title>
+<meta name="description" content="ClaudeによるAI契約書チェックの実践的活用法を詳しく解説。効果的なプロンプトの書き方から具体的な修正案作成まで、ビジネスシーンで役立つ契約書業務の効率化テクニックをプロが伝授します。法務担当者必見の内容です。">
+<link rel="canonical" href="https://re-birth-ai.com/claude%E6%B4%BB%E7%94%A8%E8%A1%93%EF%BC%9A%E5%A5%91%E7%B4%84%E6%9B%B8%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%BB%E4%BF%AE%E6%AD%A3%E6%A1%88%E4%BD%9C%E6%88%90%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude活用術：契約書チェック・修正案作成の効果的プロンプト集">
+<meta property="og:description" content="ClaudeによるAI契約書チェックの実践的活用法を詳しく解説。効果的なプロンプトの書き方から具体的な修正案作成まで、ビジネスシーンで役立つ契約書業務の効率化テクニックをプロが伝授します。法務担当者必見の内容です。">
+<meta property="og:url" content="https://re-birth-ai.com/claude%E6%B4%BB%E7%94%A8%E8%A1%93%EF%BC%9A%E5%A5%91%E7%B4%84%E6%9B%B8%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%BB%E4%BF%AE%E6%AD%A3%E6%A1%88%E4%BD%9C%E6%88%90%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E6%B4%BB%E7%94%A8%E8%A1%93%EF%BC%9A%E5%A5%91%E7%B4%84%E6%9B%B8%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%BB%E4%BF%AE%E6%AD%A3%E6%A1%88%E4%BD%9C%E6%88%90%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E9%9B%86.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude活用術：契約書チェック・修正案作成の効果的プロンプト集", "datePublished": "2026-03-22T07:20:28+09:00", "dateModified": "2026-03-22T07:20:28+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude%E6%B4%BB%E7%94%A8%E8%A1%93%EF%BC%9A%E5%A5%91%E7%B4%84%E6%9B%B8%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%BB%E4%BF%AE%E6%AD%A3%E6%A1%88%E4%BD%9C%E6%88%90%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E6%B4%BB%E7%94%A8%E8%A1%93%EF%BC%9A%E5%A5%91%E7%B4%84%E6%9B%B8%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%BB%E4%BF%AE%E6%AD%A3%E6%A1%88%E4%BD%9C%E6%88%90%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E9%9B%86.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-uncategorized"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-22T07:20:28+09:00">2026年3月22日</time></p><h1>Claude活用術：契約書チェック・修正案作成の効果的プロンプト集</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude%E6%B4%BB%E7%94%A8%E8%A1%93%EF%BC%9A%E5%A5%91%E7%B4%84%E6%9B%B8%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%BB%E4%BF%AE%E6%AD%A3%E6%A1%88%E4%BD%9C%E6%88%90%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E9%9B%86.jpg" alt="Claude活用術：契約書チェック・修正案作成の効果的プロンプト集" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>ClaudeによるAI契約書チェックの実践的活用法を詳しく解説。効果的なプロンプトの書き方から具体的な修正案作成まで、ビジネスシーンで役立つ契約書業務の効率化テクニックをプロが伝授します。法務担当者必見の内容です。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">はじめに：契約書業務における課題と解決策</a></li><li class="rtoc-item"><a href="#rtoc-2">Claudeとは：契約書業務に最適なAIツール</a></li><li class="rtoc-item"><a href="#rtoc-3">契約書チェックの基本アプローチ</a></li><li class="rtoc-item"><a href="#rtoc-4">効果的なプロンプト設計の基本原則</a></li><li class="rtoc-item"><a href="#rtoc-5">実践的プロンプト事例集</a></li><li class="rtoc-item"><a href="#rtoc-6">修正案作成のベストプラクティス</a></li><li class="rtoc-item"><a href="#rtoc-7">業界別・契約類型別の活用法</a></li><li class="rtoc-item"><a href="#rtoc-8">実際の導入事例と成果</a></li><li class="rtoc-item"><a href="#rtoc-9">セキュリティとコンプライアンスの考慮事項</a></li><li class="rtoc-item"><a href="#rtoc-10">今後の展望と発展可能性</a></li><li class="rtoc-item"><a href="#rtoc-11">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">はじめに：契約書業務における課題と解決策</h2>
+<p>現代のビジネス環境において、契約書の作成・チェック業務は企業活動の根幹を支える重要な業務です。しかし、多くの企業が以下のような課題を抱えています。<br>
+契約書業務における主な課題として、まず時間的制約が挙げられます。法務担当者の人数に対して処理すべき契約書の数が圧倒的に多く、一件一件を丁寧にチェックする時間が不足しているのが現状です。また、人的ミスによるリスクも深刻な問題となっています。重要な条項の見落としや文言の解釈違いなど、人間特有の注意力の限界が法的リスクを生む可能性があります。<br>
+さらに、専門知識の属人化も大きな課題です。経験豊富な法務担当者に業務が集中し、その知識やノウハウが組織全体に共有されていないケースが多く見られます。これらの課題を解決する革新的なソリューションとして注目されているのが、AI生成ツールであるClaudeの活用です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/claude%E3%81%A8%E3%81%AF%EF%BC%9A%E5%A5%91%E7%B4%84%E6%9B%B8%E6%A5%AD%E5%8B%99%E3%81%AB%E6%9C%80%E9%81%A9%E3%81%AAai%E3%83%84%E3%83%BC%E3%83%AB.jpg" alt="Claudeとは：契約書業務に最適なAIツール" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claudeとは：契約書業務に最適なAIツール</h2>
+<p>ClaudeはAnthropic社が開発した大規模言語モデルで、特に法務業務に適した機能を多数備えています。従来のAIツールと比較して、より自然で正確な文章生成能力を持ち、複雑な法的文書の理解と処理において優れた性能を発揮します。<br>
+Claudeが契約書業務に適している理由は複数あります。まず、高度な文脈理解能力により、契約書の複雑な条項や法的概念を正確に把握できます。また、長文処理能力に優れているため、数十ページに及ぶ契約書全体を一度に処理することが可能です。<br>
+さらに、Claude は詳細な分析と建設的な提案を行う能力を持っています。単なる誤字脱字のチェックにとどまらず、法的リスクの指摘や改善案の提示まで行えるため、法務担当者の強力なパートナーとして機能します。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">契約書チェックの基本アプローチ</h2>
+<p>Claudeを使用した契約書チェックを効果的に行うためには、体系的なアプローチが必要です。まず、チェック対象を明確に分類することから始めましょう。<br>
+形式面のチェックでは、文書の体裁、用語の統一性、条項番号の連番確認などを行います。これらは比較的機械的な作業ですが、見落としがちな部分でもあります。Claudeは這うした細かな部分まで確実にチェックできるため、人的ミスを大幅に削減できます。<br>
+内容面のチェックでは、条項間の整合性、法的妥当性、リスク要因の洗い出しなどを実施します。特に重要なのは、契約書全体の論理的一貫性を確保することです。個々の条項が独立して適切であっても、全体として矛盾や不整合があれば契約の履行に支障をきたす可能性があります。<br>
+リスク評価においては、自社にとって不利な条項の有無、責任範囲の明確性、損害賠償や解約条項の妥当性などを総合的に判断します。Claudeはこれらの要素を多角的に分析し、潜在的なリスクを事前に発見することができます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E8%A8%AD%E8%A8%88%E3%81%AE%E5%9F%BA%E6%9C%AC%E5%8E%9F%E5%89%87.jpg" alt="効果的なプロンプト設計の基本原則" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-4" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的なプロンプト設計の基本原則</h2>
+<p>Claudeから最高の成果を得るためには、適切なプロンプト設計が不可欠です。効果的なプロンプトには共通する特徴があります。<br>
+まず、明確で具体的な指示を心がけることが重要です。「契約書をチェックしてください」という曖昧な指示ではなく、「この売買契約書について、売主の責任範囲に関する条項を重点的にチェックし、リスク要因があれば具体的な修正案を提示してください」といった具体的な要求を行います。<br>
+次に、出力形式を明確に指定することで、結果の活用性を高められます。「リスク度を高・中・低で分類し、各項目について現状の問題点と修正案を表形式で整理してください」のように、求める出力の構造を事前に定義しておきます。<br>
+また、チェック基準や重要度を明示することで、よりニーズに合った分析結果を得られます。「当社が発注者の立場で、特にシステム開発の品質担保と納期遵守を重視した観点から」といった前提条件を設定することで、分析の方向性を適切に導けます。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的プロンプト事例集</h2>
+<p>ここでは、実際の業務で使用できる具体的なプロンプト事例を紹介します。これらは実際の法務業務で検証された効果的なパターンです。<br>
+<strong>基本的なリスクチェック用プロンプト：</strong><br>
+「添付の契約書について、以下の観点からリスク分析を行い、発見された問題点ごとに【リスク度：高/中/低】【問題点】【推奨修正案】【修正理由】の形式で整理してください。<br>
+チェック観点：<br>
+1. 責任範囲の明確性<br>
+2. 損害賠償条項の妥当性<br>
+3. 解約・終了条項の公平性<br>
+4. 知的財産権の扱い<br>
+5. 機密保持の実効性<br>
+特に当社（受注者）のリスクを最小化する観点を重視してください。」<br>
+<strong>条項別詳細分析用プロンプト：</strong><br>
+「この業務委託契約書の第●条から第●条までの責任・保証関連条項について、以下の構造で詳細分析してください。<br>
+- 選択肢1：リスク最小化重視案<br>
+- 選択肢2：バランス重視案<br>
+- 選択肢3：関係性重視案<br>
+同業他社との一般的な取引慣行も考慮して分析してください。」<br>
+<strong>緊急対応用簡易プロンプト：</strong><br>
+「至急確認が必要な契約書です。以下の最重要項目に限定して、5分以内で確認すべき致命的な問題点があれば指摘してください。<br>
+チェック項目：<br>
+- 契約金額・支払条件<br>
+- 納期・履行期限<br>
+- 損害賠償上限額<br>
+- 解約条項<br>
+- 管轄裁判所<br>
+問題が発見された場合は【緊急度：至急/要注意/軽微】で分類してください。」</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E4%BF%AE%E6%AD%A3%E6%A1%88%E4%BD%9C%E6%88%90%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%97%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%82%B9.jpg" alt="修正案作成のベストプラクティス" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">修正案作成のベストプラクティス</h2>
+<p>Claudeを活用して修正案を作成する際は、単なる文言の変更にとどまらず、法的効果とビジネスへの影響を総合的に考慮することが重要です。<br>
+効果的な修正案作成のプロセスとして、まず現状分析を徹底的に行います。問題のある条項について、なぜその文言が採用されているのか、相手方の意図は何かを分析します。次に、自社のビジネス目標と法的リスクのバランスを考慮した複数の選択肢を作成します。<br>
+修正案の提示方法も重要な要素です。相手方との交渉を想定し、段階的な妥協案を準備しておくことで、交渉の主導権を握ることができます。また、修正理由を明確にすることで、相手方の理解と合意を得やすくなります。<br>
+<strong>段階的修正案のプロンプト例：</strong><br>
+「第●条の損害賠償条項について、交渉戦略を考慮した3段階の修正案を作成してください。<br>
+各案について相手方が反対する可能性のある理由と、それに対する反論ポイントも合わせて整理してください。」</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">業界別・契約類型別の活用法</h2>
+<p>契約書の種類や業界によって、重視すべきポイントは大きく異なります。Claudeを効果的に活用するためには、これらの特性を理解し、適切にプロンプトに反映させることが必要です。<br>
+IT・システム開発契約では、技術仕様の変更、品質保証、知的財産権の帰属などが重要な論点となります。これらの分野では技術的な専門知識と法的知識の両方が必要となるため、Claudeの幅広い知識ベースが特に威力を発揮します。<br>
+製造業の取引基本契約では、品質管理、製造物責任、サプライチェーンリスクなどが重点チェック項目となります。また、国際取引が含まれる場合は、為替リスクや準拠法についても慎重な検討が必要です。<br>
+不動産取引では、権利関係の確認、瑕疵担保責任、引渡し条件などに特に注意を払う必要があります。これらの分野では実務経験に基づく判断が重要となるため、Claudeの分析結果と実務担当者の知見を組み合わせることで、より実効性の高いチェックが可能となります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E5%AE%9F%E9%9A%9B%E3%81%AE%E5%B0%8E%E5%85%A5%E4%BA%8B%E4%BE%8B%E3%81%A8%E6%88%90%E6%9E%9C.jpg" alt="実際の導入事例と成果" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実際の導入事例と成果</h2>
+<p>多くの企業がClaudeを活用した契約書チェック業務を導入し、顕著な成果を上げています。ここでは代表的な導入事例とその成果を紹介します。<br>
+中規模IT企業A社では、月間約50件の業務委託契約をClaudeでチェックする体制を構築しました。導入前は法務担当者2名で1件あたり平均2時間を要していましたが、導入後は初期チェックをClaudeが担当し、人間は最終確認と交渉に集中する分業体制を確立。結果として、1件あたりの処理時間を45分に短縮し、チェック精度も向上しました。<br>
+製造業B社では、海外子会社との取引契約における英文契約書のチェックにClaudeを活用しています。従来は外部の法律事務所に依頼していた英文契約書レビューの一部を内製化することで、コストを60%削減し、レスポンス時間も大幅に改善しました。</p>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティとコンプライアンスの考慮事項</h2>
+<p>AI ツールを契約書業務に活用する際は、セキュリティとコンプライアンスへの配慮が不可欠です。特に機密性の高い契約書を扱う場合は、情報漏洩のリスクを最小化する対策が必要です。<br>
+まず、契約書に含まれる機密情報の取り扱いについて社内規程を整備することが重要です。どのような情報をAIに入力して良いか、事前に明確な基準を設定しておく必要があります。また、個人情報や営業秘密が含まれる契約書については、これらの情報をマスキングしてからAIに入力するなどの技術的対策も有効です。<br>
+さらに、AIの分析結果についても適切な検証プロセスを設けることが重要です。AIの判断を盲信せず、必ず人間の専門家による最終チェックを行う体制を構築しましょう。</p>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">今後の展望と発展可能性</h2>
+<p>AI技術の急速な進歩により、契約書業務における活用可能性はさらに拡大していくと予想されます。特に注目されるのは、契約書の自動生成機能の発展です。<br>
+将来的には、取引の基本条件を入力するだけで、業界慣行や法的要件を考慮した契約書の初期ドラフトが自動生成される時代が到来する可能性があります。また、契約履行段階での進捗管理や変更管理においても、AIの活用が期待されています。<br>
+さらに、多言語対応の強化により、国際取引における契約書業務の効率化も進むでしょう。リアルタイムでの翻訳・チェック機能により、言語の壁を越えたスムーズな契約締結が実現される可能性があります。</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude を活用した契約書チェック・修正案作成は、現代の法務業務において強力な武器となります。適切なプロンプト設計と体系的なアプローチにより、業務効率の大幅な改善と品質向上を同時に実現できます。<br>
+重要なのは、AIを人間の代替ではなく、専門性を補完し増強するツールとして活用することです。AIの客観的で網羅的な分析能力と、人間の経験に基づく判断力や交渉スキルを組み合わせることで、従来では実現できなかった高品質で効率的な契約書業務が可能となります。<br>
+今後もAI技術の進歩に合わせて活用方法を継続的に改善し、組織全体の法務能力向上につなげていくことが成功の鍵となるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/uncategorized/" rel="category tag">Uncategorized</a><span class="tags">ビジネス契約 · 法務DX · 契約書レビュー · プロンプト設計 · AI生成ツール · AIツール活用 · AI契約書チェック · Claude · 契約書修正 · 法務業務効率化</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude%E3%81%AE%E5%9B%9E%E7%AD%94%E5%AE%8C%E4%BA%86%E9%80%9A%E7%9F%A5%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%EF%BD%9C%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E4%BD%9C%E6%A5%AD/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claudeの回答完了通知を設定する方法｜効率的な作業環境を構築</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude%E6%B4%BB%E7%94%A8%E3%81%A7%E7%89%B9%E8%A8%B1%E5%87%BA%E9%A1%98%E6%9B%B8%E9%A1%9E%E3%81%AE%E6%A7%8B%E6%88%90%E6%A1%88%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E4%BD%9C%E6%88%90%E3%81%99/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude活用で特許出願書類の構成案を効率的に作成する実践的手法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

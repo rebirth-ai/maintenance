@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMの共有設定と権限管理完全ガイド</title>
+<meta name="description" content="NotebookLMのノートブック共有方法から閲覧権限の変更まで詳しく解説。チームでのAI活用を効率化する共有設定のベストプラクティス、セキュリティ対策、トラブルシューティングまで網羅した実践的なガイドです。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%AE%E5%85%B1%E6%9C%89%E8%A8%AD%E5%AE%9A%E3%81%A8%E6%A8%A9%E9%99%90%E7%AE%A1%E7%90%86%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMの共有設定と権限管理完全ガイド">
+<meta property="og:description" content="NotebookLMのノートブック共有方法から閲覧権限の変更まで詳しく解説。チームでのAI活用を効率化する共有設定のベストプラクティス、セキュリティ対策、トラブルシューティングまで網羅した実践的なガイドです。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%AE%E5%85%B1%E6%9C%89%E8%A8%AD%E5%AE%9A%E3%81%A8%E6%A8%A9%E9%99%90%E7%AE%A1%E7%90%86%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E5%85%B1%E6%9C%89%E8%A8%AD%E5%AE%9A%E3%81%A8%E6%A8%A9%E9%99%90%E7%AE%A1%E7%90%86%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMの共有設定と権限管理完全ガイド", "datePublished": "2026-01-18T19:16:19+09:00", "dateModified": "2026-01-18T19:16:19+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%AE%E5%85%B1%E6%9C%89%E8%A8%AD%E5%AE%9A%E3%81%A8%E6%A8%A9%E9%99%90%E7%AE%A1%E7%90%86%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E5%85%B1%E6%9C%89%E8%A8%AD%E5%AE%9A%E3%81%A8%E6%A8%A9%E9%99%90%E7%AE%A1%E7%90%86%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-18T19:16:19+09:00">2026年1月18日</time></p><h1>NotebookLMの共有設定と権限管理完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E5%85%B1%E6%9C%89%E8%A8%AD%E5%AE%9A%E3%81%A8%E6%A8%A9%E9%99%90%E7%AE%A1%E7%90%86%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="NotebookLMの共有設定と権限管理完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMのノートブック共有方法から閲覧権限の変更まで詳しく解説。チームでのAI活用を効率化する共有設定のベストプラクティス、セキュリティ対策、トラブルシューティングまで網羅した実践的なガイドです。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMの共有機能とは</a></li><li class="rtoc-item"><a href="#rtoc-2">基本的な共有設定の手順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">ノートブックの共有を開始する</a></li><li class="rtoc-item"><a href="#rtoc-4">権限レベルの選択</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">詳細な権限管理</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">個別ユーザーの権限変更</a></li><li class="rtoc-item"><a href="#rtoc-7">グループ単位での権限設定</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">共有リンクの活用</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">リンク共有の設定</a></li><li class="rtoc-item"><a href="#rtoc-10">リンク共有の権限管理</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">セキュリティ対策と注意点</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">アクセス権限の定期見直し</a></li><li class="rtoc-item"><a href="#rtoc-13">機密情報の取り扱い</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">共有設定のベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">効果的なチーム運用</a></li><li class="rtoc-item"><a href="#rtoc-16">大規模組織での運用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">トラブルシューティング</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">よくある共有設定の問題</a></li><li class="rtoc-item"><a href="#rtoc-19">パフォーマンスの最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">今後の機能拡張への準備</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMの共有機能とは</h2>
+<p>NotebookLMは、Googleが提供するAI生成ツールとして、個人利用だけでなくチーム間での情報共有にも優れた機能を備えています。ノートブックの共有機能により、複数のユーザーが同じドキュメントセットに対してAIとの対話を行い、知見を共有することができます。<br>
+この共有機能は、研究チーム、企業のプロジェクトチーム、教育機関など、様々な場面でコラボレーションを促進する重要な役割を果たします。特に、大量の文書を扱う場面では、一人ひとりが同じ作業を繰り返すよりも、共有されたノートブックを活用することで、効率的な情報処理が可能になります。</p>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">基本的な共有設定の手順</h2>
+<h3 id="rtoc-3">ノートブックの共有を開始する</h3>
+<p>NotebookLMでノートブックを共有するには、まず対象となるノートブックを開きます。画面右上に表示される「共有」ボタンをクリックすることで、共有設定パネルが開きます。<br>
+共有パネルでは、以下の基本情報を設定できます：<br>
+<strong>招待するユーザーの指定</strong><br>
+共有したい相手のメールアドレスを入力欄に追加します。Googleアカウントを持つユーザーであれば、誰でも招待可能です。複数のユーザーを同時に招待する場合は、メールアドレスをカンマで区切って入力します。<br>
+<strong>共有メッセージの追加</strong><br>
+招待メールと合わせて送信するメッセージを記載できます。ノートブックの目的や、共有する理由などを簡潔に説明することで、受信者が内容を理解しやすくなります。</p>
+<h3 id="rtoc-4">権限レベルの選択</h3>
+<p>NotebookLMでは、共有相手に対して以下の権限レベルを設定できます：<br>
+<strong>閲覧権限（Viewer）</strong><br>
+ノートブックの内容を閲覧し、AIとの対話を行うことができますが、ソースドキュメントの追加や削除はできません。情報の確認や、既存の文書に対する質問のみを行いたい場合に適しています。<br>
+<strong>編集権限（Editor）</strong><br>
+閲覧権限に加えて、新しいソースドキュメントの追加、既存ドキュメントの削除、ノートブック設定の変更が可能です。プロジェクトの共同作業者に適した権限レベルです。<br>
+<strong>管理権限（Owner）</strong><br>
+すべての操作権限に加えて、他のユーザーへの共有権限設定、ノートブックの削除権限を持ちます。プロジェクトリーダーや管理者に適した最高レベルの権限です。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">詳細な権限管理</h2>
+<h3 id="rtoc-6">個別ユーザーの権限変更</h3>
+<p>共有後に特定ユーザーの権限を変更したい場合は、共有設定パネルから対象ユーザーの権限レベルを選択し直すことができます。権限の変更は即座に反映され、変更されたユーザーには通知メールが送信されます。<br>
+権限変更の際には、以下の点に注意が必要です：<br>
+<strong>権限の降格時</strong><br>
+編集権限から閲覧権限への変更など、権限を制限する場合は、対象ユーザーが進行中の作業がないことを事前に確認することを推奨します。<br>
+<strong>権限の昇格時</strong><br>
+閲覧権限から編集権限への変更では、新たに利用可能になった機能について、対象ユーザーに説明を行うことで、スムーズな運用が可能になります。</p>
+<h3 id="rtoc-7">グループ単位での権限設定</h3>
+<p>大規模なチームでNotebookLMを活用する場合、Googleグループを利用したグループ単位での共有設定が効率的です。Googleグループのメールアドレスを共有先として指定することで、グループメンバー全員に一括で権限を付与できます。<br>
+グループ共有のメリット：<br>
+- メンバーの追加・削除がGoogleグループ側で管理できる<br>
+- 一貫した権限レベルを維持しやすい<br>
+- 大人数での共有時の管理負担が軽減される</p>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">共有リンクの活用</h2>
+<h3 id="rtoc-9">リンク共有の設定</h3>
+<p>メールアドレスベースの招待に加えて、NotebookLMでは共有リンクを生成して、より簡便な共有方法を提供しています。共有設定パネルで「リンクを知っている全員」オプションを選択すると、専用URLが生成されます。<br>
+リンク共有の設定では、以下のオプションが選択できます：<br>
+<strong>制限付きアクセス</strong><br>
+組織内のユーザーのみがアクセス可能な設定です。Googleワークスペースを利用している組織では、同一ドメインのユーザーのみがリンク経由でアクセスできます。<br>
+<strong>一般公開</strong><br>
+リンクを知っている誰もがアクセス可能な設定です。外部の協力者や、広く知見を共有したい場合に活用できます。ただし、機密性の高い情報を含む場合は慎重に検討する必要があります。</p>
+<h3 id="rtoc-10">リンク共有の権限管理</h3>
+<p>リンク経由でアクセスするユーザーに対しても、個別の権限設定が可能です。リンク共有時のデフォルト権限を設定することで、新規アクセス者に対する権限レベルを統一できます。<br>
+また、リンク共有を後から制限したい場合は、共有設定パネルで「リンク共有を無効化」することで、既存のリンクを無効化できます。</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティ対策と注意点</h2>
+<h3 id="rtoc-12">アクセス権限の定期見直し</h3>
+<p>NotebookLMの共有設定では、定期的な権限の見直しが重要です。プロジェクトの進行に伴い、メンバーの役割変更や、外部協力者の参加・離脱が発生するためです。<br>
+月次または四半期ごとに、以下の確認を行うことを推奨します：<br>
+- 現在のアクセス権限者リストの確認<br>
+- 各ユーザーの権限レベルの適切性評価<br>
+- 不要になったアクセス権限の削除</p>
+<h3 id="rtoc-13">機密情報の取り扱い</h3>
+<p>NotebookLMで機密性の高い文書を扱う場合は、共有設定に特に注意が必要です。以下のガイドラインを参考に、適切な設定を行ってください：<br>
+<strong>最小権限の原則</strong><br>
+各ユーザーには、業務遂行に必要最小限の権限のみを付与します。不必要な編集権限や管理権限の付与は避けましょう。<br>
+<strong>外部共有の制限</strong><br>
+組織外部のユーザーとの共有が必要な場合は、事前に組織の情報セキュリティポリシーを確認し、承認プロセスを経てから実施します。<br>
+<strong>アクセスログの確認</strong><br>
+NotebookLMの活動履歴機能を活用して、不審なアクセスや想定外の操作がないか定期的に確認します。</p>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">共有設定のベストプラクティス</h2>
+<h3 id="rtoc-15">効果的なチーム運用</h3>
+<p>NotebookLMを活用したチーム運用を成功させるためのベストプラクティスをご紹介します：<br>
+<strong>役割分担の明確化</strong><br>
+ノートブック管理者、コンテンツ提供者、利用者など、チーム内での役割を明確に定義し、それに応じた権限設定を行います。<br>
+<strong>運用ルールの策定</strong><br>
+ソースドキュメントの追加ルール、命名規則、更新頻度など、チーム共通の運用ルールを策定し、メンバー間で共有します。<br>
+<strong>定期的なレビュー会議</strong><br>
+NotebookLMから得られた知見や、AIとの対話結果を定期的にチームで共有し、より効果的な活用方法を議論します。</p>
+<h3 id="rtoc-16">大規模組織での運用</h3>
+<p>大規模な組織でNotebookLMを展開する場合は、以下の点に注意して運用設計を行います：<br>
+<strong>階層的な権限管理</strong><br>
+部署単位、プロジェクト単位での権限管理構造を設計し、適切な承認フローを確立します。<br>
+<strong>トレーニングプログラム</strong><br>
+新規ユーザー向けのトレーニングプログラムを用意し、NotebookLMの効果的な活用方法を組織全体に浸透させます。<br>
+<strong>サポート体制の整備</strong><br>
+技術的な問題や運用上の質問に対応するサポート体制を整備し、ユーザーが円滑にツールを活用できる環境を提供します。</p>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティング</h2>
+<h3 id="rtoc-18">よくある共有設定の問題</h3>
+<p>NotebookLMの共有設定で発生しやすい問題と、その解決方法をまとめました：<br>
+<strong>招待メールが届かない</strong><br>
+迷惑メールフォルダの確認、メールアドレスの入力ミスの確認を行います。また、受信者のGoogleアカウント設定で、外部からの共有通知が無効化されていないか確認が必要です。<br>
+<strong>権限設定が反映されない</strong><br>
+ブラウザの更新、一度ログアウトしてから再ログイン、異なるブラウザでの確認を試行します。設定変更には数分かかる場合があるため、少し時間をおいてから確認することも有効です。<br>
+<strong>アクセス権限エラー</strong><br>
+共有設定パネルで対象ユーザーの権限レベルを再確認し、必要に応じて権限の再設定を行います。組織の管理者設定により、外部共有が制限されている場合があるため、IT部門への確認も必要です。</p>
+<h3 id="rtoc-19">パフォーマンスの最適化</h3>
+<p>多数のユーザーがアクセスするノートブックでは、パフォーマンスの低下が発生する場合があります。以下の対策を実施することで、快適な利用環境を維持できます：<br>
+<strong>ソースドキュメントの最適化</strong><br>
+不要な文書の削除、ファイルサイズの適切な管理により、ノートブック全体のレスポンス性を向上させます。<br>
+<strong>同時アクセス数の管理</strong><br>
+ピークタイムでの同時アクセス数を分散させるため、利用時間の調整や、複数のノートブックへの分割を検討します。</p>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">今後の機能拡張への準備</h2>
+<p>NotebookLMは継続的にアップデートされており、共有機能についても新しい機能が追加される可能性があります。組織として効果的に活用を続けるために、以下の準備を行うことを推奨します：<br>
+<strong>柔軟な運用体制の構築</strong><br>
+新機能の追加に対応できる柔軟な運用体制を構築し、迅速な機能検証と導入判断ができる環境を整備します。<br>
+<strong>ユーザーフィードバックの収集</strong><br>
+現場のユーザーからのフィードバックを定期的に収集し、より効果的な活用方法や改善点を把握します。<br>
+<strong>継続的な学習機会の提供</strong><br>
+NotebookLMの新機能や効果的な活用事例について、継続的に学習機会を提供し、組織全体のAIリテラシー向上を図ります。<br>
+NotebookLMの共有機能を適切に活用することで、チーム全体のAI活用効率が大幅に向上し、これまでにない知識創造とコラボレーションが実現できます。継続的な運用改善を通じて、組織の競争優位性を高めていきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">Googleツール · 閲覧権限 · AI生成ツール · 共有設定 · 権限管理 · チームコラボレーション · NotebookLM · ノートブック共有 · セキュリティ設定 · ワークフロー最適化</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%AE%E5%AD%A6%E7%BF%92%E3%83%87%E3%83%BC%E3%82%BF%E5%88%A9%E7%94%A8%E3%82%92%E6%8B%92%E5%90%A6%E3%81%99%E3%82%8B%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95%E3%81%A8%E9%87%8D%E8%A6%81%E6%80%A7/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMの学習データ利用を拒否する設定方法と重要性</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%AE%E3%83%80%E3%83%BC%E3%82%AF%E3%83%A2%E3%83%BC%E3%83%89%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95%EF%BD%9C%E7%94%BB%E9%9D%A2%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88%E3%81%AE%E5%AE%8C%E5%85%A8/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMのダークモード設定方法｜画面切り替えの完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

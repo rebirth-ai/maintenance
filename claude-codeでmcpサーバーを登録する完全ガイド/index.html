@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude CodeでMCPサーバーを登録する完全ガイド</title>
+<meta name="description" content="Claude CodeでMCP（Model Context Protocol）サーバーを登録・連携する方法を詳しく解説。基本設定から応用技術まで、効率的な開発環境構築のステップを初心者にもわかりやすく紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7mcp%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude CodeでMCPサーバーを登録する完全ガイド">
+<meta property="og:description" content="Claude CodeでMCP（Model Context Protocol）サーバーを登録・連携する方法を詳しく解説。基本設定から応用技術まで、効率的な開発環境構築のステップを初心者にもわかりやすく紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7mcp%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7mcp%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude CodeでMCPサーバーを登録する完全ガイド", "datePublished": "2026-02-20T22:00:33+09:00", "dateModified": "2026-02-20T22:00:33+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7mcp%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7mcp%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-20T22:00:33+09:00">2026年2月20日</time></p><h1>Claude CodeでMCPサーバーを登録する完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%A7mcp%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="Claude CodeでMCPサーバーを登録する完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude CodeでMCP（Model Context Protocol）サーバーを登録・連携する方法を詳しく解説。基本設定から応用技術まで、効率的な開発環境構築のステップを初心者にもわかりやすく紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude CodeとMCP連携の重要性</a></li><li class="rtoc-item"><a href="#rtoc-2">MCPサーバーの基本概念</a></li><li class="rtoc-item"><a href="#rtoc-3">Claude CodeでのMCPサーバー登録手順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">1. 環境の準備</a></li><li class="rtoc-item"><a href="#rtoc-5">2. 設定ファイルの編集</a></li><li class="rtoc-item"><a href="#rtoc-6">3. 接続テスト</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">高度な設定オプション</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">ロードバランシング設定</a></li><li class="rtoc-item"><a href="#rtoc-9">キャッシュ設定</a></li><li class="rtoc-item"><a href="#rtoc-10">セキュリティ設定</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">トラブルシューティング</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">接続エラーの対処</a></li><li class="rtoc-item"><a href="#rtoc-13">認証エラーの解決</a></li><li class="rtoc-item"><a href="#rtoc-14">パフォーマンス問題の診断</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">ベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">設定管理の標準化</a></li><li class="rtoc-item"><a href="#rtoc-17">モニタリングとログ管理</a></li><li class="rtoc-item"><a href="#rtoc-18">定期的な設定見直し</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">実用的な活用例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-20">開発環境での活用</a></li><li class="rtoc-item"><a href="#rtoc-21">運用環境での応用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-22">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude CodeとMCP連携の重要性</h2>
+<p>AI開発の現場において、Claude CodeとMCP（Model Context Protocol）の連携は、開発効率を劇的に向上させる重要な技術です。MCPは、異なるAIサービス間でのデータ交換や処理連携を可能にするプロトコルであり、Claude Codeと組み合わせることで、より高度な開発環境を構築できます。<br>
+現代のソフトウェア開発では、単一のツールですべての作業を完結させることは困難になっています。特にAIを活用した開発においては、複数のサービスやツールを効率的に連携させることが成功の鍵となります。Claude CodeとMCPの連携は、まさにこの課題を解決する画期的なソリューションなのです。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/mcp%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5.jpg" alt="MCPサーバーの基本概念" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">MCPサーバーの基本概念</h2>
+<p>MCPサーバーは、Model Context Protocolに基づいて動作するサーバーアプリケーションです。このサーバーは、Claude Codeからの要求を受け取り、適切な処理を行った後、結果を返す役割を担います。<br>
+MCPサーバーの主な特徴として、以下の点が挙げられます：<br>
+<strong>高い拡張性</strong>：独自の処理ロジックを組み込むことで、特定の業務要件に合わせたカスタマイズが可能です。<br>
+<strong>標準化されたインターフェース</strong>：MCPという統一されたプロトコルを使用するため、異なる実装間での互換性が保たれます。<br>
+<strong>スケーラビリティ</strong>：負荷分散や冗長化により、大規模な運用にも対応できる設計となっています。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude CodeでのMCPサーバー登録手順</h2>
+<p>Claude CodeにMCPサーバーを登録する過程は、いくつかの段階に分かれています。ここでは、最も一般的な登録方法を順を追って説明します。</p>
+<h3 id="rtoc-4">1. 環境の準備</h3>
+<p>まず、Claude Codeの最新版がインストールされていることを確認してください。また、MCPサーバーとの通信に必要なネットワーク設定も事前に確認しておく必要があります。<br>
+設定ファイルの場所を確認し、バックアップを作成することも重要です。万が一の設定ミスに備えて、復旧可能な状態を維持しておきましょう。</p>
+<h3 id="rtoc-5">2. 設定ファイルの編集</h3>
+<p>Claude Codeの設定ファイルを開き、MCPサーバーの情報を追加します。設定項目には以下のような内容が含まれます：<br>
+<strong>サーバーURL</strong>：MCPサーバーのエンドポイントアドレスを指定します。通常、http://localhost:8080やhttps://your-mcp-server.comのような形式になります。<br>
+<strong>認証情報</strong>：APIキーやトークンなど、サーバーアクセスに必要な認証情報を設定します。<br>
+<strong>タイムアウト設定</strong>：サーバーからの応答を待つ最大時間を指定します。<br>
+<strong>リトライ設定</strong>：通信エラー時の再試行回数や間隔を定義します。</p>
+<h3 id="rtoc-6">3. 接続テスト</h3>
+<p>設定完了後、実際にMCPサーバーとの接続テストを実行します。Claude Codeには、接続確認用のコマンドが用意されているため、これを活用して設定が正しく行われているかを確認します。<br>
+接続テストでは、基本的な通信の確認だけでなく、認証の動作やデータの送受信についても検証します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E9%AB%98%E5%BA%A6%E3%81%AA%E8%A8%AD%E5%AE%9A%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3.jpg" alt="高度な設定オプション" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度な設定オプション</h2>
+<p>基本的な登録が完了したら、より高度な設定オプションについて検討しましょう。これらの設定により、パフォーマンスの最適化やセキュリティの強化が可能になります。</p>
+<h3 id="rtoc-8">ロードバランシング設定</h3>
+<p>複数のMCPサーバーを運用する場合、負荷分散の設定が重要になります。Claude Codeでは、ラウンドロビンや重み付け分散など、複数の負荷分散アルゴリズムをサポートしています。<br>
+適切な負荷分散設定により、システム全体のパフォーマンスと可用性を向上させることができます。</p>
+<h3 id="rtoc-9">キャッシュ設定</h3>
+<p>頻繁にアクセスされるデータのキャッシュ設定も、パフォーマンス向上の重要な要素です。Claude Codeでは、メモリキャッシュとディスクキャッシュの両方をサポートしており、用途に応じて適切な設定を選択できます。</p>
+<h3 id="rtoc-10">セキュリティ設定</h3>
+<p>本番環境での運用では、セキュリティ設定が極めて重要です。SSL/TLSによる通信の暗号化、IPアドレス制限、レート制限など、多層的なセキュリティ対策を実装しましょう。</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティング</h2>
+<p>MCPサーバーの登録や運用において発生しがちな問題とその解決方法について説明します。</p>
+<h3 id="rtoc-12">接続エラーの対処</h3>
+<p>最も一般的な問題は接続エラーです。これは、サーバーのURL設定ミス、ネットワーク設定の問題、ファイアウォールの制限などが原因となることがあります。<br>
+接続エラーが発生した場合は、まず基本的な設定項目を再確認し、段階的に問題を特定していくことが重要です。</p>
+<h3 id="rtoc-13">認証エラーの解決</h3>
+<p>認証関連のエラーも頻繁に発生する問題です。APIキーの有効性、トークンの期限、権限設定などを確認しましょう。</p>
+<h3 id="rtoc-14">パフォーマンス問題の診断</h3>
+<p>レスポンス時間が遅い、タイムアウトが頻発するなどのパフォーマンス問題については、ログファイルの詳細な分析が必要です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%99%E3%82%B9%E3%83%88%E3%83%97%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%82%B9.jpg" alt="ベストプラクティス" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ベストプラクティス</h2>
+<p>Claude CodeでMCPサーバーを効果的に活用するためのベストプラクティスをご紹介します。</p>
+<h3 id="rtoc-16">設定管理の標準化</h3>
+<p>チーム開発では、設定管理の標準化が重要です。設定ファイルのテンプレート化、バージョン管理システムでの管理、環境別設定の分離などを実践しましょう。</p>
+<h3 id="rtoc-17">モニタリングとログ管理</h3>
+<p>本番環境での安定運用には、適切なモニタリングとログ管理が欠かせません。メトリクスの収集、アラート設定、ログの集約と分析体制を整備しましょう。</p>
+<h3 id="rtoc-18">定期的な設定見直し</h3>
+<p>技術の進歩や業務要件の変化に合わせて、定期的に設定の見直しを行うことが重要です。パフォーマンスメトリクスを基に、継続的な改善を行いましょう。</p>
+<h2 id="rtoc-19" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実用的な活用例</h2>
+<p>実際のプロジェクトでClaude CodeとMCPサーバーの連携がどのように活用されているかについて、具体例を交えて説明します。</p>
+<h3 id="rtoc-20">開発環境での活用</h3>
+<p>開発チームでは、コード生成、レビュー支援、テスト自動化などの場面でこの連携を活用しています。特に、大規模なプロジェクトにおいては、開発効率の向上に大きく貢献しています。</p>
+<h3 id="rtoc-21">運用環境での応用</h3>
+<p>本番環境では、監視、ログ分析、障害対応などの運用業務においても、Claude CodeとMCPサーバーの連携が威力を発揮します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%81%BE%E3%81%A8%E3%82%81-23.jpg" alt="まとめ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-22" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude CodeとMCPサーバーの連携は、現代のAI開発において欠かせない技術となっています。適切な設定と運用により、開発効率の大幅な向上と、より高品質なソフトウェアの開発が可能になります。<br>
+この記事で紹介した手順と設定方法を参考に、ぜひ自身のプロジェクトでもClaude CodeとMCPサーバーの連携を活用してみてください。継続的な学習と実践により、さらに高度な活用方法を身につけることができるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">プロトコル連携 · トラブルシューティング · ベストプラクティス · AI開発 · Claude Code · 設定方法 · 環境構築 · 開発効率 · MCP · サーバー登録</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code-mcp%E3%81%A8%E3%81%AF%EF%BC%9Fmodel-context-protocol%E3%81%AE%E5%9F%BA%E7%A4%8E%E3%82%92%E8%A7%A3%E8%AA%AC/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Code MCPとは？Model Context Protocolの基礎を解説</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code-x-google-search-mcp%E9%80%A3%E6%90%BA%E3%81%A7%E5%8A%B9%E7%8E%87%E5%8C%96%E3%82%92%E5%AE%9F%E7%8F%BE%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Code × Google Search MCP連携で効率化を実現する方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

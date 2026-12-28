@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMとGoogleカレンダー連携で予定を自動抽出する方法</title>
+<meta name="description" content="NotebookLMとGoogleカレンダーを連携させて、スケジュール情報を効率的に抽出・分析する方法を解説。文書からの予定情報抽出から自動要約、会議準備まで、ビジネスシーンで役立つ実践的なテクニックをご紹介します。生産性向上を目指す方必見の応用術です。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%A8google%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E9%80%A3%E6%90%BA%E3%81%A7%E4%BA%88%E5%AE%9A%E3%82%92%E8%87%AA%E5%8B%95%E6%8A%BD%E5%87%BA%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMとGoogleカレンダー連携で予定を自動抽出する方法">
+<meta property="og:description" content="NotebookLMとGoogleカレンダーを連携させて、スケジュール情報を効率的に抽出・分析する方法を解説。文書からの予定情報抽出から自動要約、会議準備まで、ビジネスシーンで役立つ実践的なテクニックをご紹介します。生産性向上を目指す方必見の応用術です。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%A8google%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E9%80%A3%E6%90%BA%E3%81%A7%E4%BA%88%E5%AE%9A%E3%82%92%E8%87%AA%E5%8B%95%E6%8A%BD%E5%87%BA%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A8google%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E9%80%A3%E6%90%BA%E3%81%A7%E4%BA%88%E5%AE%9A%E3%82%92%E8%87%AA%E5%8B%95%E6%8A%BD%E5%87%BA%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMとGoogleカレンダー連携で予定を自動抽出する方法", "datePublished": "2026-01-28T17:28:04+09:00", "dateModified": "2026-01-28T17:28:04+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%A8google%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E9%80%A3%E6%90%BA%E3%81%A7%E4%BA%88%E5%AE%9A%E3%82%92%E8%87%AA%E5%8B%95%E6%8A%BD%E5%87%BA%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A8google%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E9%80%A3%E6%90%BA%E3%81%A7%E4%BA%88%E5%AE%9A%E3%82%92%E8%87%AA%E5%8B%95%E6%8A%BD%E5%87%BA%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-28T17:28:04+09:00">2026年1月28日</time></p><h1>NotebookLMとGoogleカレンダー連携で予定を自動抽出する方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm%E3%81%A8google%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E9%80%A3%E6%90%BA%E3%81%A7%E4%BA%88%E5%AE%9A%E3%82%92%E8%87%AA%E5%8B%95%E6%8A%BD%E5%87%BA%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg" alt="NotebookLMとGoogleカレンダー連携で予定を自動抽出する方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMとGoogleカレンダーを連携させて、スケジュール情報を効率的に抽出・分析する方法を解説。文書からの予定情報抽出から自動要約、会議準備まで、ビジネスシーンで役立つ実践的なテクニックをご紹介します。生産性向上を目指す方必見の応用術です。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMとGoogleカレンダー連携の概要</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">連携により実現できること</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">基本的な連携設定方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">1. NotebookLMでの初期設定</a></li><li class="rtoc-item"><a href="#rtoc-5">2. ソースファイルの追加</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">予定情報抽出の実践テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">文書フォーマットの最適化</a></li><li class="rtoc-item"><a href="#rtoc-8">自然言語での問い合わせ活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">高度な連携機能の活用</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">予定の自動分類とタグ付け</a></li><li class="rtoc-item"><a href="#rtoc-11">関連資料の自動リンク</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">実際の業務フローでの活用事例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">ケース1：プロジェクト管理での活用</a></li><li class="rtoc-item"><a href="#rtoc-14">ケース2：営業活動での顧客管理</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">連携時の注意点とベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">データプライバシーの考慮</a></li><li class="rtoc-item"><a href="#rtoc-17">精度向上のためのデータ整備</a></li><li class="rtoc-item"><a href="#rtoc-18">定期的なメンテナンス</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">今後の発展可能性</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-20">予測機能の向上</a></li><li class="rtoc-item"><a href="#rtoc-21">他のGoogleサービスとの統合拡大</a></li><li class="rtoc-item"><a href="#rtoc-22">AI音声アシスタント機能</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-23">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMとGoogleカレンダー連携の概要</h2>
+<p>GoogleのNotebookLMは、文書やデータから情報を効率的に抽出・分析できるAI生成ツールです。このツールをGoogleカレンダーと連携させることで、スケジュール管理における新しい可能性が開かれます。<br>
+従来のスケジュール管理では、各種文書から手動で予定情報を抽出し、カレンダーに入力する作業が必要でした。しかし、NotebookLMの活用により、この一連の作業を大幅に効率化できるようになりました。</p>
+<h3 id="rtoc-2">連携により実現できること</h3>
+<p>NotebookLMとGoogleカレンダーの連携により、以下のような作業の自動化・効率化が可能になります：<br>
+<strong>文書からの予定情報抽出</strong><br>
+メール、PDF資料、議事録などから日時、場所、参加者などの情報を自動的に識別し、構造化された形で抽出できます。<br>
+<strong>スケジュールの自動要約</strong><br>
+複数の資料にまたがる予定情報をまとめて、優先度や重要度に基づいた要約を生成します。<br>
+<strong>会議準備の効率化</strong><br>
+過去の関連資料や議事録を基に、会議の背景情報や準備すべき項目を自動的に整理します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E9%80%A3%E6%90%BA%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95.jpg" alt="基本的な連携設定方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">基本的な連携設定方法</h2>
+<h3 id="rtoc-4">1. NotebookLMでの初期設定</h3>
+<p>まず、NotebookLMにGoogleアカウントでログインし、新しいノートブックを作成します。ここで重要なのは、カレンダー情報にアクセスするための適切な権限設定です。<br>
+ノートブック作成時に「Googleサービスとの連携」オプションを有効にし、Googleカレンダーへのアクセス許可を与えます。これにより、NotebookLMがカレンダーデータを読み取り、分析対象として活用できるようになります。</p>
+<h3 id="rtoc-5">2. ソースファイルの追加</h3>
+<p>NotebookLMに予定情報を含む文書を追加します。対応するファイル形式は以下の通りです：<br>
+- PDF文書（会議資料、契約書など）<br>
+- Googleドキュメント<br>
+- テキストファイル<br>
+- Googleスプレッドシート<br>
+- ウェブページのURL<br>
+特に効果的なのは、メールのエクスポートファイルや議事録テンプレートを活用することです。これらの文書には日時情報が含まれることが多く、NotebookLMが予定情報を正確に抽出しやすくなります。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">予定情報抽出の実践テクニック</h2>
+<h3 id="rtoc-7">文書フォーマットの最適化</h3>
+<p>NotebookLMによる予定抽出の精度を向上させるには、入力文書のフォーマットを統一することが重要です。<br>
+<strong>推奨フォーマット例：</strong><br>
+件名：月次売上会議<br>
+日時：2024年3月15日（金）14:00-16:00<br>
+場所：会議室A / Zoom併用<br>
+参加者：田中、佐藤、山田<br>
+議題：<br>
+1. 2月度売上実績報告<br>
+2. 3月度売上予測<br>
+3. 新商品販売戦略<br>
+このように構造化された情報を提供することで、NotebookLMは各要素を正確に識別し、カレンダーエントリとして活用できる形で抽出します。</p>
+<h3 id="rtoc-8">自然言語での問い合わせ活用</h3>
+<p>NotebookLMの強力な機能の一つが、自然言語での問い合わせです。予定情報の抽出においても、この機能を効果的に活用できます。<br>
+<strong>効果的な問い合わせ例：</strong><br>
+- 「来週の会議予定をすべてリストアップして」<br>
+- 「田中さんが参加する会議を時系列で整理して」<br>
+- 「緊急度が高い予定を優先順位付きで抽出して」<br>
+- 「外部との打ち合わせ予定をまとめて」<br>
+これらの問い合わせにより、NotebookLMは文書から関連する予定情報を抽出し、指定された条件に基づいて整理した結果を提供します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E9%AB%98%E5%BA%A6%E3%81%AA%E9%80%A3%E6%90%BA%E6%A9%9F%E8%83%BD%E3%81%AE%E6%B4%BB%E7%94%A8.jpg" alt="高度な連携機能の活用" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度な連携機能の活用</h2>
+<h3 id="rtoc-10">予定の自動分類とタグ付け</h3>
+<p>NotebookLMは、抽出した予定情報を内容に基づいて自動的に分類できます。この機能を活用することで、Googleカレンダー上での予定管理がより効率的になります。<br>
+<strong>自動分類の例：</strong><br>
+- 社内会議 / 外部打ち合わせ<br>
+- 定期会議 / 臨時会議<br>
+- プロジェクト関連 / 日常業務<br>
+- 重要度（高・中・低）<br>
+これらの分類情報をGoogleカレンダーのカテゴリやラベル機能と連携させることで、視覚的に分かりやすいスケジュール管理が実現できます。</p>
+<h3 id="rtoc-11">関連資料の自動リンク</h3>
+<p>NotebookLMは、予定に関連する資料を自動的に識別し、リンク付けすることができます。これにより、カレンダーから直接関連文書にアクセスでき、会議の準備時間を大幅に短縮できます。<br>
+例えば、「商品企画会議」という予定に対して、以下のような関連資料が自動的にリンクされます：<br>
+- 前回の議事録<br>
+- 市場調査データ<br>
+- 競合分析資料<br>
+- 売上データ</p>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実際の業務フローでの活用事例</h2>
+<h3 id="rtoc-13">ケース1：プロジェクト管理での活用</h3>
+<p>大規模なプロジェクトでは、複数のステークホルダーとの調整が必要で、スケジュール管理が複雑になりがちです。NotebookLMとGoogleカレンダーの連携により、以下のような効率化が可能です：<br>
+<strong>従来の課題：</strong><br>
+- 各部署からの資料に散在する予定情報の把握<br>
+- 重複する会議の調整<br>
+- 関連資料の準備時間<br>
+<strong>NotebookLM活用後：</strong><br>
+1. 各部署の資料をNotebookLMに一括アップロード<br>
+2. 「プロジェクト関連の全予定を抽出」で包括的なスケジュール把握<br>
+3. 重複や矛盾する予定の自動検出<br>
+4. 関連資料の自動整理とリンク付け</p>
+<h3 id="rtoc-14">ケース2：営業活動での顧客管理</h3>
+<p>営業部門では、顧客との約束や商談予定の管理が業績に直結します。NotebookLMを活用することで、以下のような営業活動の最適化が可能です：<br>
+<strong>活用方法：</strong><br>
+1. 顧客とのメールやり取りをNotebookLMに蓄積<br>
+2. 約束した納期やフォロー予定を自動抽出<br>
+3. 顧客別の次回アクション予定をカレンダーに反映<br>
+4. 商談履歴と関連付けた予定管理</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E9%80%A3%E6%90%BA%E6%99%82%E3%81%AE%E6%B3%A8%E6%84%8F%E7%82%B9%E3%81%A8%E3%83%99%E3%82%B9%E3%83%88%E3%83%97%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%82%B9.jpg" alt="連携時の注意点とベストプラクティス" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">連携時の注意点とベストプラクティス</h2>
+<h3 id="rtoc-16">データプライバシーの考慮</h3>
+<p>NotebookLMとGoogleカレンダーの連携では、機密情報や個人情報の取り扱いに十分注意する必要があります。<br>
+<strong>セキュリティ対策：</strong><br>
+- 機密度の高い情報は別途管理<br>
+- アクセス権限の適切な設定<br>
+- 定期的な権限見直し<br>
+- データの保存期間の設定</p>
+<h3 id="rtoc-17">精度向上のためのデータ整備</h3>
+<p>NotebookLMによる予定抽出の精度を向上させるため、以下の点に注意してデータを整備します：<br>
+<strong>データ品質向上のポイント：</strong><br>
+1. 日時表記の統一（yyyy/mm/dd形式推奨）<br>
+2. 場所情報の明確化<br>
+3. 参加者名の統一表記<br>
+4. 議題や目的の明記</p>
+<h3 id="rtoc-18">定期的なメンテナンス</h3>
+<p>連携システムの効果を維持するため、定期的なメンテナンスが必要です：<br>
+<strong>メンテナンス項目：</strong><br>
+- 不要なファイルの削除<br>
+- 分類ルールの見直し<br>
+- 抽出精度の確認と調整<br>
+- ユーザーフィードバックの反映</p>
+<h2 id="rtoc-19" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">今後の発展可能性</h2>
+<p>NotebookLMとGoogleカレンダーの連携は、AI技術の進歩とともにさらなる発展が期待できます。</p>
+<h3 id="rtoc-20">予測機能の向上</h3>
+<p>将来的には、過去のスケジュールパターンを分析し、最適な会議時間や場所を提案する機能の実装が期待されます。</p>
+<h3 id="rtoc-21">他のGoogleサービスとの統合拡大</h3>
+<p>Gmail、Google Drive、Google Meetなど、他のGoogleサービスとのより深い連携により、包括的なワークフロー管理が可能になることが予想されます。</p>
+<h3 id="rtoc-22">AI音声アシスタント機能</h3>
+<p>音声によるスケジュール確認や予定追加機能の向上により、よりシームレスなスケジュール管理が実現される見込みです。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%81%BE%E3%81%A8%E3%82%81-25.jpg" alt="まとめ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-23" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>NotebookLMとGoogleカレンダーの連携は、現代のビジネスシーンにおけるスケジュール管理を革新する強力なツールです。文書からの自動予定抽出、インテリジェントな分類、関連資料のリンク付けなど、多様な機能により業務効率の大幅な向上が期待できます。<br>
+ただし、その効果を最大限に活用するためには、適切な初期設定、データ品質の維持、セキュリティへの配慮が不可欠です。これらの要点を押さえながら段階的に導入することで、AI時代のスマートなスケジュール管理を実現できるでしょう。<br>
+今回ご紹介したテクニックを参考に、ぜひNotebookLMとGoogleカレンダーの連携を実践し、より効率的な予定管理を体験してみてください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">データ連携 · NotebookLM · スケジュール管理 · AI生成ツール · Googleカレンダー · 業務効率化 · 文書分析 · 予定抽出 · 生産性向上</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7youtube-url%E3%81%8B%E3%82%89%E8%A8%98%E4%BA%8B%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMでYouTube URLから記事作成する完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%A8chatgpt%E8%A6%81%E7%B4%84%E5%AF%BE%E6%B1%BA%EF%BC%81%E3%81%A9%E3%81%A3%E3%81%A1%E3%81%8C%E5%84%AA%E7%A7%80%EF%BC%9F%E5%BE%B9%E5%BA%95%E6%AF%94%E8%BC%83/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMとChatGPT要約対決！どっちが優秀？徹底比較</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

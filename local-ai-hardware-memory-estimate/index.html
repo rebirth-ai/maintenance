@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ローカルAIの実行スペックを見積もるには｜RAM・VRAM・ディスクを分ける計算例 - Re-BIRTH株式会社</title>
+<meta name="description" content="ローカルAIの実行スペックを見積もるため、RAM・VRAM・ディスクを別々に確認する方法。架空のPCで使用中の容量と予備分を引き、使える容量を計算します。モデル重みの理論値と実行時の必要メモリを分け、文脈長や同時処理の条件も記録します。">
+<link rel="canonical" href="https://re-birth-ai.com/local-ai-hardware-memory-estimate/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="ローカルAIの実行スペックを見積もるには｜RAM・VRAM・ディスクを分ける計算例 - Re-BIRTH株式会社">
+<meta property="og:description" content="ローカルAIの実行スペックを見積もるため、RAM・VRAM・ディスクを別々に確認する方法。架空のPCで使用中の容量と予備分を引き、使える容量を計算します。モデル重みの理論値と実行時の必要メモリを分け、文脈長や同時処理の条件も記録します。">
+<meta property="og:url" content="https://re-birth-ai.com/local-ai-hardware-memory-estimate/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/10/stock-article-32612611e78751f78842dc81-65f5a9d5a13344613dc399defb72aa79c1cf96f0cc260c71989167a71312e406.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ローカルAIの実行スペックを見積もるには｜RAM・VRAM・ディスクを分ける計算例", "datePublished": "2026-10-25T13:00:00+09:00", "dateModified": "2026-10-25T13:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/local-ai-hardware-memory-estimate/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/10/stock-article-32612611e78751f78842dc81-65f5a9d5a13344613dc399defb72aa79c1cf96f0cc260c71989167a71312e406.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-10-25T13:00:00+09:00">2026年10月25日</time></p><h1>ローカルAIの実行スペックを見積もるには｜RAM・VRAM・ディスクを分ける計算例</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/10/stock-article-32612611e78751f78842dc81-65f5a9d5a13344613dc399defb72aa79c1cf96f0cc260c71989167a71312e406.jpg" alt="ローカルAIの実行スペックを見積もるには｜RAM・VRAM・ディスクを分ける計算例" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>ローカル環境でAIを動かすためのスペックは、メモリの合計容量だけでは判断できません。PC本体のRAM、GPU側のVRAM、モデルを保存するディスクを分け、ほかの用途で使っている分を引いてから、試験に使える余裕を確認します。</p>
+<p>この記事では、文章を生成する大規模言語モデル（LLM）を想定し、容量の計画表を作ります。数値はすべて架空の計算例です。モデルのダウンロードや実行、GPUの動作試験は行っていません。特定モデルの必要容量、動作保証、購入推奨ではありません。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">RAM・VRAM・ディスクは別々の欄で確認する</a></li><li class="rtoc-item"><a href="#rtoc-2">架空のPCで使える容量を引き算し、合算しない</a></li><li class="rtoc-item"><a href="#rtoc-3">重みの理論値は、実行時の必要メモリではない</a></li><li class="rtoc-item"><a href="#rtoc-4">文脈長と同時処理の条件を付け、実測欄を残す</a></li></ol></div><h2 id="rtoc-1">RAM・VRAM・ディスクは別々の欄で確認する</h2>
+<p>RAMはOSやアプリが使う主記憶、VRAMはGPUの処理で使うメモリです。ディスクはモデルファイルなどを保存する領域で、空きディスクが多いだけで実行中のメモリ不足を解消できるとは判断しません。容量表では、まずこの用途の違いを分けます。</p>
+<p>GPUに専用メモリがあるPCと、CPUとGPUがメモリを共有する構成も区別してください。共有メモリの構成で、同じ物理メモリをRAM欄とGPU欄へ重ねて計上すると、実際より大きな容量があるように見えてしまいます。機器やOSの仕様を見て、独立した容量なのか共有なのかを記録します。</p>
+<p>実行ソフトの対応条件も別欄に置きます。Ollamaの公式Hardware supportはGPUやOS、ドライバーに関する条件を掲載しています。GPUの名前や容量が分かっても、それだけで使えると決めず、自分の環境が対象条件に合うか確認してください。本稿では対応GPUの一覧やインストール手順は扱いません。</p>
+<p>OllamaのFAQでは、モデルがCPU側のメモリだけに読み込まれる場合と、CPU側とGPU側に分かれる場合が説明されています。ただし、読み込み先を分けられることは、RAMとVRAMを一つの自由な容量として足せることとは違います。どの部分をどこへ置くか、どの設定が使えるかは実行ソフトとモデルに依存します。</p>
+<p>計画の単位も統一します。本稿のGiBは2の30乗バイトです。製品表示のGBと同じ数値として転記せず、容量の表示単位を確認します。空き容量を見る時点、ほかに開いていたアプリ、測定方法も添えておけば、後から条件の差を追えます。</p>
+<h2 id="rtoc-2">架空のPCで使える容量を引き算し、合算しない</h2>
+<p>専用VRAMを持つPCを想定して、計算用の入力を固定します。以下の「既使用」と「予備枠」は説明用に置いた値で、実機の観測値でも一般的な推奨値でもありません。予備枠は、ほかのアプリの変動などを考えて今回の試験へ割り当てない分です。</p>
+<pre><code class="language-text">【架空の容量入力】
+RAM：搭載16GiB、既使用6GiB、予備枠2GiB
+VRAM：搭載8GiB、既使用2GiB、予備枠1GiB
+ディスク：空き40GiB、予備枠10GiB
+</code></pre>
+<p>この例の計画上の予算は、RAMとVRAMでは「搭載−既使用−予備枠」、ディスクでは「空き−予備枠」で求めます。ディスクの空き容量は使用済み領域を除いた値なので、そこから使用済み容量をもう一度引きません。</p>
+<table>
+<thead>
+<tr>
+<th>区分</th>
+<th>計算</th>
+<th>今回の計画上の予算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAM</td>
+<td>16−6−2</td>
+<td>8GiB</td>
+</tr>
+<tr>
+<td>VRAM</td>
+<td>8−2−1</td>
+<td>5GiB</td>
+</tr>
+<tr>
+<td>ディスク</td>
+<td>40−10</td>
+<td>30GiB</td>
+</tr>
+</tbody>
+</table>
+<p>この表の8GiBと5GiBを足して「モデルに13GiB使える」とは書きません。別の資源だからです。同じく、保存用の30GiBを足して実行用メモリの大きさにはできません。共有メモリ型の機器なら、この表をそのまま使わず、共有している実容量から一度だけ差し引く形に直します。</p>
+<p>ここで求めたのは、試験前に置く計画上の予算です。実行ソフトが必要とする量を測った結果ではありません。値が正でも、その範囲に収まるモデルを特定したことにはなりません。モデルファイルの情報と実行時の観測を後から突き合わせます。</p>
+<p>ディスクについては、取得予定のモデル本体に加え、別版を残すか、ログなどを保存するかも確認します。今回の30GiBという予算に、どのファイルを含めるかを書いてください。配布ファイルの容量が未確認なら、その欄は未確認のままにします。「空きがあるから足りる」と先に結論を出すと、複数の版を保持する計画が抜けやすくなります。</p>
+<p>予算が負になる場合は、引き算が終わった時点で、その配分案には余裕がないと分かります。数値を都合よくゼロに置き換えたり、使用中のアプリを無断で止めたりはしません。何を残す必要があるかを確認し、試験条件を見直すための材料にします。</p>
+<h2 id="rtoc-3">重みの理論値は、実行時の必要メモリではない</h2>
+<p>モデルの規模から大まかな量を考える際は、学習済みの数値である「重み」の格納量と、実行に必要な総量を分けます。重みを一つ当たり一定のビット数で隙間なく保存すると仮定した計算は、理想化した下限の目安です。実ファイルや実行時の使用量を表す式ではありません。</p>
+<p>次も架空の条件です。実在するモデルを指定していません。</p>
+<pre><code class="language-text">【架空の重み入力】
+パラメーター数P＝7000000000
+重み一つ当たりのビット数b＝4
+1バイト＝8ビット
+1GiB＝1073741824バイト
+</code></pre>
+<p>この仮定では、重みだけの量をP×b÷8で求めます。計算すると7000000000×4÷8＝3500000000バイト、GiBへ換算すると約3.26GiBです。小数点以下2桁に丸めています。量子化は、重みなどの数値を少ないビット数で表現する方法ですが、ここでは方式ごとの実際の格納形式まで再現していません。</p>
+<p>この3.26GiBには、量子化に伴う追加情報、モデルの管理情報、実行ソフトの作業領域を含めていません。文脈の処理で再利用するデータを保存するKVキャッシュも別です。そのため、先ほどのVRAM予算5GiBより小さいという理由だけで、GPU上に収まるとは判定できません。</p>
+<p>配布ファイルには形式上の追加情報があり、実行中にはファイル容量とは別の領域も使います。理論値、配布ファイルの容量、読み込み後の使用量、処理中の最大使用量は別々の欄にしてください。差があること自体を計算ミスとは扱わず、何を含めた数字かを確認します。</p>
+<p>メモリに収まるかと、仕事に使える速さかも別の問いです。この計算から待ち時間や生成速度は分かりません。特定のGPUを選ぶ順位や、最低限のRAM容量へ読み替えず、次の試験で観測すべき量を整理するために使います。</p>
+<h2 id="rtoc-4">文脈長と同時処理の条件を付け、実測欄を残す</h2>
+<p>一度に扱う文脈の上限をコンテキスト長と呼びます。Ollamaの公式Context lengthは、これを大きくすると必要なメモリが増えると説明しています。短い文章での確認と、長い資料を渡す確認は同じ条件ではありません。</p>
+<p>同時に処理する要求数も記録します。OllamaのFAQは、同じモデルの並列要求が増えると、文脈に使う領域と追加のメモリ割当が増えると説明しています。ただし、同時処理数を増やせばPC全体の使用メモリがその倍率になる、という単純な式にはしません。重みの扱いや作業領域の内訳まで同じ比率で増えるとは、この説明だけでは決められないからです。</p>
+<p>実行を許可された環境で後から記入する票を用意します。以下は測定結果ではありません。未測定という表示を、ゼロ使用や問題なしの意味には使わないでください。</p>
+<table>
+<thead>
+<tr>
+<th>確認する量・条件</th>
+<th>この稿での記録</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>モデルの識別子・版・量子化方式</td>
+<td>未選定</td>
+</tr>
+<tr>
+<td>実行ソフトの版・読み込み先</td>
+<td>未確認</td>
+</tr>
+<tr>
+<td>コンテキスト長・同時処理数</td>
+<td>未設定</td>
+</tr>
+<tr>
+<td>配布ファイルの容量</td>
+<td>未確認</td>
+</tr>
+<tr>
+<td>読み込み後と処理中のRAM使用量</td>
+<td>未測定</td>
+</tr>
+<tr>
+<td>読み込み後と処理中のVRAM使用量</td>
+<td>未測定</td>
+</tr>
+<tr>
+<td>保存後のディスク空き容量</td>
+<td>未測定</td>
+</tr>
+<tr>
+<td>処理時間・エラーの有無</td>
+<td>未測定</td>
+</tr>
+</tbody>
+</table>
+<p>実測するときは、同じ入力を使い、実行前の使用量と処理中の使用量を分けて記録します。処理が終わった後の一時点だけでは、途中で増えた分を見逃す可能性があります。読み込み先も確認し、想定したGPU側ではなくCPU側へ分かれていたなら、その条件を残します。本稿では確認コマンドや設定変更は実行していません。</p>
+<p>最初の判断は「動くはず」ではなく、「計画表に何が足りないか」です。資源別の予算と、対象版・文脈長・同時処理数をそろえてから、許可された試験の実測値を照合します。容量内に収まるか、処理時間が用途に合うか、通常業務を妨げないかを確かめて初めて、その条件での利用可否を判断できます。</p>
+<p>公式資料は2026年10月17日に確認しました。公開・改訂日は今回の取得資料では確定できていません。<br>
+- <a href="https://docs.ollama.com/faq">Ollama FAQ</a><br>
+- <a href="https://docs.ollama.com/gpu">Hardware support</a><br>
+- <a href="https://docs.ollama.com/context-length">Context length</a></p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/japanese-open-source-llm-evaluation/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">日本語に強いオープンソースLLMをどう選ぶ？同じ課題で比べる評価票</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/generative-ai-roi-measurement/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">生成AIの投資対効果を測る方法｜時間・品質・費用を同じ条件で比べる</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

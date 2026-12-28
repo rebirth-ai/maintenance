@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPTでExcelの関数を作る手順｜SUMIFSの例と検算ポイント - Re-BIRTH株式会社</title>
+<meta name="description" content="ChatGPTにExcelの集計式を頼むときの入力例と検算手順。列名・範囲・集計条件を伝え、架空の経費表6行からSUMIFSで総務の経費を合計します。期待値3,000円と照合し、生成した式を実データへ使う前に確認する点をまとめます。">
+<link rel="canonical" href="https://re-birth-ai.com/chatgpt-excel-sumifs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="ChatGPTでExcelの関数を作る手順｜SUMIFSの例と検算ポイント - Re-BIRTH株式会社">
+<meta property="og:description" content="ChatGPTにExcelの集計式を頼むときの入力例と検算手順。列名・範囲・集計条件を伝え、架空の経費表6行からSUMIFSで総務の経費を合計します。期待値3,000円と照合し、生成した式を実データへ使う前に確認する点をまとめます。">
+<meta property="og:url" content="https://re-birth-ai.com/chatgpt-excel-sumifs/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/10/stock-article-f83523a34fc7d27f3270b097-130553423d879b05efd7fd34aa1477f6e34503798a06f8ee9ea1c9ebff7f95fa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPTでExcelの関数を作る手順｜SUMIFSの例と検算ポイント", "datePublished": "2026-10-19T18:00:00+09:00", "dateModified": "2026-11-16T14:44:14+09:00", "mainEntityOfPage": "https://re-birth-ai.com/chatgpt-excel-sumifs/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/10/stock-article-f83523a34fc7d27f3270b097-130553423d879b05efd7fd34aa1477f6e34503798a06f8ee9ea1c9ebff7f95fa.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-10-19T18:00:00+09:00">2026年10月19日</time></p><h1>ChatGPTでExcelの関数を作る手順｜SUMIFSの例と検算ポイント</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/10/stock-article-f83523a34fc7d27f3270b097-130553423d879b05efd7fd34aa1477f6e34503798a06f8ee9ea1c9ebff7f95fa.jpg" alt="ChatGPTでExcelの関数を作る手順｜SUMIFSの例と検算ポイント" fetchpriority="high" decoding="async"></figure><div class="entry-content"><blockquote>
+<p>未公開の編集用草稿です。記事内の表と計算は説明のための架空例で、ChatGPTやExcelで実行した記録、顧客事例ではありません。資料の確認日：2026年10月17日。</p>
+</blockquote>
+<p>Excelで集計式を作りたいのに、条件を式へどう書けばよいか迷うことがあります。ChatGPTに頼む場合、表の列名だけでなく、どの値を合計し、対象期間や状態をどう判定するかまで伝えると、回答を検算しやすくなります。</p>
+<p>ここでは、架空の経費表から総務の2026年4月分のうち確定金額を合計する例を使います。条件に合う金額をまとめるSUMIFS関数が題材です。式をそのまま採用せず、条件と範囲を見える形にして、間違いを発見できる状態にします。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">先に「何を合計し、どの行を含めるか」を決める</a></li><li class="rtoc-item"><a href="#rtoc-2">実データを渡さず、列と入力条件を伝える</a></li><li class="rtoc-item"><a href="#rtoc-3">ChatGPTには条件・列対応・確認方法をまとめて頼む</a></li><li class="rtoc-item"><a href="#rtoc-4">架空の6行で条件を一つずつ照合する</a></li><li class="rtoc-item"><a href="#rtoc-5">数式は見た目で決めず、条件と出力を検算する</a></li><li class="rtoc-item"><a href="#rtoc-6">実際の表へ広げる前に、使う環境で小さく試す</a></li><li class="rtoc-item"><a href="#rtoc-7">参考資料</a></li></ol></div><h2 id="rtoc-1">先に「何を合計し、どの行を含めるか」を決める</h2>
+<p>「4月分を合計したい」だけでは、どの年の4月か、どの金額を足すのか、保留中の行を含めるのかが決まりません。式を頼む前に、計算結果を日本語で一文にします。</p>
+<p>今回の例なら、次の条件です。</p>
+<ul>
+<li>合計する値：金額</li>
+<li>部門：総務</li>
+<li>日付：2026年4月1日以上、2026年5月1日未満</li>
+<li>状態：確定</li>
+<li>期待する結果：上の条件をすべて満たす行の金額合計</li>
+</ul>
+<p>先に条件を固定すると、AIが曖昧な部分を都合よく補ってしまうのを防ぎやすくなります。期間の終わりを「4月30日」とだけ書く代わりに、次の月の初日より前とすれば、日付に時刻が含まれる表でも範囲の境界を説明しやすくなります。</p>
+<h2 id="rtoc-2">実データを渡さず、列と入力条件を伝える</h2>
+<p>次に、ワークシートの構造を整理します。架空の表では、A列を伝票ID、B列を日付、C列を部門、D列を内容、E列を金額、F列を状態とします。データ行は2行目から7行目までです。金額を合計する範囲はE2:E7、部門はC2:C7、日付はB2:B7、状態はF2:F7になります。</p>
+<p>実際の顧客名や取引内容を入力欄へ貼り付ける必要はありません。式の設計に必要なのは、列の意味、開始行と終端行、条件の定義です。社内ルールに従い、実値を使わず架空の値で相談してください。データを外部サービスへ入力できるかは、利用する環境と自社の規程を別に確認します。</p>
+<p>日付が文字列として保存されていないか、金額が文字列や空欄になっていないかも確認点です。見た目が日付や数値に見えても、セルの中身や形式が異なる場合があります。分からないときは、実際の数値を使わず、小さな架空表で同じ問題を再現して説明します。</p>
+<h2 id="rtoc-3">ChatGPTには条件・列対応・確認方法をまとめて頼む</h2>
+<p>OpenAIの案内は、目的と文脈を明確に伝え、返答を見て依頼を調整する方法を勧めています。<a href="https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt">3</a> 関数の依頼でも、伝える要素を整理できます。計算のゴール、列と範囲、境界となる条件、返答に含めてほしい説明を決めてから送ります。</p>
+<p>たとえば、次のように依頼できます。</p>
+<blockquote>
+<p>Excelの式を提案してください。架空の表で、列はA=伝票ID、B=日付、C=部門、D=内容、E=金額、F=状態です。データ範囲は2行目から7行目です。E列の金額を合計し、C列が「総務」、B列が2026年4月1日以上かつ2026年5月1日未満、F列が「確定」の行だけを対象にします。SUMIFSを使う式と、各引数がどの列・条件に対応するかを説明してください。架空データで手計算した期待値も示し、確認できない前提があれば式を決めつけず質問してください。Excel上で実行したと装わないでください。</p>
+</blockquote>
+<p>依頼文には、式を置くセルや、表を変更してよいかも加えられます。式の答えだけでなく、合計範囲と各条件範囲の対応を説明させるのがポイントです。モデルが別の関数を提案した場合も、関数名だけで判断せず、条件を満たす仕組みを説明できるかを確認します。</p>
+<h2 id="rtoc-4">架空の6行で条件を一つずつ照合する</h2>
+<p>次の表は説明用に作った架空データです。</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>日付</th>
+<th>部門</th>
+<th>内容</th>
+<th style="text-align: right;">金額</th>
+<th>状態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01</td>
+<td>2026/04/02</td>
+<td>営業</td>
+<td>交通費</td>
+<td style="text-align: right;">1,200</td>
+<td>確定</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>2026/04/04</td>
+<td>総務</td>
+<td>消耗品</td>
+<td style="text-align: right;">800</td>
+<td>確定</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>2026/04/11</td>
+<td>総務</td>
+<td>備品</td>
+<td style="text-align: right;">2,200</td>
+<td>確定</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>2026/04/12</td>
+<td>総務</td>
+<td>消耗品</td>
+<td style="text-align: right;">600</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>2026/04/15</td>
+<td>営業</td>
+<td>会議室</td>
+<td style="text-align: right;">500</td>
+<td>確定</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>2026/05/01</td>
+<td>総務</td>
+<td>消耗品</td>
+<td style="text-align: right;">400</td>
+<td>確定</td>
+</tr>
+</tbody>
+</table>
+<p>条件に残るのはR02とR03です。R01とR05は部門が違い、R04は状態が保留、R06は期間外です。したがって、期待する合計は800円と2,200円を足した3,000円です。この値は表を見て計算した期待値で、Excelで実行した結果ではありません。</p>
+<p>MicrosoftのSUMIFS資料では、合計対象の範囲を最初に指定し、その後に条件範囲と条件を対にして並べます。また、条件範囲は合計範囲と同じ行数・列数にする必要があります。<a href="https://support.microsoft.com/en-us/excel/functions/sumifs-function">1</a> この例の式は次の形です。Excelの数式は=から始まるため、最初の記号も確かめます。<a href="https://support.microsoft.com/en-us/excel/get-started/overview-of-formulas-in-excel">2</a></p>
+<blockquote>
+<p>=SUMIFS($E$2:$E$7,$C$2:$C$7,"総務",$B$2:$B$7,"&gt;="&amp;DATE(2026,4,1),$B$2:$B$7,"&lt;"&amp;DATE(2026,5,1),$F$2:$F$7,"確定")</p>
+</blockquote>
+<p>式の各範囲は、次のように読めます。</p>
+<ul>
+<li>E2:E7は金額を合計する範囲です。</li>
+<li>C2:C7では部門を総務に絞ります。</li>
+<li>B2:B7に4月の開始日と翌月初日の条件を当てます。</li>
+<li>F2:F7では状態が確定の行を残します。</li>
+</ul>
+<p>「以上」と「未満」の日付条件で4月の区間を作り、最後に確定だけを残します。日付範囲が1行短い、合計範囲をD列にしてしまう、といった食い違いがないかを先に見ます。</p>
+<h2 id="rtoc-5">数式は見た目で決めず、条件と出力を検算する</h2>
+<p>式の文字列が自然に見えることと、集計の意味が合っていることは別です。まず関数資料で引数の順番を確認します。SUMIFSは合計範囲が先頭ですが、似た名前のSUMIFとは引数の順序が異なる点も、Microsoftが注意事項として挙げています。</p>
+<p>次に、条件を一つずつ外した場合に結果がどう変わるかを考えます。部門条件を外せば営業分が混ざるはずです。状態条件を外せば保留の600円が加わります。期間の上限を5月1日未満にしなければ、R06まで入る可能性があります。検算では、式に含めた条件と表の行を対応させます。</p>
+<p>AIの返答が期待値と異なる場合は、実表を渡す前に、範囲・見出し行・日付の保存形式・条件の意味を確認します。修正依頼では「違う」とだけ返さず、「保留行は除外」「5月1日は含めない」など、異なる箇所を一つずつ言葉にします。Microsoftの資料が示す範囲や引数の定義と合わない式は、回答がもっともらしく見えても採用しません。<a href="https://support.microsoft.com/en-us/excel/functions/sumifs-function">1</a></p>
+<h2 id="rtoc-6">実際の表へ広げる前に、使う環境で小さく試す</h2>
+<p>架空例の検算が通っても、実際のブックで正しいとは限りません。表の列位置、データ開始行、日付の保存形式、空欄の扱い、追加データの範囲はファイルごとに異なります。式を使う前に、テスト用コピーまたは許可された空きセルで、手計算できる少数行と照合します。元データを上書きせず、式を貼る場所も確認してください。</p>
+<p>式がエラーになる場合は、関数名、括弧、引数区切り、引用符、参照範囲を順に見直します。セルに表示された答えを確かめたら、数式バーの式も読み返します。Excelの版や設定によって利用できる機能・入力方法が異なることもあるため、採用前に使っている環境のMicrosoft資料と実ブックで確かめます。</p>
+<p>ChatGPTは式のたたき台を考える補助に使えますが、社内データを渡す許可や、計算結果の正しさを代わりに保証するものではありません。列と条件を明確にし、架空例で期待値を作り、公式仕様と小さなテストで照合する。この順なら、式を受け取った後に「何を確認すればよいか」まで残せます。</p>
+<h2 id="rtoc-7">参考資料</h2>
+<ol>
+<li><a href="https://support.microsoft.com/en-us/excel/functions/sumifs-function" target="_blank" rel="noopener noreferrer noopener noreferrer">Microsoft Support「SUMIFS function」</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/get-started/overview-of-formulas-in-excel" target="_blank" rel="noopener noreferrer noopener noreferrer">Microsoft Support「Overview of formulas in Excel」</a></li>
+<li><a href="https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt" target="_blank" rel="noopener noreferrer noopener noreferrer">OpenAI Help Center「Prompt engineering best practices for ChatGPT」</a></li>
+</ol>
+<p>各ページ確認日：2026年10月17日。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ollama-beginner-setup/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Ollamaの使い方を初心者向けに整理｜ローカル実行前に確かめること</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/excel-google-sheets-migration/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Excelの移行をChatGPTに相談するには｜Googleスプレッドシートへの移行確認例</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

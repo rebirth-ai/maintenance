@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeでsudo実行を設定する方法と権限管理のベストプラクティス</title>
+<meta name="description" content="Claude Codeでsudo実行権限を適切に設定する方法を詳しく解説。セキュリティを保ちながら管理者権限が必要な処理を実行するための設定手順、権限管理のベストプラクティス、トラブルシューティング方法まで包括的にカバーします。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7sudo%E5%AE%9F%E8%A1%8C%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E6%A8%A9%E9%99%90%E7%AE%A1%E7%90%86%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%97/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Codeでsudo実行を設定する方法と権限管理のベストプラクティス">
+<meta property="og:description" content="Claude Codeでsudo実行権限を適切に設定する方法を詳しく解説。セキュリティを保ちながら管理者権限が必要な処理を実行するための設定手順、権限管理のベストプラクティス、トラブルシューティング方法まで包括的にカバーします。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7sudo%E5%AE%9F%E8%A1%8C%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E6%A8%A9%E9%99%90%E7%AE%A1%E7%90%86%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%97/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E3%81%A7sudo%E5%AE%9F%E8%A1%8C%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E6%A8%A9%E9%99%90%E7%AE%A1%E7%90%86%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%97%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%82%B9.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeでsudo実行を設定する方法と権限管理のベストプラクティス", "datePublished": "2026-03-06T16:09:20+09:00", "dateModified": "2026-03-06T16:09:20+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7sudo%E5%AE%9F%E8%A1%8C%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E6%A8%A9%E9%99%90%E7%AE%A1%E7%90%86%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%97/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E3%81%A7sudo%E5%AE%9F%E8%A1%8C%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E6%A8%A9%E9%99%90%E7%AE%A1%E7%90%86%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%97%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%82%B9.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-06T16:09:20+09:00">2026年3月6日</time></p><h1>Claude Codeでsudo実行を設定する方法と権限管理のベストプラクティス</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude-code%E3%81%A7sudo%E5%AE%9F%E8%A1%8C%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E6%A8%A9%E9%99%90%E7%AE%A1%E7%90%86%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%97%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%82%B9.jpg" alt="Claude Codeでsudo実行を設定する方法と権限管理のベストプラクティス" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeでsudo実行権限を適切に設定する方法を詳しく解説。セキュリティを保ちながら管理者権限が必要な処理を実行するための設定手順、権限管理のベストプラクティス、トラブルシューティング方法まで包括的にカバーします。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude Codeにおけるsudo実行権限の重要性</a></li><li class="rtoc-item"><a href="#rtoc-2">sudo実行が必要な典型的なシナリオ</a></li><li class="rtoc-item"><a href="#rtoc-3">Claude Code環境でのsudo設定手順</a></li><li class="rtoc-item"><a href="#rtoc-4">セキュリティを考慮した権限設定</a></li><li class="rtoc-item"><a href="#rtoc-5">環境別の設定戦略</a></li><li class="rtoc-item"><a href="#rtoc-6">Docker環境での特別な考慮事項</a></li><li class="rtoc-item"><a href="#rtoc-7">トラブルシューティングとよくある問題</a></li><li class="rtoc-item"><a href="#rtoc-8">監視とログ管理</a></li><li class="rtoc-item"><a href="#rtoc-9">ベストプラクティスのまとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeにおけるsudo実行権限の重要性</h2>
+<p>Claude Codeを使用してシステム管理やインフラ構築のタスクを実行する際、管理者権限（sudo）が必要な場面は数多く存在します。パッケージのインストール、システム設定の変更、ネットワーク設定の調整など、これらの作業を効率的に行うためには、適切なsudo権限の設定が不可欠です。<br>
+sudo権限の設定は、セキュリティと利便性のバランスを取る重要な要素となります。過度に制限的な設定では作業効率が低下し、反対に緩い設定ではセキュリティリスクが高まる可能性があります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/sudo%E5%AE%9F%E8%A1%8C%E3%81%8C%E5%BF%85%E8%A6%81%E3%81%AA%E5%85%B8%E5%9E%8B%E7%9A%84%E3%81%AA%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA.jpg" alt="sudo実行が必要な典型的なシナリオ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">sudo実行が必要な典型的なシナリオ</h2>
+<p>Claude Codeでsudo権限が必要となる具体的な場面をご紹介します。まず、システムパッケージの管理が挙げられます。apt、yum、dnfなどのパッケージマネージャーを使用してソフトウェアをインストール、更新、削除する際には、通常管理者権限が必要です。<br>
+次に、システムサービスの管理があります。systemctlやserviceコマンドを使用してWebサーバー、データベース、その他のデーモンを起動・停止・再起動する場合、sudo権限が求められます。<br>
+ファイルシステムの操作も重要な要素です。/etc、/var、/usr/local配下のシステムディレクトリでの設定ファイルの編集や、重要なログファイルへのアクセスには管理者権限が必要となります。<br>
+さらに、ネットワーク設定の変更、ファイアウォールルールの設定、ユーザーアカウントの管理なども、sudo権限を必要とする典型的な作業です。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Code環境でのsudo設定手順</h2>
+<p>Claude Code環境でsudo権限を設定する方法について、段階的に説明します。まず、基本的な前提として、Claude Codeが実行される環境（コンテナまたは仮想マシン）において、適切なユーザーアカウントとsudoersファイルの設定が必要です。<br>
+最初に行うべきは、現在のユーザーがsudoグループに属しているかの確認です。以下のコマンドで確認できます：<br>
+groups $USER<br>
+結果にsudoまたはwheelグループが含まれていない場合、システム管理者によってグループへの追加が必要です。<br>
+次に、sudoersファイルの設定を確認します。visudoコマンドを使用して安全に編集することが推奨されます：<br>
+sudo visudo<br>
+この際、Claude Codeの実行ユーザーに対して適切な権限を設定します。全権限を与える場合：<br>
+username ALL=(ALL:ALL) ALL<br>
+パスワードなしでsudo実行を許可する場合（開発環境など）：<br>
+username ALL=(ALL:ALL) NOPASSWD: ALL<br>
+特定のコマンドのみに制限する場合：<br>
+username ALL=(ALL) NOPASSWD: /usr/bin/apt, /bin/systemctl, /usr/bin/docker</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%82%92%E8%80%83%E6%85%AE%E3%81%97%E3%81%9F%E6%A8%A9%E9%99%90%E8%A8%AD%E5%AE%9A.jpg" alt="セキュリティを考慮した権限設定" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-4" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティを考慮した権限設定</h2>
+<p>Claude Code環境におけるsudo権限の設定では、セキュリティが最優先事項となります。最小権限の原則に従い、必要最小限の権限のみを付与することが重要です。<br>
+まず、時間制限付きsudo権限の設定を検討しましょう。sudoersファイルでタイムスタンプのタイムアウト時間を設定できます：<br>
+Defaults timestamp_timeout=5<br>
+これにより、sudo実行後5分間はパスワードの再入力が不要となり、その後は再度認証が必要になります。<br>
+コマンドの制限も重要な要素です。Claude Codeで実行される可能性のあるコマンドを事前に特定し、それらのみに権限を制限します：<br>
+%claude-users ALL=(ALL) NOPASSWD: /usr/bin/apt-get, /usr/bin/systemctl restart, /usr/bin/systemctl start, /usr/bin/systemctl stop, /usr/bin/systemctl status<br>
+ログ記録の設定も忘れてはいけません。すべてのsudo実行をログに記録することで、セキュリティ監査が可能になります：<br>
+Defaults logfile=/var/log/sudo.log<br>
+Defaults log_input, log_output</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">環境別の設定戦略</h2>
+<p>開発環境、ステージング環境、本番環境では、それぞれ異なるsudo権限設定が適切です。<br>
+開発環境では、開発効率を重視し、比較的緩い設定が許可される場合があります。NOPASSWD設定や幅広いコマンド権限を付与することで、開発作業の円滑化を図ります。<br>
+ステージング環境では、本番環境に近い制限を設けながらも、テストに必要な権限を確保します。特定のサービス管理コマンドやログアクセス権限などを精密に設定します。<br>
+本番環境では最も厳格な設定が必要です。必要最小限の権限のみを付与し、すべての操作をログに記録し、可能な限りパスワード認証を要求します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/docker%E7%92%B0%E5%A2%83%E3%81%A7%E3%81%AE%E7%89%B9%E5%88%A5%E3%81%AA%E8%80%83%E6%85%AE%E4%BA%8B%E9%A0%85.jpg" alt="Docker環境での特別な考慮事項" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Docker環境での特別な考慮事項</h2>
+<p>Claude CodeをDocker環境で実行する場合、特別な配慮が必要です。Dockerコンテナ内でsudoを使用する場合、適切なDockerfileの設定が重要になります。<br>
+基本的なDockerfile設定例：<br>
+FROM ubuntu:20.04<br>
+RUN apt-get update && apt-get install -y sudo<br>
+RUN useradd -m -s /bin/bash claude-user<br>
+RUN echo 'claude-user ALL=(ALL) NOPASSWD: ALL' >> /etc/sudoers<br>
+USER claude-user<br>
+ただし、セキュリティの観点から、本番環境ではより制限的な設定が推奨されます：<br>
+RUN echo 'claude-user ALL=(ALL) NOPASSWD: /usr/bin/apt-get, /bin/systemctl' >> /etc/sudoers</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティングとよくある問題</h2>
+<p>Claude Codeでsudo権限を使用する際によく遭遇する問題と解決方法について説明します。<br>
+「sudo: command not found」エラーが発生する場合、sudoパッケージがインストールされていない可能性があります。システム管理者権限で以下のコマンドを実行してください：<br>
+apt-get install sudo  # Ubuntu/Debian<br>
+yum install sudo      # CentOS/RHEL<br>
+「ユーザーはsudoersファイルに登録されていません」エラーが表示される場合、ユーザーがsudoグループに属していないか、sudoersファイルに適切な設定がない可能性があります。<br>
+パスワードプロンプトが表示される環境でClaude Codeが停止する場合、NOPASSWD設定の追加または、expectコマンドを使用した自動化スクリプトの実装を検討してください。<br>
+権限不足でコマンドが失敗する場合、sudoersファイルで許可されているコマンドリストを確認し、必要に応じて追加してください。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E7%9B%A3%E8%A6%96%E3%81%A8%E3%83%AD%E3%82%B0%E7%AE%A1%E7%90%86.jpg" alt="監視とログ管理" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">監視とログ管理</h2>
+<p>sudo権限の使用状況を適切に監視することは、セキュリティ管理の重要な側面です。sudoのログ記録機能を活用し、定期的な監査を実施してください。<br>
+ログファイルの場所と内容の確認：<br>
+tail -f /var/log/auth.log  # Ubuntu/Debian<br>
+tail -f /var/log/secure    # CentOS/RHEL<br>
+カスタムログファイルを設定している場合：<br>
+tail -f /var/log/sudo.log<br>
+異常なsudo使用パターンや、予期しないコマンド実行を検出するための監視スクリプトの実装も検討してください。</p>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ベストプラクティスのまとめ</h2>
+<p>Claude Codeでsudo権限を安全かつ効果的に使用するためのベストプラクティスをまとめます。<br>
+最小権限の原則を常に適用し、必要最小限の権限のみを付与してください。定期的な権限見直しを実施し、不要になった権限は速やかに削除します。<br>
+すべてのsudo実行をログに記録し、定期的な監査を行います。異常なアクセスパターンを早期発見できる監視体制を整備してください。<br>
+環境ごとに適切なセキュリティレベルを設定し、開発環境での緩い設定が本番環境に持ち込まれないよう注意深く管理します。<br>
+定期的なセキュリティアップデートと、sudoersファイルの構文チェックを忘れずに実施してください。<br>
+これらの設定と管理方法を適切に実装することで、Claude Code環境でのsudo権限を安全かつ効率的に活用できるようになります。継続的な監視と改善により、セキュリティと利便性のバランスを保ちながら、効果的な開発・運用環境を構築してください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">権限管理 · sudo権限 · 実行権限 · システム管理 · Docker環境 · ベストプラクティス · トラブルシューティング · Claude Code · 設定カスタマイズ · セキュリティ設定</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%AE%E3%83%87%E3%83%90%E3%83%83%E3%82%B0%E3%83%AD%E3%82%B0%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E6%B4%BB%E7%94%A8%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E5%87%BA%E5%8A%9B/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Codeのデバッグログを効率的に活用する方法と出力レベル設定</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E6%8C%87%E7%A4%BA%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E3%81%AE%E4%BD%9C%E6%88%90%E3%83%BB%E4%BF%9D%E5%AD%98%E3%83%BB%E6%B4%BB%E7%94%A8%E6%96%B9%E6%B3%95/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Code指示テンプレートの作成・保存・活用方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

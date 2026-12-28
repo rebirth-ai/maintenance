@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>データ整理にChatGPTを使うコツ｜表記ゆれ・重複・空欄を分ける</title>
+<meta name="description" content="ChatGPTで表記ゆれや重複候補、空欄を整理するコツを、架空の五行表で解説。元表とIDを保ち、空欄と0を区別しながら変更候補を原データと照合する方法を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/chatgpt-data-cleanup-review/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="データ整理にChatGPTを使うコツ｜表記ゆれ・重複・空欄を分ける">
+<meta property="og:description" content="ChatGPTで表記ゆれや重複候補、空欄を整理するコツを、架空の五行表で解説。元表とIDを保ち、空欄と0を区別しながら変更候補を原データと照合する方法を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/chatgpt-data-cleanup-review/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/prepared-article-a8979c977cd6b8319e7eb1d6-a35ecea4532bfaa65fd31e16e567040fa2b0c3859824ee732be3d30cba0d6f62.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "データ整理にChatGPTを使うコツ｜表記ゆれ・重複・空欄を分ける", "datePublished": "2026-11-12T13:00:00+09:00", "dateModified": "2026-11-12T13:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/chatgpt-data-cleanup-review/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/prepared-article-a8979c977cd6b8319e7eb1d6-a35ecea4532bfaa65fd31e16e567040fa2b0c3859824ee732be3d30cba0d6f62.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-12T13:00:00+09:00">2026年11月12日</time></p><h1>データ整理にChatGPTを使うコツ｜表記ゆれ・重複・空欄を分ける</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/prepared-article-a8979c977cd6b8319e7eb1d6-a35ecea4532bfaa65fd31e16e567040fa2b0c3859824ee732be3d30cba0d6f62.jpg" alt="データ整理にChatGPTを使うコツ｜表記ゆれ・重複・空欄を分ける" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>ChatGPTに表のデータ整理を頼むときは、いきなり「きれいに直して」と渡すより、変えてよい項目と、判断を保留する項目を先に決めましょう。表記をそろえること、重複行を削ること、空欄を埋めることは、それぞれ意味が違います。見た目が整っても、元の記録を正しく保てたとは限りません。</p>
+<p>ここでは、架空の小さな表で整理案を作り、元の行と照合する方法を扱います。実在する顧客データや、ChatGPTが実際に加工した結果ではありません。表記ゆれと重複候補、未入力の扱いを決めるためのガイドです。Excelの数式作成や別サービスへの移行は扱いません。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">元表を残して変更の範囲を決める</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">列の意味と識別用のID</a></li><li class="rtoc-item"><a href="#rtoc-3">一度に削除や補完まで頼まない</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-4">架空の五行から整理案を作る</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">表記が似ていても別の記録</a></li><li class="rtoc-item"><a href="#rtoc-6">条件と返答の形を一緒に頼む</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">元の行と変更候補を照合する</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">合計だけでは採否を決めない</a></li><li class="rtoc-item"><a href="#rtoc-9">曖昧な候補は確認待ちに分ける</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">業務データを入力する前の確認</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">学習設定と入力許可</a></li><li class="rtoc-item"><a href="#rtoc-12">少数の架空データから始める</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">変更を反映する担当者と範囲を決める</a></li></ol></div><h2 id="rtoc-1">元表を残して変更の範囲を決める</h2>
+<h3 id="rtoc-2">列の意味と識別用のID</h3>
+<p>整理を始める前に、業務で使う元表はそのまま残し、変更を試す表を分けてください。保存する場所や権限は組織のルールに合わせます。表を丸ごと外部サービスへ渡さなくても、列の意味と困っている例を架空の数行で説明する方法があります。</p>
+<p>特に、行を区別するIDをどう扱うかを決めましょう。同じ顧客に関する二行でも、別々の問い合わせや注文なら、片方を消すと記録が失われます。名前が同じ、金額が同じという理由だけでは、同じ出来事だと判断できません。</p>
+<p>たとえば「受付IDは一件の問い合わせを識別する」「部門名は定めた表記へそろえる」「対応日は分からなければ空欄を残す」と列ごとの意味を書きます。IDの先頭にある0や、文字列として管理しているコードも、見栄えだけで変えない項目に含めます。</p>
+<h3 id="rtoc-3">一度に削除や補完まで頼まない</h3>
+<p>最初は修正後の表ではなく、変更候補の一覧を頼む方法を勧めます。出力を「対象ID」「元の値」「変更案」「理由」「判断待ち」に分けると、人が採否を確かめやすくなります。</p>
+<p>同じ処理でも、列によって意味が変わります。部門名の前後の空白は不要と決められても、商品コード内の空白を消してよいとは限りません。日付の区切りをそろえる作業と、不明な日付を推測して埋める作業も別です。</p>
+<table>
+<thead>
+<tr>
+<th>整理したいこと</th>
+<th>先に決める条件</th>
+<th>保留する例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表記ゆれ</td>
+<td>正式な表記と変更できる列</td>
+<td>同じ名称か判断できないもの</td>
+</tr>
+<tr>
+<td>重複候補</td>
+<td>同じ記録と判断するための項目</td>
+<td>IDや受付日時が違うもの</td>
+</tr>
+<tr>
+<td>空欄</td>
+<td>未入力、不要、不明の区別</td>
+<td>根拠なく値を補うもの</td>
+</tr>
+<tr>
+<td>日付やコード</td>
+<td>表示形式と値の扱い</td>
+<td>元の意味が分からないもの</td>
+</tr>
+</tbody>
+</table>
+<p>この表は作業条件の整理例です。ChatGPTへ渡せば、自動で正しい判断が保証されるという意味ではありません。</p>
+<h2 id="rtoc-4">架空の五行から整理案を作る</h2>
+<h3 id="rtoc-5">表記が似ていても別の記録</h3>
+<p>次の表は説明用に作った架空データです。空欄は値が未入力であることを表し、その文字をセルに入れる想定ではありません。</p>
+<table>
+<thead>
+<tr>
+<th>受付ID</th>
+<th>部門名</th>
+<th>受付日</th>
+<th>件数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R001</td>
+<td>営業部</td>
+<td>2026-11-01</td>
+<td>1</td>
+</tr>
+<tr>
+<td>R002</td>
+<td>営業 部</td>
+<td>2026-11-01</td>
+<td>1</td>
+</tr>
+<tr>
+<td>R003</td>
+<td>総務部</td>
+<td>2026-11-02</td>
+<td>空欄</td>
+</tr>
+<tr>
+<td>R004</td>
+<td>総務部</td>
+<td>2026-11-02</td>
+<td>0</td>
+</tr>
+<tr>
+<td>R005</td>
+<td>営業部</td>
+<td>2026-11-03</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>この例では、部門名の正式表記を「営業部」と「総務部」と決めるなら、R002の「営業 部」は変更候補にできます。あらかじめ人が決めた表記への置き換えです。</p>
+<p>一方、R001とR002は受付日と件数が同じでも、受付IDが異なります。同一の問い合わせを二重登録したという資料はないため、片方を重複として削除する案は採用しません。この表だけで分からないことは、元の受付記録を確認する項目として残します。</p>
+<p>R003の空欄とR004の0も区別します。空欄は未入力、0は入力済みの0件と定義するなら、空欄を0へ一括置換すると状態が変わります。「不足している値を埋める」ことが常に整理になるわけではありません。</p>
+<h3 id="rtoc-6">条件と返答の形を一緒に頼む</h3>
+<p>ChatGPTには次のように依頼できます。以下は入力文の例で、実際に得られた回答ではありません。</p>
+<blockquote>
+<p>架空の受付表について、変更候補だけを提案してください。元表の上書き、行の削除、空欄の補完はしません。受付IDは変更せず、別IDの行を同じ記録と決めつけないでください。部門名の正式表記は「営業部」「総務部」です。件数の空欄は未入力、0は入力済みの0件として区別します。出力は「受付ID／元の値／変更候補／根拠／人への確認事項」の表にしてください。資料から判断できない点は推測せず、保留にしてください。</p>
+</blockquote>
+<p>依頼文を作ったら、列の意味と変更条件が矛盾していないかを読み返します。「IDは保つ」と書きながら「重複らしい行は削除して」と頼むなど、曖昧な指示を混ぜないことが大切です。</p>
+<p>返答を見て追加の修正が必要だと分かったら、対象の列と変更理由を依頼に追記し、改めて候補を確かめます。</p>
+<h2 id="rtoc-7">元の行と変更候補を照合する</h2>
+<h3 id="rtoc-8">合計だけでは採否を決めない</h3>
+<p>上の例で部門名だけを変更するなら、五つの受付IDと五行はそのまま残るはずです。件数欄の数値は四行分、空欄は一行分です。数値には0が一つ含まれ、合計は1＋1＋0＋2で4になります。これらは表から求めた確認用の期待値で、ソフトウェアによる実行結果ではありません。</p>
+<p>合計が4のままでも、R003の空欄が0へ置き換わっていれば、未入力という情報は変わっています。R001とR002を一行にまとめ、件数を2に変えた場合も、合計だけでは元の受付記録を保てたか分かりません。</p>
+<p>採用する変更について、元のID、元の値、変更後の値を対にして確認してください。行の順番が変わる場合も、何行目かだけでなくIDで対応づけます。IDがない表なら、どの項目で行を区別するかを人が決めてから進めましょう。</p>
+<h3 id="rtoc-9">曖昧な候補は確認待ちに分ける</h3>
+<p>「営業一部」と「第一営業部」が同じ部署かどうかは、表記が似ていることだけでは確定できません。正式な部署一覧など、判断に使える資料が必要です。判断に使う資料がない場合は、確認待ちとして残す方法があります。</p>
+<p>AIの回答に書かれた「修正済み」という言葉も、そのまま採用の根拠にはしません。行ごとに変更内容を確認し、許可した列だけが変わったか、変更対象外の値がそのまま保たれているかを見ます。対象外の値の短縮や表記変更も見落とさないようにしましょう。</p>
+<p>関数を使って集計を確かめたい場合は、<a href="/chatgpt-excel-sumifs/">ChatGPTにExcelの関数を相談する手順</a>が別の確認先です。本稿の整理案と、関数の正しさの検証は分けて扱ってください。</p>
+<h2 id="rtoc-10">業務データを入力する前の確認</h2>
+<h3 id="rtoc-11">学習設定と入力許可</h3>
+<p>OpenAIの<a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt">データ管理に関する公式ヘルプ</a>は、管理されたワークスペースの学習利用を説明しています。ChatGPT Business、Enterprise、Eduなどの内容は、既定ではモデルの学習に使わないと案内されています。同時に、組織の保持期間、アクセス権限、プライバシーなどの方針が適用されるとも案内しています。</p>
+<p>個人向けの対象プランでは、Improve the model for everyoneをオフにしても会話履歴を保持できる説明があります。学習設定を変えることと、保存された会話を削除することは別です。学習設定だけを理由に、顧客情報を入力してよいとは判断しないでください。</p>
+<p>2026年11月6日時点の同ヘルプは、個人アカウントで特定の作業を支援するTrusted Accessプログラムの例外も説明しています。その一つであるDaybreakを使っている間は、学習をオフにしていても、やりとりの内容がモデルの改善に使われる場合があります。また、回答に評価を送ると、その評価に対応する会話全体が学習に使われる場合があります。契約、ワークスペース、使う機能と組織の規程を合わせて確認する必要があります。</p>
+<h3 id="rtoc-12">少数の架空データから始める</h3>
+<p>入力の可否が確認できないときは、列の関係を再現した架空の表で相談しましょう。氏名だけを伏せた実データは使いません。AIへ送る必要がある情報を絞り、元表の保存先や共有権限も別に管理します。</p>
+<h2 id="rtoc-13">変更を反映する担当者と範囲を決める</h2>
+<p>全件を一度に整理する前に、表記ゆれ、空欄、別IDの似た行を含む少数の例で、依頼した条件どおりの変更案になるかを確認します。その後も、採用する変更と判断待ちを分け、業務で使う表へ反映する担当者を決めてください。</p>
+<p>ChatGPTには変更候補と確認事項を見つける補助を任せます。意味の分からない値は勝手に正さず、根拠を確認するまで保留にします。まず部門名の表記だけ、といった狭い範囲から試すと、何を変え、何を残すかを追いながら整理できます。</p>
+<p>参照した公式資料（2026年11月6日確認）</p>
+<ul>
+<li><a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt">OpenAI：Data controls in ChatGPT</a></li>
+</ul>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/chatgpt-to-claude-work-handoff/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">ChatGPTからClaudeへ乗り換える前に｜会話の保存と仕事の引き継ぎ</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-email-thread-summary-check/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">メール要約のAIツール選び｜最新条件・担当・期限を原文で確かめる</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

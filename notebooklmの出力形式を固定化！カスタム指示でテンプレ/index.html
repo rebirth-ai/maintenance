@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMの出力形式を固定化！カスタム指示でテンプレート作成術</title>
+<meta name="description" content="NotebookLMでカスタム指示を使って出力形式を固定化し、効率的なテンプレート化を実現する方法を詳しく解説。一定の形式で情報を整理したい場合や、繰り返し作業を効率化したい場合に役立つ実践的なテクニックを紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%AE%E5%87%BA%E5%8A%9B%E5%BD%A2%E5%BC%8F%E3%82%92%E5%9B%BA%E5%AE%9A%E5%8C%96%EF%BC%81%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%A0%E6%8C%87%E7%A4%BA%E3%81%A7%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMの出力形式を固定化！カスタム指示でテンプレート作成術">
+<meta property="og:description" content="NotebookLMでカスタム指示を使って出力形式を固定化し、効率的なテンプレート化を実現する方法を詳しく解説。一定の形式で情報を整理したい場合や、繰り返し作業を効率化したい場合に役立つ実践的なテクニックを紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%AE%E5%87%BA%E5%8A%9B%E5%BD%A2%E5%BC%8F%E3%82%92%E5%9B%BA%E5%AE%9A%E5%8C%96%EF%BC%81%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%A0%E6%8C%87%E7%A4%BA%E3%81%A7%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E5%87%BA%E5%8A%9B%E5%BD%A2%E5%BC%8F%E3%82%92%E5%9B%BA%E5%AE%9A%E5%8C%96%EF%BC%81%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%A0%E6%8C%87%E7%A4%BA%E3%81%A7%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E4%BD%9C%E6%88%90%E8%A1%93.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMの出力形式を固定化！カスタム指示でテンプレート作成術", "datePublished": "2026-01-28T11:42:10+09:00", "dateModified": "2026-01-28T11:42:10+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%AE%E5%87%BA%E5%8A%9B%E5%BD%A2%E5%BC%8F%E3%82%92%E5%9B%BA%E5%AE%9A%E5%8C%96%EF%BC%81%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%A0%E6%8C%87%E7%A4%BA%E3%81%A7%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E5%87%BA%E5%8A%9B%E5%BD%A2%E5%BC%8F%E3%82%92%E5%9B%BA%E5%AE%9A%E5%8C%96%EF%BC%81%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%A0%E6%8C%87%E7%A4%BA%E3%81%A7%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E4%BD%9C%E6%88%90%E8%A1%93.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-28T11:42:10+09:00">2026年1月28日</time></p><h1>NotebookLMの出力形式を固定化！カスタム指示でテンプレート作成術</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E5%87%BA%E5%8A%9B%E5%BD%A2%E5%BC%8F%E3%82%92%E5%9B%BA%E5%AE%9A%E5%8C%96%EF%BC%81%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%A0%E6%8C%87%E7%A4%BA%E3%81%A7%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E4%BD%9C%E6%88%90%E8%A1%93.jpg" alt="NotebookLMの出力形式を固定化！カスタム指示でテンプレート作成術" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMでカスタム指示を使って出力形式を固定化し、効率的なテンプレート化を実現する方法を詳しく解説。一定の形式で情報を整理したい場合や、繰り返し作業を効率化したい場合に役立つ実践的なテクニックを紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">はじめに：NotebookLMのカスタム指示とは</a></li><li class="rtoc-item"><a href="#rtoc-2">カスタム指示の基本概念</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">カスタム指示とは何か</a></li><li class="rtoc-item"><a href="#rtoc-4">出力形式固定化のメリット</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">カスタム指示の設定方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">基本的な設定手順</a></li><li class="rtoc-item"><a href="#rtoc-7">効果的な指示文の書き方</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">テンプレート化の実践例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">会議議事録テンプレート</a></li><li class="rtoc-item"><a href="#rtoc-10">研究論文要約テンプレート</a></li><li class="rtoc-item"><a href="#rtoc-11">プロジェクト進捗報告テンプレート</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">高度なカスタマイズ技法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">条件分岐を含む指示</a></li><li class="rtoc-item"><a href="#rtoc-14">動的な要素の組み込み</a></li><li class="rtoc-item"><a href="#rtoc-15">複数のテンプレートの組み合わせ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-16">カスタム指示の最適化</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-17">継続的な改善プロセス</a></li><li class="rtoc-item"><a href="#rtoc-18">チーム内での標準化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">注意点とベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-20">柔軟性の保持</a></li><li class="rtoc-item"><a href="#rtoc-21">定期的な見直し</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-22">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">はじめに：NotebookLMのカスタム指示とは</h2>
+<p>NotebookLMは、Googleが開発したAI搭載のノート作成ツールですが、その真価は単なる情報整理にとどまりません。カスタム指示機能を活用することで、出力形式を固定化し、一貫性のあるテンプレートを作成することが可能です。<br>
+この機能により、毎回同じような作業を繰り返す必要がなくなり、効率的な情報処理が実現できます。例えば、会議の議事録作成、プロジェクトの進捗報告書、研究論文の要約など、定型的な作業において威力を発揮します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%A0%E6%8C%87%E7%A4%BA%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5.jpg" alt="カスタム指示の基本概念" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">カスタム指示の基本概念</h2>
+<h3 id="rtoc-3">カスタム指示とは何か</h3>
+<p>カスタム指示とは、NotebookLMに対してあらかじめ設定する「作業の指針」のことです。これにより、AIが一定の形式やスタイルで情報を処理し、出力してくれるようになります。<br>
+従来のAIツールでは、毎回詳細な指示を与える必要がありましたが、カスタム指示を設定することで、その手間を大幅に削減できます。また、複数のプロジェクトや用途に応じて、異なるカスタム指示を用意することも可能です。</p>
+<h3 id="rtoc-4">出力形式固定化のメリット</h3>
+<p>出力形式を固定化することには、以下のようなメリットがあります：<br>
+<strong>一貫性の確保</strong>: 同じプロジェクト内で作成される文書が統一された形式で出力されるため、読み手にとって理解しやすくなります。<br>
+<strong>効率性の向上</strong>: 毎回指示を入力する手間が省け、作業時間の大幅な短縮が可能になります。<br>
+<strong>品質の向上</strong>: 決められた形式に沿って情報が整理されるため、漏れや重複が減り、全体的な品質が向上します。<br>
+<strong>再利用性</strong>: 一度作成したテンプレートは、類似の作業に何度でも使用できます。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">カスタム指示の設定方法</h2>
+<h3 id="rtoc-6">基本的な設定手順</h3>
+<p>NotebookLMでカスタム指示を設定する際は、以下の手順を参考にしてください：<br>
+まず、NotebookLMにアクセスし、新しいノートブックを作成するか、既存のものを開きます。次に、設定メニューからカスタム指示の項目を選択します。ここで、出力形式や処理方法に関する詳細な指示を入力します。<br>
+設定画面では、テキストボックスに自然言語で指示を記述します。例えば、「情報を3つのセクションに分けて整理し、各セクションには見出しをつけて、箇条書きで要点をまとめてください」といった具合です。</p>
+<h3 id="rtoc-7">効果的な指示文の書き方</h3>
+<p>カスタム指示を効果的に機能させるためには、以下のポイントに注意して指示文を作成しましょう：<br>
+<strong>具体性</strong>: 抽象的な表現ではなく、具体的で明確な指示を与えます。「わかりやすく」ではなく、「3つの段落に分けて、各段落は200文字以内で」のように具体的に指定します。<br>
+<strong>構造化</strong>: 出力したい形式の構造を明確に示します。見出しレベル、番号付けの方法、段落の構成などを詳細に記述します。<br>
+<strong>例示</strong>: 可能であれば、期待する出力の例を示すことで、AIの理解を深めることができます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E5%8C%96%E3%81%AE%E5%AE%9F%E8%B7%B5%E4%BE%8B.jpg" alt="テンプレート化の実践例" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">テンプレート化の実践例</h2>
+<h3 id="rtoc-9">会議議事録テンプレート</h3>
+<p>会議の議事録作成を例に、具体的なテンプレート化の方法を見てみましょう。<br>
+カスタム指示では、「会議の内容を以下の形式で整理してください：1. 会議概要（日時、参加者、議題）、2. 討議事項（各議題ごとに要点を箇条書き）、3. 決定事項（具体的なアクションプランを含む）、4. 次回までの課題（担当者と期限を明記）」といった指示を設定します。<br>
+このテンプレートを使用することで、どの会議においても一貫した形式で議事録が作成され、重要な情報の漏れを防げます。また、参加者全員が同じ形式に慣れ親しむことで、情報の共有と理解が促進されます。</p>
+<h3 id="rtoc-10">研究論文要約テンプレート</h3>
+<p>学術研究の場面では、論文の要約作成にカスタム指示が特に有効です。<br>
+「論文の内容を以下の構造で要約してください：1. 研究背景と目的（200文字以内）、2. 研究方法（使用したデータ、分析手法を含む、300文字以内）、3. 主な結果（数値データがある場合は具体的に記載、400文字以内）、4. 結論と今後の課題（200文字以内）、5. 実用的な応用可能性（100文字以内）」<br>
+このようなテンプレートにより、複数の論文を比較検討する際にも、統一された視点で情報を整理できます。</p>
+<h3 id="rtoc-11">プロジェクト進捗報告テンプレート</h3>
+<p>ビジネス環境においては、定期的な進捗報告が重要です。NotebookLMのカスタム指示を活用して、効果的な報告書テンプレートを作成できます。<br>
+「プロジェクトの進捗を以下の形式で報告してください：1. 期間内の主な成果（定量的な指標を含む）、2. 現在の課題と対応策、3. スケジュールの状況（遅延がある場合は理由と回復計画）、4. リソース使用状況、5. 次期間の重点目標」</p>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度なカスタマイズ技法</h2>
+<h3 id="rtoc-13">条件分岐を含む指示</h3>
+<p>より高度なテンプレート化を実現するために、条件分岐を含むカスタム指示を作成することができます。<br>
+例えば、「文書の種類が報告書の場合は客観的な文体で、提案書の場合は説得力のある表現を使用し、マニュアルの場合は手順を明確に番号付けして記述してください」といった指示により、一つのカスタム指示で複数の用途に対応できます。</p>
+<h3 id="rtoc-14">動的な要素の組み込み</h3>
+<p>固定的なテンプレートだけでなく、文書の内容や目的に応じて柔軟に変化する要素を組み込むことも可能です。<br>
+「重要度に応じて情報を3段階に分類し、最重要項目は太字で強調、重要項目は番号付きリスト、一般項目は通常の箇条書きで表示してください」といった指示により、情報の優先度を視覚的に表現できます。</p>
+<h3 id="rtoc-15">複数のテンプレートの組み合わせ</h3>
+<p>大規模なプロジェクトや複雑な作業では、複数のテンプレートを組み合わせて使用することが効果的です。<br>
+基本テンプレート、詳細テンプレート、要約テンプレートなどを用途に応じて使い分けることで、同じ情報から異なる観点での資料を効率的に作成できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%A0%E6%8C%87%E7%A4%BA%E3%81%AE%E6%9C%80%E9%81%A9%E5%8C%96.jpg" alt="カスタム指示の最適化" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-16" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">カスタム指示の最適化</h2>
+<h3 id="rtoc-17">継続的な改善プロセス</h3>
+<p>カスタム指示は一度設定して終わりではありません。使用しながら継続的に改善していくことが重要です。<br>
+実際に使用した結果を分析し、期待した出力と異なる部分があれば指示を調整します。また、新しい要求が生じた場合は、それに対応するよう指示を拡張することも必要です。</p>
+<h3 id="rtoc-18">チーム内での標準化</h3>
+<p>組織やチームで NotebookLM を使用する場合は、カスタム指示の標準化が効果的です。共通のテンプレートを使用することで、チーム全体の生産性向上と情報共有の円滑化を図ることができます。<br>
+定期的にテンプレートの見直しを行い、メンバーからのフィードバックを取り入れながら改善を続けることが大切です。</p>
+<h2 id="rtoc-19" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">注意点とベストプラクティス</h2>
+<h3 id="rtoc-20">柔軟性の保持</h3>
+<p>テンプレート化による効率化は重要ですが、過度に厳格な形式にこだわりすぎると、創造性や柔軟性が損なわれる可能性があります。<br>
+基本的な構造は維持しながらも、内容に応じて適切に調整できる余地を残しておくことが重要です。</p>
+<h3 id="rtoc-21">定期的な見直し</h3>
+<p>業務の変化や要求の変更に応じて、カスタム指示も定期的に見直しを行いましょう。時代遅れになった指示は、むしろ効率性を阻害する要因となる可能性があります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%81%BE%E3%81%A8%E3%82%81-24.jpg" alt="まとめ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-22" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>NotebookLMのカスタム指示機能を活用した出力形式の固定化とテンプレート化は、業務効率の大幅な向上をもたらします。適切に設計されたテンプレートは、一貫性のある高品質な文書作成を可能にし、チーム全体の生産性向上に貢献します。<br>
+重要なのは、初期設定だけでなく、継続的な改善と最適化を行うことです。実際の使用を通じて得られるフィードバックを活用し、より効果的なカスタム指示を構築していくことで、NotebookLMの真の価値を引き出すことができるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">テンプレート化 · AI生成ツール · 文書作成 · 業務効率化 · 出力形式固定 · カスタム指示 · 情報整理 · 生産性向上 · NotebookLM · 応用テクニック</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7%E6%AC%B2%E3%81%97%E3%81%84%E6%83%85%E5%A0%B1%E3%82%92%E4%B8%80%E7%99%BA%E3%81%A7%E5%87%BA%E3%81%99%EF%BC%81%E5%8A%B9%E7%8E%87%E7%9A%84%E6%A4%9C%E7%B4%A2%E8%A1%93%E5%AE%8C%E5%85%A8/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMで欲しい情報を一発で出す！効率的検索術完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%A7youtube-url%E3%81%8B%E3%82%89%E8%A8%98%E4%BA%8B%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMでYouTube URLから記事作成する完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

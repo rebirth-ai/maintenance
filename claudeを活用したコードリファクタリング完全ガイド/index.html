@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudeを活用したコードリファクタリング完全ガイド</title>
+<meta name="description" content="ClaudeのAI技術を使ってコードのリファクタリングを効率化する方法を詳しく解説。具体的な指示出しのコツから実践的な活用例まで、開発者必見の内容を包括的にお届けします。コード品質向上と開発効率化を実現するノウハウが満載です。">
+<link rel="canonical" href="https://re-birth-ai.com/claude%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F%E3%82%B3%E3%83%BC%E3%83%89%E3%83%AA%E3%83%95%E3%82%A1%E3%82%AF%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claudeを活用したコードリファクタリング完全ガイド">
+<meta property="og:description" content="ClaudeのAI技術を使ってコードのリファクタリングを効率化する方法を詳しく解説。具体的な指示出しのコツから実践的な活用例まで、開発者必見の内容を包括的にお届けします。コード品質向上と開発効率化を実現するノウハウが満載です。">
+<meta property="og:url" content="https://re-birth-ai.com/claude%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F%E3%82%B3%E3%83%BC%E3%83%89%E3%83%AA%E3%83%95%E3%82%A1%E3%82%AF%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F%E3%82%B3%E3%83%BC%E3%83%89%E3%83%AA%E3%83%95%E3%82%A1%E3%82%AF%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claudeを活用したコードリファクタリング完全ガイド", "datePublished": "2026-03-19T22:00:33+09:00", "dateModified": "2026-03-19T22:00:33+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F%E3%82%B3%E3%83%BC%E3%83%89%E3%83%AA%E3%83%95%E3%82%A1%E3%82%AF%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F%E3%82%B3%E3%83%BC%E3%83%89%E3%83%AA%E3%83%95%E3%82%A1%E3%82%AF%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-uncategorized"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-19T22:00:33+09:00">2026年3月19日</time></p><h1>Claudeを活用したコードリファクタリング完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F%E3%82%B3%E3%83%BC%E3%83%89%E3%83%AA%E3%83%95%E3%82%A1%E3%82%AF%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="Claudeを活用したコードリファクタリング完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>ClaudeのAI技術を使ってコードのリファクタリングを効率化する方法を詳しく解説。具体的な指示出しのコツから実践的な活用例まで、開発者必見の内容を包括的にお届けします。コード品質向上と開発効率化を実現するノウハウが満載です。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claudeによるコードリファクタリングの革新的アプローチ</a></li><li class="rtoc-item"><a href="#rtoc-2">リファクタリングにおけるClaudeの基本的な活用方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">コード解析と問題点の特定</a></li><li class="rtoc-item"><a href="#rtoc-4">段階的なリファクタリング計画の立案</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">効果的な指示出しのコツとテクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">具体的で明確な指示の重要性</a></li><li class="rtoc-item"><a href="#rtoc-7">コンテキスト情報の提供</a></li><li class="rtoc-item"><a href="#rtoc-8">段階的な指示出し戦略</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">実践的なリファクタリング活用例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">レガシーコードの現代化</a></li><li class="rtoc-item"><a href="#rtoc-11">パフォーマンス最適化</a></li><li class="rtoc-item"><a href="#rtoc-12">セキュリティ強化のためのリファクタリング</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">プログラミング言語別の活用戦略</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">JavaScript/TypeScript</a></li><li class="rtoc-item"><a href="#rtoc-15">Python</a></li><li class="rtoc-item"><a href="#rtoc-16">Java</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">チーム開発での効果的な活用方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">コードレビュープロセスの改善</a></li><li class="rtoc-item"><a href="#rtoc-19">新人開発者の教育支援</a></li><li class="rtoc-item"><a href="#rtoc-20">技術的負債の計画的な解消</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-21">注意点とベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-22">出力結果の検証の重要性</a></li><li class="rtoc-item"><a href="#rtoc-23">セキュリティとプライバシーへの配慮</a></li><li class="rtoc-item"><a href="#rtoc-24">継続的な学習とスキル向上</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-25">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claudeによるコードリファクタリングの革新的アプローチ</h2>
+<p>現代のソフトウェア開発において、コードの保守性と可読性を向上させるリファクタリングは不可欠な作業です。しかし、複雑なコードベースに対する手動でのリファクタリングは時間がかかり、ミスのリスクも伴います。そこで注目されているのが、Anthropic社が開発したAI「Claude」を活用したコードリファクタリングです。<br>
+Claudeは自然言語処理能力とコード理解能力を併せ持つ高性能なAIツールで、開発者の指示に基づいて効率的かつ安全なコードリファクタリングを支援します。従来の手動作業と比較して、大幅な時間短縮と品質向上を実現できるため、多くの開発チームで導入が進んでいます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%83%AA%E3%83%95%E3%82%A1%E3%82%AF%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8Bclaude%E3%81%AE%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E6%B4%BB%E7%94%A8%E6%96%B9%E6%B3%95.jpg" alt="リファクタリングにおけるClaudeの基本的な活用方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">リファクタリングにおけるClaudeの基本的な活用方法</h2>
+<h3 id="rtoc-3">コード解析と問題点の特定</h3>
+<p>Claudeを使ったリファクタリングの第一歩は、既存コードの分析です。コード全体を入力として与えることで、Claudeは以下のような観点から問題点を自動的に特定します。<br>
+- コードの複雑度が高い箇所<br>
+- 重複したロジック<br>
+- 命名規則の一貫性の欠如<br>
+- パフォーマンス上の課題<br>
+- セキュリティリスクの可能性<br>
+この自動分析機能により、開発者が見落としがちな問題点も効率的に発見できます。</p>
+<h3 id="rtoc-4">段階的なリファクタリング計画の立案</h3>
+<p>Claudeは単純にコードを書き換えるだけでなく、リファクタリングの優先順位と段階的な実施計画も提案できます。大規模なコードベースの場合、一度に全てを変更するのはリスクが高いため、影響範囲を考慮した段階的なアプローチが重要です。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的な指示出しのコツとテクニック</h2>
+<h3 id="rtoc-6">具体的で明確な指示の重要性</h3>
+<p>Claudeに対してリファクタリングを依頼する際は、できるだけ具体的で明確な指示を出すことが重要です。曖昧な指示では期待通りの結果が得られない可能性があります。<br>
+良い指示の例：<br>
+「このJavaScriptの関数について、ES6のアロー関数を使用し、変数名をキャメルケースに統一して、コメントを追加してください」<br>
+悪い指示の例：<br>
+「このコードを綺麗にしてください」</p>
+<h3 id="rtoc-7">コンテキスト情報の提供</h3>
+<p>リファクタリングを行う際は、コードの背景情報や制約条件も併せて伝えることで、より適切な改善提案を受けることができます。例えば、使用している技術スタック、パフォーマンス要件、互換性の制約などの情報は重要です。</p>
+<h3 id="rtoc-8">段階的な指示出し戦略</h3>
+<p>複雑なリファクタリング作業の場合、一度に全ての要求を伝えるのではなく、段階的に指示を出すことで、より正確な結果を得ることができます。まず基本的な構造の改善から始めて、徐々に詳細な最適化に進むアプローチが効果的です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA%E3%83%AA%E3%83%95%E3%82%A1%E3%82%AF%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E6%B4%BB%E7%94%A8%E4%BE%8B.jpg" alt="実践的なリファクタリング活用例" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的なリファクタリング活用例</h2>
+<h3 id="rtoc-10">レガシーコードの現代化</h3>
+<p>多くの企業で課題となっているレガシーコードの現代化において、Claudeは強力なツールとなります。古いJavaScriptコードを最新のES6+仕様に変換したり、jQuery依存のコードをバニラJavaScriptに書き換えたりする作業を効率化できます。<br>
+例えば、従来のfunction宣言をアロー関数に変換し、var宣言をlet/constに置き換え、同時にモジュール化も行うといった複合的な現代化作業を一度に実行できます。</p>
+<h3 id="rtoc-11">パフォーマンス最適化</h3>
+<p>Claudeはコードのパフォーマンス問題を特定し、最適化案を提案することも可能です。ループ処理の効率化、不要な処理の削除、メモリリークの防止など、様々な観点からのパフォーマンス改善を支援します。<br>
+特に、大量のデータを扱うWebアプリケーションにおいて、DOM操作の最適化やイベントハンドラーの効率化など、実際のパフォーマンス向上に直結する改善提案を受けることができます。</p>
+<h3 id="rtoc-12">セキュリティ強化のためのリファクタリング</h3>
+<p>セキュリティの観点からのコードリファクタリングにおいても、Claudeは有効です。XSS攻撃やSQLインジェクションの脆弱性を持つ可能性のあるコードを特定し、セキュアな実装への変更を提案します。<br>
+入力値の検証、エスケープ処理の追加、適切な認証・認可の実装など、セキュリティベストプラクティスに基づいた改善を効率的に行えます。</p>
+<h2 id="rtoc-13" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">プログラミング言語別の活用戦略</h2>
+<h3 id="rtoc-14">JavaScript/TypeScript</h3>
+<p>JavaScript開発において、Claudeは特に威力を発揮します。ES5からES6+への移行、Promiseからasync/awaitへの変換、TypeScriptの型定義の追加など、現代的な開発スタイルへの変換を支援します。<br>
+また、Reactコンポーネントの最適化、関数型プログラミングパラダイムの適用、カスタムフックの抽出なども得意分野です。</p>
+<h3 id="rtoc-15">Python</h3>
+<p>Pythonコードのリファクタリングでは、PEP8準拠のコードフォーマット、型ヒントの追加、リスト内包表記の活用など、Pythonicなコードへの変換を支援します。<br>
+さらに、クラス設計の改善、デコレータの活用、コンテキストマネージャーの実装など、より高度なPython機能の活用も提案できます。</p>
+<h3 id="rtoc-16">Java</h3>
+<p>Javaにおいては、Stream APIの活用、ラムダ式の導入、デザインパターンの適用など、コードの保守性と可読性を向上させるリファクタリングを支援します。<br>
+特に、レガシーなJava8以前のコードを最新バージョンの機能を活用したモダンなコードに変換する作業において、大きな効果を発揮します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%83%81%E3%83%BC%E3%83%A0%E9%96%8B%E7%99%BA%E3%81%A7%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E6%B4%BB%E7%94%A8%E6%96%B9%E6%B3%95.jpg" alt="チーム開発での効果的な活用方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">チーム開発での効果的な活用方法</h2>
+<h3 id="rtoc-18">コードレビュープロセスの改善</h3>
+<p>Claudeを活用することで、コードレビューの品質向上も期待できます。プルリクエスト作成前にClaudeによる事前チェックを行うことで、基本的な問題を事前に解決し、レビュアーはより高次元の設計やアーキテクチャに集中できるようになります。</p>
+<h3 id="rtoc-19">新人開発者の教育支援</h3>
+<p>新人開発者にとって、Claudeは優秀なメンターとしても機能します。リファクタリングの過程で、なぜその変更が必要なのか、どのような効果があるのかを詳しく説明してもらうことで、学習効果を高めることができます。</p>
+<h3 id="rtoc-20">技術的負債の計画的な解消</h3>
+<p>Claudeを活用することで、技術的負債の現状把握から解消計画の立案まで、体系的にアプローチできます。影響範囲の分析、優先順位の設定、段階的な実施計画など、プロジェクト管理の観点からも有用な情報を得ることができます。</p>
+<h2 id="rtoc-21" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">注意点とベストプラクティス</h2>
+<h3 id="rtoc-22">出力結果の検証の重要性</h3>
+<p>Claudeによるリファクタリング結果は非常に高品質ですが、100%完璧ではありません。特に複雑なロジックや特殊な要件がある場合は、必ず人間による検証とテストが必要です。<br>
+自動テストの実行、コードレビューの実施、段階的なデプロイメントなど、安全性を担保するプロセスを確立することが重要です。</p>
+<h3 id="rtoc-23">セキュリティとプライバシーへの配慮</h3>
+<p>企業のプロプライエタリなコードをClaudeに送信する際は、セキュリティとプライバシーの観点から注意が必要です。機密性の高いコードについては、事前に企業のセキュリティポリシーを確認し、必要に応じてコードを匿名化してから利用することを推奨します。</p>
+<h3 id="rtoc-24">継続的な学習とスキル向上</h3>
+<p>Claudeを効果的に活用するためには、AIとの対話スキルを継続的に向上させることが重要です。より具体的で的確な指示を出せるようになることで、得られる結果の品質も向上します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%81%BE%E3%81%A8%E3%82%81-33.jpg" alt="まとめ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-25" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claudeを活用したコードリファクタリングは、開発効率の大幅な向上と品質改善を実現する革新的なアプローチです。適切な指示出しのテクニックを習得し、チーム開発プロセスに組み込むことで、その効果を最大限に引き出すことができます。<br>
+ただし、AIツールはあくまでも開発者を支援するものであり、最終的な判断と責任は人間にあることを忘れてはいけません。Claudeの能力を理解し、適切に活用することで、より高品質なソフトウェア開発を実現できるでしょう。<br>
+今後もAI技術の進歩により、さらに高度なリファクタリング支援機能が提供されることが期待されます。開発者として、これらの新しいツールを積極的に学習し、活用していくことで、競争力のあるソフトウェア開発を実現していきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/uncategorized/" rel="category tag">Uncategorized</a><span class="tags">プログラミング · AI · コード品質 · 開発効率化 · コードリファクタリング · JavaScript · Claude · 技術的負債 · Python · Java</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude%E3%81%A7rest-api%E8%A8%AD%E8%A8%88%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E9%9D%A9%E6%96%B0%E7%9A%84%E6%89%8B%E6%B3%95/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">ClaudeでREST API設計書を自動生成する革新的手法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude%E3%81%A7%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E6%B1%82%E4%BA%BA%E7%A5%A8%E4%BD%9C%E6%88%90%EF%BC%81%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E6%B4%BB%E7%94%A8%E3%81%A7%E6%8E%A1%E7%94%A8/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claudeで効率的な求人票作成！プロンプト活用で採用業務を劇的改善</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

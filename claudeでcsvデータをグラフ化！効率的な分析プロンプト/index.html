@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaudeでCSVデータをグラフ化！効率的な分析プロンプト術</title>
+<meta name="description" content="ClaudeのAIを活用してCSVデータを効率的にグラフ化・分析する方法を詳しく解説。適切なプロンプトの書き方から実際の可視化テクニック、ビジネス活用事例まで、データ分析を自動化したい方必見の完全ガイドです。初心者でもすぐに実践できる具体的な手順とコツをお伝えします。">
+<link rel="canonical" href="https://re-birth-ai.com/claude%E3%81%A7csv%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E3%82%B0%E3%83%A9%E3%83%95%E5%8C%96%EF%BC%81%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E5%88%86%E6%9E%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="ClaudeでCSVデータをグラフ化！効率的な分析プロンプト術">
+<meta property="og:description" content="ClaudeのAIを活用してCSVデータを効率的にグラフ化・分析する方法を詳しく解説。適切なプロンプトの書き方から実際の可視化テクニック、ビジネス活用事例まで、データ分析を自動化したい方必見の完全ガイドです。初心者でもすぐに実践できる具体的な手順とコツをお伝えします。">
+<meta property="og:url" content="https://re-birth-ai.com/claude%E3%81%A7csv%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E3%82%B0%E3%83%A9%E3%83%95%E5%8C%96%EF%BC%81%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E5%88%86%E6%9E%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E3%81%A7csv%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E3%82%B0%E3%83%A9%E3%83%95%E5%8C%96%EF%BC%81%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E5%88%86%E6%9E%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E8%A1%93.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ClaudeでCSVデータをグラフ化！効率的な分析プロンプト術", "datePublished": "2026-03-17T20:12:03+09:00", "dateModified": "2026-03-17T20:12:03+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude%E3%81%A7csv%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E3%82%B0%E3%83%A9%E3%83%95%E5%8C%96%EF%BC%81%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E5%88%86%E6%9E%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E3%81%A7csv%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E3%82%B0%E3%83%A9%E3%83%95%E5%8C%96%EF%BC%81%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E5%88%86%E6%9E%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E8%A1%93.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-uncategorized"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-17T20:12:03+09:00">2026年3月17日</time></p><h1>ClaudeでCSVデータをグラフ化！効率的な分析プロンプト術</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude%E3%81%A7csv%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E3%82%B0%E3%83%A9%E3%83%95%E5%8C%96%EF%BC%81%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E5%88%86%E6%9E%90%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E8%A1%93.jpg" alt="ClaudeでCSVデータをグラフ化！効率的な分析プロンプト術" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>ClaudeのAIを活用してCSVデータを効率的にグラフ化・分析する方法を詳しく解説。適切なプロンプトの書き方から実際の可視化テクニック、ビジネス活用事例まで、データ分析を自動化したい方必見の完全ガイドです。初心者でもすぐに実践できる具体的な手順とコツをお伝えします。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">ClaudeによるCSVデータ分析の革新性</a></li><li class="rtoc-item"><a href="#rtoc-2">CSVデータをClaudeにアップロードする準備</a></li><li class="rtoc-item"><a href="#rtoc-3">効果的なプロンプトの書き方とテクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">基本的なプロンプト構造</a></li><li class="rtoc-item"><a href="#rtoc-5">高度なプロンプトテクニック</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">実践的なグラフ化手法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">時系列データの可視化</a></li><li class="rtoc-item"><a href="#rtoc-8">カテゴリ別データの比較</a></li><li class="rtoc-item"><a href="#rtoc-9">相関関係の分析</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">業務別活用事例とベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">営業・マーケティング部門での活用</a></li><li class="rtoc-item"><a href="#rtoc-12">財務・経理部門での活用</a></li><li class="rtoc-item"><a href="#rtoc-13">人事・総務部門での活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">データ分析における注意点と制限事項</a></li><li class="rtoc-item"><a href="#rtoc-15">まとめと今後の展望</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ClaudeによるCSVデータ分析の革新性</h2>
+<p>現代のビジネス環境では、データに基づいた意思決定が不可欠です。しかし、従来のデータ分析ツールは専門知識が必要で、習得に時間がかかることが多いという課題がありました。そんな中、AI技術の進化により、Claudeのような高度な言語モデルを使用したデータ分析が注目を集めています。<br>
+Claudeを活用することで、複雑なプログラミング知識や専門的なツールの操作方法を覚えることなく、自然言語でのやり取りだけでCSVデータの分析やグラフ化が可能になります。これは特に、データ分析の専門家ではないビジネスパーソンにとって画期的な変化と言えるでしょう。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/csv%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92claude%E3%81%AB%E3%82%A2%E3%83%83%E3%83%97%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B%E6%BA%96%E5%82%99.jpg" alt="CSVデータをClaudeにアップロードする準備" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">CSVデータをClaudeにアップロードする準備</h2>
+<p>Claudeでデータ分析を始める前に、適切なデータの準備が重要です。まず、分析したいCSVファイルが適切な形式になっているかを確認しましょう。<br>
+理想的なCSVファイルの条件として、まず列名が明確で理解しやすいことが挙げられます。例えば、「日付」「売上」「地域」といった具体的な名称を使用します。また、データ型が統一されていることも重要で、日付は統一された形式（YYYY-MM-DD等）で記録し、数値データに文字列が混入していないことを確認してください。<br>
+さらに、欠損値の処理も事前に検討が必要です。空欄や「N/A」などの処理方法を決めておくことで、より正確な分析結果が得られます。<br>
+ファイルサイズについても注意が必要です。Claudeには一度に処理できるデータ量に制限があるため、大容量のファイルの場合は、分析の目的に応じて必要な列や期間に絞り込むことを検討しましょう。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的なプロンプトの書き方とテクニック</h2>
+<p>Claudeに対して適切な指示を出すプロンプトの書き方は、分析の成功を左右する重要な要素です。効果的なプロンプトを作成するためのコツを詳しく説明します。</p>
+<h3 id="rtoc-4">基本的なプロンプト構造</h3>
+<p>まず、分析の目的を明確に伝えることから始めます。「このCSVファイルの売上データを分析して、月別の推移をグラフで可視化したい」といった具体的な要求を記載しましょう。<br>
+次に、データの構造について説明します。「データには日付、商品名、売上金額、地域の列があります」といった形で、Claudeがデータの内容を理解できるようにサポートします。<br>
+最後に、期待する出力形式を指定します。「棒グラフを作成し、HTMLとして出力してください」「主要な傾向について3つのポイントで要約してください」といった具体的な要求を含めることで、期待通りの結果が得られやすくなります。</p>
+<h3 id="rtoc-5">高度なプロンプトテクニック</h3>
+<p>より詳細な分析を求める場合は、段階的な指示を与える方法が効果的です。まずデータの概要を把握し、次に特定の観点での分析を行い、最後に可視化を実行するといった流れを明示します。<br>
+また、比較分析を行う際は、比較する対象や基準を明確に指定しましょう。「前年同月比での成長率」「地域別の売上構成比」といった具体的な指標を示すことで、より有用な洞察が得られます。<br>
+条件付き分析も重要なテクニックです。「売上が100万円以上の月のみを対象として」「特定の商品カテゴリに絞って」といった条件を設けることで、目的に応じた詳細な分析が可能になります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA%E3%82%B0%E3%83%A9%E3%83%95%E5%8C%96%E6%89%8B%E6%B3%95.jpg" alt="実践的なグラフ化手法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的なグラフ化手法</h2>
+<p>Claudeを使用したグラフ化では、分析の目的に応じて適切なグラフの種類を選択することが重要です。それぞれの特徴と使い分けについて詳しく解説します。</p>
+<h3 id="rtoc-7">時系列データの可視化</h3>
+<p>売上の推移や季節性の分析など、時間の経過に伴うデータの変化を視覚化する際は、線グラフが最も効果的です。Claudeに対して「月別の売上推移を線グラフで表示し、トレンドラインも追加してください」といった指示を出すことで、分かりやすいグラフが生成されます。<br>
+複数の指標を同時に表示したい場合は、二軸グラフの活用も有効です。「左軸に売上金額、右軸に販売数量を表示した複合グラフを作成」といった指示により、異なる単位の指標を一つのグラフで比較できます。</p>
+<h3 id="rtoc-8">カテゴリ別データの比較</h3>
+<p>商品別売上や地域別パフォーマンスなど、カテゴリ間の比較を行う場合は、棒グラフや円グラフが適しています。データの特性に応じて、「上位10商品の売上を横棒グラフで表示」「地域別売上構成比を円グラフで可視化」といった指示を使い分けましょう。<br>
+積み上げ棒グラフも有用な手法で、「月別売上を商品カテゴリごとに積み上げて表示」することで、全体の傾向と内訳の両方を同時に把握できます。</p>
+<h3 id="rtoc-9">相関関係の分析</h3>
+<p>二つの変数間の関係性を調べる際は、散布図が効果的です。「広告費用と売上の相関を散布図で表示し、相関係数も計算してください」といった指示により、データ間の関係性を視覚的に確認できます。</p>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">業務別活用事例とベストプラクティス</h2>
+<p>Claudeを使用したCSVデータ分析は、様々な業務シーンで活用できます。具体的な事例を通じて、実際の活用方法を紹介します。</p>
+<h3 id="rtoc-11">営業・マーケティング部門での活用</h3>
+<p>営業データの分析では、顧客別売上推移や商談成約率の可視化が重要です。「顧客別の月次売上を比較し、成長率上位5社をハイライト表示」「商談ステージ別の案件数を漏斗グラフで表現」といった分析により、営業戦略の立案に役立つ洞察が得られます。<br>
+マーケティング分野では、キャンペーン効果の測定や顧客セグメント分析が中心になります。「広告チャネル別のコンバージョン率を比較」「年齢層別の購買パターンを可視化」といった分析により、マーケティング施策の最適化が可能になります。</p>
+<h3 id="rtoc-12">財務・経理部門での活用</h3>
+<p>財務分析では、月次損益の推移や費用構成の変化を把握することが重要です。「月別営業利益の推移と前年同月比を併記」「費用項目別の構成比変化をトレンド表示」といった分析により、経営状況の把握と改善点の特定が可能になります。<br>
+予算実績管理においても、「部門別予算実績差異を可視化」「四半期別達成率の推移を表示」といった分析により、予算統制の精度向上が期待できます。</p>
+<h3 id="rtoc-13">人事・総務部門での活用</h3>
+<p>人事データの分析では、従業員の満足度調査結果や離職率の推移を可視化することが有効です。「部署別従業員満足度を比較」「入社年次別離職率の推移を分析」といった指示により、組織運営の課題発見と対策立案に活用できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%83%87%E3%83%BC%E3%82%BF%E5%88%86%E6%9E%90%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E6%B3%A8%E6%84%8F%E7%82%B9%E3%81%A8%E5%88%B6%E9%99%90%E4%BA%8B%E9%A0%85.jpg" alt="データ分析における注意点と制限事項" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">データ分析における注意点と制限事項</h2>
+<p>Claudeを使用したデータ分析には多くのメリットがありますが、適切に活用するためには注意すべき点もあります。<br>
+まず、データの品質が分析結果に大きく影響することを理解しておきましょう。不正確なデータや欠損値が多いデータは、誤った結論を導く可能性があります。分析前にデータの妥当性を確認し、必要に応じてデータクリーニングを実施することが重要です。<br>
+また、Claudeの出力結果は参考情報として活用し、重要な意思決定を行う際は複数の観点から検証することをお勧めします。特に統計的な解釈については、専門知識を持つメンバーによる確認が望ましいでしょう。<br>
+セキュリティ面では、機密性の高いデータを扱う際は、社内のデータガバナンス方針に従って適切な取り扱いを行う必要があります。必要に応じて、データの匿名化や仮想化を検討しましょう。</p>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめと今後の展望</h2>
+<p>ClaudeによるCSVデータのグラフ化・分析は、データ分析の民主化を実現する革新的な手法です。適切なプロンプトの設計と、業務特性に応じた活用により、効率的で実用的な分析結果を得ることができます。<br>
+今後、AI技術の更なる発展により、より高度で直感的なデータ分析が可能になることが期待されます。現在のうちから基本的な活用方法を習得し、組織のデータドリブンな意思決定を促進していくことが重要でしょう。<br>
+継続的な学習と実践を通じて、Claudeを活用したデータ分析スキルを向上させ、ビジネス価値の創出につなげていきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/uncategorized/" rel="category tag">Uncategorized</a><span class="tags">データサイエンス · Claude · CSV · データ分析 · AI · プロンプト · グラフ化 · 可視化 · ビジネス分析</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude%E3%81%AE%E3%83%8D%E3%83%83%E3%83%88%E6%A4%9C%E7%B4%A2%E6%A9%9F%E8%83%BD%EF%BC%88search%EF%BC%89%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9%E3%81%A8%E7%B2%BE%E5%BA%A6%E3%82%92%E5%BE%B9%E5%BA%95/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claudeのネット検索機能（Search）の使い方と精度を徹底解説</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude%E3%81%AE%E5%86%99%E7%9C%9F%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%81%BF%E6%A9%9F%E8%83%BD%E5%AE%8C%E5%85%A8%E8%A7%A3%E8%AA%AC%EF%BC%81ocr%E7%B2%BE%E5%BA%A6%E3%81%A8%E5%AE%9F%E7%94%A8%E7%9A%84%E3%81%AA/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claudeの写真読み込み機能完全解説！OCR精度と実用的な活用事例</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

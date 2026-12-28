@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Temperatureの設定変更方法と活用テクニック</title>
+<meta name="description" content="Claude Temperatureパラメータの設定変更方法を詳しく解説。創造性と一貫性のバランスを取る最適な温度設定から、具体的な活用シーンまで、AI生成の品質を劇的に向上させるテクニックを網羅的に紹介します。初心者から上級者まで必見の実践ガイド。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-temperature%E3%81%AE%E8%A8%AD%E5%AE%9A%E5%A4%89%E6%9B%B4%E6%96%B9%E6%B3%95%E3%81%A8%E6%B4%BB%E7%94%A8%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Temperatureの設定変更方法と活用テクニック">
+<meta property="og:description" content="Claude Temperatureパラメータの設定変更方法を詳しく解説。創造性と一貫性のバランスを取る最適な温度設定から、具体的な活用シーンまで、AI生成の品質を劇的に向上させるテクニックを網羅的に紹介します。初心者から上級者まで必見の実践ガイド。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-temperature%E3%81%AE%E8%A8%AD%E5%AE%9A%E5%A4%89%E6%9B%B4%E6%96%B9%E6%B3%95%E3%81%A8%E6%B4%BB%E7%94%A8%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude-temperature%E3%81%AE%E8%A8%AD%E5%AE%9A%E5%A4%89%E6%9B%B4%E6%96%B9%E6%B3%95%E3%81%A8%E6%B4%BB%E7%94%A8%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Temperatureの設定変更方法と活用テクニック", "datePublished": "2026-03-19T11:42:11+09:00", "dateModified": "2026-03-19T11:42:11+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-temperature%E3%81%AE%E8%A8%AD%E5%AE%9A%E5%A4%89%E6%9B%B4%E6%96%B9%E6%B3%95%E3%81%A8%E6%B4%BB%E7%94%A8%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude-temperature%E3%81%AE%E8%A8%AD%E5%AE%9A%E5%A4%89%E6%9B%B4%E6%96%B9%E6%B3%95%E3%81%A8%E6%B4%BB%E7%94%A8%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-uncategorized"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-19T11:42:11+09:00">2026年3月19日</time></p><h1>Claude Temperatureの設定変更方法と活用テクニック</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude-temperature%E3%81%AE%E8%A8%AD%E5%AE%9A%E5%A4%89%E6%9B%B4%E6%96%B9%E6%B3%95%E3%81%A8%E6%B4%BB%E7%94%A8%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="Claude Temperatureの設定変更方法と活用テクニック" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Temperatureパラメータの設定変更方法を詳しく解説。創造性と一貫性のバランスを取る最適な温度設定から、具体的な活用シーンまで、AI生成の品質を劇的に向上させるテクニックを網羅的に紹介します。初心者から上級者まで必見の実践ガイド。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude Temperatureとは何か</a></li><li class="rtoc-item"><a href="#rtoc-2">Temperature設定の基本的な意味</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">低温設定（0.0-0.3）の特徴</a></li><li class="rtoc-item"><a href="#rtoc-4">中温設定（0.4-0.7）の特徴</a></li><li class="rtoc-item"><a href="#rtoc-5">高温設定（0.8-2.0）の特徴</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">Claude Temperatureの設定変更方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">API経由での設定方法</a></li><li class="rtoc-item"><a href="#rtoc-8">Webインターface経由での設定</a></li><li class="rtoc-item"><a href="#rtoc-9">プログラミング言語別の実装例</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">用途別の最適Temperature設定</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">ビジネス文書作成：0.3-0.5</a></li><li class="rtoc-item"><a href="#rtoc-12">創作・コンテンツ制作：0.7-1.2</a></li><li class="rtoc-item"><a href="#rtoc-13">技術文書・マニュアル：0.1-0.3</a></li><li class="rtoc-item"><a href="#rtoc-14">教育コンテンツ：0.4-0.6</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">Temperature設定の高度なテクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">動的Temperature調整</a></li><li class="rtoc-item"><a href="#rtoc-17">コンテキスト別最適化</a></li><li class="rtoc-item"><a href="#rtoc-18">A/Bテストによる最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">トラブルシューティングと注意点</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-20">よくある問題と解決法</a></li><li class="rtoc-item"><a href="#rtoc-21">設定時の注意事項</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-22">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Temperatureとは何か</h2>
+<p>Claude Temperatureは、AI生成モデルの出力における「創造性」と「予測可能性」のバランスを調整する重要なパラメータです。この設定によって、Claudeの回答がどの程度保守的で一貫性があるか、または創造的で多様性があるかが決まります。<br>
+Temperatureの値は一般的に0.0から2.0の範囲で設定され、数値が低いほど予測可能で一貫した回答を、数値が高いほど創造的で多様な回答を生成します。この仕組みを理解することで、用途に応じて最適なAI生成結果を得ることが可能になります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/temperature%E8%A8%AD%E5%AE%9A%E3%81%AE%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E6%84%8F%E5%91%B3.jpg" alt="Temperature設定の基本的な意味" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Temperature設定の基本的な意味</h2>
+<h3 id="rtoc-3">低温設定（0.0-0.3）の特徴</h3>
+<p>低いTemperature値を設定すると、Claudeは最も確率の高い語句や表現を選択する傾向が強くなります。これにより、以下のような特徴を持つ出力が生成されます：<br>
+- 高い一貫性と予測可能性<br>
+- 事実に基づいた正確な情報提供<br>
+- 繰り返し実行時の結果の安定性<br>
+- 保守的で安全な回答傾向<br>
+この設定は、技術文書の作成や法的文書の要約、データ分析レポートなど、正確性が最重要視される場面で威力を発揮します。</p>
+<h3 id="rtoc-4">中温設定（0.4-0.7）の特徴</h3>
+<p>中程度のTemperature値は、創造性と一貫性のバランスを取る設定として広く推奨されています：<br>
+- 適度な創造性と多様性<br>
+- 読みやすく自然な文章生成<br>
+- 柔軟性を保ちながらの一貫した品質<br>
+- 一般的な用途に最適化された出力<br>
+ビジネス文書、ブログ記事、教育コンテンツなど、多くの一般的な用途でこの範囲の設定が効果的です。</p>
+<h3 id="rtoc-5">高温設定（0.8-2.0）の特徴</h3>
+<p>高いTemperature値を設定すると、Claudeは創造性を最大限に発揮します：<br>
+- 高い創造性と独創性<br>
+- 予想外のアイデアや表現の生成<br>
+- 多様性に富んだ出力<br>
+- 実験的で革新的な内容<br>
+創作活動、ブレインストーミング、アート作品の企画など、創造性が重視される場面で有効です。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Temperatureの設定変更方法</h2>
+<h3 id="rtoc-7">API経由での設定方法</h3>
+<p>Claude APIを使用している場合、リクエストパラメータにtemperatureを指定することで設定を変更できます：</p>
+<div class="simple-box4">
+<p>APIリクエスト例：</p>
+<p>{<br>
+&nbsp;&nbsp;"model": "claude-3-sonnet-20240229",<br>
+&nbsp;&nbsp;"max_tokens": 1000,<br>
+&nbsp;&nbsp;"temperature": 0.7,<br>
+&nbsp;&nbsp;"messages": [...]<br>
+}</p>
+</div>
+<h3 id="rtoc-8">Webインターface経由での設定</h3>
+<p>Claude Webインターフェースを使用する場合、設定メニューから以下の手順で変更できます：<br>
+1. 画面右上の設定アイコンをクリック<br>
+2. 「詳細設定」または「Advanced Settings」を選択<br>
+3. Temperature スライダーを調整<br>
+4. 変更を保存して適用</p>
+<h3 id="rtoc-9">プログラミング言語別の実装例</h3>
+<p><strong>Python実装例：</strong></p>
+<div class="simple-box4">
+<p>import anthropic</p>
+<p>client = anthropic.Anthropic(api_key="your_api_key")</p>
+<p>response = client.messages.create(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;model="claude-3-sonnet-20240229",<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_tokens=1000,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;temperature=0.5,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;messages=[{"role": "user", "content": "質問内容"}]<br>
+)</p>
+</div>
+<p><strong>JavaScript実装例：</strong></p>
+<div class="simple-box4">
+<p>const anthropic = require('@anthropic-ai/sdk');</p>
+<p>const client = new anthropic({<br>
+&nbsp;&nbsp;&nbsp;&nbsp;apiKey: 'your_api_key'<br>
+});</p>
+<p>const response = await client.messages.create({<br>
+&nbsp;&nbsp;&nbsp;&nbsp;model: 'claude-3-sonnet-20240229',<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_tokens: 1000,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;temperature: 0.5,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;messages: [{ role: 'user', content: '質問内容' }]<br>
+});</p>
+</div>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E7%94%A8%E9%80%94%E5%88%A5%E3%81%AE%E6%9C%80%E9%81%A9temperature%E8%A8%AD%E5%AE%9A.jpg" alt="用途別の最適Temperature設定" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">用途別の最適Temperature設定</h2>
+<h3 id="rtoc-11">ビジネス文書作成：0.3-0.5</h3>
+<p>企業レポート、提案書、契約書関連文書では、正確性と信頼性が最重要です。低めのTemperature設定により、事実に基づいた確実な内容を生成できます。<br>
+特に重要なポイント：<br>
+- 数値データの正確な引用<br>
+- 専門用語の適切な使用<br>
+- 論理的で一貫した構成</p>
+<h3 id="rtoc-12">創作・コンテンツ制作：0.7-1.2</h3>
+<p>小説、詩、クリエイティブライティングでは、創造性と独創性が求められます。高めのTemperature設定により、予想外の表現や新しいアイデアを引き出せます。<br>
+効果的な活用方法：<br>
+- キャラクター設定の多様化<br>
+- プロットの意外な展開創出<br>
+- 表現力豊かな描写生成</p>
+<h3 id="rtoc-13">技術文書・マニュアル：0.1-0.3</h3>
+<p>プログラミングガイド、操作マニュアル、技術仕様書では、正確性と再現性が不可欠です。最も低いTemperature設定により、確実で一貫した情報提供を実現できます。<br>
+重要な考慮事項：<br>
+- 手順の正確な記述<br>
+- エラーメッセージの適切な解説<br>
+- 技術仕様の正確な伝達</p>
+<h3 id="rtoc-14">教育コンテンツ：0.4-0.6</h3>
+<p>教材作成、解説記事、学習ガイドでは、理解しやすさと正確性のバランスが重要です。中程度のTemperature設定により、分かりやすく魅力的な教育コンテンツを作成できます。<br>
+最適化のポイント：<br>
+- 学習者レベルに応じた表現調整<br>
+- 例示の多様性確保<br>
+- 段階的な理解促進</p>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Temperature設定の高度なテクニック</h2>
+<h3 id="rtoc-16">動的Temperature調整</h3>
+<p>プロジェクトの進行段階に応じてTemperature設定を動的に変更する手法があります：<br>
+<strong>初期ブレインストーミング段階</strong>：高Temperature（0.8-1.2）でアイデア創出<br>
+<strong>具体化段階</strong>：中Temperature（0.5-0.7）で内容の詳細化<br>
+<strong>最終確認段階</strong>：低Temperature（0.2-0.4）で品質確保</p>
+<h3 id="rtoc-17">コンテキスト別最適化</h3>
+<p>同一プロジェクト内でも、コンテキストに応じた設定変更が効果的です：<br>
+- 導入部分：中〜高Temperature（創造性重視）<br>
+- 本論部分：低〜中Temperature（正確性重視）<br>
+- 結論部分：低Temperature（一貫性重視）</p>
+<h3 id="rtoc-18">A/Bテストによる最適化</h3>
+<p>複数のTemperature設定で同一プロンプトを実行し、結果を比較分析することで、特定用途での最適設定を見つけられます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E6%B3%A8%E6%84%8F%E7%82%B9-1.jpg" alt="トラブルシューティングと注意点" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-19" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティングと注意点</h2>
+<h3 id="rtoc-20">よくある問題と解決法</h3>
+<p><strong>問題1：回答が画一的で面白みに欠ける</strong><br>
+解決法：Temperature値を0.2-0.3上げて創造性を向上させる<br>
+<strong>問題2：回答が不安定で一貫性に欠ける</strong><br>
+解決法：Temperature値を0.2-0.3下げて予測可能性を向上させる<br>
+<strong>問題3：専門的内容で不正確な情報が含まれる</strong><br>
+解決法：Temperature値を0.3以下に設定し、より具体的なプロンプトを使用</p>
+<h3 id="rtoc-21">設定時の注意事項</h3>
+<p>Temperature設定変更時は以下の点に注意が必要です：<br>
+1. <strong>段階的調整</strong>：大幅な変更ではなく、0.1-0.2刻みでの微調整を推奨<br>
+2. <strong>用途との整合性</strong>：設定目的と実際の用途が一致しているか確認<br>
+3. <strong>継続的評価</strong>：設定変更後の出力品質を定期的にモニタリング<br>
+4. <strong>バックアップ設定</strong>：効果的だった設定値の記録と保存</p>
+<h2 id="rtoc-22" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude Temperatureの適切な設定と活用は、AI生成コンテンツの品質を大幅に向上させる重要な技術です。用途に応じた最適な設定値を理解し、動的な調整テクニックを組み合わせることで、プロフェッショナルレベルのコンテンツ生成が可能になります。<br>
+継続的な実験と分析を通じて、あなたの特定の用途に最適化されたTemperature設定を見つけ出し、Claude の真の潜在能力を最大限に引き出してください。この技術の習得により、AI生成ツールをより効果的に活用し、創造性と実用性を兼ね備えた高品質なコンテンツ制作が実現できるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/uncategorized/" rel="category tag">Uncategorized</a><span class="tags">創造性調整 · 設定変更 · AI最適化 · 温度設定 · コンテンツ生成 · AIツール活用 · パラメータ調整 · Temperature · Claude · AI生成</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E7%9F%A5%E3%81%A3%E3%81%A6%E3%81%8A%E3%81%8F%E3%81%B9%E3%81%8D%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88%E3%82%AD%E3%83%BC/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claudeを効率化！知っておくべきショートカットキー完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude%E6%80%9D%E8%80%83%E3%83%97%E3%83%AD%E3%82%BB%E3%82%B9%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5%EF%BC%9Achain-of-thought%E3%81%A7%E5%8A%87%E7%9A%84%E3%81%AB%E5%9B%9E%E7%AD%94%E7%B2%BE%E5%BA%A6/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude思考プロセス完全攻略：Chain of Thoughtで劇的に回答精度を向上させる方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

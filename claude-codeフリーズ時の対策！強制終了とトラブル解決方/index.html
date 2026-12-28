@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeフリーズ時の対策！強制終了とトラブル解決方法</title>
+<meta name="description" content="Claude Codeがフリーズして動かない時の対処法を詳しく解説。強制終了の手順から根本的な解決策まで、実践的なトラブルシューティング方法をステップバイステップで紹介します。開発作業を効率的に再開できる対策をマスターしましょう。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%83%95%E3%83%AA%E3%83%BC%E3%82%BA%E6%99%82%E3%81%AE%E5%AF%BE%E7%AD%96%EF%BC%81%E5%BC%B7%E5%88%B6%E7%B5%82%E4%BA%86%E3%81%A8%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E8%A7%A3%E6%B1%BA%E6%96%B9/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Codeフリーズ時の対策！強制終了とトラブル解決方法">
+<meta property="og:description" content="Claude Codeがフリーズして動かない時の対処法を詳しく解説。強制終了の手順から根本的な解決策まで、実践的なトラブルシューティング方法をステップバイステップで紹介します。開発作業を効率的に再開できる対策をマスターしましょう。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%83%95%E3%83%AA%E3%83%BC%E3%82%BA%E6%99%82%E3%81%AE%E5%AF%BE%E7%AD%96%EF%BC%81%E5%BC%B7%E5%88%B6%E7%B5%82%E4%BA%86%E3%81%A8%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E8%A7%A3%E6%B1%BA%E6%96%B9/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%83%95%E3%83%AA%E3%83%BC%E3%82%BA%E6%99%82%E3%81%AE%E5%AF%BE%E7%AD%96%EF%BC%81%E5%BC%B7%E5%88%B6%E7%B5%82%E4%BA%86%E3%81%A8%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E8%A7%A3%E6%B1%BA%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeフリーズ時の対策！強制終了とトラブル解決方法", "datePublished": "2026-02-27T20:12:03+09:00", "dateModified": "2026-02-27T20:12:03+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%83%95%E3%83%AA%E3%83%BC%E3%82%BA%E6%99%82%E3%81%AE%E5%AF%BE%E7%AD%96%EF%BC%81%E5%BC%B7%E5%88%B6%E7%B5%82%E4%BA%86%E3%81%A8%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E8%A7%A3%E6%B1%BA%E6%96%B9/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%83%95%E3%83%AA%E3%83%BC%E3%82%BA%E6%99%82%E3%81%AE%E5%AF%BE%E7%AD%96%EF%BC%81%E5%BC%B7%E5%88%B6%E7%B5%82%E4%BA%86%E3%81%A8%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E8%A7%A3%E6%B1%BA%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-27T20:12:03+09:00">2026年2月27日</time></p><h1>Claude Codeフリーズ時の対策！強制終了とトラブル解決方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%83%95%E3%83%AA%E3%83%BC%E3%82%BA%E6%99%82%E3%81%AE%E5%AF%BE%E7%AD%96%EF%BC%81%E5%BC%B7%E5%88%B6%E7%B5%82%E4%BA%86%E3%81%A8%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E8%A7%A3%E6%B1%BA%E6%96%B9%E6%B3%95.jpg" alt="Claude Codeフリーズ時の対策！強制終了とトラブル解決方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeがフリーズして動かない時の対処法を詳しく解説。強制終了の手順から根本的な解決策まで、実践的なトラブルシューティング方法をステップバイステップで紹介します。開発作業を効率的に再開できる対策をマスターしましょう。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude Codeフリーズの原因と基本理解</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">主なフリーズ原因</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">緊急時の強制終了手順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">Windows環境での強制終了</a></li><li class="rtoc-item"><a href="#rtoc-5">macOS環境での強制終了</a></li><li class="rtoc-item"><a href="#rtoc-6">Linux環境での強制終了</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">システム環境別トラブルシューティング</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">メモリ不足の解決策</a></li><li class="rtoc-item"><a href="#rtoc-9">ネットワーク接続の最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">予防的メンテナンス方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">アプリケーションの更新管理</a></li><li class="rtoc-item"><a href="#rtoc-12">システムリソースの監視</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">高度なトラブルシューティング技術</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">ログファイルの分析</a></li><li class="rtoc-item"><a href="#rtoc-15">システムファイルの修復</a></li><li class="rtoc-item"><a href="#rtoc-16">互換性の問題解決</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">効率的な作業再開方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">データ復旧と作業継続</a></li><li class="rtoc-item"><a href="#rtoc-19">最適化された作業環境の構築</a></li></ul></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeフリーズの原因と基本理解</h2>
+<p>Claude Codeは強力なAI開発支援ツールですが、時として動作が停止してしまうことがあります。フリーズの原因を理解することで、適切な対処法を選択できるようになります。</p>
+<h3 id="rtoc-2">主なフリーズ原因</h3>
+<p>Claude Codeのフリーズには以下のような原因が考えられます：<br>
+<strong>システムリソース不足</strong><br>
+メモリやCPUの使用量が上限に達すると、アプリケーションが応答しなくなります。特に大規模なプロジェクトや複数のファイルを同時に処理している際に発生しやすくなります。<br>
+<strong>ネットワーク接続の問題</strong><br>
+Claude CodeはAIサービスとの通信を行うため、インターネット接続が不安定な場合に動作が停止することがあります。接続タイムアウトが発生すると、アプリケーション全体がフリーズする可能性があります。<br>
+<strong>アプリケーション内部エラー</strong><br>
+コード処理中に予期しない例外が発生した場合、アプリケーションが異常終了またはフリーズすることがあります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E7%B7%8A%E6%80%A5%E6%99%82%E3%81%AE%E5%BC%B7%E5%88%B6%E7%B5%82%E4%BA%86%E6%89%8B%E9%A0%86.jpg" alt="緊急時の強制終了手順" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">緊急時の強制終了手順</h2>
+<p>フリーズが発生した際は、まず安全な強制終了を行う必要があります。オペレーティングシステム別に手順を説明します。</p>
+<h3 id="rtoc-4">Windows環境での強制終了</h3>
+<p><strong>タスクマネージャーを使用した終了</strong><br>
+1. Ctrl + Shift + Escキーを同時に押してタスクマネージャーを開く<br>
+2. 「プロセス」タブをクリック<br>
+3. Claude Code関連のプロセスを探す<br>
+4. 該当プロセスを右クリックし「タスクの終了」を選択<br>
+5. 確認ダイアログで「プロセスの終了」をクリック<br>
+<strong>コマンドプロンプトでの終了</strong><br>
+1. Windows + Rキーでファイル名を指定して実行を開く<br>
+2. 「cmd」と入力してEnterキーを押す<br>
+3. tasklistコマンドでプロセス一覧を表示<br>
+4. Claude Codeのプロセス名とPIDを確認<br>
+5. taskkill /PID [プロセスID] /Fコマンドで強制終了</p>
+<h3 id="rtoc-5">macOS環境での強制終了</h3>
+<p><strong>アクティビティモニタを使用した終了</strong><br>
+1. Command + Spaceでスポットライト検索を開く<br>
+2. 「アクティビティモニタ」と入力してアプリを起動<br>
+3. CPU タブでClaude Codeを検索<br>
+4. 該当プロセスを選択し「プロセスを終了」ボタンをクリック<br>
+5. 「強制終了」を選択して確認<br>
+<strong>ターミナルでの終了</strong><br>
+1. Command + Spaceでターミナルを起動<br>
+2. ps aux | grep claudeコマンドでプロセスを検索<br>
+3. プロセスIDを確認<br>
+4. kill -9 [プロセスID]コマンドで強制終了</p>
+<h3 id="rtoc-6">Linux環境での強制終了</h3>
+<p><strong>システムモニターを使用した終了</strong><br>
+1. システムメニューからシステムモニターを起動<br>
+2. プロセスタブでClaude Codeを検索<br>
+3. 右クリックメニューから「プロセスを強制終了」を選択<br>
+<strong>コマンドラインでの終了</strong><br>
+1. ターミナルを開く<br>
+2. ps aux | grep claudeでプロセスを確認<br>
+3. kill -KILL [プロセスID]で強制終了</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">システム環境別トラブルシューティング</h2>
+<p>強制終了後は、根本的な問題解決が必要です。システム環境に応じた対策を実施しましょう。</p>
+<h3 id="rtoc-8">メモリ不足の解決策</h3>
+<p><strong>メモリ使用量の確認</strong><br>
+Claude Code使用前にシステムのメモリ使用状況を確認します。Windowsではタスクマネージャー、macOSではアクティビティモニタ、LinuxではFreeコマンドやTopコマンドを使用します。<br>
+使用可能メモリが4GB以下の場合は、他のアプリケーションを終了してからClaude Codeを起動することを推奨します。<br>
+<strong>仮想メモリの設定</strong><br>
+Windowsの場合：<br>
+1. コントロールパネル→システム→詳細設定<br>
+2. パフォーマンス設定→詳細設定→仮想メモリ<br>
+3. カスタムサイズで初期サイズと最大サイズを物理メモリの2倍に設定<br>
+<strong>ブラウザキャッシュのクリア</strong><br>
+Web版Claude Codeを使用している場合は、ブラウザキャッシュをクリアすることで動作が改善される場合があります。</p>
+<h3 id="rtoc-9">ネットワーク接続の最適化</h3>
+<p><strong>接続安定性の確認</strong><br>
+インターネット接続の安定性を確認するため、以下の方法を試します：<br>
+1. 他のWebサイトやサービスへの接続テスト<br>
+2. Ping テストでのレスポンス時間測定<br>
+3. DNS設定の確認と変更（GoogleのDNS 8.8.8.8に変更等）<br>
+<strong>プロキシ設定の確認</strong><br>
+企業環境でプロキシサーバーを使用している場合は、設定が正しく行われているかを確認します。不適切なプロキシ設定はClaude Codeの動作に影響を与える可能性があります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E4%BA%88%E9%98%B2%E7%9A%84%E3%83%A1%E3%83%B3%E3%83%86%E3%83%8A%E3%83%B3%E3%82%B9%E6%96%B9%E6%B3%95.jpg" alt="予防的メンテナンス方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">予防的メンテナンス方法</h2>
+<p>フリーズを未然に防ぐための定期的なメンテナンスを実施しましょう。</p>
+<h3 id="rtoc-11">アプリケーションの更新管理</h3>
+<p><strong>定期的なアップデート</strong><br>
+Claude Codeは頻繁にアップデートが提供されます。新しいバージョンでは既知の問題が修正されているため、定期的な更新を心がけましょう。<br>
+自動更新設定を有効にしている場合でも、手動で最新版の確認を行うことを推奨します。<br>
+<strong>設定ファイルのバックアップ</strong><br>
+重要な設定やプロジェクトファイルは定期的にバックアップを取得します。フリーズによる強制終了でデータが破損した場合に備えることが大切です。</p>
+<h3 id="rtoc-12">システムリソースの監視</h3>
+<p><strong>パフォーマンス監視ツールの活用</strong><br>
+定期的にシステムリソースを監視し、Claude Code使用時の負荷状況を把握します。特にメモリとCPU使用率の推移を記録することで、フリーズが発生しやすい条件を特定できます。<br>
+<strong>不要なプロセスの終了</strong><br>
+Claude Code使用前に不要なアプリケーションやサービスを終了させ、システムリソースを確保します。特にメモリを多く消費するアプリケーションは事前に終了させましょう。</p>
+<h2 id="rtoc-13" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度なトラブルシューティング技術</h2>
+<p>基本的な対処法で解決しない場合の高度な解決策を紹介します。</p>
+<h3 id="rtoc-14">ログファイルの分析</h3>
+<p><strong>エラーログの確認</strong><br>
+Claude Codeが生成するログファイルを分析することで、フリーズの原因を特定できる場合があります。ログファイルは通常、以下の場所に保存されています：<br>
+- Windows: %APPDATA%\Claude\logs\<br>
+- macOS: ~/Library/Application Support/Claude/logs/<br>
+- Linux: ~/.config/claude/logs/<br>
+ログファイル内でエラーメッセージや警告を検索し、フリーズ発生前後の状況を分析します。</p>
+<h3 id="rtoc-15">システムファイルの修復</h3>
+<p><strong>Windowsでのシステムファイル修復</strong><br>
+1. 管理者権限でコマンドプロンプトを起動<br>
+2. sfc /scannowコマンドでシステムファイルチェック実行<br>
+3. DISM /Online /Cleanup-Image /RestoreHealthでシステムイメージ修復<br>
+<strong>macOSでのディスクユーティリティ使用</strong><br>
+1. ディスクユーティリティを起動<br>
+2. 起動ディスクを選択<br>
+3. 「First Aid」をクリックして実行</p>
+<h3 id="rtoc-16">互換性の問題解決</h3>
+<p><strong>古いシステムでの対応</strong><br>
+古いオペレーティングシステムでClaude Codeを使用している場合、互換性の問題でフリーズが発生することがあります。この場合は以下の対策を検討します：<br>
+1. 互換モードでの起動設定<br>
+2. 必要な runtime library のインストール<br>
+3. システム要件の再確認と必要に応じたアップグレード</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E4%BD%9C%E6%A5%AD%E5%86%8D%E9%96%8B%E6%96%B9%E6%B3%95.jpg" alt="効率的な作業再開方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効率的な作業再開方法</h2>
+<p>フリーズ問題を解決した後は、効率的に作業を再開することが重要です。</p>
+<h3 id="rtoc-18">データ復旧と作業継続</h3>
+<p><strong>自動保存機能の活用</strong><br>
+Claude Codeの自動保存機能が有効になっているかを確認し、フリーズ前の作業内容を可能な限り復旧します。通常、一定間隔で作業内容が自動保存されているため、完全にデータが失われることは稀です。<br>
+<strong>プロジェクト履歴の確認</strong><br>
+バージョン管理システムを使用している場合は、最新のコミット状況を確認し、必要に応じて変更を復元します。</p>
+<h3 id="rtoc-19">最適化された作業環境の構築</h3>
+<p><strong>安定動作のための設定調整</strong><br>
+フリーズ再発防止のため、以下の設定を調整します：<br>
+1. メモリ使用制限の設定<br>
+2. 同時処理ファイル数の制限<br>
+3. 自動保存間隔の短縮設定<br>
+<strong>監視体制の確立</strong><br>
+今後のフリーズ発生を早期発見するため、システム監視体制を確立します。リソース使用量のアラート設定や定期的なヘルスチェックの実施を検討しましょう。<br>
+Claude Codeのフリーズ問題は適切な対処法を知っていれば解決可能です。緊急時の強制終了手順を習得し、予防的メンテナンスを継続することで、安定した開発環境を維持できるでしょう。問題発生時は冷静に対処し、段階的に解決策を試すことが重要です。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">ネットワークエラー · Claude Code · アプリケーション復旧 · トラブルシューティング · メモリ不足 · フリーズ対策 · 強制終了 · AI開発ツール · システム障害 · 作業効率化</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E7%94%9F%E6%88%90%E3%82%B3%E3%83%BC%E3%83%89%E3%81%8C%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E6%99%82%E3%81%AE%E5%8E%9F%E5%9B%A0%E3%81%A8%E8%A7%A3%E6%B1%BA%E6%B3%95/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Code生成コードが動かない時の原因と解決法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%82%92%E5%A4%96%E9%83%A8%E3%83%84%E3%83%BC%E3%83%AB%E3%81%8B%E3%82%89%E5%91%BC%E3%81%B3%E5%87%BA%E3%81%99%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9Aapi%E9%80%A3%E6%90%BA/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Codeを外部ツールから呼び出す完全ガイド：API連携とスクリプト自動化</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude CodeでDockerfile開発を効率化！作成からバグ修正まで完全ガイド</title>
+<meta name="description" content="Claude CodeでDockerfile開発を劇的に効率化する方法を詳しく解説。自動生成、バグ修正、ベストプラクティス適用まで実践的なノウハウを紹介。開発者必見のDevOps効率化テクニック満載。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7dockerfile%E9%96%8B%E7%99%BA%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E4%BD%9C%E6%88%90%E3%81%8B%E3%82%89%E3%83%90%E3%82%B0%E4%BF%AE%E6%AD%A3%E3%81%BE%E3%81%A7%E5%AE%8C/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude CodeでDockerfile開発を効率化！作成からバグ修正まで完全ガイド">
+<meta property="og:description" content="Claude CodeでDockerfile開発を劇的に効率化する方法を詳しく解説。自動生成、バグ修正、ベストプラクティス適用まで実践的なノウハウを紹介。開発者必見のDevOps効率化テクニック満載。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7dockerfile%E9%96%8B%E7%99%BA%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E4%BD%9C%E6%88%90%E3%81%8B%E3%82%89%E3%83%90%E3%82%B0%E4%BF%AE%E6%AD%A3%E3%81%BE%E3%81%A7%E5%AE%8C/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7dockerfile%E9%96%8B%E7%99%BA%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E4%BD%9C%E6%88%90%E3%81%8B%E3%82%89%E3%83%90%E3%82%B0%E4%BF%AE%E6%AD%A3%E3%81%BE%E3%81%A7%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude CodeでDockerfile開発を効率化！作成からバグ修正まで完全ガイド", "datePublished": "2026-02-18T16:09:19+09:00", "dateModified": "2026-02-18T16:09:19+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7dockerfile%E9%96%8B%E7%99%BA%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E4%BD%9C%E6%88%90%E3%81%8B%E3%82%89%E3%83%90%E3%82%B0%E4%BF%AE%E6%AD%A3%E3%81%BE%E3%81%A7%E5%AE%8C/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7dockerfile%E9%96%8B%E7%99%BA%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E4%BD%9C%E6%88%90%E3%81%8B%E3%82%89%E3%83%90%E3%82%B0%E4%BF%AE%E6%AD%A3%E3%81%BE%E3%81%A7%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-18T16:09:19+09:00">2026年2月18日</time></p><h1>Claude CodeでDockerfile開発を効率化！作成からバグ修正まで完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%A7dockerfile%E9%96%8B%E7%99%BA%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E4%BD%9C%E6%88%90%E3%81%8B%E3%82%89%E3%83%90%E3%82%B0%E4%BF%AE%E6%AD%A3%E3%81%BE%E3%81%A7%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="Claude CodeでDockerfile開発を効率化！作成からバグ修正まで完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude CodeでDockerfile開発を劇的に効率化する方法を詳しく解説。自動生成、バグ修正、ベストプラクティス適用まで実践的なノウハウを紹介。開発者必見のDevOps効率化テクニック満載。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude CodeがDockerfile開発に革命をもたらす理由</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">Claude Code導入のメリット</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">Claude CodeによるDockerfile作成の実践手順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">1. プロジェクト要件の分析</a></li><li class="rtoc-item"><a href="#rtoc-5">2. Claude Codeでの基本的なDockerfile生成</a></li><li class="rtoc-item"><a href="#rtoc-6">3. プロダクション環境への最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">実践的なバグ修正とトラブルシューティング</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">よくある問題とClaude Codeでの解決方法</a></li><li class="rtoc-item"><a href="#rtoc-9">デバッグとログ分析</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">チーム開発でのClaude Code活用法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">標準化とテンプレート作成</a></li><li class="rtoc-item"><a href="#rtoc-12">CI/CDパイプラインとの統合</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">パフォーマンス最適化のベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">イメージレイヤーの最適化</a></li><li class="rtoc-item"><a href="#rtoc-15">リソース使用量の最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-16">セキュリティ強化の実装</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-17">脆弱性対策の自動化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">今後の発展と展望</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude CodeがDockerfile開発に革命をもたらす理由</h2>
+<p>現代のソフトウェア開発において、Dockerコンテナ化は必須の技術となっています。しかし、効率的なDockerfileの作成には深い知識と経験が必要で、多くの開発者が課題を抱えているのが現状です。<br>
+そこで注目されているのが、Claude Codeを活用したDockerfile開発の効率化です。AI技術を駆使したClaude Codeは、従来の手動作業を大幅に削減し、品質の高いDockerfileを短時間で生成できる画期的なソリューションです。</p>
+<h3 id="rtoc-2">Claude Code導入のメリット</h3>
+<p>Claude Codeを導入することで、以下のような具体的なメリットを享受できます：<br>
+<strong>開発速度の向上</strong><br>
+従来は数時間かかっていたDockerfileの作成が、わずか数分で完了します。複雑な多段ビルドや依存関係の管理も、AIが最適な構成を提案してくれます。<br>
+<strong>品質とセキュリティの向上</strong><br>
+ベストプラクティスに基づいたセキュアなDockerfileが自動生成され、脆弱性のリスクを大幅に削減できます。<br>
+<strong>一貫性のある開発環境</strong><br>
+チーム内で統一された品質のDockerfileを作成でき、環境差異によるトラブルを防げます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/claude-code%E3%81%AB%E3%82%88%E3%82%8Bdockerfile%E4%BD%9C%E6%88%90%E3%81%AE%E5%AE%9F%E8%B7%B5%E6%89%8B%E9%A0%86.jpg" alt="Claude CodeによるDockerfile作成の実践手順" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude CodeによるDockerfile作成の実践手順</h2>
+<h3 id="rtoc-4">1. プロジェクト要件の分析</h3>
+<p>Claude Codeを使用する前に、プロジェクトの要件を明確にすることが重要です。以下の情報を整理しましょう：<br>
+- 使用する言語・フレームワーク<br>
+- 必要なランタイム環境<br>
+- セキュリティ要件<br>
+- パフォーマンス要件</p>
+<h3 id="rtoc-5">2. Claude Codeでの基本的なDockerfile生成</h3>
+<p>Claude Codeに対して、以下のような具体的な指示を出すことで、高品質なDockerfileが生成されます：<br>
+「Node.js 18を使用したWebアプリケーション用のDockerfileを作成してください。multi-stage buildを使用し、セキュリティベストプラクティスに従ってください。」<br>
+このような指示により、以下の特徴を持つDockerfileが生成されます：<br>
+- Alpine Linuxベースの軽量イメージ<br>
+- 非rootユーザーでの実行<br>
+- 不要なファイルの除外<br>
+- レイヤーキャッシュの最適化</p>
+<h3 id="rtoc-6">3. プロダクション環境への最適化</h3>
+<p>Claude Codeは、プロダクション環境に特化した最適化も行えます：<br>
+<strong>セキュリティの強化</strong><br>
+- 脆弱性スキャンの組み込み<br>
+- 最小権限の原則の適用<br>
+- 秘密情報の適切な管理<br>
+<strong>パフォーマンスの最適化</strong><br>
+- イメージサイズの最小化<br>
+- ビルド時間の短縮<br>
+- 起動時間の改善</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的なバグ修正とトラブルシューティング</h2>
+<h3 id="rtoc-8">よくある問題とClaude Codeでの解決方法</h3>
+<p><strong>1. イメージサイズが大きすぎる問題</strong><br>
+Claude Codeに「現在のDockerfileのイメージサイズを最適化してください」と依頼することで、以下の改善が提案されます：<br>
+- 不要なパッケージの削除<br>
+- .dockerignoreファイルの最適化<br>
+- multi-stage buildの効果的な活用<br>
+<strong>2. ビルド時間が長い問題</strong><br>
+「ビルド時間を短縮するためのDockerfile最適化を行ってください」という指示で：<br>
+- レイヤーキャッシュの効率化<br>
+- 並列ビルドの活用<br>
+- 依存関係インストールの最適化<br>
+<strong>3. セキュリティの脆弱性</strong><br>
+Claude Codeは最新のセキュリティベストプラクティスに基づいて：<br>
+- 最新の安全なベースイメージの選択<br>
+- 不要なサービスの無効化<br>
+- 適切な権限設定</p>
+<h3 id="rtoc-9">デバッグとログ分析</h3>
+<p>Claude Codeは、Dockerコンテナのデバッグにも威力を発揮します。ログ分析やエラー診断を依頼することで、問題の根本原因を迅速に特定し、適切な解決策を提案してくれます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%81%E3%83%BC%E3%83%A0%E9%96%8B%E7%99%BA%E3%81%A7%E3%81%AEclaude-code%E6%B4%BB%E7%94%A8%E6%B3%95.jpg" alt="チーム開発でのClaude Code活用法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">チーム開発でのClaude Code活用法</h2>
+<h3 id="rtoc-11">標準化とテンプレート作成</h3>
+<p>Claude Codeを使用して、チーム標準のDockerfileテンプレートを作成できます。これにより：<br>
+- 一貫した品質の確保<br>
+- 新メンバーの学習コスト削減<br>
+- メンテナンス性の向上</p>
+<h3 id="rtoc-12">CI/CDパイプラインとの統合</h3>
+<p>Claude Codeは、CI/CDパイプラインの構築にも活用できます：<br>
+<strong>自動化されたDockerfile検証</strong><br>
+- 品質チェックの自動化<br>
+- セキュリティスキャンの統合<br>
+- パフォーマンステストの実装<br>
+<strong>継続的な改善</strong><br>
+- 定期的な最適化の提案<br>
+- 新しいベストプラクティスの適用<br>
+- 依存関係の更新管理</p>
+<h2 id="rtoc-13" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">パフォーマンス最適化のベストプラクティス</h2>
+<h3 id="rtoc-14">イメージレイヤーの最適化</h3>
+<p>Claude Codeは、効率的なレイヤー構造を提案します：<br>
+- 変更頻度の低いレイヤーを下位に配置<br>
+- RUN命令の統合による不要レイヤーの削除<br>
+- キャッシュ効率を考慮した命令順序</p>
+<h3 id="rtoc-15">リソース使用量の最適化</h3>
+<p>メモリとCPU使用量の最適化も重要な要素です：<br>
+- 適切なリソース制限の設定<br>
+- 効率的なガベージコレクションの構成<br>
+- 不要なプロセスの除去</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E5%BC%B7%E5%8C%96%E3%81%AE%E5%AE%9F%E8%A3%85.jpg" alt="セキュリティ強化の実装" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-16" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティ強化の実装</h2>
+<h3 id="rtoc-17">脆弱性対策の自動化</h3>
+<p>Claude Codeによる包括的なセキュリティ対策：<br>
+<strong>ベースイメージの選択</strong><br>
+- 最新の安全なイメージの使用<br>
+- 定期的な脆弱性スキャン<br>
+- CVE情報に基づく更新<br>
+<strong>実行時セキュリティ</strong><br>
+- 非root権限での実行<br>
+- 不要なネットワークポートの閉鎖<br>
+- ファイルシステムの読み取り専用化</p>
+<h2 id="rtoc-18" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">今後の発展と展望</h2>
+<p>Claude Codeを活用したDockerfile開発は、継続的に進化しています。今後期待される機能には：<br>
+<strong>AI駆動の自動最適化</strong><br>
+- 使用パターンの学習による自動改善<br>
+- パフォーマンスメトリクスに基づく最適化<br>
+- 予測的な問題解決<br>
+<strong>エコシステムとの統合拡大</strong><br>
+- Kubernetesとの連携強化<br>
+- クラウドプラットフォームとの統合<br>
+- DevOpsツールチェーンとの融合<br>
+Claude CodeによるDockerfile開発は、単なる効率化ツールを超えて、開発プロセス全体を変革する可能性を秘めています。適切に活用することで、より安全で効率的な開発環境を構築できるでしょう。<br>
+継続的な学習と改善を通じて、Claude Codeの真価を最大限に活用し、競争力のあるソフトウェア開発を実現していきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">開発効率化 · Docker · コンテナ化 · Claude Code · Dockerfile · インフラ · バグ修正 · AI開発 · DevOps</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%A7rest-api%E8%A8%AD%E8%A8%88%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude CodeでREST API設計書を自動生成する完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code-%E3%81%A7-terraform-%E3%82%B3%E3%83%BC%E3%83%89%E7%94%9F%E6%88%90%E3%83%BB%E4%BF%AE%E6%AD%A3%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E5%AE%9F%E8%B7%B5%E3%82%AC%E3%82%A4/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Code で Terraform コード生成・修正を効率化する実践ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

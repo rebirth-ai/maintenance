@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT・ClaudeのAPIを比較するには｜認証・入力・応答・エラーの確認票</title>
+<meta name="description" content="OpenAI APIとClaude APIを比較する前に、認証、入力と応答、失敗時の扱いを整理。共通の架空入力、照合手順、引き継ぎ用の確認票を紹介します。料金やモデルの優劣を測定した記事ではありません。">
+<link rel="canonical" href="https://re-birth-ai.com/openai-claude-api-integration-comparison-checklist/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="ChatGPT・ClaudeのAPIを比較するには｜認証・入力・応答・エラーの確認票">
+<meta property="og:description" content="OpenAI APIとClaude APIを比較する前に、認証、入力と応答、失敗時の扱いを整理。共通の架空入力、照合手順、引き継ぎ用の確認票を紹介します。料金やモデルの優劣を測定した記事ではありません。">
+<meta property="og:url" content="https://re-birth-ai.com/openai-claude-api-integration-comparison-checklist/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-csv116-1c3b5e41b9cfafd51599.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPT・ClaudeのAPIを比較するには｜認証・入力・応答・エラーの確認票", "datePublished": "2026-11-17T09:00:00+09:00", "dateModified": "2026-11-16T14:44:46+09:00", "mainEntityOfPage": "https://re-birth-ai.com/openai-claude-api-integration-comparison-checklist/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-csv116-1c3b5e41b9cfafd51599.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-17T09:00:00+09:00">2026年11月17日</time></p><h1>ChatGPT・ClaudeのAPIを比較するには｜認証・入力・応答・エラーの確認票</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rebirth-csv116-1c3b5e41b9cfafd51599.jpg" alt="ChatGPT・ClaudeのAPIを比較するには｜認証・入力・応答・エラーの確認票" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>ChatGPTとClaudeを業務システムにつなぐときは、チャット画面での使い心地だけでは判断できません。入力をどの形式で送り、返ってきた内容をどう取り出し、失敗したときにどう扱うかまで確かめる必要があります。</p>
+<p>この記事では一般に「ChatGPT API」と呼ばれるOpenAI APIと、Anthropicが直接提供するClaude APIを比較するための確認票を紹介します。対象は短い文章から必要な項目を抜き出すようなテキスト処理です。クラウド事業者を経由する契約や、音声・画像処理の比較は含めません。</p>
+<p>コードの実行結果やモデルの優劣を示す記事ではありません。例は説明用に作った架空のもので、料金や処理速度、正答率は測定していません。まずは接続の条件と合格基準をそろえ、試験を行える状態を作りましょう。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">比較の合格条件</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">問い合わせを振り分ける条件</a></li><li class="rtoc-item"><a href="#rtoc-3">校正の合格条件</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-4">公式資料で確認する五つの違い</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">認証方式とキーの管理</a></li><li class="rtoc-item"><a href="#rtoc-6">入力の内容とAPI固有の形式を分ける</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">同じ架空入力を使って結果を照合する</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">期待する内容を人が書く</a></li><li class="rtoc-item"><a href="#rtoc-9">共通の指示文を用意する</a></li><li class="rtoc-item"><a href="#rtoc-10">欠けた項目や日付のない入力を試す</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">応答とエラーは別の欄で記録する</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">再送と業務の二重実行を分ける</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">比較結果を残す確認票</a></li><li class="rtoc-item"><a href="#rtoc-14">参考にした公式資料</a></li></ol></div><h2 id="rtoc-1">比較の合格条件</h2>
+<h3 id="rtoc-2">問い合わせを振り分ける条件</h3>
+<p>最初に、作りたい機能に必要な条件を決めます。たとえば問い合わせの振り分けなら、文章が自然でも、保存先が期待する項目を返せなければそのまま使えません。</p>
+<p>次の四つを一枚にまとめます。</p>
+<ul>
+<li>入力するもの：公開情報だけで作った短い問い合わせ文</li>
+<li>出力に必要なもの：用件、希望日、不明な項目</li>
+<li>人が確かめるもの：入力にない情報が足されていないか</li>
+<li>失敗時の扱い：自動保存せず、確認待ちとして止める</li>
+</ul>
+<p>これは設計例であり、APIに問い合わせの振り分け機能が標準搭載されているという意味ではありません。入力の準備、結果の検査、保存先との接続は、利用者側でも設計する必要があります。</p>
+<h3 id="rtoc-3">校正の合格条件</h3>
+<p>文章の校正を比べる場合は、「意味を変えない」「固有名詞を勝手に直さない」などを合格条件にします。目的の異なる作業を一つの総合点にまとめないほうが、採用理由を説明できます。</p>
+<h2 id="rtoc-4">公式資料で確認する五つの違い</h2>
+<p>2026年11月13日に確認した公式資料を基に、調べる場所と観点を整理しました。仕様は変わるため、実装時には利用するAPIとSDKの資料を開き直してください。SDKはAPIをプログラムから扱いやすくするためのライブラリです。</p>
+<table>
+<thead>
+<tr>
+<th>確認する項目</th>
+<th>OpenAI APIで見るところ</th>
+<th>Claude APIで見るところ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>使用するAPI</td>
+<td>テキスト処理に使うResponses APIなどの仕様</td>
+<td>直接モデルとやり取りするMessages APIなどの仕様</td>
+</tr>
+<tr>
+<td>認証</td>
+<td>Bearer方式の認証とキーの管理方法</td>
+<td>認証方式、APIバージョン指定、必要に応じたワークスペース指定</td>
+</tr>
+<tr>
+<td>入力と応答</td>
+<td>選んだAPIの要求・応答の形式</td>
+<td>選んだAPIの要求・応答の形式</td>
+</tr>
+<tr>
+<td>問題の調査</td>
+<td>リクエストIDや制限に関する応答ヘッダー</td>
+<td>リクエストID、利用制限、エラーの資料</td>
+</tr>
+<tr>
+<td>変更への備え</td>
+<td>モデルやAPIの変更と評価用の入力</td>
+<td>APIバージョンやSDK更新の影響</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rtoc-5">認証方式とキーの管理</h3>
+<p>OpenAIの公式API概要ではAPIキーを秘密情報として扱い、ブラウザーやアプリのクライアント側コードに公開しないよう案内しています。サーバー側の環境変数やキー管理サービスなど、安全に参照できる場所で管理します。</p>
+<p>Claudeの公式概要では、認証に加えてAPIバージョンのヘッダーなどが説明されています。取得時点ではAuthorizationによる認証と、従来のx-api-keyによる方式が記載されていました。使う資格情報やワークスペースによって条件が変わるため、古いコード例のヘッダーをそのままコピーしないようにします。</p>
+<p>公式SDKが設定を補う場合でも、どのアカウント・契約先に接続するかは確認してください。比較用の表や画面写真には、キー本体を貼り付けません。「環境変数から参照する」とだけ記録すれば、秘密情報を共有せずに設定方針を伝えられます。</p>
+<h3 id="rtoc-6">入力の内容とAPI固有の形式を分ける</h3>
+<p>二つのAPIに同じ指示を渡すことと、同じJSONをそのまま送ることは別です。指示文や材料は共通にし、各APIへ送る形式はそれぞれの仕様に合わせます。</p>
+<p>結果の取り出し方も片方の実装をそのまま流用せずに確認します。本文がどこに入り、どの状態を完了と判断するかを明示しましょう。通信が成功しても、必要な本文が取り出せなかった場合は、業務処理としての成功には数えません。</p>
+<p>指示そのものが曖昧な場合は、接続先の比較より先に整えます。<a href="/role-prompt-construction-guide/">役割・作業・材料を分けてプロンプトを組み立てる方法</a>も、比較用の指示を用意するときに使えます。</p>
+<h2 id="rtoc-7">同じ架空入力を使って結果を照合する</h2>
+<figure class="wp-block-image size-full rebirth-reader-diagram"><img src="/wp-content/uploads/2026/11/rebirth-reader-post9930-input-a50db37e7122.png" alt="合格条件と共通入力を決めてAPIの返答を照合する図" width="1200" height="1380" style="max-width:100%;height:auto" loading="lazy" decoding="async"></figure>
+<p>以下は試験の設計例です。実在する顧客からの問い合わせでも、実際のAPI応答でもありません。</p>
+<h3 id="rtoc-8">期待する内容を人が書く</h3>
+<p>材料には、確認したい条件が含まれる短い文章を使います。</p>
+<pre><code class="language-text">説明用の架空の問い合わせ：
+資料の説明を聞きたいです。来週水曜の午後を希望します。
+担当者の名前はまだ決まっていません。
+</code></pre>
+<p>この例で取り出したい内容は「資料の説明を聞きたい」という用件と、「来週水曜の午後」という希望です。担当者の氏名は不明として扱います。基準日を与えていないため、希望日を特定の年月日に変換することは合格条件にしません。</p>
+<p>先に正しい内容を書いておくのは、もっともらしい回答を見てから採点基準を変えないためです。文末や表現の違いは許しても、未定の担当者名を作ることは許さない、という区別を付けます。</p>
+<h3 id="rtoc-9">共通の指示文を用意する</h3>
+<p>次の文はAPIへ渡す指示の案です。これだけで特定形式の応答が保証されるわけではありません。</p>
+<pre><code class="language-text">材料から、用件・希望日時・担当者を抜き出してください。
+材料に書かれた内容だけを使ってください。
+不明な項目は「不明」としてください。
+相対的な日時は、基準日がない限り元の表現を残してください。
+返答は「用件」「希望日時」「担当者」の三項目に分けてください。
+
+材料：
+［ここに説明用の架空の問い合わせを入れる］
+</code></pre>
+<p>記録には指示文だけでなく、入力例のバージョン、利用したモデル名、実行日時、SDKのバージョンも残します。指定できない設定や使わなかった機能は「未使用」と書きます。両方で同じ名前の設定項目があっても、同じ効果があると決めつけないようにしましょう。</p>
+<h3 id="rtoc-10">欠けた項目や日付のない入力を試す</h3>
+<p>最初の例で合格条件を満たしたら、項目が欠けている材料や、日付の記載がない材料を追加します。想定される失敗を探すための提案です。本稿では必要な試験件数を定めていません。</p>
+<p>各例について、項目の欠落、情報の追加、日時の勝手な具体化を分けて記録します。少数の例で問題が見つからなかったとしても、業務全体の正答率や安全性を証明したことにはなりません。</p>
+<h2 id="rtoc-11">応答とエラーは別の欄で記録する</h2>
+<figure class="wp-block-image size-full rebirth-reader-diagram"><img src="/wp-content/uploads/2026/11/rebirth-reader-post9930-check-de8780b236fe.png" alt="APIの回答内容と通信・接続の問題を分ける図" width="1200" height="1380" style="max-width:100%;height:auto" loading="lazy" decoding="async"></figure>
+<p>比較表では回答内容の良し悪しと、通信や接続の問題を分けます。認証エラーで返ってこなかった結果を「モデルの文章力が低い」と採点すると、原因を取り違えます。</p>
+<p>OpenAIの公式資料ではx-request-id、Claudeの公式資料ではrequest-idが、問題の調査に使う識別子として案内されています。ヘッダー名やSDKでの取り出し方は、使う実装で確認してください。</p>
+<p>記録する内容は日時、接続先、モデル、処理の状態、必要に応じたリクエストIDなどに絞ります。問い合わせ本文や認証ヘッダーを丸ごと保存する運用にはしません。IDも無条件に公開せず、調査担当だけが見られる範囲で管理します。</p>
+<h3 id="rtoc-12">再送と業務の二重実行を分ける</h3>
+<p>応答待ちで止まったときは、再送前に前回の状態を確かめます。特に、生成結果を受け取ってメール送信や登録まで行う仕組みでは、APIの再試行と業務の二重実行を分けて設計してください。AIの応答をもう一度取得しただけのつもりでも、その後の処理が重複するおそれがあります。</p>
+<h2 id="rtoc-13">比較結果を残す確認票</h2>
+<p>次のテンプレートは導入前の確認や担当者間の引き継ぎに使う案です。数値が未計測の欄は、空欄や推測値ではなく「未測定」と記入します。</p>
+<pre><code class="language-text">対象の作業：
+入力例のバージョン：
+入力してよい情報の範囲：
+人が確認する項目：
+
+接続先／利用するAPI：
+モデル名／実行日時／SDKのバージョン：
+認証情報の参照方法（秘密情報そのものは記載しない）：
+API固有の必須設定：
+応答から本文を取り出す方法：
+
+項目の欠落：
+材料にない情報の追加：
+失敗した場合の状態と調査用ID：
+人が直した内容：
+処理時間／利用量／費用（未計測なら未測定）：
+
+採用できる用途：
+まだ任せない用途：
+次に確かめること：
+</code></pre>
+<p>比較後の結論も「こちらが全面的に優れる」ではなく「今回の入力例では必要な項目を取り出せた」「異常時の保存処理はまだ未確認」のように、確認できた範囲で書きます。料金を比べる場合は別途、最新の対象モデル、入力・出力の量、付随する処理の費用を調べてください。</p>
+<p>OpenAI APIとClaude APIの比較は、接続条件をそろえ、共通の材料を渡し、返答と失敗の扱いを照合するところから始められます。まず一つの作業について確認票を埋め、残った未確認事項を見てから採用を判断しましょう。</p>
+<h2 id="rtoc-14">参考にした公式資料</h2>
+<ul>
+<li><a href="https://developers.openai.com/api/reference/overview" target="_blank" rel="noopener noreferrer noopener noreferrer">OpenAI API reference：Overview</a>（2026年11月13日確認）</li>
+<li><a href="https://platform.claude.com/docs/en/api/overview" target="_blank" rel="noopener noreferrer noopener noreferrer">Claude API：Overview</a>（2026年11月13日確認）</li>
+</ul>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-article-seo-decline-investigation/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AI記事のSEO評価が下がったと感じたら｜Search Consoleで変化を切り分ける手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/chatgpt-plus-value-usage-log-decision/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">ChatGPT Plusに価値はある？｜用途別の利用記録で継続を決める</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

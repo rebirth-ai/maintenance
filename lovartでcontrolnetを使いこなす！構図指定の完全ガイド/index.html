@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LovartでControlNetを使いこなす！構図指定の完全ガイド</title>
+<meta name="description" content="LovartのControlNet機能を使って理想的な構図でAI画像を生成する方法を徹底解説。基本的な使い方から高度なテクニックまで、初心者でも分かりやすく画像生成の精度を向上させるノウハウをお届けします。構図指定で思い通りの作品を作りましょう。">
+<link rel="canonical" href="https://re-birth-ai.com/lovart%E3%81%A7controlnet%E3%82%92%E4%BD%BF%E3%81%84%E3%81%93%E3%81%AA%E3%81%99%EF%BC%81%E6%A7%8B%E5%9B%B3%E6%8C%87%E5%AE%9A%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="LovartでControlNetを使いこなす！構図指定の完全ガイド">
+<meta property="og:description" content="LovartのControlNet機能を使って理想的な構図でAI画像を生成する方法を徹底解説。基本的な使い方から高度なテクニックまで、初心者でも分かりやすく画像生成の精度を向上させるノウハウをお届けします。構図指定で思い通りの作品を作りましょう。">
+<meta property="og:url" content="https://re-birth-ai.com/lovart%E3%81%A7controlnet%E3%82%92%E4%BD%BF%E3%81%84%E3%81%93%E3%81%AA%E3%81%99%EF%BC%81%E6%A7%8B%E5%9B%B3%E6%8C%87%E5%AE%9A%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/lovart%E3%81%A7controlnet%E3%82%92%E4%BD%BF%E3%81%84%E3%81%93%E3%81%AA%E3%81%99%EF%BC%81%E6%A7%8B%E5%9B%B3%E6%8C%87%E5%AE%9A%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LovartでControlNetを使いこなす！構図指定の完全ガイド", "datePublished": "2026-01-17T07:05:43+09:00", "dateModified": "2026-01-17T07:05:43+09:00", "mainEntityOfPage": "https://re-birth-ai.com/lovart%E3%81%A7controlnet%E3%82%92%E4%BD%BF%E3%81%84%E3%81%93%E3%81%AA%E3%81%99%EF%BC%81%E6%A7%8B%E5%9B%B3%E6%8C%87%E5%AE%9A%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/lovart%E3%81%A7controlnet%E3%82%92%E4%BD%BF%E3%81%84%E3%81%93%E3%81%AA%E3%81%99%EF%BC%81%E6%A7%8B%E5%9B%B3%E6%8C%87%E5%AE%9A%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-lovart"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-17T07:05:43+09:00">2026年1月17日</time></p><h1>LovartでControlNetを使いこなす！構図指定の完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/lovart%E3%81%A7controlnet%E3%82%92%E4%BD%BF%E3%81%84%E3%81%93%E3%81%AA%E3%81%99%EF%BC%81%E6%A7%8B%E5%9B%B3%E6%8C%87%E5%AE%9A%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="LovartでControlNetを使いこなす！構図指定の完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>LovartのControlNet機能を使って理想的な構図でAI画像を生成する方法を徹底解説。基本的な使い方から高度なテクニックまで、初心者でも分かりやすく画像生成の精度を向上させるノウハウをお届けします。構図指定で思い通りの作品を作りましょう。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">ControlNetとは？Lovartでの画像生成を革新する機能</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">ControlNetが解決する課題</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">Lovart ControlNetの基本的な使い方</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">機能へのアクセス方法</a></li><li class="rtoc-item"><a href="#rtoc-5">基本的な操作手順</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">構図指定の実践テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">ポーズ制御での人物画像生成</a></li><li class="rtoc-item"><a href="#rtoc-8">構図継承での風景画作成</a></li><li class="rtoc-item"><a href="#rtoc-9">手描きスケッチからの画像生成</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">各ControlNetモデルの特徴と使い分け</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">OpenPose - 人体姿勢検出</a></li><li class="rtoc-item"><a href="#rtoc-12">Canny - エッジ検出</a></li><li class="rtoc-item"><a href="#rtoc-13">Depth - 深度情報</a></li><li class="rtoc-item"><a href="#rtoc-14">Scribble - 線画・スケッチ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">実践的な活用シーン</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">イラスト制作での活用</a></li><li class="rtoc-item"><a href="#rtoc-17">デザイン業務での応用</a></li><li class="rtoc-item"><a href="#rtoc-18">教育・学習用途</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">トラブルシューティングと最適化のコツ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-20">一般的な問題と解決法</a></li><li class="rtoc-item"><a href="#rtoc-21">パフォーマンス最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-22">上級者向けテクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-23">複数ControlNetの組み合わせ</a></li><li class="rtoc-item"><a href="#rtoc-24">プリプロセッサーの活用</a></li><li class="rtoc-item"><a href="#rtoc-25">カスタム設定の保存と再利用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-26">まとめ：ControlNetで広がるクリエイティブな可能性</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ControlNetとは？Lovartでの画像生成を革新する機能</h2>
+<p>ControlNetは、AI画像生成において構図やポーズを精密に制御できる革新的な機能です。Lovartでは、この高度な技術を誰でも簡単に使えるよう最適化されており、従来のテキストプロンプトだけでは難しかった細かな指定が可能になります。<br>
+通常のAI画像生成では、テキストで「立っている女性」と指定しても、実際にどのような姿勢で立っているかまでは制御できませんでした。しかし、ControlNetを使用することで、参照画像やスケッチを基にして、より具体的で思い通りの構図を実現できるのです。</p>
+<h3 id="rtoc-2">ControlNetが解決する課題</h3>
+<p>AI画像生成における最大の課題の一つは「意図した構図での生成の困難さ」でした。例えば、特定のポーズを取ったキャラクターや、決まった構図での風景画を生成したい場合、何度も生成を繰り返す必要がありました。<br>
+ControlNetの導入により、以下のような問題が解決されます：<br>
+- ランダムなポーズではなく、指定したポーズでの人物生成<br>
+- 参照画像と同じ構図での別スタイル画像の作成<br>
+- 建物や風景の配置を正確に制御した画像生成<br>
+- 手描きスケッチを高品質な画像に変換</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/lovart-controlnet%E3%81%AE%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E3%81%84%E6%96%B9.jpg" alt="Lovart ControlNetの基本的な使い方" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Lovart ControlNetの基本的な使い方</h2>
+<h3 id="rtoc-4">機能へのアクセス方法</h3>
+<p>Lovartでは、メイン画面から簡単にControlNet機能にアクセスできます。画像生成画面で「詳細設定」を開くと、ControlNetのオプションが表示されます。初回利用時には、簡単なチュートリアルが表示されるため、初心者でも安心して利用開始できます。</p>
+<h3 id="rtoc-5">基本的な操作手順</h3>
+<p>1. <strong>参照画像のアップロード</strong>: まず、構図の参考にしたい画像をアップロードします。これは写真でも、手描きのスケッチでも構いません。<br>
+2. <strong>ControlNetモデルの選択</strong>: 用途に応じて適切なControlNetモデルを選択します。ポーズ検出、エッジ検出、深度検出など、複数のオプションが用意されています。<br>
+3. <strong>強度の調整</strong>: ControlNetの影響力を0.1から2.0の範囲で調整できます。値が高いほど参照画像により忠実になりますが、創造性は低下する傾向があります。<br>
+4. <strong>プロンプトの入力</strong>: 通常通りテキストプロンプトを入力します。ControlNetと組み合わせることで、より精密な指定が可能になります。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">構図指定の実践テクニック</h2>
+<h3 id="rtoc-7">ポーズ制御での人物画像生成</h3>
+<p>人物画像生成において、ControlNetの最も強力な活用法がポーズ制御です。参照となる人物画像をアップロードすることで、同じポーズを取った別のキャラクターを生成できます。<br>
+実際の手順としては、まず理想的なポーズの写真や既存のイラストを参照画像として設定します。次に「OpenPose」モデルを選択し、強度を1.0-1.5程度に設定します。この設定により、参照画像の骨格構造を抽出し、新しいキャラクターに適用できます。</p>
+<h3 id="rtoc-8">構図継承での風景画作成</h3>
+<p>風景画においても、ControlNetは威力を発揮します。気に入った構図の風景写真を参照画像として使用し、「Canny」や「Depth」モデルを選択することで、同じ構図でスタイルの異なる風景画を生成できます。<br>
+例えば、現実の街並み写真を参照にして、ファンタジー風の街並みを生成したり、日中の風景を夕焼け空に変更したりといった応用が可能です。</p>
+<h3 id="rtoc-9">手描きスケッチからの画像生成</h3>
+<p>最も創造的な活用方法の一つが、手描きスケッチからの画像生成です。簡単な線画やラフスケッチをアップロードし、「Scribble」モードを使用することで、スケッチを基にした高品質な画像を生成できます。<br>
+この機能は、アーティストやデザイナーにとって特に有用で、アイデアスケッチを素早く完成度の高いビジュアルに変換できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E5%90%84controlnet%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AE%E7%89%B9%E5%BE%B4%E3%81%A8%E4%BD%BF%E3%81%84%E5%88%86%E3%81%91.jpg" alt="各ControlNetモデルの特徴と使い分け" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">各ControlNetモデルの特徴と使い分け</h2>
+<h3 id="rtoc-11">OpenPose - 人体姿勢検出</h3>
+<p>OpenPoseは人体の関節点を検出し、ポーズ情報を抽出するモデルです。人物のポーズを正確に再現したい場合に最適で、ダンスのポーズやスポーツの動作など、動的な表現に特に効果的です。<br>
+設定のコツとしては、複雑なポーズほど強度を高めに設定し、シンプルなポーズでは低めに設定することで、自然な仕上がりを実現できます。</p>
+<h3 id="rtoc-12">Canny - エッジ検出</h3>
+<p>Cannyエッジ検出は、画像の輪郭線を抽出して構図を制御するモデルです。建物の輪郭や物体の形状を正確に再現したい場合に適しています。<br>
+特に建築物や幾何学的な形状を含む画像生成において威力を発揮し、正確な直線や曲線の再現が可能です。</p>
+<h3 id="rtoc-13">Depth - 深度情報</h3>
+<p>Depthモデルは画像の奥行き情報を利用して構図を制御します。前景、中景、背景の関係性を保ちながら、異なるスタイルの画像を生成できます。<br>
+風景画や室内シーンの生成において、空間の広がりや奥行き感を正確に表現したい場合に最適です。</p>
+<h3 id="rtoc-14">Scribble - 線画・スケッチ</h3>
+<p>Scribbleモードは、ラフな線画やスケッチから画像を生成する際に使用します。完璧な線画である必要はなく、簡単な落書き程度でも高品質な画像を生成できます。<br>
+クリエイティブなプロセスにおいて、アイデアの視覚化を素早く行いたい場合に特に有効です。</p>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的な活用シーン</h2>
+<h3 id="rtoc-16">イラスト制作での活用</h3>
+<p>プロのイラストレーターやアマチュアアーティストにとって、ControlNetは強力なアシスタントツールとなります。ラフスケッチから詳細なイラストを生成したり、ポーズ集を参考にしたキャラクター作成が可能です。<br>
+特に商業イラストにおいて、クライアントの要求する具体的なポーズや構図を正確に実現する際に威力を発揮します。</p>
+<h3 id="rtoc-17">デザイン業務での応用</h3>
+<p>グラフィックデザイナーやWebデザイナーにとって、ControlNetはコンセプトビジュアルの作成に大いに役立ちます。手描きのワイヤーフレームから実際のビジュアルイメージを生成したり、既存デザインの構図を保ちながらスタイルを変更したりできます。</p>
+<h3 id="rtoc-18">教育・学習用途</h3>
+<p>美術教育において、ControlNetは理論と実践を結びつける優れたツールです。構図の基本原則を学ぶ際に、実際の作例を通じて理解を深められます。<br>
+また、異なるアートスタイルの比較学習や、同一構図での表現手法の違いを視覚的に理解する際にも活用できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AE%E3%82%B3%E3%83%84.jpg" alt="トラブルシューティングと最適化のコツ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-19" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティングと最適化のコツ</h2>
+<h3 id="rtoc-20">一般的な問題と解決法</h3>
+<p>ControlNetを使用する際によく遭遇する問題とその解決法を紹介します。<br>
+<strong>問題1: 参照画像通りにならない</strong><br>
+解決法: ControlNetの強度を上げる、または別のモデルを試す<br>
+<strong>問題2: 不自然な仕上がりになる</strong><br>
+解決法: 強度を下げる、プロンプトを調整する<br>
+<strong>問題3: 細部が崩れる</strong><br>
+解決法: 参照画像の解像度を上げる、生成解像度を調整する</p>
+<h3 id="rtoc-21">パフォーマンス最適化</h3>
+<p>Lovartでは、ControlNetの処理速度を向上させるための最適化が施されていますが、ユーザー側でも以下の点に注意することで、より効率的な生成が可能です：<br>
+- 参照画像のサイズは1024x1024ピクセル程度に調整する<br>
+- 複数のControlNetを同時使用する場合は段階的に調整する<br>
+- 強度設定は最初は低めに設定し、必要に応じて上げる</p>
+<h2 id="rtoc-22" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">上級者向けテクニック</h2>
+<h3 id="rtoc-23">複数ControlNetの組み合わせ</h3>
+<p>Lovartの上級機能として、複数のControlNetモデルを同時に使用することが可能です。例えば、OpenPoseでポーズを制御しながら、Depthで奥行きも同時に制御するといった応用ができます。<br>
+この際のコツは、各モデルの強度を適切にバランス調整することです。通常、メインとなるControlNetを1.0-1.2、サブとなるものを0.6-0.8程度に設定すると良い結果が得られます。</p>
+<h3 id="rtoc-24">プリプロセッサーの活用</h3>
+<p>ControlNetのプリプロセッサー機能を活用することで、参照画像をより効果的に処理できます。画像の前処理を自動で行い、ControlNetが認識しやすい形式に変換してくれます。</p>
+<h3 id="rtoc-25">カスタム設定の保存と再利用</h3>
+<p>よく使用するControlNet設定は保存しておくことで、効率的な作業が可能になります。Lovartでは設定プリセットの保存機能があり、プロジェクトごとに異なる設定を管理できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%81%BE%E3%81%A8%E3%82%81%EF%BC%9Acontrolnet%E3%81%A7%E5%BA%83%E3%81%8C%E3%82%8B%E3%82%AF%E3%83%AA%E3%82%A8%E3%82%A4%E3%83%86%E3%82%A3%E3%83%96%E3%81%AA%E5%8F%AF%E8%83%BD%E6%80%A7.jpg" alt="まとめ：ControlNetで広がるクリエイティブな可能性" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-26" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ：ControlNetで広がるクリエイティブな可能性</h2>
+<p>LovartのControlNet機能は、AI画像生成の精度と制御性を飛躍的に向上させる革新的なツールです。従来のテキストベース生成の限界を超え、具体的な構図指定が可能になったことで、プロフェッショナルな用途からクリエイティブな趣味まで、幅広い分野での活用が期待できます。<br>
+基本的な使い方を理解し、各モデルの特徴を把握することで、思い通りの画像生成が実現できます。さらに上級テクニックを活用することで、より複雑で精密な制御も可能になります。<br>
+重要なのは、ControlNetは創造性を制限するものではなく、創造性を具現化するための強力な道具であるということです。アーティストの意図を正確に反映し、新しい表現の可能性を開拓するツールとして、LovartのControlNet機能を最大限活用してください。<br>
+継続的な実験と練習を通じて、あなた独自のControlNet活用法を見つけ、AI画像生成の新たな地平を切り開いていきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/blog-lovart/" rel="category tag">ブログ（Lovart）</a><span class="tags">ポーズ制御 · OpenPose · ControlNet · Canny · Lovart · Depth · 画像生成ツール · 構図指定 · AI画像生成 · Scribble</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/lovart%E3%81%A7%E3%83%AA%E3%82%A2%E3%83%AB%E3%81%AA%E7%BE%8E%E5%A5%B3%E3%82%92%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E7%A9%B6%E6%A5%B5%E3%81%AE%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E9%9B%86/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Lovartでリアルな美女を生成する究極のプロンプト集と呪文テクニック</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/lovart%E3%82%A4%E3%83%B3%E3%83%9A%E3%82%A4%E3%83%B3%E3%83%88%E6%A9%9F%E8%83%BD%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E9%83%A8%E5%88%86%E4%BF%AE%E6%AD%A3%E3%81%AE%E3%82%84%E3%82%8A/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Lovartインペイント機能完全ガイド：部分修正のやり方と活用法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude CodeとVS Code統合環境構築完全ガイド</title>
+<meta name="description" content="Claude CodeをVS Codeと効率的に統合する方法を徹底解説。ターミナル設定からワークスペース連携、デバッグ環境まで、AIコーディング支援ツールを最大限活用するための実践的な環境構築手順とトラブルシューティングを詳しく紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A8vs-code%E7%B5%B1%E5%90%88%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude CodeとVS Code統合環境構築完全ガイド">
+<meta property="og:description" content="Claude CodeをVS Codeと効率的に統合する方法を徹底解説。ターミナル設定からワークスペース連携、デバッグ環境まで、AIコーディング支援ツールを最大限活用するための実践的な環境構築手順とトラブルシューティングを詳しく紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A8vs-code%E7%B5%B1%E5%90%88%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A8vs-code%E7%B5%B1%E5%90%88%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude CodeとVS Code統合環境構築完全ガイド", "datePublished": "2026-02-13T22:00:32+09:00", "dateModified": "2026-02-13T22:00:32+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A8vs-code%E7%B5%B1%E5%90%88%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A8vs-code%E7%B5%B1%E5%90%88%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-13T22:00:32+09:00">2026年2月13日</time></p><h1>Claude CodeとVS Code統合環境構築完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%A8vs-code%E7%B5%B1%E5%90%88%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="Claude CodeとVS Code統合環境構築完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude CodeをVS Codeと効率的に統合する方法を徹底解説。ターミナル設定からワークスペース連携、デバッグ環境まで、AIコーディング支援ツールを最大限活用するための実践的な環境構築手順とトラブルシューティングを詳しく紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">はじめに：Claude CodeとVS Codeの統合環境の必要性</a></li><li class="rtoc-item"><a href="#rtoc-2">Claude Codeの基本概要と特徴</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">Claude Codeとは</a></li><li class="rtoc-item"><a href="#rtoc-4">主要な特徴</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">VS Codeとの基本連携設定</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">必要なツールの準備</a></li><li class="rtoc-item"><a href="#rtoc-7">拡張機能のインストール</a></li><li class="rtoc-item"><a href="#rtoc-8">初期設定の最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">ターミナル環境の最適化設定</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">統合ターミナルの基本設定</a></li><li class="rtoc-item"><a href="#rtoc-11">カスタムスクリプトの作成</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">ワークスペース統合の実践</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">プロジェクト構造の最適化</a></li><li class="rtoc-item"><a href="#rtoc-14">設定ファイルの詳細設定</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">効率的なワークフロー構築</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">コード生成からテストまでの自動化</a></li><li class="rtoc-item"><a href="#rtoc-17">デバッグ環境の最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">トラブルシューティングとベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-19">よくある問題と解決方法</a></li><li class="rtoc-item"><a href="#rtoc-20">セキュリティ考慮事項</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-21">高度な活用技法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-22">カスタムプロンプトの作成</a></li><li class="rtoc-item"><a href="#rtoc-23">外部ツールとの連携</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-24">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">はじめに：Claude CodeとVS Codeの統合環境の必要性</h2>
+<p>現代のソフトウェア開発において、AI支援ツールの活用は必要不可欠となっています。Claude CodeとVS Codeの組み合わせは、開発者にとって強力なコーディング体験を提供しますが、その真価を発揮するには適切な環境構築が重要です。<br>
+本記事では、Claude CodeとVS Code、そしてターミナル環境を統合した効率的な開発環境の構築方法を詳しく解説します。初心者から上級者まで、段階的に理解できるよう丁寧に説明していきます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/claude-code%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%A6%82%E8%A6%81%E3%81%A8%E7%89%B9%E5%BE%B4.jpg" alt="Claude Codeの基本概要と特徴" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeの基本概要と特徴</h2>
+<h3 id="rtoc-3">Claude Codeとは</h3>
+<p>Claude Codeは、Anthropic社が開発したAI駆動のコード生成・支援ツールです。自然言語での指示から高品質なコードを生成し、既存コードの改善提案やバグ修正支援を行います。</p>
+<h3 id="rtoc-4">主要な特徴</h3>
+<p><strong>高度な文脈理解能力</strong><br>
+Claude Codeは、プロジェクト全体の構造を理解し、一貫性のあるコード生成を行います。単純なコード補完を超えて、設計パターンやベストプラクティスを考慮した提案が可能です。<br>
+<strong>多言語対応</strong><br>
+Python、JavaScript、TypeScript、Java、C++、Go、Rustなど、主要なプログラミング言語に対応しています。各言語の特性に応じた最適化されたコード生成が行われます。<br>
+<strong>セキュリティ重視</strong><br>
+生成されるコードは、セキュリティ脆弱性の回避を重視して設計されており、安全性の高いアプリケーション開発をサポートします。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">VS Codeとの基本連携設定</h2>
+<h3 id="rtoc-6">必要なツールの準備</h3>
+<p>VS CodeでClaude Codeを効果的に使用するには、以下のツールが必要です：<br>
+- Visual Studio Code（最新版）<br>
+- Node.js（バージョン16以上推奨）<br>
+- Claude Code API キー<br>
+- Git（バージョン管理用）</p>
+<h3 id="rtoc-7">拡張機能のインストール</h3>
+<p>VS Code MarketplaceからClaude Code公式拡張機能をインストールします。拡張機能の検索欄で「Claude Code」と入力し、公式拡張機能を選択してインストールしてください。<br>
+インストール後、VS Codeの設定画面（Ctrl+,）を開き、「Claude Code」で検索して基本設定を行います。APIキーの設定、自動補完の有効化、使用する言語モデルの選択などを行います。</p>
+<h3 id="rtoc-8">初期設定の最適化</h3>
+<p><strong>APIキーの設定</strong><br>
+settings.jsonファイルに以下のような設定を追加します：<br>
+{<br>
+"claude-code.apiKey": "your-api-key-here",<br>
+"claude-code.autoCompletion": true,<br>
+"claude-code.suggestionDelay": 500<br>
+}<br>
+<strong>ワークスペース設定</strong><br>
+プロジェクトごとの設定ファイル（.vscode/settings.json）で、プロジェクト固有の設定を行います。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%E7%92%B0%E5%A2%83%E3%81%AE%E6%9C%80%E9%81%A9%E5%8C%96%E8%A8%AD%E5%AE%9A.jpg" alt="ターミナル環境の最適化設定" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ターミナル環境の最適化設定</h2>
+<h3 id="rtoc-10">統合ターミナルの基本設定</h3>
+<p>VS Codeの統合ターミナルとClaude Codeを連携させることで、コード生成からテスト実行まで一貫したワークフローを構築できます。<br>
+<strong>PowerShell環境の設定（Windows）</strong><br>
+Windows環境では、PowerShellの設定を最適化します。$PROFILEファイルに以下のような設定を追加：<br>
+# Claude Code用のエイリアス設定<br>
+Set-Alias cc claude-code<br>
+Set-Alias ccgen claude-code-generate<br>
+# 自動補完の強化<br>
+Set-PSReadLineOption -PredictionSource History<br>
+Set-PSReadLineOption -PredictionViewStyle ListView<br>
+<strong>Bash/Zsh環境の設定（Mac/Linux）</strong><br>
+Unix系OSでは、.bashrcや.zshrcファイルに設定を追加：<br>
+# Claude Code用の環境変数<br>
+export CLAUDE_CODE_API_KEY="your-api-key"<br>
+export CLAUDE_CODE_WORKSPACE="$PWD"<br>
+# エイリアス設定<br>
+alias cc='claude-code'<br>
+alias ccgen='claude-code generate'</p>
+<h3 id="rtoc-11">カスタムスクリプトの作成</h3>
+<p>開発効率を向上させるため、よく使用するClaude Code操作をスクリプト化します。<br>
+<strong>プロジェクト初期化スクリプト</strong><br>
+新規プロジェクトの開始時に、Claude Codeの設定とディレクトリ構造を自動生成するスクリプトを作成します。<br>
+<strong>コード生成自動化スクリプト</strong><br>
+特定のパターンに従ったコード生成を自動化するスクリプトを作成し、開発スピードを向上させます。</p>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ワークスペース統合の実践</h2>
+<h3 id="rtoc-13">プロジェクト構造の最適化</h3>
+<p>Claude Codeが効果的に動作するよう、プロジェクト構造を整理します：<br>
+project-root/<br>
+├── .vscode/<br>
+│   ├── settings.json<br>
+│   ├── tasks.json<br>
+│   └── launch.json<br>
+├── .claude-code/<br>
+│   ├── config.json<br>
+│   └── prompts/<br>
+├── src/<br>
+├── tests/<br>
+└── docs/</p>
+<h3 id="rtoc-14">設定ファイルの詳細設定</h3>
+<p><strong>tasks.json設定</strong><br>
+VS Codeのタスク機能とClaude Codeを連携させる設定：<br>
+{<br>
+"version": "2.0.0",<br>
+"tasks": [<br>
+{<br>
+"label": "Claude Code Generate",<br>
+"type": "shell",<br>
+"command": "claude-code",<br>
+"args": ["generate", "${input:prompt}"],<br>
+"group": "build"<br>
+}<br>
+]<br>
+}<br>
+<strong>launch.json設定</strong><br>
+デバッグ設定とClaude Code生成コードの連携：<br>
+{<br>
+"version": "0.2.0",<br>
+"configurations": [<br>
+{<br>
+"name": "Debug Claude Generated Code",<br>
+"type": "node",<br>
+"request": "launch",<br>
+"program": "${workspaceFolder}/src/main.js",<br>
+"env": {<br>
+"CLAUDE_DEBUG": "true"<br>
+}<br>
+}<br>
+]<br>
+}</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BC%E6%A7%8B%E7%AF%89.jpg" alt="効率的なワークフロー構築" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効率的なワークフロー構築</h2>
+<h3 id="rtoc-16">コード生成からテストまでの自動化</h3>
+<p>Claude Codeで生成したコードを自動的にテストし、品質を確保するワークフローを構築します。<br>
+<strong>自動テスト実行</strong><br>
+コード生成後、自動的にユニットテストを実行する設定を行います。package.jsonのscriptsセクションに以下を追加：<br>
+"scripts": {<br>
+"claude-generate": "claude-code generate && npm test",<br>
+"claude-refactor": "claude-code refactor && npm run lint"<br>
+}<br>
+<strong>継続的インテグレーション</strong><br>
+GitHubActionsやJenkinsなどのCI/CDツールとClaude Codeを統合し、コード品質の自動チェックを行います。</p>
+<h3 id="rtoc-17">デバッグ環境の最適化</h3>
+<p><strong>ブレークポイント管理</strong><br>
+Claude Code生成コードのデバッグを効率化するため、適切なブレークポイント設定を行います。<br>
+<strong>ログ出力の最適化</strong><br>
+デバッグ情報の出力を最適化し、問題の特定を迅速に行えるよう設定します。</p>
+<h2 id="rtoc-18" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティングとベストプラクティス</h2>
+<h3 id="rtoc-19">よくある問題と解決方法</h3>
+<p><strong>API接続エラー</strong><br>
+Claude Code APIへの接続に問題が発生した場合の対処方法：<br>
+1. ネットワーク接続の確認<br>
+2. APIキーの有効性チェック<br>
+3. プロキシ設定の確認<br>
+4. ファイアウォール設定の見直し<br>
+<strong>パフォーマンス問題</strong><br>
+大規模プロジェクトでの動作が重い場合の最適化：<br>
+1. 除外ディレクトリの設定<br>
+2. インデックス範囲の制限<br>
+3. キャッシュサイズの調整<br>
+4. メモリ使用量の最適化</p>
+<h3 id="rtoc-20">セキュリティ考慮事項</h3>
+<p><strong>機密情報の保護</strong><br>
+APIキーや機密データの適切な管理方法：<br>
+- 環境変数の使用<br>
+- .gitignoreファイルの適切な設定<br>
+- 暗号化設定の活用<br>
+<strong>コード品質の維持</strong><br>
+生成されたコードの品質を確保する方法：<br>
+- 静的解析ツールの導入<br>
+- コードレビュープロセスの確立<br>
+- 自動テストの充実</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E9%AB%98%E5%BA%A6%E3%81%AA%E6%B4%BB%E7%94%A8%E6%8A%80%E6%B3%95.jpg" alt="高度な活用技法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-21" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度な活用技法</h2>
+<h3 id="rtoc-22">カスタムプロンプトの作成</h3>
+<p>効率的なコード生成のため、プロジェクト固有のプロンプトテンプレートを作成します。<br>
+<strong>テンプレート管理</strong><br>
+よく使用するプロンプトをテンプレート化し、再利用性を高めます。<br>
+<strong>チーム共有</strong><br>
+チーム内でプロンプトテンプレートを共有し、コードの一貫性を保ちます。</p>
+<h3 id="rtoc-23">外部ツールとの連携</h3>
+<p><strong>データベース設計ツール</strong><br>
+ERDiagramツールとClaude Codeを連携させ、データベーススキーマからモデルクラスを自動生成します。<br>
+<strong>API設計ツール</strong><br>
+OpenAPI仕様からClaude Codeを使用してクライアントコードを自動生成します。</p>
+<h2 id="rtoc-24" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude CodeとVS Codeの統合環境は、適切に構築することで開発効率を大幅に向上させることができます。ターミナル環境の最適化、ワークスペースの整理、自動化の導入により、AI支援開発の真価を発揮できます。<br>
+継続的な改善と最新機能の活用により、さらなる効率向上を図ることが可能です。本記事で紹介した手法を参考に、自身の開発環境に最適な統合環境を構築してください。<br>
+定期的な設定の見直しとアップデートにより、常に最新で効率的な開発環境を維持することが重要です。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">エディタ連携 · デバッグ設定 · VS Code · Claude Code · ワークフロー最適化 · 環境構築 · 開発効率化 · AI開発環境 · コード生成 · ターミナル統合</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/%E4%BC%81%E6%A5%AD%E5%86%85%E3%83%97%E3%83%AD%E3%82%AD%E3%82%B7%E7%92%B0%E5%A2%83%E3%81%A7claude-code%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%99%E3%82%8B%E6%8E%A5%E7%B6%9A%E8%A8%AD%E5%AE%9A%E3%82%AC%E3%82%A4/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">企業内プロキシ環境でClaude Codeを活用する接続設定ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude%E5%9F%BA%E6%9C%AC%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E6%93%8D%E4%BD%9C%E6%96%B9%E6%B3%95%E3%81%A8/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude基本コマンド完全ガイド：効率的な操作方法と実践テクニック</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

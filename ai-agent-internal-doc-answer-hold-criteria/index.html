@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェントが社内文書から答えるとき｜根拠が曖昧な場合の保留基準</title>
+<meta name="description" content="AIエージェントが社内文書を根拠に回答する際の保留基準を解説。現行版・適用範囲・根拠箇所を確かめる四つのゲート、回答可・保留・担当者確認の分岐、架空例と記録方法を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-agent-internal-doc-answer-hold-criteria/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIエージェントが社内文書から答えるとき｜根拠が曖昧な場合の保留基準">
+<meta property="og:description" content="AIエージェントが社内文書を根拠に回答する際の保留基準を解説。現行版・適用範囲・根拠箇所を確かめる四つのゲート、回答可・保留・担当者確認の分岐、架空例と記録方法を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-agent-internal-doc-answer-hold-criteria/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-agent-internal-doc-answer-hold-criteria-93c84c7ab5b9-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIエージェントが社内文書から答えるとき｜根拠が曖昧な場合の保留基準", "datePublished": "2026-12-04T09:00:00+09:00", "dateModified": "2026-12-04T09:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-agent-internal-doc-answer-hold-criteria/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Organization", "name": "Re-BIRTH株式会社"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-agent-internal-doc-answer-hold-criteria-93c84c7ab5b9-thumbnail.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-04T09:00:00+09:00">2026年12月4日</time></p><h1>AIエージェントが社内文書から答えるとき｜根拠が曖昧な場合の保留基準</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-ai-agent-internal-doc-answer-hold-criteria-93c84c7ab5b9-thumbnail.jpg" alt="AIエージェントが社内文書から答えるとき｜根拠が曖昧な場合の保留基準" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>AIエージェントが社内文書から回答するときは、「有効な根拠の本文・版・適用範囲を確認できる場合だけ回答し、根拠がない・文書が競合する・個別判断が必要なら保留して担当者へ渡す」と決めます。AIは根拠候補の提示まで、人は正本の判断と例外承認を担います。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">回答できる条件を、検索設計より先に決める</a></li><li class="rtoc-item"><a href="#rtoc-2">まず「回答可・保留・担当者確認」の三つに分ける</a></li><li class="rtoc-item"><a href="#rtoc-3">四つの確認ゲートで回答可否を判定する</a></li><li class="rtoc-item"><a href="#rtoc-4">架空例で「最新そう」だけでは答えない流れを見る</a></li><li class="rtoc-item"><a href="#rtoc-5">保留の理由と次の担当を記録する</a></li><li class="rtoc-item"><a href="#rtoc-6">小さく試し、保留できるかを先に確かめる</a></li><li class="rtoc-item"><a href="#rtoc-7">運用前の確認表</a></li><li class="rtoc-item"><a href="#rtoc-8">参考資料と次の一手</a></li></ol></div><h2 id="rtoc-1">回答できる条件を、検索設計より先に決める</h2>
+<p>社内資料を検索できる生成AIを用意しても、検索で見つかった文書が正しいとは限りません。旧版の手順書、検討中の草案、別部署の規則、似た言葉を含む別制度の資料が同時に見つかることがあります。文章が自然でも、参照した資料が質問の対象・時期・対象者に合っていなければ、そのまま回答に使うのは危険です。</p>
+<p>そこで、運用を始める前に「AIの回答可否」を決めます。ここで扱う基準は、特定製品の機能や精度の説明ではなく、社内で決める運用ルールです。NISTのAIリスク管理フレームワークは任意利用の枠組みで、AIの設計・開発・利用・評価に信頼性の観点を取り入れることを助けると説明されています。生成AI向けのプロファイルも、組織が固有のリスクを特定し、目的や優先事項に合わせて管理策を選ぶための資料です。以下の判定はNISTの必須基準ではなく、社内文書に答える場面で使える編集上の判断手順です。</p>
+<p><strong>回答を出す条件は「根拠がある」だけでは足りません。</strong>根拠の文書名、版または施行日、適用範囲、結論を支える箇所を人が追えることまで含めます。信頼度の数字だけで可否を決めるのではなく、根拠の状態を確かめる運用にします。</p>
+<h2 id="rtoc-2">まず「回答可・保留・担当者確認」の三つに分ける</h2>
+<p>いきなりAIに自由回答させず、結果を三つの状態に分類します。状態ごとに利用者への返答と次の担当を決めておくと、回答できないときに曖昧な推測で埋める余地を減らせます。</p>
+<table>
+<caption>社内文書を根拠に回答するときの三段階</caption>
+<thead>
+<tr>
+<th scope="col">状態</th>
+<th scope="col">判定条件</th>
+<th scope="col">次の動き</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">回答可</th>
+<td>許可された現行文書があり、対象範囲と該当箇所が質問に直接答えている</td>
+<td>根拠の文書名・版・該当箇所を添えて回答案を示す</td>
+</tr>
+<tr>
+<th scope="row">保留</th>
+<td>根拠が見つからない、版が不明、資料同士が食い違う、質問の条件が足りない</td>
+<td>結論を推測せず、必要な資料や条件を確認する</td>
+</tr>
+<tr>
+<th scope="row">担当者確認</th>
+<td>個別事情の評価、例外の承認、契約・人事・金銭などの判断が含まれる</td>
+<td>権限のある担当者へ引き継ぎ、AIの文案を確定回答にしない</td>
+</tr>
+</tbody>
+</table>
+<p>ここで「保留」は失敗ではなく、決めたルールに沿った結果です。回答しない理由を「資料がない」「版が競合」「条件不足」のように記録すれば、担当者は次に何を確かめればよいか分かります。反対に、回答可の条件を「AIが自信ありと表示したら」とだけ決めても、表示の意味や製品ごとの尺度を確認しないままでは、社内の根拠確認の代わりになりません。</p>
+<h2 id="rtoc-3">四つの確認ゲートで回答可否を判定する</h2>
+<p>実際の判定は、次の四点を順に確認します。どれか一つでも確かめられなければ、回答を保留するか担当者確認へ回します。確認項目は短く見えますが、「文書が見つかったか」と「その文書から質問への結論が導けるか」を分けることが要点です。</p>
+<ol>
+<li><strong>参照してよい情報か。</strong>会社が利用を認めた保管場所・資料群の中にあるかを確認します。検索対象外の個人メモや出所が分からないファイルを、答えの根拠に混ぜません。</li>
+<li><strong>現行の正本か。</strong>文書の所有者、版、発効日または更新日、廃止・置換の状態を見ます。ファイル名に「最新版」とあるだけでは、正本の証明になりません。最新版の決定者が分からなければ、その人に確認します。</li>
+<li><strong>質問の範囲と一致するか。</strong>対象者、部署、契約、期間、地域、申請種別など、結論を変える条件を質問から取り出し、文書の適用範囲と照らします。条件が足りない場合は、質問者に確認する項目を特定します。</li>
+<li><strong>該当箇所が結論を支えているか。</strong>単語が似ているだけの段落ではなく、質問への答えを直接支える文章を引用できるかを見ます。例外条件や注記も含めて読み、書かれていない条件をAIが補っていないかを確認します。</li>
+</ol>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-agent-internal-doc-answer-hold-criteria-009c59a08f35-inline-one.png" alt="社内文書AIの回答を、参照許可・現行版・適用範囲・根拠箇所の四つで判定し、回答・保留・担当者確認へ分ける流れ" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<p>図の四つのゲートは、本文の確認項目を順番に示したものです。回答可に進むのは四項目がそろった場合だけです。根拠文書が複数ある場合は、検索順位だけで選ばず、文書の所有者がどれを正本とするかを確かめます。複数資料が同じ結論を示していても、版や適用範囲が不明なら、件数の多さを正しさの代わりにしません。</p>
+<h2 id="rtoc-4">架空例で「最新そう」だけでは答えない流れを見る</h2>
+<p>以下は架空・説明用の例であり、実際のAI出力・社内規程・顧客事例・効果実績ではありません。</p>
+<p>例の入力：利用者の質問は「経費申請は何日前まで？」。社内資料Aには「5営業日前」、別資料Bには「3営業日前」と書かれています。</p>
+<p>判定：回答保留。AIは2つの値を並べ、どちらが現行かを断定しません。資料のファイル名や更新日時だけでBを選ばず、両方の文書名・版・適用範囲を記録して、規程の所有者に正本と改訂日を確認します。</p>
+<p>担当者が資料Bを現行の正本と確認したら、対象となる申請の種類と施行日が質問に合うかを再確認します。条件がそろった場合に限り、回答案には「3営業日前」と根拠箇所を添えます。確認が取れなければ、回答保留のままです。<strong>この例の結論は、どちらの日数が正しいかではなく、正本と適用範囲が確かめられるまで結論を出さないことです。</strong></p>
+<p>実際の業務で使うときは、架空の例をそのまま社内ルールに置き換えないでください。申請期限のように期限遅れを生む情報は、担当部署が承認した正本と更新連絡先を別に管理し、AIの返答とは切り離して確認できるようにします。</p>
+<h2 id="rtoc-5">保留の理由と次の担当を記録する</h2>
+<p>回答可否だけを残しても、後から判断を再現できません。質問の条件、見た資料、判定理由、次に確かめる人をひとまとまりで記録します。氏名や顧客情報など不要な個人情報は記録せず、文書の参照に必要な識別子だけを残します。</p>
+<ul>
+<li>質問の要点と、結論を変える条件</li>
+<li>参照した文書のタイトル、保管先の識別子、版・施行日</li>
+<li>判断を支える節・ページ・段落などの位置</li>
+<li>状態（回答可・保留・担当者確認）と、その理由</li>
+<li>次に確認する担当または役割、確認期限、更新後の再確認条件</li>
+</ul>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-agent-internal-doc-answer-hold-criteria-2c12c977a4e6-inline-two.png" alt="質問・根拠文書と版・該当箇所・判定理由・次の担当を残す社内文書AIの確認記録票" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<p>記録票は、AIの説明文を保存するためではなく、誰がどの資料を根拠に判断したかを追うためのものです。図の項目は本文の五つの記録欄に対応しています。実装時には、文書の識別子をクリックして正本へ戻れるようにし、AIが生成した要約だけを根拠として保管しないようにします。</p>
+<h2 id="rtoc-6">小さく試し、保留できるかを先に確かめる</h2>
+<p>実運用に広げる前に、個人情報や顧客情報を含まない合成質問と、公開してよい社内向け資料で判定手順を試します。実験の結果を測った記録がない状態で、「誤回答が減る」「何分短縮できる」といった効果は言えません。最初の確認目的は性能を宣伝することではなく、条件が欠けたときに保留できるか、根拠の場所を人が再確認できるかを確かめることです。</p>
+<ol>
+<li>正本と所有者が明確な資料を一つ選び、質問と期待する根拠箇所を用意する。</li>
+<li>旧版と現行版が異なる架空ケース、資料に答えがないケース、条件が不足するケースを用意する。</li>
+<li>回答案と参照箇所を人が照合し、保留すべきケースで結論を出していないかを見る。</li>
+<li>不一致が出たら、資料の整理・質問条件・運用ルール・担当のどこを直すかを決め、同じケースを再確認する。</li>
+</ol>
+<p>この順であれば、AIの文章が自然かどうかよりも、現場に必要な安全境界が設定できているかを先に見られます。対象を増やす前に、更新担当が不在のとき、正本が差し替わったとき、例外が発生したときの連絡先と一時停止の手順も決めておきます。</p>
+<h2 id="rtoc-7">運用前の確認表</h2>
+<table>
+<caption>社内文書を根拠にする回答運用の開始条件</caption>
+<thead>
+<tr>
+<th scope="col">確認すること</th>
+<th scope="col">開始できる状態</th>
+<th scope="col">未確認なら</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">正本の管理</th>
+<td>所有者・版・施行日・置換状態を確認できる</td>
+<td>対象資料の追加を止め、所有者を決める</td>
+</tr>
+<tr>
+<th scope="row">回答の境界</th>
+<td>回答可・保留・担当者確認の条件が文書化されている</td>
+<td>高影響の質問は人が回答し、判定条件を整える</td>
+</tr>
+<tr>
+<th scope="row">根拠の記録</th>
+<td>文書と該当箇所を人が開いて再確認できる</td>
+<td>要約だけで結論を返さず、出典を表示する方法を整える</td>
+</tr>
+<tr>
+<th scope="row">引き継ぎ</th>
+<td>保留の受け手と次の確認方法が決まっている</td>
+<td>回答機能を広げる前に担当部署と連絡先を決める</td>
+</tr>
+<tr>
+<th scope="row">更新時の再点検</th>
+<td>正本の改訂時に、影響する質問と参照先を確認できる</td>
+<td>改訂後の再確認が終わるまで該当回答を保留する</td>
+</tr>
+</tbody>
+</table>
+<p>一つでも未確認なら、全社公開に進めるのではなく、範囲を限定するか回答を人に戻します。基準を決めるのは、AIを使わないためではありません。人が責任を持つ判断と、AIに任せられる根拠提示を分け、問題が起きたときに止める場所を明確にするためです。</p>
+<h2 id="rtoc-8">参考資料と次の一手</h2>
+<p>NISTの<a href="https://www.nist.gov/itl/ai-risk-management-framework">AIリスク管理フレームワーク</a>は任意利用の枠組みであり、組織がAIの設計から利用・評価まで信頼性を考慮するための共通資料です。生成AIについては、NISTの<a href="https://doi.org/10.6028/NIST.AI.600-1">Generative Artificial Intelligence Profile（NIST AI 600-1）</a>が、生成AI固有のリスクと組織の目的に沿った管理行動を扱っています。どちらも、この記事の四つの確認ゲートをそのまま規定しているわけではありません。実際の判断基準は、自社の文書・権限・業務リスクに合わせて承認してください。</p>
+<p>保留基準を決めた後、社内資料を検索して回答へ渡す仕組みを検討するなら、公開済みの<a href="/rag-retrieval-augmented-generation-principle-guide/">「RAG（検索拡張生成）原理とは？基礎から実装まで完全解説ガイド」</a>を読み、検索対象の資料と更新担当を整理してください。技術の導入を先に始めるのではなく、どの資料を正本とし、根拠が見つからないとき誰が答えるのかを決めてから、構成や実装方法を選ぶのが次の作業です。</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a><span class="tags">AIエージェント</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>Re-BIRTH株式会社</h3><p>Re-BIRTH株式会社は、その名が示す通り「Birth（創造）」と「Reverse（復活）」という二つの理念を核に、AI技術を通じた新しい価値創造と可能性の復活を追求します。私たちは、テクノロジーの力で埋もれていた潜在能力を呼び覚まし、ビジネスと社会に革新的な変革をもたらすことを目指します。</p>
+</section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-foreign-currency-invoice-yen-conversion-check/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">外貨建て請求書をAIで円換算する方法｜通貨・基準日・レートの確認手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-agent-google-post-deduplication/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Googleへの記事紹介をAIに任せるには？既存投稿と1件の公開を照合する</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

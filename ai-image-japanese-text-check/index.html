@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI画像に日本語を入れるには｜文字を一字ずつ照合して崩れを防ぐ手順</title>
+<meta name="description" content="AI画像に日本語の文字を入れるときの確認手順を解説。原文を書き出し、一字ずつ照合して、崩れたら指示文を直して作り直す方法を、実際の記録をもとに説明します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-image-japanese-text-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AI画像に日本語を入れるには｜文字を一字ずつ照合して崩れを防ぐ手順">
+<meta property="og:description" content="AI画像に日本語の文字を入れるときの確認手順を解説。原文を書き出し、一字ずつ照合して、崩れたら指示文を直して作り直す方法を、実際の記録をもとに説明します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-image-japanese-text-check/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/12/rb-ai-image-japanese-text-check-9d1009ca1b03-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI画像に日本語を入れるには｜文字を一字ずつ照合して崩れを防ぐ手順", "datePublished": "2026-12-17T09:00:00+09:00", "dateModified": "2026-12-17T09:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-image-japanese-text-check/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/12/rb-ai-image-japanese-text-check-9d1009ca1b03-thumbnail.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-17T09:00:00+09:00">2026年12月17日</time></p><h1>AI画像に日本語を入れるには｜文字を一字ずつ照合して崩れを防ぐ手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/12/rb-ai-image-japanese-text-check-9d1009ca1b03-thumbnail.jpg" alt="AI画像に日本語を入れるには｜文字を一字ずつ照合して崩れを防ぐ手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>AI画像に日本語の文字を入れるときは、生成された画像の文字を原文と一字ずつ比べ、1字でも違えば画像を加工せず、指示文を直して作り直すのが確実です。AIは画像を作り、人が文字を照合して採否を決めます。後から文字を重ねたり直したりすると、元の線や余白との境目が崩れやすく、確認も済みません。</p>
+<p>この記事では、私が自分の作業で実際に日本語の崩れが起きた記録をもとに、文字の照合の手順と採否の判断を説明します。記録に残っていない数字や画面は書いていません。手順として使えるように、説明用の例には「架空・説明用」と明記しています。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">日本語の文字が崩れると何が困るのか</a></li><li class="rtoc-item"><a href="#rtoc-2">実際に起きた崩れ</a></li><li class="rtoc-item"><a href="#rtoc-3">2026年7月28日の不採用の記録</a></li><li class="rtoc-item"><a href="#rtoc-4">試した手順</a></li><li class="rtoc-item"><a href="#rtoc-5">照合の見方（架空・説明用の例）</a></li><li class="rtoc-item"><a href="#rtoc-6">採否の判断基準</a></li><li class="rtoc-item"><a href="#rtoc-7">よくある失敗と直し方</a></li><li class="rtoc-item"><a href="#rtoc-8">文字を入れる必要がないときの進め方</a></li><li class="rtoc-item"><a href="#rtoc-9">指示文の書き方（架空・説明用の例）</a></li><li class="rtoc-item"><a href="#rtoc-10">文字の量を減らす前に、画像を分ける</a></li><li class="rtoc-item"><a href="#rtoc-11">作り直しの回数を前もって決める</a></li><li class="rtoc-item"><a href="#rtoc-12">小さな表示での確認</a></li><li class="rtoc-item"><a href="#rtoc-13">原文を書き出すときの注意</a></li></ol></div><h2 id="rtoc-1">日本語の文字が崩れると何が困るのか</h2>
+<p>見出し、店名、料金、手順の名前などの文字は、画像の中で1字でも違うと意味が変わります。画像全体が整って見えても、読者が文字を読めば誤りになります。見た目の良さで合格にすると、誤った文字がそのまま公開されてしまいます。</p>
+<p>特に、同じ語が画像の中で繰り返し出てくる場合は注意が必要です。「AIエージェント」のように何度も出る語は、読み慣れているぶん、1字の崩れを見落としやすくなります。原文を見ずに画像を眺めただけでは、この見落としを防げません。</p>
+<p>日本語は、文字の形が似た字が多いのも難しいところです。「ン」と「シ」、「ソ」と「ン」、「ロ」と「ㅁ」のように、ぱっと見て別の字に見えにくい組み合わせもあります。だからこそ、画像を見る前に原文を書き出し、字ごとに照合する手順が必要になります。</p>
+<h2 id="rtoc-2">実際に起きた崩れ</h2>
+<p>2026年6月21日の記録では、記事の図解に入れた「AIエージェント」の文字のうち「ン」が「シ」のように崩れていました。画像の構図や色は問題なく見えていましたが、文字を読むと誤りでした。</p>
+<p>このとき、文字だけを後から直す案も出ましたが、私の指示は「加工ダメ。もう一度作り直してちゃんと」でした。画像は加工せず、指示文から作り直すことにしました。後加工で文字を直す方法は、私は採らないと決めています。</p>
+<p>この記録から分かったのは、崩れを見つけるのは画像を見た直後ではなく、原文と並べて一字ずつ照合したときだという点です。見た目だけで「おおむね良い」と判断すると、この1字は見逃されます。</p>
+<h2 id="rtoc-3">2026年7月28日の不採用の記録</h2>
+<p>別の回では、日本語の崩れを理由に1案を不採用にしました。この案は提出を取り消し、作り直した次の案を提出しました。不採用と提出の判断は、画像の中の文字が原文と合わないという一点で行っています。</p>
+<p>この記録で大事なのは、不採用の理由を「なんとなく変」ではなく「文字が崩れた」と書き残したことです。理由を文字で書けば、次の作り直しで何を直すかが決まります。逆に「雰囲気が違う」と書くと、次に何を直せばよいか分かりません。</p>
+<h2 id="rtoc-4">試した手順</h2>
+<p>私の作業手順書に書いてある流れは、次の7つです。どの段階でも、画像の見た目だけで先に進まないことが決まりです。</p>
+<ol>
+<li>入れたい文字を、先に紙か文書に書き出します。「AIエージェント」のように、原文を一字ずつ分けて書いておきます。</li>
+<li>指示文には、文字を「」で囲み、一字一句そのまま書きます。文字数は必要な分だけに減らし、場所、大きさ、書体をはっきり書きます。</li>
+<li>共通の画像スクリプトで画像を作ります。最初は軽い版のモデルで作り、だめならもう1回、同じ版で作ります。まだ駄目なら上位の版を1回だけ使います。最初から上位の版を使う決まりはありません。</li>
+<li>出来た画像の文字を、書き出した原文と1字ずつ比べます。1字でも違えば不合格です。</li>
+<li>不合格なら、同じ指示文で作り直す回数を決めて作ります。回数を超えても崩れる場合は、指示文を直します。</li>
+<li>指示文を直したら、直す前と後の指示文を両方記録に残します。どこをどう直したかが分からないと、次の失敗の原因が追えません。</li>
+<li>画像の生成が「429」のエラーで止まったら、60秒待って、最大3回までやり直します。それでも作れなければ、その1本だけを「画像未完了」と記録し、次の作業に進みます。</li>
+</ol>
+<figure><img src="/wp-content/uploads/2026/12/rb-ai-image-japanese-text-check-965a390ed9b8-inline-one.png" alt="日本語の文字を入れる画像の作成手順を、指示文の作成から文字の照合、作り直しまでの流れで示した図解" width="1200" height="800" loading="lazy" decoding="async"></p>
+<figcaption>作成から照合までの流れ</figcaption>
+</figure>
+<p>この手順で大事なのは、4番の照合を省かないことです。画像の見た目が良くても、照合をしなければ合格にしません。また、文字を減らして崩れを隠すことも決まりで禁止しています。文字を変えると、原文と違う画像になるからです。</p>
+<p>後から画像に文字を重ねる方法も使いません。PillowやHTMLなどで文字を後から重ねると、元の画像の文字と並んでしまい、見た目も不自然になります。文字は、画像を作る段階で正しく作るものとして扱います。</p>
+<h2 id="rtoc-5">照合の見方（架空・説明用の例）</h2>
+<p>以下は<strong>架空・説明用の例</strong>です。実際の画像の結果ではありません。原文「AIエージェント」を指示文に書いて画像を1枚作り、文字を一字ずつ比べたとします。照合は、画像の中の文字を原文の位置と合わせて書き出す形で行います。</p>
+<table>
+<caption>架空・説明用の照合表（実際の画像の結果ではありません）</caption>
+<thead>
+<tr>
+<th>原文の位置</th>
+<th>原文の字</th>
+<th>画像の字</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1字目</td>
+<td>A</td>
+<td>A</td>
+<td>合格</td>
+</tr>
+<tr>
+<td>2字目</td>
+<td>I</td>
+<td>I</td>
+<td>合格</td>
+</tr>
+<tr>
+<td>3字目</td>
+<td>エ</td>
+<td>エ</td>
+<td>合格</td>
+</tr>
+<tr>
+<td>4字目</td>
+<td>ー</td>
+<td>ー</td>
+<td>合格</td>
+</tr>
+<tr>
+<td>5字目</td>
+<td>ジ</td>
+<td>ジ</td>
+<td>合格</td>
+</tr>
+<tr>
+<td>6字目</td>
+<td>ェ</td>
+<td>ェ</td>
+<td>合格</td>
+</tr>
+<tr>
+<td>7字目</td>
+<td>ン</td>
+<td>シ</td>
+<td>不合格（作り直し）</td>
+</tr>
+<tr>
+<td>8字目</td>
+<td>ト</td>
+<td>ト</td>
+<td>合格</td>
+</tr>
+</tbody>
+</table>
+<p>この例では、7字目の「ン」が「シ」になっているため、1字でも違うという基準で不合格です。残りの字が合っていても、この画像は採用しません。一字だけの崩れでも、画像全体を捨てて作り直す判断になります。</p>
+<p>照合表には、原文の字と画像の字を並べて書いておくと、後で誰が見ても判定の理由が分かります。判定の欄に「なんとなく」と書くのではなく、崩れた字を具体的に書きます。</p>
+<h2 id="rtoc-6">採否の判断基準</h2>
+<p>判断は、次の3つに分けて行います。どれに当てはまるかで、次にやることが決まります。</p>
+<figure><img src="/wp-content/uploads/2026/12/rb-ai-image-japanese-text-check-71741385cc9e-inline-two.png" alt="文字の照合結果から、不採用、指示文の修正、私への相談のどれに進むかを分ける判断の図" width="1200" height="800" loading="lazy" decoding="async"></p>
+<figcaption>照合結果による次の一手</figcaption>
+</figure>
+<ul>
+<li>1字でも原文と違う場合は、不採用にして作り直します。画像の一部を直す案は採りません。</li>
+<li>作り直しても同じ字が崩れる場合は、指示文の書き方を直します。文字を「」で囲んでいるか、大きさと場所が書けているかを確認します。</li>
+<li>指示文を直しても崩れる場合は、いちばん良い1枚を私に見せて判断してもらいます。見せるときは、画像、試した回数、指示文の直し方、崩れた字を一緒に書きます。</li>
+</ul>
+<p>この3つの基準を分けておくと、「あと一回だけ作る」が続くことを防げます。試した回数を決めておけば、どこで判断を人に渡すかも決まります。</p>
+<h2 id="rtoc-7">よくある失敗と直し方</h2>
+<p>失敗の多くは、照合の段階で起きます。画像を見て「いい感じ」と判断し、原文と並べなかったときに、1字の崩れが通ってしまいます。直し方は、照合を必ず原文と並べて行うことです。</p>
+<p>もう1つの失敗は、文字を減らして作り直すことです。文字を減らすと、元の画像の意味と違う画像になります。その結果、原文と画像の文字が合わなくなります。文字を変えるなら、原文も一緒に変えて、変更の理由を記録に残します。</p>
+<p>3つ目の失敗は、直す前と後の指示文を残さないことです。指示文の記録がないと、どの書き方で崩れなくなったのかが分からず、次に同じ種類の画像を作るときに同じ失敗を繰り返します。指示文は必ず両方残します。</p>
+<h2 id="rtoc-8">文字を入れる必要がないときの進め方</h2>
+<p>画像に日本語を入れる必要がない場合は、文字を含まないシンボルを先に作り、文字は後から編集で入力する進め方もあります。名刺用のロゴでは、この考え方で、実寸と画質を先に確認する手順を説明しています。</p>
+<p>関連する記事は、<a href="/ai-logo-business-card-print-check/">名刺用ロゴを生成AIで作る手順｜実寸・画質・入稿データの確認</a>です。この記事では、文字を入れない案を作るときの確認の順番を見られます。読んだ後は、文字の要否を先に決め、必要な場合だけ本記事の照合手順を使うと進めやすくなります。</p>
+<p>ただし、見出しや料金のように文字そのものが必要な画像では、文字を後で入れる案は採らないと決めておくと迷いにくくなります。文字が必要か不要かを先に決めることが、手戻りを減らす一番の方法です。</p>
+<h2 id="rtoc-9">指示文の書き方（架空・説明用の例）</h2>
+<p>指示文は、文字と場所と大きさを分けて書くと、直すところが見つけやすくなります。次の例は<strong>架空・説明用の例</strong>で、実際に使った指示文ではありません。文字の部分は「」で囲み、一字一句そのまま書きます。</p>
+<p>例の指示文は、次の順番で組み立てます。まず画像の用途を一行で書き、次に入れる文字を「」で囲んで書き、最後に文字の場所、大きさ、書体を書きます。文字に関係ない背景や人物の描写は、最後に少しだけ添えます。文字の指示を先に書くと、背景の描写に文字が埋もれにくくなります。</p>
+<p>指示文を直すときは、一度に全部を変えないことが大切です。文字の場所だけを直したのか、大きさを直したのかが分からないと、崩れがなくなった理由が分からなくなります。直した箇所は一つずつ記録に残します。</p>
+<h2 id="rtoc-10">文字の量を減らす前に、画像を分ける</h2>
+<p>一枚の画像に文字を詰め込みすぎると、照合の手間が増え、崩れる字も増えます。文字が多い場合は、画像を分けるほうが確実です。たとえば、見出しの画像と説明の画像を分けると、それぞれの照合が短くなります。</p>
+<p>ただし、文字を減らすことと、文字を変えることは違います。原文を短くする場合は、原文そのものを直し、変えた理由を記録に残します。画像の中の文字だけを勝手に省くと、記事の内容と画像が合わなくなります。</p>
+<h2 id="rtoc-11">作り直しの回数を前もって決める</h2>
+<p>作り直しを続けると、いつまでも終わりません。そこで、作る前に回数を決めておきます。手順書では、同じ指示文での作り直しを決められた回数まで行い、それでも崩れる場合は指示文の見直しに進みます。回数は、その画像の重要さで決めます。</p>
+<p>回数を決めておくと、判断を人に渡す時点も決まります。画像の作り直しに時間をかけすぎると、ほかの記事の作業が止まります。だからこそ、一枚に使う回数を先に決めておき、超えたら次の作業に進むことにします。</p>
+<p>作り直しの回数は、画像ごとに記録に書いておきます。回数を書き残すと、あとで見直したときに、どの画像で何回作り直したかが分かります。回数が多くなりすぎたときは、文字の量が多すぎないかを先に疑います。</p>
+<h2 id="rtoc-12">小さな表示での確認</h2>
+<p>画像の文字は、原寸で読めても、小さく表示すると読めなくなることがあります。記事の中では、スマートフォンで小さく表示されることも多いため、原寸と小さい表示の両方で見ます。小さい表示で文字が潰れる場合は、文字を大きくする指示を入れて作り直します。</p>
+<p>小さい表示の確認は、文字の照合とは別に行います。照合で原文と一致していても、小さい表示で読めなければ、読者の役には立ちません。二つの確認を分けて、両方に合格したものだけを採用します。</p>
+<h2 id="rtoc-13">原文を書き出すときの注意</h2>
+<p>原文を書き出す段階で、照合の精度がほぼ決まります。書き出すときは、画像に入れる文字を1行ずつ分けて書き、1字ずつ番号を振ります。「AIエージェント」なら、1字目から順に書いておくと、画像と並べたときに位置を合わせやすくなります。</p>
+<p>書き出した原文は、指示文と同じ文字列でなければなりません。指示文では「AI エージェント」と空白を入れたのに、原文では「AIエージェント」と詰めて書いていると、照合で合わない理由が分からなくなります。空白、記号、全角と半角の違いも、そのまま同じように書きます。</p>
+<p>照合の途中で原文を書き直すことは避けます。原文を直した場合は、なぜ直したのかを記録に残し、直した後の原文で作り直します。途中で原文を変えると、どの画像がどの原文で作られたのかが分からなくなります。</p>
+<p>照合の結果は、画像ごとに1枚の記録として残します。記録には、使った原文、指示文の版、画像を作った回数、合わなかった字を書きます。あとで同じ文字を使う記事を作るとき、この記録があれば、どの指示文で崩れにくかったかをすぐに確かめられます。記録がないと、同じ失敗を最初からやり直すことになります。</p>
+<p>公開の前に、次の項目を確認します。確認していない項目を、確認済みとして扱うことはしません。</p>
+<ul>
+<li>原文を書き出した記録があり、画像の文字と1字ずつ照合したか。</li>
+<li>画像を原寸と小さい表示の両方で見て、文字が欠けたり重なったりしていないか。</li>
+<li>指示文を直した場合は、直す前と後の両方を記録に残したか。</li>
+<li>記事に書いた数字や出来事が、記録のとおりか。</li>
+</ul>
+<p>最後に、この記事の中の架空の表は、実際の画像の結果ではありません。手順を理解するための例として読んでください。実際の画像で確認するときは、画像と原文を並べて、字ごとに照合するところから始めてください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-agent-scheduled-task-count-check/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">「終わった」と表示されても、定期の仕事では予約が増えていなかった</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-agent-pause-flag-expiry/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">一時停止の印が翌朝も残り、仕事が止まった実例</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

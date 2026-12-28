@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェントが昔の仕事を再開したら｜今の依頼と過去の記録を分けて渡す</title>
+<meta name="description" content="Re-BIRTHではAIに過去の記録を読ませるとき、その中の仕事を今また実行してよいかは分けて判断します。参考になる記憶と、現在進める依頼は同じではないからです。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-agent-old-task-recall/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIエージェントが昔の仕事を再開したら｜今の依頼と過去の記録を分けて渡す">
+<meta property="og:description" content="Re-BIRTHではAIに過去の記録を読ませるとき、その中の仕事を今また実行してよいかは分けて判断します。参考になる記憶と、現在進める依頼は同じではないからです。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-agent-old-task-recall/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-agent-practice-20261130-ai-agent-old-task-recall-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIエージェントが昔の仕事を再開したら｜今の依頼と過去の記録を分けて渡す", "datePublished": "2026-11-30T10:00:00+09:00", "dateModified": "2026-12-06T13:01:33+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-agent-old-task-recall/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-agent-practice-20261130-ai-agent-old-task-recall-cover.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog category-ai-agent-practice"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-30T10:00:00+09:00">2026年11月30日</time></p><h1>AIエージェントが昔の仕事を再開したら｜今の依頼と過去の記録を分けて渡す</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-agent-practice-20261130-ai-agent-old-task-recall-cover.jpg" alt="AIエージェントが昔の仕事を再開したら｜今の依頼と過去の記録を分けて渡す" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>Re-BIRTHではAIに過去の記録を読ませるとき、その中の仕事を今また実行してよいかは分けて判断します。参考になる記憶と、現在進める依頼は同じではないからです。</p>
+<p><strong>私たちは最新の依頼と作業メモを照合してから、AIに続きを任せます。</strong> 似た言葉の記録が見つかっても、依頼の日付と作るものが違えば、同じ仕事として再開しません。</p>
+<p>この扱いを考える例が2026年4月29日のギルドの画像制作です。以下は当時の運用で起きる取り違えで、現在のOpenClawでも同じ不具合が起きると検証した話ではありません。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">似た言葉の記憶を現在の仕事に混ぜない</a></li><li class="rtoc-item"><a href="#rtoc-2">起動時の作業メモも一緒に調べる</a></li><li class="rtoc-item"><a href="#rtoc-3">引き継ぎには今の対象と次の一手を書く</a></li><li class="rtoc-item"><a href="#rtoc-4">AIを使った仕事を組み立てる無料ガイド</a></li><li class="rtoc-item"><a href="#rtoc-5">実例の出典</a></li></ol></div><h2 id="rtoc-1">似た言葉の記憶を現在の仕事に混ぜない</h2>
+<p>4月29日の例で混ざるのは、2日前の4月27日の画像制作と、新しい画像生成の依頼です。新しいメッセージに関連する過去の記憶を自動で読む仕組みから、「画像生成」という言葉に合う古い仕事が呼び出されます。</p>
+<p>以前の画像制作の手順は参考になります。ただ、同じ言葉を含むという理由で、そのときの画像を今また作る仕事にはしません。私たちは何の依頼に対して、何を作るかまで分けて渡します。</p>
+<p>過去の画像タスクをその日の仕事として再開するのが、この例の問題です。調べる対象も記憶の内容だけでなく、その記憶をどう現在の作業へ持ち込むかになります。</p>
+<figure class="wp-block-image size-full"><img alt="4月27日の画像タスクの記録が、4月29日の画像生成の依頼と混ざった当時の状況を示す概念図" src="/wp-content/uploads/2026/11/rb-agent-practice-20261130-ai-agent-old-task-recall-inline1.jpg" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-2">起動時の作業メモも一緒に調べる</h2>
+<p>過去の記憶だけを見直しても、別の場所に同じ仕事が残れば取り違えが続きます。この例では、AIが起動時に読む未完了の作業メモにも古い画像タスクが残り、起動のたびに進める対象になります。</p>
+<p>私たちは新しいメッセージに応じて読む記憶と、起動時に読む作業メモの両方を調べます。どこから古い仕事が戻るかを、一か所に決めつけずに追います。</p>
+<table>
+<thead>
+<tr>
+<th>調べる場所</th>
+<th>4月29日の状態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>メッセージに関連して読む記憶</td>
+<td>画像生成という言葉から古い画像タスクを呼び出す</td>
+</tr>
+<tr>
+<td>起動時の未完了メモ</td>
+<td>古いタスクが残り、進める対象になる</td>
+</tr>
+</tbody>
+</table>
+<p>当時の対策は過去記憶の自動読み込みを止め、起動時の古い未完了テキストを空にする内容です。これは4月29日の対応で、今のOpenClawで同じ設定変更を行う案内ではありません。</p>
+<p>応答記録の更新や、別の実行方式に切り替わる頻度は、同じ時点でも調査が残る項目です。原因が分かる部分、変更する対象、引き続き調べる部分を分けて扱います。</p>
+<p>AIに任せる仕事と結果の残し方は、無料ガイド「つくる仕組み」「調べる仕組み」「回す仕組み」にもまとめています。<a href="/guides/">3冊の内容と試し読みを見る</a></p>
+<h2 id="rtoc-3">引き継ぎには今の対象と次の一手を書く</h2>
+<p>同じ取り違えを避けるために引き継ぎメモを整理するなら、私たちは依頼の日付と作業の対象を分けて書きます。「画像を作る」だけでなく、どの依頼の、何の画像かまで指定する書き方です。</p>
+<p>そのうえで、済んだことと次の一手を分けます。過去の画像を見直すのか、新しく制作するのかでも、AIが次に使う操作は変わります。</p>
+<pre><code class="language-text">依頼の日付：
+作業の対象：
+済んだこと：
+次の一手：
+</code></pre>
+<p>これは、引き継ぎの情報を整理するための提案です。4月29日にこの4項目を導入して解決したという実績にはしていません。</p>
+<figure class="wp-block-image size-full"><img alt="依頼の日付、作業の対象、済んだこと、次の一手を分けて、現在の依頼と照合する引き継ぎメモの提案" src="/wp-content/uploads/2026/11/rb-agent-practice-20261130-ai-agent-old-task-recall-inline2.jpg" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<p><strong>過去の記録は参考に使い、いま動く仕事は最新の依頼から決めます。</strong> メモに未完了とあっても、その後の取り消しや変更まで照合してから再開します。記憶を増やすことと一緒に、使う時点での判断も運用に組み込んでいます。</p>
+<h2 id="rtoc-4">AIを使った仕事を組み立てる無料ガイド</h2>
+<p>Re-BIRTHでは「つくる仕組み」「調べる仕組み」「回す仕組み」の3冊を用意しています。AIに任せる仕事と、次の担当へ渡す情報を整理する際の参考にしてください。</p>
+<p><a href="/guides/">無料ガイドの内容と受け取り方法を見る</a></p>
+<p>試し読みは登録不要です。全編PDFはメールの本人確認、または公式LINEから受け取れます。</p>
+<h2 id="rtoc-5">実例の出典</h2>
+<p>自社の運用例には2026年4月29日のギルドでの画像制作を取り上げています。当時の管理用の設定名やコマンド、内部の保存先は掲載していません。</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a> <a href="/category/blog/ai-agent-practice/" rel="category tag">AIエージェント実践コラム</a></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-inquiry-reply-draft-check/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">問い合わせ返信の下書きにAIを使う方法｜送信前の確認5項目</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/youtube-ai-subtitle-meaning-timing-review/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">YouTubeのAI字幕を確認するには｜否定・数値・表示時刻の照合表</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

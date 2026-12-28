@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成AIのJSON出力を業務システムへ渡す前に｜検証の手順と失敗時の対処</title>
+<meta name="description" content="生成AIのJSON応答を業務システムへ渡す前に、構文・スキーマ・業務ルールを順に検証。拒否や未完了、APIエラー時に処理を止める設計と、テストから段階導入する確認点を解説します。">
+<link rel="canonical" href="https://re-birth-ai.com/generative-ai-json-output-validation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="生成AIのJSON出力を業務システムへ渡す前に｜検証の手順と失敗時の対処">
+<meta property="og:description" content="生成AIのJSON応答を業務システムへ渡す前に、構文・スキーマ・業務ルールを順に検証。拒否や未完了、APIエラー時に処理を止める設計と、テストから段階導入する確認点を解説します。">
+<meta property="og:url" content="https://re-birth-ai.com/generative-ai-json-output-validation/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-fixed-20261122-10168.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "生成AIのJSON出力を業務システムへ渡す前に｜検証の手順と失敗時の対処", "datePublished": "2026-11-25T13:00:00+09:00", "dateModified": "2026-11-22T00:40:27+09:00", "mainEntityOfPage": "https://re-birth-ai.com/generative-ai-json-output-validation/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-fixed-20261122-10168.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-25T13:00:00+09:00">2026年11月25日</time></p><h1>生成AIのJSON出力を業務システムへ渡す前に｜検証の手順と失敗時の対処</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rebirth-fixed-20261122-10168.jpg" alt="生成AIのJSON出力を業務システムへ渡す前に｜検証の手順と失敗時の対処" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>生成AIに「JSONで返してください」と頼み、見た目の整った回答が返ってきても、そのまま業務システムへ保存できるとは限りません。値の型が違う、選択肢にない値が入る、入力にない事実を補う、拒否や途中応答がデータ欄に混ざると、次の処理へ誤った情報が渡るおそれがあります。</p>
+<p>安全に使うには、回答を受け取ったあとに<strong>JSONとして読めるか、決めた構造に合うか、業務上の条件を満たすか</strong>を別々に確かめます。この記事では、業務データの抽出や分類を例に、保存・送信の前に止める場所まで整理します。プロンプト設計の例は<a href="/claude%E3%81%A7json%E5%BD%A2%E5%BC%8F%E5%87%BA%E5%8A%9B%E3%82%92%E5%AE%9F%E7%8F%BE%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E8%A8%AD%E8%A8%88/">ClaudeでJSON形式出力を実現するプロンプト設計の記事</a>も参考になります。本稿は回答を受け取った後の検証を扱います。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">JSONの形と業務上の正しさを分ける</a></li><li class="rtoc-item"><a href="#rtoc-2">先に項目と「不明」の表し方を決める</a></li><li class="rtoc-item"><a href="#rtoc-3">受け取った回答を三段階で確かめる</a></li><li class="rtoc-item"><a href="#rtoc-4">拒否や途中応答を通常データとして扱わない</a></li><li class="rtoc-item"><a href="#rtoc-5">小さなテストから運用へ広げる</a></li><li class="rtoc-item"><a href="#rtoc-6">参考資料</a></li></ol></div><h2 id="rtoc-1">JSONの形と業務上の正しさを分ける</h2>
+<p>JSONは、データをキーと値の組み合わせで表す形式です。JSONの構文が正しければ、機械で読み込める状態にはなります。しかし、その値が入力に書かれていたか、業務の選択肢として許されるかまでは分かりません。</p>
+<p>検証する対象は三段階に分けられます。第一に、回答をJSONとして解析できるか。第二に、必須項目や型など、決めたスキーマに合うか。第三に、値が元資料と業務ルールに合うかです。たとえば金額を文字列で受け取ると構文上は問題なくても、後続処理が数値を前提にしていれば不一致になります。日付が形式どおりでも、入力に根拠がなければ業務上の正しい値とは限りません。</p>
+<p>OpenAIの構造化出力の資料は、指定したJSON Schemaに沿う出力を、完了し拒否ではないモデル応答について説明しています。一方、拒否、未完了の応答、APIエラー、スキーマで表せない業務ルールは、アプリケーション側でも扱う必要があります。この仕様はOpenAIの機能説明であり、ほかのサービスに同じ動作を保証するものではありません。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-generative-ai-json-output-validation-c42bd7e17a70-inline-one.png" alt="生成AIのJSON応答を構文、スキーマ、業務ルールの三段階で検証する流れ" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<p>JSON Schemaは、データに必要な構造や制約を記述して検証するための仕様です。JSONが読めることと、スキーマに合うことを分けて考えると、失敗した場所を追いやすくなります。</p>
+<h2 id="rtoc-2">先に項目と「不明」の表し方を決める</h2>
+<p>プロンプトを書く前に、出力を何に使うのか、どの値が欠けると人の確認が必要かを決めます。入力の要約、問い合わせ分類、申請データの整理など、用途によって必要な項目は異なります。項目を増やしすぎると、出力の確認範囲も広がります。</p>
+<table>
+<thead>
+<tr>
+<th>項目の例</th>
+<th>決めておくこと</th>
+<th>値が見つからない場合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>status</td>
+<td>許可する状態の一覧</td>
+<td>確認待ちの状態を用意する</td>
+</tr>
+<tr>
+<td>amount</td>
+<td>数値か文字列か、単位と範囲</td>
+<td>推測せず未入力として扱う</td>
+</tr>
+<tr>
+<td>date</td>
+<td>日付の表記と対象期間</td>
+<td>元資料にない日付を作らない</td>
+</tr>
+<tr>
+<td>evidence</td>
+<td>元資料のどの記述に対応するか</td>
+<td>根拠が取れない場合は確認へ回す</td>
+</tr>
+</tbody>
+</table>
+<p>「不明」を空文字、ゼロ、nullのどれで表すかも決めます。これらは意味が違います。空文字は文字がない状態、ゼロは数値の0、nullは値がないことを表す例として使われます。実際の受け取り先と合わせて一つのルールにし、担当者によって解釈が分かれないようにします。</p>
+<p>次のJSONは説明用の例です。値が見つからないときは、値を補わず確認状態と理由を返す設計を示しています。サービスのAPIへそのまま渡すコードではありません。</p>
+<pre><code>{
+  "status": "needs_review",
+  "amount": null,
+  "evidence": null,
+  "reason": "value_not_found"
+}</code></pre>
+<p>必須項目、文字列・数値などの型、選択肢、桁数や範囲をスキーマへ記します。スキーマで表せない条件は、別の業務ルールとして管理します。使用するAIサービスが受け付けるスキーマ機能や制約には違いがあるため、利用前に公式仕様を確認してください。</p>
+<h2 id="rtoc-3">受け取った回答を三段階で確かめる</h2>
+<p>検証は、単純なものから順に行います。最初に構文を確認し、通過したデータだけをスキーマ検証へ進めます。その後に業務ルールを確かめると、どの段階で止まったかを記録できます。</p>
+<ol>
+<li><strong>JSONとして解析する:</strong> JSONパーサーで読み込み、前後に説明文が混ざっていないか、必要なオブジェクトが一つかを確かめます。読み込みに失敗した回答は、部分的に切り出して保存せずエラー扱いにします。</li>
+<li><strong>スキーマと照合する:</strong> 必須キー、値の型、配列の要素、許可する選択肢、長さや範囲を確認します。スキーマにないキーを許すかどうかも決めておきます。厳しくする場合は、使うサービスや検証ライブラリがその制約に対応しているかを確かめます。</li>
+<li><strong>業務条件と元資料を照合する:</strong> 期間内の日付か、金額や合計の計算が合うか、分類コードが登録済みか、入力のどの記述が値の根拠かを確認します。外部の一覧や別システムと照合する条件がある場合は、AIの返答だけで完了にしません。</li>
+</ol>
+<p>JSON Schemaの仕様は、型やプロパティなどの制約を記述し、validatorを使ってデータを検証する方法を案内しています。スキーマ検証に通ったことは、書かれた値の事実確認や、業務上の承認を意味しません。そこは別の確認段階として残します。</p>
+<table>
+<thead>
+<tr>
+<th>検証段階</th>
+<th>確認例</th>
+<th>不合格時の扱い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JSON構文</td>
+<td>パーサーで読み込めるか</td>
+<td>処理を止め、解析エラーとして記録する</td>
+</tr>
+<tr>
+<td>スキーマ</td>
+<td>必須項目・型・選択肢に合うか</td>
+<td>保存せず、形式不一致として確認へ回す</td>
+</tr>
+<tr>
+<td>業務ルール</td>
+<td>入力根拠・期間・金額・登録値に合うか</td>
+<td>自動確定せず、担当者が元資料を見る</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rtoc-4">拒否や途中応答を通常データとして扱わない</h2>
+<p>HTTPリクエストが成功しても、業務処理に使える回答が完成したとは限りません。拒否、出力途中での終了、タイムアウト、APIエラー、JSON解析失敗、スキーマ不一致は、正常なデータとは別の状態として扱います。空欄のデータに置き換えて次へ進めると、失敗を見落とす原因になります。</p>
+<p>次のように処理の行き先を分けると、確認者が必要なケースを絞れます。</p>
+<ul>
+<li>完了した応答が構文・スキーマ・業務ルールを通過した場合: 事前に決めた承認手順へ進める。</li>
+<li>値が欠けている、根拠がない、規則と食い違う場合: 自動保存せず、確認待ちにする。</li>
+<li>拒否・未完了・通信やAPIのエラーの場合: エラー状態を記録し、再試行または人の確認へ回す。エラーの種類を捨てて空のJSONに変換しない。</li>
+</ul>
+<p>再試行を設ける場合も、回数や条件を先に定めます。保存・送信などの処理を検証より先に実行すると、再試行で重複処理が起きる可能性があります。まず検証を完了し、業務上の副作用は別の承認段階のあとに行う設計にします。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-generative-ai-json-output-validation-a88c04874222-inline-two.png" alt="拒否・未完了・APIエラー・検証不合格を保存前に止めて確認先へ分ける分岐図" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<p>APIごとに認証や応答の取り出し方が異なる場合は、<a href="/openai-claude-api-integration-comparison-checklist/">ChatGPT・ClaudeのAPIを比較する確認票</a>も参照できます。エラーの名前や再試行条件は利用するサービスの最新仕様に合わせてください。</p>
+<h2 id="rtoc-5">小さなテストから運用へ広げる</h2>
+<p>本番データに接続する前に、個人情報や顧客情報を含めない合成例で試します。正常な入力だけでなく、値が欠けた例、形式が違う例、ルールに反する例、矛盾する例も用意します。各例について人が期待する結果と、どの条件なら確認待ちにするかを先に書きます。</p>
+<p>結果を比較するときは、モデルやプロンプトだけでなく、スキーマ、入力例、アプリのバージョンも記録します。変更前後で条件が違うと、差の理由を特定しにくくなるためです。出力全体を保存する場合は、含まれる情報と保存先、閲覧できる担当者、保存期間を社内ルールに合わせてください。</p>
+<p>試験では少なくとも、JSONとして読めない割合、スキーマ不一致、業務ルールで止まった件数、人が修正した内容を分けて見ます。応答時間や利用費用も必要な場合は、同じ入力と期間で比較します。合格基準を結果を見た後で動かさず、試験前に決めてください。</p>
+<p>運用を始める段階では、まずAIの結果を記録するだけにし、担当者が元資料と照合する方法があります。確認結果が安定してから、影響範囲の小さい処理に限って自動化を検討します。金銭の移動、外部への送信、削除など取り消しにくい処理は、形式検証だけで承認済みとみなさず、別の権限確認や人の承認を残してください。</p>
+<p>AIがJSONを返せることと、その内容を自動処理してよいことは別です。保存前に構文、スキーマ、業務ルールを分けて確かめ、通らない回答を止める場所を用意すれば、問題が起きた箇所と人が見るべきデータを特定しやすくなります。</p>
+<h2 id="rtoc-6">参考資料</h2>
+<ul>
+<li>OpenAI「Structured model outputs」<a href="https://developers.openai.com/api/docs/guides/structured-outputs" target="_blank" rel="noopener noreferrer noopener noreferrer">https://developers.openai.com/api/docs/guides/structured-outputs</a>（拒否・未完了・APIエラーと業務ルールの扱いを確認）</li>
+<li>JSON Schema「Creating your first schema」<a href="https://json-schema.org/learn/getting-started-step-by-step" target="_blank" rel="noopener noreferrer noopener noreferrer">https://json-schema.org/learn/getting-started-step-by-step</a>（スキーマとデータ検証の説明を確認）</li>
+</ul>
+<p>資料確認日: 2026年11月19日。例は説明用で、APIや業務システム上での動作確認はしていません。利用するAIサービスの機能・制約は、導入時に各公式資料で確認してください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-agent-memory-current-stock/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AIエージェントのメモリ管理｜過去の記録と現在の予約を分けて補充する</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-invoice-reading-validation-workflow/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">請求書AI読取の検証方法｜項目別の正誤と修正時間を記録する</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

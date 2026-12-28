@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画像はできたのに投稿できない。生成費を守る自動投稿の試し方</title>
+<meta name="description" content="AI自動投稿で本文と画像を作ったあと、投稿環境の不足で止まった実例を紹介。本文の事前検査と画像再利用、限定停止の経験から、生成を省く試験の準備、進行・停止の条件、再開前の結果確認まで具体的に整理します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-agent-generation-cost-protection/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="画像はできたのに投稿できない。生成費を守る自動投稿の試し方">
+<meta property="og:description" content="AI自動投稿で本文と画像を作ったあと、投稿環境の不足で止まった実例を紹介。本文の事前検査と画像再利用、限定停止の経験から、生成を省く試験の準備、進行・停止の条件、再開前の結果確認まで具体的に整理します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-agent-generation-cost-protection/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-agent-practice-20261205-ai-agent-generation-cost-protection-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "画像はできたのに投稿できない。生成費を守る自動投稿の試し方", "datePublished": "2026-12-05T10:00:00+09:00", "dateModified": "2026-12-06T13:01:28+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-agent-generation-cost-protection/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-agent-practice-20261205-ai-agent-generation-cost-protection-cover.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog category-ai-agent-practice"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-05T10:00:00+09:00">2026年12月5日</time></p><h1>画像はできたのに投稿できない。生成費を守る自動投稿の試し方</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-agent-practice-20261205-ai-agent-generation-cost-protection-cover.jpg" alt="画像はできたのに投稿できない。生成費を守る自動投稿の試し方" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>AIで本文や画像を有料で生成してから投稿する処理は、最後の投稿に失敗しても生成分の費用がかかります。Re-BIRTHでも、画像ができたあとに投稿環境の不足が分かったことがありました。見直すべきなのは生成単価だけでなく、有料の生成へ進む前に何を確かめるかです。</p>
+<p>私たちは6月にブログ処理へ本文の事前検査と画像の再利用を追加し、7月には別のnote自動投稿で、失敗した定期実行だけを止めました。この実例をもとに、生成を省いて投稿環境を試し、残っている画像を使えるか判断する手順を整理します。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">記事と画像ができたあとに投稿で止まった</a></li><li class="rtoc-item"><a href="#rtoc-2">本文を検査してから画像を生成する順序に変えた</a></li><li class="rtoc-item"><a href="#rtoc-3">止める範囲と再開の条件を残した</a></li><li class="rtoc-item"><a href="#rtoc-4">生成を省いた試験で投稿環境を切り分ける</a></li><li class="rtoc-item"><a href="#rtoc-5">保存した画像を再利用してよいか確かめる</a></li><li class="rtoc-item"><a href="#rtoc-6">試験結果を残してから再開を判断する</a></li><li class="rtoc-item"><a href="#rtoc-7">AIを使った仕事を組み立てる無料ガイド</a></li></ol></div><h2 id="rtoc-1">記事と画像ができたあとに投稿で止まった</h2>
+<p>2026年7月3日のnote自動投稿では、記事本文、表紙画像（サムネイル）、本文内の画像の生成が終わったあと、投稿に失敗しました。原因は、投稿に使うブラウザーの起動に必要なファイルがなかったことです。本文や画像の内容ではなく、投稿する段階の実行環境に問題がありました。</p>
+<p>この処理では、記事制作から投稿までを自動で進めていました。その回は本文と画像の生成が完了していたため、投稿の成否とは別に費用が発生していました。当時の停止記録にも、投稿より前に本文と画像を生成することが費用の発生理由として残っています。</p>
+<p>投稿の失敗を見て、画像まで作り直しても、ブラウザー環境の不足は解消しません。まず分けたいのは「生成できなかった」のか、「生成したものを投稿できなかった」のかです。後者なら、できている本文と画像を残し、投稿側の問題を調べるほうが、不要な再生成を避ける手掛かりになります。</p>
+<h2 id="rtoc-2">本文を検査してから画像を生成する順序に変えた</h2>
+<p>このnote自動投稿とは別に、6月11日には自社ブログの記事生成処理を改修していました。変更したのは、本文だけを先に検査し、問題があれば下書きを保存して止める順序です。検査に通った記事だけが画像生成へ進みます。本文の段階で問題を見つけて処理を止められるなら、その記事の画像を先に作る必要はありません。</p>
+<p>生成した画像を保存し、同じ条件の依頼で再利用する処理も追加しました。当時、同じ条件かどうかを判別したのは、モデル、画質、画像サイズ、指示文の組み合わせです。同じ記事の題名だから、あるいは似た用途だから、という理由だけで保存画像を選ぶ仕組みではありませんでした。</p>
+<p>小テストでは、1回目に画像を生成し、2回目の取得では保存済みの画像を使えました。<strong>2回の取得に対し、画像生成サービスの呼び出しは1回</strong>です。実際の請求がいくら減ったか、運用全体で何割削減できたかは測っていません。</p>
+<p>この実装と小テストは6月のブログ処理の結果で、7月のnoteは別の投稿経路です。一つの処理で対策していても、ほかの投稿経路にも効いているとは限りません。費用を見直す際は、対象の処理ごとに生成と投稿の順番を確かめることが必要になります。</p>
+<figure class="wp-block-image size-full"><img alt="ブログの事前検査と、別のnote自動投稿の失敗を分けた工程比較" src="/wp-content/uploads/2026/11/rb-agent-practice-20261205-ai-agent-generation-cost-protection-inline2.jpg" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-3">止める範囲と再開の条件を残した</h2>
+<p>7月5日に止めたのは、失敗していたnote自動投稿の定期実行だけです。通常のブログ運営や、関係のないサイトの定常作業は続けました。</p>
+<p>再開条件には、ブラウザー環境の復旧と、本文・画像の生成を省いた試験、または既存素材を使う試験を置きました。そのうえで、ログイン、下書き作成、公開範囲を確認すること、費用の発生箇所を明らかにし、失敗時に画像生成へ進まないようにすることを残しました。試験は無料または低コストで投稿直前まで確かめる方針です。</p>
+<p>当時記録したのは停止と再開条件までで、その後の再開結果は今回確認できていません。止めた対象、続けた仕事、再開前に満たす条件を分けて残すと、何を直せばその処理を戻せるかが明確になります。「停止を実行した」だけで、復旧まで終えたことにはしません。</p>
+<p>AIに任せる工程と確認の分担を整理したい方は、<a href="/guides/">3冊の無料ガイドを試し読みできます</a>。</p>
+<h2 id="rtoc-4">生成を省いた試験で投稿環境を切り分ける</h2>
+<p>ここからは、実例を自分の処理へ応用するための手順案です。最初は一つの投稿経路だけを選びます。本文や画像を新しく作らず、すでにある素材で投稿側を調べることが目的です。試験自体の料金と、公開や通知まで動かない範囲を、始める前に確認します。</p>
+<ol>
+<li>試験用の本文と画像を用意します。自分が利用できる保存済みの素材を選び、どのファイルを使うか決めます。試験で使うアカウント、保存先、下書きの扱いも確認します。公開や通知に連動する処理は、試験の範囲から外します。</li>
+<li>本文・画像の生成処理を呼ばず、用意した素材を投稿処理へ渡せるか確かめます。生成を省いて実行できない場合は、先にその試験方法を用意します。「同じ記事をもう一度作る」操作は、投稿環境だけの試験とは分けます。既存素材を渡せたか、生成サービスを呼んでいないかを実行記録で確認します。</li>
+<li>ブラウザーの起動、意図したアカウントへのログイン、本文・画像の取り込み、下書きの保存を順に確かめます。途中で止まったら、その段階とエラーを残します。起動やログインで止まったなら、画像を変える試験には進まず、先に投稿側の環境を直します。</li>
+<li>保存した下書きを開き、本文と画像が意図した素材で、公開範囲も想定どおりか確認します。「下書きを保存できた」と「公開できた」は別の結果です。この試験では実公開へ進めず、投稿直前までのどこを確かめられたかを記録します。</li>
+</ol>
+<p>合格条件は、用意した素材で下書きを確認でき、試験中に新たな本文・画像生成を呼んでいないことです。下書きの中身が違う、生成が動いてしまう、公開範囲が分からない場合は、まだ通常の自動実行へ戻しません。先に条件どおりの試験ができる状態へ直します。</p>
+<figure class="wp-block-image size-full"><img alt="課金箇所を調べ、生成を省く試験と停止・再開条件を決める手順案" src="/wp-content/uploads/2026/11/rb-agent-practice-20261205-ai-agent-generation-cost-protection-inline1.jpg" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-5">保存した画像を再利用してよいか確かめる</h2>
+<p>投稿環境の試験とは別に、画像を再利用する条件も確かめます。6月の実装で使ったモデル、画質、画像サイズ、指示文の四つは、読者が自分の再利用条件を整理するときの具体例になります。まず、保存画像と、その画像を作ったときの条件が対応して残っているかを見ます。</p>
+<p>再利用機能がある処理なら、保存済み画像の条件と、今回の依頼条件を照合します。条件が合っている場合は、保存画像を取り出せたか、画像生成サービスへの新たな呼び出しが増えていないかを確認します。手元に画像があるだけで、自動処理でも再利用できていると判断しないことがポイントです。</p>
+<p>条件が違う場合や、元の指示文が分からない場合は、同条件の再利用を確認できたことにはしません。画像の内容を見て今回の記事に合うか判断し、必要なら生成の条件を改めて決めます。指示文や設定が同じでも、記事の用途が変わっていれば、内容の確認は必要です。</p>
+<p>投稿環境を直す試験と、新しい画像を作る判断はここでも分けます。保存画像を使って投稿側の動きを確かめられるなら、その段階で画像を作り直す必要はありません。再利用の動作を確かめるためだけに、有料生成を何度も繰り返すことも避けられます。</p>
+<h2 id="rtoc-6">試験結果を残してから再開を判断する</h2>
+<p>試験の記録には、次の項目をひとまとまりで残します。</p>
+<ul>
+<li>実行日時と、対象の投稿経路</li>
+<li>使った本文・画像と、照合した画像生成の条件</li>
+<li>処理が止まった工程と、生成サービスを新たに呼んだか</li>
+<li>下書きで確認した結果と、保存画像を再利用できたか</li>
+</ul>
+<p>これなら、画像ができていることと、投稿の準備が整ったことを別々に判断できます。</p>
+<p>再開前には、直す予定だった不具合が解消したか、生成を省く試験を予定の範囲で終えたか、失敗時に止める対象が決まっているかを照合します。条件を書いただけでなく、各条件を確かめた結果が揃ってから戻す判断をします。投稿が失敗したように見えて実際の保存状態が分からない場合は、投稿先を確認してから再実行を考えます。</p>
+<p>効果を見るときも、画像生成の呼び出し回数と、請求額の変化を分けます。今回の小テストで示せたのは、2回の取得に対して呼び出しが1回だったことまでです。自分の処理で試すなら、まず一つの投稿経路で、保存済みの素材を使ってどこまで進めたかを記録します。生成の呼び出しが増えていないかと、下書きの状態を確認してから次へ進む。それなら、投稿環境の不具合を調べるたびに画像も作り直す、という流れを見直せます。</p>
+<h2 id="rtoc-7">AIを使った仕事を組み立てる無料ガイド</h2>
+<p>Re-BIRTHでは「つくる仕組み」「調べる仕組み」「回す仕組み」の3冊を用意しています。AIに任せる工程と、受け取る結果を整理する際の参考資料としてご覧ください。<a href="/guides/">3冊の内容と受け取り方法を見る</a>。全編PDFはメールの本人確認、または公式LINEから受け取れます。試し読みは登録不要です。</p>
+<p>出典：Re-BIRTHの2026年6月11日のブログ記事を生成する処理の改修・小テストの記録、2026年7月5日のnote自動投稿を止め、再開条件を残した記録。</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a> <a href="/category/blog/ai-agent-practice/" rel="category tag">AIエージェント実践コラム</a></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-website-broken-link-check/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AIでWebサイトのリンク切れを確認するには｜404と転送先を見分ける手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-work-log-evidence-check/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">生成AIの作業ログを残すには｜入力・変更・確認を後から追える記録手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

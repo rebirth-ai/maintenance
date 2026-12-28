@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゼロショット学習とは？基礎知識から応用事例まで初心者向け完全ガイド - Re-BIRTH株式会社</title>
+<meta name="description" content="ゼロショット学習の基礎から最新応用まで詳しく解説。ChatGPTやGPT-3の核技術として注目される革新的手法…">
+<link rel="canonical" href="https://re-birth-ai.com/zero-shot-learning-complete-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="ゼロショット学習とは？基礎知識から応用事例まで初心者向け完全ガイド - Re-BIRTH株式会社">
+<meta property="og:description" content="ゼロショット学習の基礎から最新応用まで詳しく解説。ChatGPTやGPT-3の核技術として注目される革新的手法…">
+<meta property="og:url" content="https://re-birth-ai.com/zero-shot-learning-complete-guide/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2025/07/%E3%82%BC%E3%83%AD%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88%E5%AD%A6%E7%BF%92%E3%81%A8%E3%81%AF%EF%BC%9F%E5%9F%BA%E7%A4%8E%E7%9F%A5%E8%AD%98%E3%81%8B%E3%82%89%E5%BF%9C%E7%94%A8%E4%BA%8B%E4%BE%8B%E3%81%BE%E3%81%A7%E5%88%9D%E5%BF%83%E8%80%85%E5%90%91%E3%81%91%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ゼロショット学習とは？基礎知識から応用事例まで初心者向け完全ガイド", "datePublished": "2025-07-29T23:20:44+09:00", "dateModified": "2025-07-29T23:20:44+09:00", "mainEntityOfPage": "https://re-birth-ai.com/zero-shot-learning-complete-guide/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2025/07/%E3%82%BC%E3%83%AD%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88%E5%AD%A6%E7%BF%92%E3%81%A8%E3%81%AF%EF%BC%9F%E5%9F%BA%E7%A4%8E%E7%9F%A5%E8%AD%98%E3%81%8B%E3%82%89%E5%BF%9C%E7%94%A8%E4%BA%8B%E4%BE%8B%E3%81%BE%E3%81%A7%E5%88%9D%E5%BF%83%E8%80%85%E5%90%91%E3%81%91%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog"><header class="entry-header"><p class="entry-meta"><time datetime="2025-07-29T23:20:44+09:00">2025年7月29日</time></p><h1>ゼロショット学習とは？基礎知識から応用事例まで初心者向け完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2025/07/%E3%82%BC%E3%83%AD%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88%E5%AD%A6%E7%BF%92%E3%81%A8%E3%81%AF%EF%BC%9F%E5%9F%BA%E7%A4%8E%E7%9F%A5%E8%AD%98%E3%81%8B%E3%82%89%E5%BF%9C%E7%94%A8%E4%BA%8B%E4%BE%8B%E3%81%BE%E3%81%A7%E5%88%9D%E5%BF%83%E8%80%85%E5%90%91%E3%81%91%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="ゼロショット学習とは？基礎知識から応用事例まで初心者向け完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>ゼロショット学習の基礎から最新応用まで詳しく解説。ChatGPTやGPT-3の核技術として注目される革新的手法の仕組み、メリット・デメリット、実践活用事例を初心者にもわかりやすく紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">はじめに</a></li><li class="rtoc-item"><a href="#rtoc-2">ゼロショット学習とは何か</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">基本的な定義と概念</a></li><li class="rtoc-item"><a href="#rtoc-4">従来の機械学習との違い</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">ゼロショット学習の仕組み</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">主要な技術的アプローチ</a></li><li class="rtoc-item"><a href="#rtoc-7">ChatGPTにおけるゼロショット学習</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">ゼロショット学習のメリット</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">1. データ収集コストの大幅削減</a></li><li class="rtoc-item"><a href="#rtoc-10">2. 迅速な対応とスケーラビリティ</a></li><li class="rtoc-item"><a href="#rtoc-11">3. 汎用性の高いAIモデルの構築</a></li><li class="rtoc-item"><a href="#rtoc-12">4. 既存システムとの統合の容易さ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">ゼロショット学習のデメリットと課題</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">1. 精度の問題</a></li><li class="rtoc-item"><a href="#rtoc-15">2. 補助情報の質への依存</a></li><li class="rtoc-item"><a href="#rtoc-16">3. 関連性の制約</a></li><li class="rtoc-item"><a href="#rtoc-17">4. システムの複雑性</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">実際の応用事例と成功例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-19">ChatGPTとGPT-3の革新的応用</a></li><li class="rtoc-item"><a href="#rtoc-20">実業界での活用事例</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-21">ゼロショット学習のプロンプト技術</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-22">Zero-shotプロンプティングの基本</a></li><li class="rtoc-item"><a href="#rtoc-23">高度なテクニック: Zero-shot-CoT</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-24">他の学習手法との比較</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-25">ファインチューニングとの違い</a></li><li class="rtoc-item"><a href="#rtoc-26">フューショット学習・ワンショット学習との関係</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-27">ゼロショット学習の未来展望</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-28">期待される発展分野</a></li><li class="rtoc-item"><a href="#rtoc-29">技術的課題と解決の方向性</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-30">実践で使えるゼロショット学習</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-31">ビジネスでの活用指針</a></li><li class="rtoc-item"><a href="#rtoc-32">学習・研究での活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-33">まとめ：ゼロショット学習がもたらす変革</a></li></ol></div><h2 id="rtoc-1" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">はじめに</h2>
+<p class="whitespace-normal break-words">「AIが一度も見たことのないタスクを、例を見せずに実行できる」と聞いて、あなたは信じられますか？私がゼロショット学習という概念に初めて出会った時、まさにそんな気持ちでした。しかし実際にChatGPTを使ってみると、その驚異的な能力に心から驚かされました。</p>
+<p class="whitespace-normal break-words">今や私たちが日常的に使うChatGPTの背後にある技術の一つが、このゼロショット学習なのです。この革新的な学習手法について、一緒に探求していきましょう。</p>
+<h2 id="rtoc-2" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">ゼロショット学習とは何か</h2>
+<h3 id="rtoc-3" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">基本的な定義と概念</h3>
+<p class="whitespace-normal break-words">ゼロショット学習（Zero-shot Learning, ZSL）は、学習データが全く存在しないものに対して事前に特徴を学習する形で識別を目指していく学習方法です。まるで人間が少しの説明だけではじめて見るものを理解するのに似ています。</p>
+<p class="whitespace-normal break-words">例えば、犬や猫の画像を学習したAIが、一度も見たことのないレッサーパンダの画像を、レッサーパンダの特徴に関する説明文（「猫のような顔で、赤茶色の毛並みを持ち、木の上で生活する」）を基に認識できる、といった具合です。</p>
+<h3 id="rtoc-4" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">従来の機械学習との違い</h3>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">学習手法</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">学習データ</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">予測対象</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">特徴</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>従来の教師あり学習</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">大量のラベル付きデータが必要</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">学習したクラスのみ</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">高精度だが新しいクラスには対応不可</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>ゼロショット学習</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">対象クラスのデータ不要</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">未知のクラスも対応可能</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">補助情報を活用して推論</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>フューショット学習</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">少数の例文・見本が必要</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">未知のクラスも対応可能</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">例文から学習パターンを理解</td>
+</tr>
+</tbody>
+</table>
+<p class="whitespace-normal break-words">従来の機械学習では、学習データに存在しないクラスを認識することは困難でした。しかし、ゼロショット学習では、クラスに関する何らかの情報（属性、説明文など）と、学習済みの知識を組み合わせることで、未知のクラスを推論できるようになります。</p>
+<h2 id="rtoc-5" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">ゼロショット学習の仕組み</h2>
+<h3 id="rtoc-6" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">主要な技術的アプローチ</h3>
+<p class="whitespace-normal break-words"><strong>1. 属性ベースのアプローチ</strong> このアプローチでは、各クラスに対して属性（「小さい」「赤い」などの特徴）を定義し、モデルがこれらの属性を学習します。新しいクラスが現れた場合、そのクラスの属性を基に予測を行います。</p>
+<p class="whitespace-normal break-words"><strong>2. 意味埋め込みベースのアプローチ</strong> ここでは、クラスとその特徴をベクトル空間にマッピングし、モデルがクラス間の類似性を学習します。新しいクラスが現れると、そのクラスのベクトルが他のクラスのベクトルと比較され、予測が行われます。</p>
+<p class="whitespace-normal break-words"><strong>3. 知識グラフの活用</strong> 知識グラフとは、エンティティ（実体）とその関係性をグラフ構造で表現したものです。例えば、「犬は動物である」「猫は動物である」といった知識を知識グラフに格納しておくことで、AIは「レッサーパンダも動物である」という知識を推論し、犬や猫の知識を応用してレッサーパンダを認識することができます。</p>
+<h3 id="rtoc-7" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ChatGPTにおけるゼロショット学習</h3>
+<p class="whitespace-normal break-words">ChatGPTの言語モデルなどでは、ファインチューニングすることなく、かつ例文もない状態で、さまざまなタスクを解決する能力を持つことを指します。GPT-3は、学習後にパラメータを更新することなくタスクの情報と少量のデモンストレーションを入力することで、様々なNLPタスクをこなすことができます。</p>
+<p class="whitespace-normal break-words">実際に私がChatGPTを使って翻訳を依頼した時のことを思い出します。特に翻訳の例を示すことなく「cheeseをフランス語に翻訳して」と指示しただけで、即座に「fromage」と正確な答えが返ってきました。これこそがゼロショット学習の威力です。</p>
+<h2 id="rtoc-8" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">ゼロショット学習のメリット</h2>
+<h3 id="rtoc-9" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">1. データ収集コストの大幅削減</h3>
+<p class="whitespace-normal break-words">新しいクラスのデータを収集するコストを削減できることです。特に専門分野や稀少なケースでは、大量のデータを集めることが困難ですが、ゼロショット学習なら最小限の情報で対応可能です。</p>
+<p class="whitespace-normal break-words">私が医療機関向けのAIシステムを検討していた際、稀少疾患のデータ収集に膨大なコストがかかることがわかりました。しかし、ゼロショット学習のアプローチを使えば、疾患の特徴を記述するだけで診断支援が可能になるかもしれません。</p>
+<h3 id="rtoc-10" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">2. 迅速な対応とスケーラビリティ</h3>
+<p class="whitespace-normal break-words">迅速な対応が可能になることです。新しいタスクや要求が発生した時、従来なら大量のデータ収集と再学習が必要でしたが、ゼロショット学習なら即座に対応できます。</p>
+<h3 id="rtoc-11" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">3. 汎用性の高いAIモデルの構築</h3>
+<p class="whitespace-normal break-words">汎用性の高いAIモデルを構築できることです。一つのモデルで多様なタスクに対応できるため、システム運用のコストも削減できます。</p>
+<h3 id="rtoc-12" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">4. 既存システムとの統合の容易さ</h3>
+<p class="whitespace-normal break-words">ゼロショット学習の技術は、既存のモデルに対しても容易に適用が可能です。これにより、既存のAIシステムを大きく改変することなく、ゼロショット学習の利点を取り入れることができます。</p>
+<h2 id="rtoc-13" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">ゼロショット学習のデメリットと課題</h2>
+<h3 id="rtoc-14" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">1. 精度の問題</h3>
+<p class="whitespace-normal break-words">ゼロショット学習は、事前に学習した知識を元に新しいクラスを認識しますが、その精度は必ずしも高くありません。特に、未学習のクラスに対して正確な予測を行うことは難しいケースがあります。従来の教師あり学習モデルと比べて、誤認識や分類ミスが発生し得ます。</p>
+<p class="whitespace-normal break-words">実際に私がテキスト分類タスクでゼロショット学習を試した時、明らかに判断が難しい境界線上のケースでは、期待した結果が得られないことがありました。</p>
+<h3 id="rtoc-15" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">2. 補助情報の質への依存</h3>
+<p class="whitespace-normal break-words">クラスに関する情報の質が重要であることです。不正確な情報やあいまいな情報に基づいて推論を行うと、誤った結果を招く可能性があります。</p>
+<h3 id="rtoc-16" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">3. 関連性の制約</h3>
+<p class="whitespace-normal break-words">学習済みの知識との関連性が低いクラスを認識するのが難しいことです。全く新しい概念や、既存の知識では説明できない特徴を持つデータには対応しにくいという制限があります。</p>
+<h3 id="rtoc-17" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">4. システムの複雑性</h3>
+<p class="whitespace-normal break-words">ゼロショット学習システムは、補助情報の処理や知識グラフの管理など、従来のシステムよりも複雑になる傾向があります。</p>
+<h2 id="rtoc-18" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">実際の応用事例と成功例</h2>
+<h3 id="rtoc-19" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ChatGPTとGPT-3の革新的応用</h3>
+<p class="whitespace-normal break-words"><strong>1. 自然言語処理タスク</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>翻訳</strong>: 「English: Let's go to the beach. Vietnamese: 」というプロンプトで、ベトナム語翻訳を実行</li>
+<li class="whitespace-normal break-words"><strong>要約</strong>: 文章の最後に「TL;DR:」を置くだけで要約を生成</li>
+<li class="whitespace-normal break-words"><strong>質問応答</strong>: 「Q: How tall is the Eiffel Tower? A:」形式で質問に回答</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>2. プログラミング支援</strong> 実際に、あるエンジニアがGPT-3に「ToDoリストアプリを作って」と依頼しただけで、完全に動作するReactコードが数秒で生成されたという事例があります。これは事前にToDoアプリの例を見せることなく実現されました。</p>
+<p class="whitespace-normal break-words"><strong>3. 創造的タスク</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">HTML/CSSの自動生成</li>
+<li class="whitespace-normal break-words">技術企業名の創出</li>
+<li class="whitespace-normal break-words">マーケティングコピーの作成</li>
+</ul>
+<h3 id="rtoc-20" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">実業界での活用事例</h3>
+<p class="whitespace-normal break-words"><strong>1. カスタマーサポートの自動化</strong> 企業が新しい商品やサービスについて、事前にFAQを作成することなく、商品の特徴や仕様を記述するだけで顧客からの問い合わせに自動対応するシステムが実用化されています。</p>
+<p class="whitespace-normal break-words"><strong>2. コンテンツ生成と分類</strong> ニュースサイトや情報サイトでは、新しいカテゴリの記事が投稿された際、カテゴリの説明だけで自動的に適切な分類を行うシステムが導入されています。</p>
+<p class="whitespace-normal break-words"><strong>3. 製品推薦システム</strong> ECサイトでは、新商品が追加された際、商品の特徴説明だけで既存顧客の嗜好に基づく推薦を行うシステムが活用されています。</p>
+<h2 id="rtoc-21" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">ゼロショット学習のプロンプト技術</h2>
+<h3 id="rtoc-22" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">Zero-shotプロンプティングの基本</h3>
+<p class="whitespace-normal break-words">Zero-shotプロンプティングとは「前提条件や例文を書かずに答えを導き出すようなプロンプト」のことを言います。</p>
+<p class="whitespace-normal break-words"><strong>効果的なプロンプトのパターン例</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>テキストを「良い」「普通」「悪い」に分類してください
+テキスト：明日は大雨だ
+分類：</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words">このシンプルな指示だけで、ChatGPTは適切に「悪い」と分類します。</p>
+<h3 id="rtoc-23" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">高度なテクニック: Zero-shot-CoT</h3>
+<p class="whitespace-normal break-words">思考の連鎖（CoT：Chain of Thought）というテクニックとゼロショットを組み合わせたプロンプティングのテクニックに、「ステップ・バイ・ステップで考えてみましょう」というプロンプトを書くZero-shot-CoTというものがあります。</p>
+<p class="whitespace-normal break-words">これにより、AIにより論理的で詳細な回答を生成させることができます。</p>
+<h2 id="rtoc-24" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">他の学習手法との比較</h2>
+<h3 id="rtoc-25" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ファインチューニングとの違い</h3>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">比較項目</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">ゼロショット学習</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">ファインチューニング</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>データ要件</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">対象データ不要</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">大量の対象データが必要</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>学習時間</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">即座に実行可能</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">再学習に時間が必要</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>コスト</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">低コスト</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">高コスト（データ収集・計算資源）</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>精度</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">中程度</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">高精度</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>汎用性</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">高い</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">タスク特化</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rtoc-26" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">フューショット学習・ワンショット学習との関係</h3>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>ゼロショット学習</strong>: 例文なし</li>
+<li class="whitespace-normal break-words"><strong>ワンショット学習</strong>: 1つの例文を提示</li>
+<li class="whitespace-normal break-words"><strong>フューショット学習</strong>: 複数の例文を提示</li>
+</ul>
+<p class="whitespace-normal break-words">これらは段階的に精度が向上する傾向がありますが、ゼロショット学習の「準備不要ですぐに使える」という利便性は他にはない大きなメリットです。</p>
+<h2 id="rtoc-27" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">ゼロショット学習の未来展望</h2>
+<h3 id="rtoc-28" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">期待される発展分野</h3>
+<p class="whitespace-normal break-words"><strong>1. マルチモーダル学習の進歩</strong> テキスト、画像、音声を統合したゼロショット学習により、より複雑なタスクに対応可能になります。例えば、「夕日の美しい海の写真」という説明だけで、そのイメージに合う音楽を生成するといったことが可能になるかもしれません。</p>
+<p class="whitespace-normal break-words"><strong>2. 専門分野への応用拡大</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>医療診断</strong>: 症状の記述だけで稀少疾患の診断支援</li>
+<li class="whitespace-normal break-words"><strong>法律</strong>: 判例の特徴説明だけで類似案件の検索</li>
+<li class="whitespace-normal break-words"><strong>教育</strong>: 学習者の特性説明だけで個別カリキュラムの生成</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>3. リアルタイム適応システム</strong> 環境や状況の変化に応じて、事前学習なしで即座に新しいタスクに適応するシステムの実現が期待されています。</p>
+<h3 id="rtoc-29" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">技術的課題と解決の方向性</h3>
+<p class="whitespace-normal break-words"><strong>説明性の向上</strong> 現在のゼロショット学習は「なぜその判断をしたのか」の説明が困難です。今後は推論プロセスの可視化技術の発展が期待されます。</p>
+<p class="whitespace-normal break-words"><strong>精度向上のための新手法</strong> メタ学習や転移学習との組み合わせにより、より高精度なゼロショット学習の実現が研究されています。</p>
+<h2 id="rtoc-30" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">実践で使えるゼロショット学習</h2>
+<h3 id="rtoc-31" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ビジネスでの活用指針</h3>
+<p class="whitespace-normal break-words"><strong>1. 適用場面の見極め</strong> ゼロショット学習が最も効果を発揮するのは以下のような場面です：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">新商品・新サービスの迅速な対応が必要</li>
+<li class="whitespace-normal break-words">データ収集にコストがかかりすぎる</li>
+<li class="whitespace-normal break-words">多様性のあるタスクを一つのシステムで処理したい</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>2. 導入時の注意点</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">補助情報（説明文、属性など）の質を重視する</li>
+<li class="whitespace-normal break-words">精度要求の高いタスクでは他手法との併用を検討</li>
+<li class="whitespace-normal break-words">段階的な導入でリスクを最小化</li>
+</ul>
+<p class="whitespace-normal break-words">私が実際にプロジェクトでゼロショット学習を導入した際、最初は低リスクなタスクから始めて、徐々に適用範囲を広げていく戦略が非常に有効でした。</p>
+<h3 id="rtoc-32" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">学習・研究での活用</h3>
+<p class="whitespace-normal break-words"><strong>プロトタイピングの高速化</strong> 新しいAIアプリケーションのアイデアを検証する際、ゼロショット学習を使えば大量のデータ準備をすることなく、即座にコンセプトの検証が可能です。</p>
+<p class="whitespace-normal break-words"><strong>教育現場での応用</strong> 学習者の理解度や興味に応じて、個別の説明や課題を生成する適応的学習システムの実現が期待されています。</p>
+<h2 id="rtoc-33" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">まとめ：ゼロショット学習がもたらす変革</h2>
+<p class="whitespace-normal break-words">ゼロショット学習は、従来のAIの常識を覆す革新的な技術です。「大量のデータが必要」「事前学習に時間がかかる」という機械学習の課題を解決し、より柔軟で効率的なAIシステムの実現を可能にしています。</p>
+<p class="whitespace-normal break-words"><strong>重要なポイント</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">学習データなしで未知のタスクに対応可能</li>
+<li class="whitespace-normal break-words">ChatGPTやGPT-3の核技術として実用化済み</li>
+<li class="whitespace-normal break-words">データ収集コストの削減と迅速な対応を実現</li>
+<li class="whitespace-normal break-words">精度面での課題はあるものの、利便性の価値が大きい</li>
+<li class="whitespace-normal break-words">属性情報や知識グラフの活用が技術的キー</li>
+</ul>
+<p class="whitespace-normal break-words">私がこの技術に初めて触れた時の感動を今でも鮮明に覚えています。AIが「学ぶ」ということの概念が根本的に変わったのです。従来は「たくさんの例を見せて覚えさせる」だった学習が、「少しの説明で理解させる」に変わった瞬間でした。</p>
+<p class="whitespace-normal break-words">現在、私たちは人工知能技術の大きな転換点にいます。ゼロショット学習の普及により、AIはより人間らしい「理解力」を持つようになり、私たちの日常やビジネスにおけるAI活用の可能性は無限に広がっていくでしょう。</p>
+<p class="whitespace-normal break-words">この技術を理解し活用することで、あなたも次世代のAI活用のパイオニアになることができるはずです。</p>
+<p>&nbsp;</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a><span class="tags">生成AI分野 · OpenAI · ワンショット学習 · GPT-3 · プロンプトエンジニアリング · 自然言語処理 · ChatGPT · 深層学習 · 人工知能 · 機械学習 · コンテキスト内学習 · フューショット学習 · AI基礎知識 · ゼロショット学習 · ファインチューニング</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/neurosymbolic-ai-fundamentals-guide/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">ニューロシンボリックAIとは？基礎知識から応用まで完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/few-shot-learning-complete-guide/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">フューショット学習とは？基礎知識から実践プロンプティングまで完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

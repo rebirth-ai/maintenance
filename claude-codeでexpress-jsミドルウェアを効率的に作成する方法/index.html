@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude CodeでExpress.jsミドルウェアを効率的に作成する方法</title>
+<meta name="description" content="Claude CodeのAI支援機能を活用してExpress.jsのカスタムミドルウェアを効率的に作成する方法を解説。認証、ログ、エラーハンドリング、レート制限など実用的なミドルウェアの実装例とベストプラクティスを詳しく紹介します。Node.js開発者必見の技術ガイドです。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7express-js%E3%83%9F%E3%83%89%E3%83%AB%E3%82%A6%E3%82%A7%E3%82%A2%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude CodeでExpress.jsミドルウェアを効率的に作成する方法">
+<meta property="og:description" content="Claude CodeのAI支援機能を活用してExpress.jsのカスタムミドルウェアを効率的に作成する方法を解説。認証、ログ、エラーハンドリング、レート制限など実用的なミドルウェアの実装例とベストプラクティスを詳しく紹介します。Node.js開発者必見の技術ガイドです。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7express-js%E3%83%9F%E3%83%89%E3%83%AB%E3%82%A6%E3%82%A7%E3%82%A2%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7express.js%E3%83%9F%E3%83%89%E3%83%AB%E3%82%A6%E3%82%A7%E3%82%A2%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude CodeでExpress.jsミドルウェアを効率的に作成する方法", "datePublished": "2026-02-17T20:12:02+09:00", "dateModified": "2026-02-17T20:12:02+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7express-js%E3%83%9F%E3%83%89%E3%83%AB%E3%82%A6%E3%82%A7%E3%82%A2%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7express.js%E3%83%9F%E3%83%89%E3%83%AB%E3%82%A6%E3%82%A7%E3%82%A2%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-17T20:12:02+09:00">2026年2月17日</time></p><h1>Claude CodeでExpress.jsミドルウェアを効率的に作成する方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%A7express.js%E3%83%9F%E3%83%89%E3%83%AB%E3%82%A6%E3%82%A7%E3%82%A2%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg" alt="Claude CodeでExpress.jsミドルウェアを効率的に作成する方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude CodeのAI支援機能を活用してExpress.jsのカスタムミドルウェアを効率的に作成する方法を解説。認証、ログ、エラーハンドリング、レート制限など実用的なミドルウェアの実装例とベストプラクティスを詳しく紹介します。Node.js開発者必見の技術ガイドです。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude CodeによるExpress.jsミドルウェア開発の革新</a></li><li class="rtoc-item"><a href="#rtoc-2">Claude Codeがミドルウェア開発にもたらすメリット</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">コード生成の精度と速度</a></li><li class="rtoc-item"><a href="#rtoc-4">ベストプラクティスの自動適用</a></li><li class="rtoc-item"><a href="#rtoc-5">多様なパターンへの対応</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">基本的なミドルウェア作成プロセス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">プロジェクト環境の準備</a></li><li class="rtoc-item"><a href="#rtoc-8">ミドルウェアの基本構造理解</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">実用的なミドルウェア実装例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">認証ミドルウェアの作成</a></li><li class="rtoc-item"><a href="#rtoc-11">ログ記録ミドルウェア</a></li><li class="rtoc-item"><a href="#rtoc-12">レート制限ミドルウェア</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">エラーハンドリングミドルウェアの実装</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">包括的なエラー処理</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">ミドルウェアのテスト戦略</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">単体テストの実装</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">パフォーマンス最適化のポイント</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">メモリ効率とCPU使用量の最適化</a></li><li class="rtoc-item"><a href="#rtoc-19">キャッシュ戦略の実装</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">セキュリティ対策の実装</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">CORS設定ミドルウェア</a></li><li class="rtoc-item"><a href="#rtoc-22">セキュリティヘッダーの設定</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-23">まとめと今後の展望</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude CodeによるExpress.jsミドルウェア開発の革新</h2>
+<p>Express.jsアプリケーションの開発において、ミドルウェアは核となる機能の一つです。リクエスト処理の各段階で共通的な処理を実行するミドルウェアの品質は、アプリケーション全体の安定性とメンテナンス性に大きく影響します。Claude Codeを活用することで、これまで以上に効率的で高品質なミドルウェアの作成が可能になります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/claude-code%E3%81%8C%E3%83%9F%E3%83%89%E3%83%AB%E3%82%A6%E3%82%A7%E3%82%A2%E9%96%8B%E7%99%BA%E3%81%AB%E3%82%82%E3%81%9F%E3%82%89%E3%81%99%E3%83%A1%E3%83%AA%E3%83%83%E3%83%88.jpg" alt="Claude Codeがミドルウェア開発にもたらすメリット" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeがミドルウェア開発にもたらすメリット</h2>
+<h3 id="rtoc-3">コード生成の精度と速度</h3>
+<p>Claude Codeの最大の特徴は、自然言語での要求に対して高精度なコードを瞬時に生成できることです。従来であれば複数のドキュメントを参照しながら実装していたミドルウェアも、具体的な要件を伝えるだけで基本的な構造から詳細な実装まで一貫して生成できます。</p>
+<h3 id="rtoc-4">ベストプラクティスの自動適用</h3>
+<p>経験豊富な開発者の知識が反映されたコード生成により、エラーハンドリング、型安全性、パフォーマンス最適化といったベストプラクティスが自動的に適用されます。これにより、初心者でも高品質なミドルウェアを作成できるようになります。</p>
+<h3 id="rtoc-5">多様なパターンへの対応</h3>
+<p>認証、ログ記録、バリデーション、レート制限など、様々な目的に応じたミドルウェアパターンを熟知しており、用途に応じた最適な実装を提案してくれます。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">基本的なミドルウェア作成プロセス</h2>
+<h3 id="rtoc-7">プロジェクト環境の準備</h3>
+<p>まず、Express.jsプロジェクトの基本構成を整えます。Claude Codeに以下のような指示を与えることで、プロジェクトの基盤を素早く構築できます。<br>
+「Express.jsプロジェクトでカスタムミドルウェアを作成するための基本的なセットアップを生成してください。TypeScript対応、ESLint、Prettierの設定も含めてください。」<br>
+この指示により、package.json、tsconfig.json、基本的なサーバー構成、そして開発効率を向上させる各種設定ファイルが生成されます。</p>
+<h3 id="rtoc-8">ミドルウェアの基本構造理解</h3>
+<p>Express.jsのミドルウェアは、request、response、nextの3つのパラメータを持つ関数です。Claude Codeを使用して基本的なミドルウェアテンプレートを生成し、その構造を理解することから始めましょう。<br>
+基本的なミドルウェア関数は以下の形式を持ちます：</p>
+<pre>
+const customMiddleware = (req, res, next) => {
+// 前処理
+console.log('リクエスト受信:', new Date().toISOString());
+// レスポンス完了時の処理を設定
+res.on('finish', () => {
+console.log('レスポンス送信完了');
+});
+// 次のミドルウェアまたはルートハンドラーに制御を渡す
+next();
+};
+</pre>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%AE%9F%E7%94%A8%E7%9A%84%E3%81%AA%E3%83%9F%E3%83%89%E3%83%AB%E3%82%A6%E3%82%A7%E3%82%A2%E5%AE%9F%E8%A3%85%E4%BE%8B.jpg" alt="実用的なミドルウェア実装例" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実用的なミドルウェア実装例</h2>
+<h3 id="rtoc-10">認証ミドルウェアの作成</h3>
+<p>認証は多くのWebアプリケーションで必要となる機能です。Claude Codeを活用してJWT認証ミドルウェアを作成してみましょう。<br>
+「JWTトークンを使用したExpress.js認証ミドルウェアを作成してください。トークンの検証、有効期限チェック、ユーザー情報の取得機能を含めてください。」<br>
+このような指示により、以下の機能を持つ認証ミドルウェアが生成されます：</p>
+<pre>
+const jwt = require('jsonwebtoken');
+const { promisify } = require('util');
+const authenticateToken = async (req, res, next) => {
+try {
+const authHeader = req.headers['authorization'];
+const token = authHeader && authHeader.split(' ')[1];
+if (!token) {
+return res.status(401).json({
+error: 'アクセストークンが提供されていません'
+});
+}
+const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
+req.user = decoded;
+next();
+} catch (error) {
+if (error.name === 'TokenExpiredError') {
+return res.status(401).json({
+error: 'トークンの有効期限が切れています'
+});
+}
+return res.status(403).json({
+error: '無効なトークンです'
+});
+}
+};
+</pre>
+<h3 id="rtoc-11">ログ記録ミドルウェア</h3>
+<p>アプリケーションの監視とデバッグに欠かせないログ記録機能も、Claude Codeを使用して効率的に実装できます。<br>
+「詳細なリクエストログを記録するExpress.jsミドルウェアを作成してください。リクエスト時間、IPアドレス、ユーザーエージェント、レスポンス時間、ステータスコードを含めてください。」<br>
+生成されるログミドルウェアには以下のような機能が含まれます：</p>
+<pre>
+const fs = require('fs').promises;
+const path = require('path');
+const requestLogger = (req, res, next) => {
+const startTime = Date.now();
+const timestamp = new Date().toISOString();
+// レスポンス完了時にログを出力
+res.on('finish', async () => {
+const duration = Date.now() - startTime;
+const logEntry = {
+timestamp,
+method: req.method,
+url: req.originalUrl,
+ip: req.ip || req.connection.remoteAddress,
+userAgent: req.get('User-Agent'),
+statusCode: res.statusCode,
+responseTime: ${duration}ms,
+contentLength: res.get('Content-Length') || 0
+};
+try {
+const logPath = path.join(__dirname, '../logs', 'access.log');
+await fs.appendFile(logPath, JSON.stringify(logEntry) + '\n');
+} catch (error) {
+console.error('ログ書き込みエラー:', error);
+}
+});
+next();
+};
+</pre>
+<h3 id="rtoc-12">レート制限ミドルウェア</h3>
+<p>API の乱用を防ぐためのレート制限機能は、現代のWebアプリケーションには必須の機能です。Claude Codeを使用してRedisベースの高性能なレート制限ミドルウェアを作成できます。</p>
+<pre>
+const redis = require('redis');
+const client = redis.createClient(process.env.REDIS_URL);
+const rateLimiter = (maxRequests = 100, windowMs = 60000) => {
+return async (req, res, next) => {
+try {
+const key = rate_limit:${req.ip};
+const current = await client.incr(key);
+if (current === 1) {
+await client.expire(key, Math.ceil(windowMs / 1000));
+}
+if (current > maxRequests) {
+return res.status(429).json({
+error: 'リクエスト制限に達しました',
+retryAfter: Math.ceil(windowMs / 1000)
+});
+}
+res.set({
+'X-RateLimit-Limit': maxRequests,
+'X-RateLimit-Remaining': Math.max(0, maxRequests - current),
+'X-RateLimit-Reset': new Date(Date.now() + windowMs)
+});
+next();
+} catch (error) {
+console.error('レート制限エラー:', error);
+next(); // エラー時はリクエストを通す
+}
+};
+};
+</pre>
+<h2 id="rtoc-13" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">エラーハンドリングミドルウェアの実装</h2>
+<h3 id="rtoc-14">包括的なエラー処理</h3>
+<p>Express.jsにおけるエラーハンドリングは4つのパラメータ（error, request, response, next）を持つ特別なミドルウェアです。Claude Codeを活用して、本格的なプロダクション環境で使用できるエラーハンドリングミドルウェアを作成しましょう。</p>
+<pre>
+const errorHandler = (error, req, res, next) => {
+let statusCode = error.statusCode || 500;
+let message = error.message || 'サーバー内部エラー';
+// 環境別のエラー詳細表示制御
+const isDevelopment = process.env.NODE_ENV === 'development';
+// 特定のエラータイプに応じた処理
+if (error.name === 'ValidationError') {
+statusCode = 400;
+message = '入力データが無効です';
+} else if (error.name === 'UnauthorizedError') {
+statusCode = 401;
+message = '認証が必要です';
+} else if (error.code === 11000) {
+statusCode = 400;
+message = 'データが重複しています';
+}
+// エラーログの記録
+console.error([${new Date().toISOString()}] ${statusCode} - ${message});
+if (isDevelopment) {
+console.error(error.stack);
+}
+res.status(statusCode).json({
+success: false,
+error: {
+message,
+...(isDevelopment && { stack: error.stack })
+}
+});
+};
+</pre>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%9F%E3%83%89%E3%83%AB%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%AE%E3%83%86%E3%82%B9%E3%83%88%E6%88%A6%E7%95%A5.jpg" alt="ミドルウェアのテスト戦略" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ミドルウェアのテスト戦略</h2>
+<h3 id="rtoc-16">単体テストの実装</h3>
+<p>Claude Codeを使用して、作成したミドルウェアの包括的なテストコードも生成できます。Jest とSupertest を使用したテスト例を生成してもらいましょう。<br>
+「作成した認証ミドルウェアのJestを使用した単体テストコードを生成してください。正常ケース、エラーケース、エッジケースを含めてください。」<br>
+このような指示により、以下のような包括的なテストコードが生成されます：</p>
+<pre>
+const request = require('supertest');
+const express = require('express');
+const jwt = require('jsonwebtoken');
+const authenticateToken = require('../middleware/auth');
+describe('Authentication Middleware', () => {
+let app;
+beforeEach(() => {
+app = express();
+app.use(authenticateToken);
+app.get('/protected', (req, res) => {
+res.json({ message: 'アクセス成功', user: req.user });
+});
+});
+it('有効なトークンでアクセスを許可する', async () => {
+const token = jwt.sign({ userId: 123 }, process.env.JWT_SECRET);
+const response = await request(app)
+.get('/protected')
+.set('Authorization', Bearer ${token});
+expect(response.status).toBe(200);
+expect(response.body.user.userId).toBe(123);
+});
+it('トークンなしでアクセスを拒否する', async () => {
+const response = await request(app).get('/protected');
+expect(response.status).toBe(401);
+expect(response.body.error).toBe('アクセストークンが提供されていません');
+});
+});
+</pre>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">パフォーマンス最適化のポイント</h2>
+<h3 id="rtoc-18">メモリ効率とCPU使用量の最適化</h3>
+<p>Claude Codeは、パフォーマンスを考慮したミドルウェアの実装方法も提案してくれます。非同期処理の適切な使用、メモリリークの回避、CPU集約的な処理の最適化など、プロダクション環境で重要となる要素を含んだコードを生成できます。</p>
+<h3 id="rtoc-19">キャッシュ戦略の実装</h3>
+<p>頻繁にアクセスされるデータのキャッシュ機能を持つミドルウェアも、Claude Codeを使用して効率的に実装できます。Redis、Memcached、メモリキャッシュなど、用途に応じた最適なキャッシュ戦略を提案してくれます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E5%AF%BE%E7%AD%96%E3%81%AE%E5%AE%9F%E8%A3%85.jpg" alt="セキュリティ対策の実装" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティ対策の実装</h2>
+<h3 id="rtoc-21">CORS設定ミドルウェア</h3>
+<p>クロスオリジンリクエストのセキュリティを適切に管理するCORSミドルウェアも、Claude Codeを使用して環境に応じた最適な設定で実装できます。</p>
+<h3 id="rtoc-22">セキュリティヘッダーの設定</h3>
+<p>XSS対策、CSRF対策、クリックジャッキング対策など、Webアプリケーションのセキュリティを向上させる各種ヘッダーを適切に設定するミドルウェアも生成できます。</p>
+<h2 id="rtoc-23" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめと今後の展望</h2>
+<p>Claude CodeによるExpress.jsミドルウェア開発は、従来の開発プロセスを大幅に効率化し、品質向上をもたらします。自然言語での要求仕様から高品質なコードが生成されることで、開発者はより創造的な作業に集中できるようになります。<br>
+今後のアップデートにより、さらに高度な機能や最新のセキュリティ対策、パフォーマンス最適化技術が自動的に適用されるようになることが期待されます。Express.jsを使用したバックエンド開発において、Claude Codeは必須のツールとなるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">Express.js · 認証 · API開発 · ミドルウェア · TypeScript · Web開発 · Claude Code · Node.js · バックエンド開発 · JavaScript</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%A7rust%E9%96%8B%E7%99%BA%EF%BC%81%E6%89%80%E6%9C%89%E6%A8%A9%E3%82%A8%E3%83%A9%E3%83%BC%E3%82%92%E7%9E%AC%E6%99%82%E3%81%AB%E8%A7%A3%E6%B1%BA%E3%81%99%E3%82%8B%E5%AE%9F%E8%B7%B5/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude CodeでRust開発！所有権エラーを瞬時に解決する実践テクニック</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%81%A7spring-boot%E3%82%A2%E3%83%97%E3%83%AA%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E3%83%AA%E3%83%95%E3%82%A1%E3%82%AF%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%99%E3%82%8B/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude CodeでSpring Bootアプリを効率的にリファクタリングする方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

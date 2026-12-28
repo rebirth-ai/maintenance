@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェントの権限設計とは？閲覧・編集・送信を分ける手順</title>
+<meta name="description" content="AIエージェントにどこまで任せるか迷ったら、業務名でなく操作ごとに権限を分けます。閲覧・編集・送信の境界、停止条件、人による確認、小さな試行の進め方を解説します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-agent-permission-scope-read-edit-send/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIエージェントの権限設計とは？閲覧・編集・送信を分ける手順">
+<meta property="og:description" content="AIエージェントにどこまで任せるか迷ったら、業務名でなく操作ごとに権限を分けます。閲覧・編集・送信の境界、停止条件、人による確認、小さな試行の進め方を解説します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-agent-permission-scope-read-edit-send/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-agent-permission-scope-read-edit-send-d3248b0b3c5e-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIエージェントの権限設計とは？閲覧・編集・送信を分ける手順", "datePublished": "2026-12-06T18:00:00+09:00", "dateModified": "2026-12-06T18:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-agent-permission-scope-read-edit-send/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Organization", "name": "Re-BIRTH株式会社"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-agent-permission-scope-read-edit-send-d3248b0b3c5e-thumbnail.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-06T18:00:00+09:00">2026年12月6日</time></p><h1>AIエージェントの権限設計とは？閲覧・編集・送信を分ける手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-ai-agent-permission-scope-read-edit-send-d3248b0b3c5e-thumbnail.jpg" alt="AIエージェントの権限設計とは？閲覧・編集・送信を分ける手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>AIエージェントに任せる範囲は、業務名ではなく操作ごとに決めます。閲覧、下書きなどの編集、送信・公開・削除のように結果が外へ出る操作を分け、まず必要最小限の権限で試します。対象データ、実行前の確認、例外時に止まる条件、実行後に残す記録まで決めてから、任せる範囲を広げましょう。</p>
+<p>「メール対応を任せる」「社内資料を整理する」だけでは、エージェントがどの情報を読めるのか、下書きまでか送信までかが分かりません。安全に運用する出発点は、業務を小さな操作に分け、必要な操作だけを許可することです。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">業務名ではなく、エージェントが実行する操作を分ける</a></li><li class="rtoc-item"><a href="#rtoc-2">権限を決める前に、仕事を五つの欄に書き出す</a></li><li class="rtoc-item"><a href="#rtoc-3">人の確認をどこに置くか決める</a></li><li class="rtoc-item"><a href="#rtoc-4">架空の例：社内FAQの更新は、公開せず下書きまでにする</a></li><li class="rtoc-item"><a href="#rtoc-5">小さく試し、実行記録から権限を見直す</a></li><li class="rtoc-item"><a href="#rtoc-6">参考資料</a></li></ol></div><h2 id="rtoc-1">業務名ではなく、エージェントが実行する操作を分ける</h2>
+<p>AIエージェントは、回答を返すだけでなく、外部の道具を呼び出す設計にできます。Anthropicのツール利用の説明では、モデルは構造化されたツール呼び出しを返し、クライアント側のツールはアプリケーションが実行します。つまり「モデルがそう提案した」ことと「システムが実際に実行する」ことは別の段階です。実行側で許可する操作、対象、条件を確かめる余地があります。</p>
+<p>そこで、仕事を少なくとも次の三段階に分けます。読み取りだけで成立する仕事に、編集や送信の権限までまとめて渡さないのが基本です。OWASPも、必要以上の機能・権限・自律性を持たせることを過剰なエージェンシーの原因として挙げています。</p>
+<table>
+<caption>AIエージェントに渡す操作を三段階で分ける</caption>
+<thead>
+<tr>
+<th scope="col">段階</th>
+<th scope="col">できる操作の例</th>
+<th scope="col">決めておく境界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">閲覧</th>
+<td>指定フォルダの資料を読む、公開情報を検索する</td>
+<td>対象の場所・期間・ファイル形式を限定。別部署や個人領域は含めない</td>
+</tr>
+<tr>
+<th scope="row">編集・下書き</th>
+<td>作業用コピーに表や返信案を作る、指定欄だけを更新する</td>
+<td>原本を直接上書きしない。保存先、編集可能な項目、戻し方を決める</td>
+</tr>
+<tr>
+<th scope="row">外部に作用する実行</th>
+<td>メール送信、公開、予約、削除、支払い、権限変更</td>
+<td>宛先・内容・金額・公開先などを人が確認する。許可がない場合は実行しない</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-agent-permission-scope-read-edit-send-6b93e704a5bd-inline-one.png" alt="AIエージェントの権限を閲覧、編集・下書き、外部に作用する実行の三段階に分け、必要な範囲だけ許可する図" width="1200" height="800" loading="lazy" decoding="async"></p>
+<figcaption>閲覧・下書き・外部への実行を別の権限として設計します。</figcaption>
+</figure>
+<p>ここでいう「編集」は、必ずしも既存の本番データを直接変更する意味ではありません。まずは複製したファイルや下書き領域だけに書けるようにし、完成品の採用や送信は別の操作として扱います。たとえば、返信文の案を作る権限と、その案を顧客へ送る権限は分離できます。</p>
+<h2 id="rtoc-2">権限を決める前に、仕事を五つの欄に書き出す</h2>
+<p>ツール名を決める前に、依頼を次の五項目に分解します。曖昧なまま「自動化」を始めると、必要のない操作まで許可されやすくなります。</p>
+<ol>
+<li><strong>目的：</strong>完了したときに何ができていればよいか。一文で書きます。</li>
+<li><strong>入力：</strong>エージェントが読む場所、対象期間、対象ファイルを具体化します。</li>
+<li><strong>許可操作：</strong>検索、読み取り、作業用コピーへの記入など、必要なものだけ列挙します。</li>
+<li><strong>禁止操作：</strong>原本削除、外部送信、公開、共有範囲の変更など、今回行わない操作を明記します。</li>
+<li><strong>停止条件：</strong>対象が見つからない、情報が食い違う、宛先が複数ある、必要な根拠がない場合など、判断を人へ戻す条件を決めます。</li>
+</ol>
+<p>「禁止操作」は、指示文に書くだけでなく、可能なら実行側の権限からも外します。読み取り専用の接続先を使う、書き込み先を専用フォルダに限定する、送信機能そのものを接続しないといった形です。OWASPの例では、文書を読むために用意した連携が、変更・削除までできる権限を持つことが過剰な機能の一例として示されています。</p>
+<p>一つの接続先で読み取りと削除が避けられない場合は、運用ルールだけで安全と決めつけず、その制約を記録します。削除対象を提案するだけにする、別の担当が実行するなど、実際にできる対策を先に設けてください。権限の名称ではなく、実際に何ができるかを確認するのが大切です。</p>
+<h2 id="rtoc-3">人の確認をどこに置くか決める</h2>
+<p>すべての操作を人が一件ずつ押し直す必要はありません。一方で、外部の人に届く、公開される、元に戻しにくい、金銭や権利に関わる操作は、下書きの作成と分けて考えます。どの操作を人の確認なしで実行できるかは、業務の影響と回復可能性に応じて社内で決めます。</p>
+<p>OpenAIの安全に関するガイダンスは、可能な限り実務に使う前に人が出力を確認すること、特に影響の大きい領域では重要であること、確認者が原資料へアクセスできることを勧めています。また、通常の入力だけでなく、誤誘導や指示の乗っ取りを試す敵対的な入力でもテストするよう推奨しています。これは特定製品の安全保証ではなく、利用者側が設計と確認を行うための指針です。</p>
+<p>承認画面や確認手順には、最低でも「何を、どこへ、どの内容で、どのアカウントから実行するか」を表示します。「実行してよいですか」だけでは、承認者が影響範囲を判断できません。内容が空欄、宛先が複数、公開先が不明など、確認材料が揃わないときは承認を求めるのではなく、そこで止めて不足を明示します。</p>
+<h2 id="rtoc-4">架空の例：社内FAQの更新は、公開せず下書きまでにする</h2>
+<p>以下は<strong>架空・説明用の例</strong>です。ある会社が、社内規程のPDFをもとにFAQの更新案を作る業務を考えます。目的は「古い回答を見直す候補を一覧にする」ことで、FAQを自動公開することではありません。</p>
+<ul>
+<li>入力：指定された規程フォルダの現行版と、作業対象のFAQコピー。</li>
+<li>許可：両方を読む、変更がありそうな質問を挙げる、作業用ファイルに修正案を書く。</li>
+<li>禁止：原本や公開済みFAQを上書きする、共有範囲を変える、社内全員へ告知する。</li>
+<li>停止：規程の版が複数で現行が決められない、根拠となる段落がない、既存の回答と矛盾する。</li>
+<li>人の確認：担当者が根拠の段落と修正案を照合し、内容を確定してから別の公開手順に進む。</li>
+</ul>
+<p>この例では、「FAQの更新」という業務全体を一度に任せず、読み取りと修正案の作成までを許可しています。新旧の規程が食い違った場合、エージェントに適用版を推測させず、確認材料を添えて担当者へ戻します。公開は別の作業として残すため、誤った案がそのまま全社に配布される経路を作りません。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-agent-permission-scope-read-edit-send-e7f422bdabfb-inline-two.png" alt="社内FAQ更新の流れ。規程の指定版を読み、根拠付きの修正案を作り、担当者が確認してから別の公開手順へ進む。版の不一致時は保留する図" width="1200" height="800" loading="lazy" decoding="async"></p>
+<figcaption>根拠が揃わなければ公開へ進まず、確認できる担当者に戻します。</figcaption>
+</figure>
+<h2 id="rtoc-5">小さく試し、実行記録から権限を見直す</h2>
+<p>最初の試行では、対象を狭くし、読み取りと下書きだけで結果が出るかを確認します。架空の成功率や短縮時間を置くのではなく、実際の業務で、入力に対して何が出たか、どこを人が直したか、どの条件で止まったかを記録します。判断の正解を先に定義し、記録を見てから権限を広げるか決めます。</p>
+<p>最低限残すのは、依頼の識別子、参照した資料や版、実行した操作、出力の保存先、確認者、差し戻し理由、最終的に人が行った操作です。顧客情報や秘密情報をそのままログへ複製する必要はありません。業務に必要な範囲で、後から操作を追える記録を作ります。</p>
+<p>実行後は、依頼を送ったことと、対象に反映されたことを分けて確かめます。メール・公開・更新では、返ってきた状態表示や対象側の記録を読み戻し、完了を確認できない場合は同じ操作を重ねず、先に現状を調べる手順にします。</p>
+<p>見直しは、担当者や使うシステムが変わったとき、連携ツールを追加したとき、停止条件に当たる事例が出たときに行います。使わなくなった機能や権限は残さず、試行で不要と分かった操作を外します。権限を増やす場合は、誰が何を承認したかと、元に戻す方法を一緒に記録してください。</p>
+<p><strong>判断の順序は、目的を絞る、操作を分ける、対象を限定する、止まる条件を決める、人が確認する場所を決める、の五つです。</strong>エージェントに任せるか迷ったら、まず閲覧だけで役に立つかを試し、必要性を確かめた操作だけを一段ずつ追加しましょう。</p>
+<h2 id="rtoc-6">参考資料</h2>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/guides/safety-best-practices" target="_blank" rel="noopener noreferrer noopener noreferrer">OpenAI「Safety best practices」</a>（人による確認、原資料の参照、敵対的テストに関するガイダンス）</li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener noreferrer noopener noreferrer">Anthropic「Tool use with Claude」</a>（ツール呼び出しとアプリケーション側の実行の説明）</li>
+<li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer noopener noreferrer">OWASP GenAI Security Project「LLM06:2025 Excessive Agency」</a>（機能・権限・自律性の過剰に関するリスク）</li>
+</ul>
+<p>エージェントの全体像や、実務へ導入する流れも知りたい方は、<a href="/openclaw-ai-agent-practice/">Re-BIRTHの「OpenClawとは？AIエージェントの仕組みと使い方」</a>を読み、どの仕事を分けて任せるかを考える次の材料にしてください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">AIエージェント</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>Re-BIRTH株式会社</h3><p>Re-BIRTH株式会社は、その名が示す通り「Birth（創造）」と「Reverse（復活）」という二つの理念を核に、AI技術を通じた新しい価値創造と可能性の復活を追求します。私たちは、テクノロジーの力で埋もれていた潜在能力を呼び覚まし、ビジネスと社会に革新的な変革をもたらすことを目指します。</p>
+</section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/generative-ai-review-coverage-risk-based/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">生成AIの業務レビューはどこまで必要？全件確認と抜取をリスク別に決める手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-equipment-inspection-record-review/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">設備点検記録をAIで整理するには｜異常・未確認・対応期限を分ける手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

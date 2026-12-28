@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExcelテンプレートをAIに頼むには｜備品貸出表の列・入力規則・確認例</title>
+<meta name="description" content="Excelテンプレートの自動生成をAIに相談するため、備品貸出表の七列、入力規則、COUNTIFの確認例を整理。架空データで件数と追加行を確かめ、実際の利用環境で試す手順を示します。">
+<link rel="canonical" href="https://re-birth-ai.com/excel-ai-template-loan-register-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="ExcelテンプレートをAIに頼むには｜備品貸出表の列・入力規則・確認例">
+<meta property="og:description" content="Excelテンプレートの自動生成をAIに相談するため、備品貸出表の七列、入力規則、COUNTIFの確認例を整理。架空データで件数と追加行を確かめ、実際の利用環境で試す手順を示します。">
+<meta property="og:url" content="https://re-birth-ai.com/excel-ai-template-loan-register-check/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/prepared-article-12aa5205d77b5c2eceb6b394-540b2f5a791ed260f67f254df6ca7b01886daa843684a5ff69c36fbaa60a6f22.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ExcelテンプレートをAIに頼むには｜備品貸出表の列・入力規則・確認例", "datePublished": "2026-11-16T13:00:00+09:00", "dateModified": "2026-11-16T13:53:54+09:00", "mainEntityOfPage": "https://re-birth-ai.com/excel-ai-template-loan-register-check/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/prepared-article-12aa5205d77b5c2eceb6b394-540b2f5a791ed260f67f254df6ca7b01886daa843684a5ff69c36fbaa60a6f22.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-16T13:00:00+09:00">2026年11月16日</time></p><h1>ExcelテンプレートをAIに頼むには｜備品貸出表の列・入力規則・確認例</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="676" src="/wp-content/uploads/2026/11/prepared-article-12aa5205d77b5c2eceb6b394-540b2f5a791ed260f67f254df6ca7b01886daa843684a5ff69c36fbaa60a6f22.jpg" alt="ExcelテンプレートをAIに頼むには｜備品貸出表の列・入力規則・確認例" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>ExcelのテンプレートをAIに相談するときは、配色より先に、一行で何を記録し、誰がどの列へ入力するかを決めます。列名、入力できる値、集計したい内容、確認用の架空データを渡すと、提案された表を自分で確かめる準備ができます。</p>
+<p>以下は備品の貸出を記録する表の設計例です。編集者が作った架空の仕様とデータであり、AIが生成したファイルや、実際の会社の運用実績ではありません。Excelの画面での動作、AIの出力精度、作成時間の短縮効果は測定していません。まず空の練習用ブックで試すための手順として使ってください。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">一行の意味と使う範囲を決める</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">今回の貸出表で記録すること</a></li><li class="rtoc-item"><a href="#rtoc-3">利用環境と入力情報</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-4">列ごとの入力と確認を整理する</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">七列の仕様表</a></li><li class="rtoc-item"><a href="#rtoc-6">状態の候補と入力規則</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">AIに渡すテンプレートの依頼文</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">ファイル操作を分けた相談例</a></li><li class="rtoc-item"><a href="#rtoc-9">提案された表を採るときの判断</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">架空の三行で集計を確かめる</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">状態別件数の期待値</a></li><li class="rtoc-item"><a href="#rtoc-12">表記違いと追加行の試験</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">練習用ブックを共有前に確認する</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">テーブル化と対象範囲</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">参照資料</a></li></ol></div><h2 id="rtoc-1">一行の意味と使う範囲を決める</h2>
+<h3 id="rtoc-2">今回の貸出表で記録すること</h3>
+<p>この例では、一回の貸出を一行に記録します。同じ備品を返却後に貸し出したら、新しい行を追加する設計です。一行を備品一台にすると、過去の貸出履歴を同じ行へ上書きする表になるため、何を残したいかを先に決める必要があります。</p>
+<p>扱うのは、貸出番号、備品コード、利用者、貸出日、返却予定日、返却日、状態の七列です。状態は「貸出中」と「返却済」の二つとします。予約や修理中の備品、同じ備品の二重貸出を自動で防ぐ処理は、この単純な表には含めません。</p>
+<h3 id="rtoc-3">利用環境と入力情報</h3>
+<p>AIへの相談文には、使うExcelの製品、端末、共有方法を添えます。分からない項目は未確認とし、AIに利用環境を想像させません。本稿の公式手順は、Microsoftサポートの対象製品と、実際の画面を照らして使う前提です。</p>
+<p>設計の相談には、利用者の実名や会社の資産番号を送らず、仮名と架空のコードを使う方法があります。既存の貸出記録を丸ごと添付する前に、社内で認められたサービスか、入力する必要がある情報かを確認してください。</p>
+<h2 id="rtoc-4">列ごとの入力と確認を整理する</h2>
+<figure class="wp-block-image size-full rebirth-reader-diagram"><img src="/wp-content/uploads/2026/11/rebirth-reader-post9926-input-bdb6d90ed92f.png" alt="一回の貸出、返却日、状態列の扱いを示す図" width="1200" height="1380" style="max-width:100%;height:auto" loading="lazy" decoding="async"></figure>
+<h3 id="rtoc-5">七列の仕様表</h3>
+<p>次の表はAIへ渡す仕様の例です。入力する列と、集計を見るセルを別にすると、集計式の上へ記録を入力する使い方を避ける設計にできます。別のシートへ集計を置くかも含め、使う人が分かる配置を相談しましょう。</p>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>項目</th>
+<th>この例の入力ルール</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>貸出番号</td>
+<td>一回の貸出に一つ。重複を確認する</td>
+</tr>
+<tr>
+<td>B</td>
+<td>備品コード</td>
+<td>文字列として記録する</td>
+</tr>
+<tr>
+<td>C</td>
+<td>利用者</td>
+<td>練習では利用者Aなどの仮名</td>
+</tr>
+<tr>
+<td>D</td>
+<td>貸出日</td>
+<td>日付として入力する</td>
+</tr>
+<tr>
+<td>E</td>
+<td>返却予定日</td>
+<td>日付として入力する</td>
+</tr>
+<tr>
+<td>F</td>
+<td>返却日</td>
+<td>未返却の間は空欄にする</td>
+</tr>
+<tr>
+<td>G</td>
+<td>状態</td>
+<td>貸出中、返却済のどちらか</td>
+</tr>
+</tbody>
+</table>
+<p>「空欄」はセルに入れる文字ではなく、値が入っていない状態を指します。この例の返却日は、未返却なら空欄です。未入力と返却済を同じ意味にせず、状態列との組合せで確認します。貸出番号の付け方は組織ごとに決め、実際の採番をAIの推測に任せないようにしてください。</p>
+<h3 id="rtoc-6">状態の候補と入力規則</h3>
+<p>Microsoftの説明では、入力規則を使って、セルへ入力するデータの種類や値を制限できます。選択肢にはリスト、日付、整数などがあり、入力時のメッセージやエラーの警告も設定できます。[1]</p>
+<p>今回なら、状態列で「貸出中」「返却済」を選ぶ設計が候補です。ただし、選べる値を限定する設定と、その状態が事実かの確認は別です。「返却済」を選んだのに返却日が空欄なら、返却の事実と入力内容を確認します。入力規則があることだけで、業務上の矛盾まで検出したとはみなしません。</p>
+<h2 id="rtoc-7">AIに渡すテンプレートの依頼文</h2>
+<h3 id="rtoc-8">ファイル操作を分けた相談例</h3>
+<p>まず表の設計案を文章で相談し、採用する列や式が決まってから練習用ブックへ作る流れを提案します。次の依頼文は編集上のテンプレートです。MicrosoftやAIサービスが定める公式の書式ではありません。</p>
+<pre><code class="language-text">Excelで備品の貸出を記録する表を作るため、設計案を出してください。
+今回はファイルを操作せず、列の配置と設定手順を文章で提案してください。
+
+一行の意味：一回の貸出。同じ備品の次の貸出は別の行。
+列：A貸出番号、B備品コード、C利用者、D貸出日、
+E返却予定日、F返却日、G状態。
+状態の候補：貸出中、返却済。
+未返却の返却日は空欄。備品コードは文字列として扱います。
+利用環境：［実際のExcel製品・端末・共有方法］
+
+出力は「列の仕様」「入力規則の設定案」「状態別件数の式」
+「練習用データで確認する項目」「未確認事項」に分けてください。
+予約管理、マクロ、外部サービスへの接続、自動メールは追加しないでください。
+入力にない会社の運用、利用料金、実績、確認済みの結果は作らないでください。
+使う機能の公式資料と、対象製品を示してください。
+</code></pre>
+<h3 id="rtoc-9">提案された表を採るときの判断</h3>
+<p>返答では、列が七つあるかだけでなく、一行の意味が保たれているかを見ます。「返却されたら行を削除する」という案なら、貸出履歴を残す今回の条件と合いません。採用せず、履歴を残したまま状態を変える設計を求めます。</p>
+<p>AIが自動通知やマクロを加えた場合も、便利そうという理由だけで実行しません。今回の依頼は手入力の表の設計です。必要な機能が後から増えたら、誰が更新するか、どの情報を外へ送るかを別に決めてから扱います。</p>
+<h2 id="rtoc-10">架空の三行で集計を確かめる</h2>
+<figure class="wp-block-image size-full rebirth-reader-diagram"><img src="/wp-content/uploads/2026/11/rebirth-reader-post9926-check-5d7ad47752ee.png" alt="記事中の架空例で集計の期待値と追加行を確認する図" width="1200" height="1380" style="max-width:100%;height:auto" loading="lazy" decoding="async"></figure>
+<h3 id="rtoc-11">状態別件数の期待値</h3>
+<p>次のデータをA1:G4へ置く想定です。「空欄」と書いた返却日のセルには、実際には何も入力しません。日付は日付の値として入力する条件です。</p>
+<table>
+<thead>
+<tr>
+<th>貸出番号</th>
+<th>備品コード</th>
+<th>利用者</th>
+<th>貸出日</th>
+<th>返却予定日</th>
+<th>返却日</th>
+<th>状態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L01</td>
+<td>PC-A</td>
+<td>利用者A</td>
+<td>2026-11-01</td>
+<td>2026-11-05</td>
+<td>空欄</td>
+<td>貸出中</td>
+</tr>
+<tr>
+<td>L02</td>
+<td>PC-B</td>
+<td>利用者B</td>
+<td>2026-11-02</td>
+<td>2026-11-04</td>
+<td>2026-11-04</td>
+<td>返却済</td>
+</tr>
+<tr>
+<td>L03</td>
+<td>PJ-A</td>
+<td>利用者C</td>
+<td>2026-11-03</td>
+<td>2026-11-06</td>
+<td>空欄</td>
+<td>貸出中</td>
+</tr>
+</tbody>
+</table>
+<p>目で数えた期待値は記録三件、貸出中二件、返却済一件です。状態別の件数を数える式の案は、<code>=COUNTIF(G2:G4,"貸出中")</code>と<code>=COUNTIF(G2:G4,"返却済")</code>です。COUNTIFは条件に合うセルを数える関数として公式に説明されています。[2]</p>
+<p>ここで示した二件と一件は、表の文字を数えた設計上の答えです。Excelで式を実行して確認した結果ではありません。実際に入力した際は、数式の範囲がG2:G4か、見出しや別の表を含まないかを確認し、目で数えた件数と比べてください。</p>
+<h3 id="rtoc-12">表記違いと追加行の試験</h3>
+<p>練習用コピーで「貸出中」の末尾に空白を入れた場合や、別の語へ書き換えた場合も試します。MicrosoftはCOUNTIFで文字列を数える際、先頭や末尾の空白などが期待しない結果の原因になると案内しています。[2] 状態の表記と入力規則の設定を見直すための試験です。</p>
+<p>さらにL04という新しい行を追加し、貸出中を一件増やす試験を考えます。この条件なら貸出中の期待値は三件です。最初の式の範囲はG4までなので、追加したG5を含める設計になっているかを確認してください。最初の三行で合った式を、そのまま次の行にも対応済みとはしません。</p>
+<h2 id="rtoc-13">練習用ブックを共有前に確認する</h2>
+<h3 id="rtoc-14">テーブル化と対象範囲</h3>
+<p>Microsoftはデータ内のセルを選び、ホームのFormat as Tableからスタイルを選び、範囲と見出しの有無を指定する手順を案内しています。[3] 日本語の画面名は利用中の製品と照らし合わせてください。</p>
+<p>テーブル化を選ぶ場合も、追加行、入力規則、集計式をそれぞれ確認します。テーブルにしたという説明だけで、すべての式が追加行に追従するとは判断しません。AIが別の参照方法を提案したら、どの範囲を数える式かを説明させ、練習用データで比べます。</p>
+<p>共有前には、貸出番号の重複、返却予定日より貸出日が後になった行、状態と返却日の食い違いを目で確認する項目も残します。この例では、それらを自動検出する式や機能を実装していません。自動で止める仕組みが必要なら、別の要件として設計してください。</p>
+<p>最初に共有するのは、入力場所と確認方法を説明した練習用の表にし、利用者が新しい一行を追加できるかを確かめることを提案します。グラフを付ける段階では、<a href="/excel-ai-chart-validation/">AIにExcelグラフを相談する手順</a>も参照できます。列の仕様、試したデータ、未確認の機能を残し、使えると確認できた範囲で運用を始めてください。</p>
+<h2 id="rtoc-15">参照資料</h2>
+<p>確認日：2026年11月13日。公式資料は機能と手順の根拠です。本稿の貸出表、依頼文、期待値は編集者作成の説明例で、生成・動作検証の実績ではありません。</p>
+<ul>
+<li>[1] Microsoft「Apply data validation to cells」：<a href="https://support.microsoft.com/en-us/excel/get-started/apply-data-validation-to-cells" target="_blank" rel="noopener noreferrer noopener noreferrer">https://support.microsoft.com/en-us/excel/get-started/apply-data-validation-to-cells</a> 。入力値の制限、入力時のメッセージ、エラーの警告。</li>
+<li>[2] Microsoft「Use the COUNTIF function in Microsoft Excel」：<a href="https://support.microsoft.com/en-us/excel/get-started/use-the-countif-function-in-microsoft-excel" target="_blank" rel="noopener noreferrer noopener noreferrer">https://support.microsoft.com/en-us/excel/get-started/use-the-countif-function-in-microsoft-excel</a> 。単一条件に合うセルの件数と、文字列の空白への注意。</li>
+<li>[3] Microsoft「Create and format tables」：<a href="https://support.microsoft.com/en-us/excel/get-started/create-and-format-tables" target="_blank" rel="noopener noreferrer noopener noreferrer">https://support.microsoft.com/en-us/excel/get-started/create-and-format-tables</a> 。データ範囲と見出しを指定するテーブル作成の手順。</li>
+</ul>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-long-english-email-translation-paragraph-check/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">長い英語メールをAIで翻訳するには｜段落対応と条件を残す確認手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-article-seo-decline-investigation/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AI記事のSEO評価が下がったと感じたら｜Search Consoleで変化を切り分ける手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

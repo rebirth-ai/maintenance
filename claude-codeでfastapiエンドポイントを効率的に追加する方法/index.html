@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude CodeでFastAPIエンドポイントを効率的に追加する方法</title>
+<meta name="description" content="Claude Codeを使ってFastAPIのエンドポイント開発を効率化する方法を解説。具体的なコード例とともに、CRUD操作、バリデーション、認証機能の実装まで、実務で使える開発手法を詳しく紹介します。AI支援による高品質なAPI開発を実現しましょう。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7fastapi%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude CodeでFastAPIエンドポイントを効率的に追加する方法">
+<meta property="og:description" content="Claude Codeを使ってFastAPIのエンドポイント開発を効率化する方法を解説。具体的なコード例とともに、CRUD操作、バリデーション、認証機能の実装まで、実務で使える開発手法を詳しく紹介します。AI支援による高品質なAPI開発を実現しましょう。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7fastapi%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7fastapi%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude CodeでFastAPIエンドポイントを効率的に追加する方法", "datePublished": "2026-02-17T16:09:20+09:00", "dateModified": "2026-06-16T09:49:20+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7fastapi%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7fastapi%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-17T16:09:20+09:00">2026年2月17日</time></p><h1>Claude CodeでFastAPIエンドポイントを効率的に追加する方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%A7fastapi%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg" alt="Claude CodeでFastAPIエンドポイントを効率的に追加する方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeを使ってFastAPIのエンドポイント開発を効率化する方法を解説。具体的なコード例とともに、CRUD操作、バリデーション、認証機能の実装まで、実務で使える開発手法を詳しく紹介します。AI支援による高品質なAPI開発を実現しましょう。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude CodeとFastAPI開発の相性について</a></li><li class="rtoc-item"><a href="#rtoc-2">基本的なエンドポイント追加の手順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">プロジェクト構造の準備</a></li><li class="rtoc-item"><a href="#rtoc-4">メインアプリケーションの設定</a></li><li class="rtoc-item"><a href="#rtoc-5">データモデルの定義</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">CRUD操作エンドポイントの実装</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">ユーザー作成エンドポイント</a></li><li class="rtoc-item"><a href="#rtoc-8">ユーザー取得エンドポイント</a></li><li class="rtoc-item"><a href="#rtoc-9">ユーザー更新エンドポイント</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">認証機能付きエンドポイントの実装</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">JWT認証の設定</a></li><li class="rtoc-item"><a href="#rtoc-12">ログインエンドポイント</a></li><li class="rtoc-item"><a href="#rtoc-13">保護されたエンドポイント</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">エラーハンドリングとバリデーション</a></li><li class="rtoc-item"><a href="#rtoc-15">テストの自動生成</a></li><li class="rtoc-item"><a href="#rtoc-16">パフォーマンス最適化</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-17">非同期処理の実装</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude CodeとFastAPI開発の相性について</h2>
+<p>Claude CodeはAI支援型の開発環境として注目されており、特にFastAPIのような現代的なWebフレームワークとの組み合わせで威力を発揮します。FastAPIは高性能なPython Webフレームワークであり、自動的なAPIドキュメント生成や型ヒントによる開発効率化が特徴です。<br>
+Claude Codeを活用することで、FastAPIのエンドポイント開発における以下の課題を解決できます：<br>
+- 繰り返し作業の自動化<br>
+- コード品質の向上<br>
+- セキュリティ対策の実装<br>
+- テストコードの自動生成<br>
+- ドキュメント作成の効率化<br>
+これらの機能を組み合わせることで、従来の手動開発と比較して開発速度を大幅に向上させることが可能です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E8%BF%BD%E5%8A%A0%E3%81%AE%E6%89%8B%E9%A0%86.jpg" alt="基本的なエンドポイント追加の手順" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">基本的なエンドポイント追加の手順</h2>
+<h3 id="rtoc-3">プロジェクト構造の準備</h3>
+<p>Claude Codeでは、まずプロジェクト構造を明確に定義することが重要です。FastAPIプロジェクトの標準的な構造を以下のように設定します：</p>
+<pre>
+project/
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── models/
+│   │   ├── __init__.py
+│   │   └── user.py
+│   ├── routers/
+│   │   ├── __init__.py
+│   │   └── users.py
+│   ├── schemas/
+│   │   ├── __init__.py
+│   │   └── user.py
+│   └── database.py
+└── requirements.txt
+</pre>
+<h3 id="rtoc-4">メインアプリケーションの設定</h3>
+<p>Claude Codeを使用してmain.pyファイルを作成し、基本的なFastAPIアプリケーションを設定します：</p>
+<pre>
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from app.routers import users
+app = FastAPI(
+title="My API",
+description="Claude Codeで開発したAPI",
+version="1.0.0"
+)
+app.add_middleware(
+CORSMiddleware,
+allow_origins=["*"],
+allow_credentials=True,
+allow_methods=["*"],
+allow_headers=["*"],
+)
+app.include_router(users.router, prefix="/users", tags=["users"])
+@app.get("/")
+async def root():
+return {"message": "Hello World"}
+</pre>
+<h3 id="rtoc-5">データモデルの定義</h3>
+<p>Claude Codeの支援により、Pydanticモデルを効率的に作成できます。schemas/user.pyファイルでユーザー関連のスキーマを定義します：</p>
+<pre>
+from pydantic import BaseModel, EmailStr, Field
+from typing import Optional
+from datetime import datetime
+class UserBase(BaseModel):
+email: EmailStr
+username: str = Field(..., min_length=3, max_length=50)
+full_name: Optional[str] = None
+class UserCreate(UserBase):
+password: str = Field(..., min_length=6)
+class UserUpdate(BaseModel):
+email: Optional[EmailStr] = None
+username: Optional[str] = Field(None, min_length=3, max_length=50)
+full_name: Optional[str] = None
+class UserResponse(UserBase):
+id: int
+is_active: bool
+created_at: datetime
+updated_at: Optional[datetime] = None
+class Config:
+orm_mode = True
+</pre>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">CRUD操作エンドポイントの実装</h2>
+<h3 id="rtoc-7">ユーザー作成エンドポイント</h3>
+<p>Claude Codeを活用して、セキュアなユーザー作成エンドポイントを実装します：</p>
+<pre>
+from fastapi import APIRouter, HTTPException, Depends, status
+from sqlalchemy.orm import Session
+from app.schemas.user import UserCreate, UserResponse
+from app.database import get_db
+from app.models.user import User
+from passlib.context import CryptContext
+router = APIRouter()
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+def hash_password(password: str) -> str:
+return pwd_context.hash(password)
+@router.post("/", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
+async def create_user(user: UserCreate, db: Session = Depends(get_db)):
+# メールアドレスの重複チェック
+db_user = db.query(User).filter(User.email == user.email).first()
+if db_user:
+raise HTTPException(
+status_code=status.HTTP_400_BAD_REQUEST,
+detail="Email already registered"
+)
+# ユーザー名の重複チェック
+db_user = db.query(User).filter(User.username == user.username).first()
+if db_user:
+raise HTTPException(
+status_code=status.HTTP_400_BAD_REQUEST,
+detail="Username already taken"
+)
+# パスワードのハッシュ化
+hashed_password = hash_password(user.password)
+# ユーザーの作成
+db_user = User(
+email=user.email,
+username=user.username,
+full_name=user.full_name,
+hashed_password=hashed_password
+)
+db.add(db_user)
+db.commit()
+db.refresh(db_user)
+return db_user
+</pre>
+<h3 id="rtoc-8">ユーザー取得エンドポイント</h3>
+<p>Claude Codeの支援により、効率的なクエリとエラーハンドリングを含むエンドポイントを作成します：</p>
+<pre>
+@router.get("/{user_id}", response_model=UserResponse)
+async def get_user(user_id: int, db: Session = Depends(get_db)):
+db_user = db.query(User).filter(User.id == user_id).first()
+if db_user is None:
+raise HTTPException(
+status_code=status.HTTP_404_NOT_FOUND,
+detail="User not found"
+)
+return db_user
+@router.get("/", response_model=List[UserResponse])
+async def get_users(
+skip: int = Query(0, ge=0),
+limit: int = Query(100, ge=1, le=100),
+db: Session = Depends(get_db)
+):
+users = db.query(User).offset(skip).limit(limit).all()
+return users
+</pre>
+<h3 id="rtoc-9">ユーザー更新エンドポイント</h3>
+<p>Claude Codeを使用して、部分更新に対応したエンドポイントを実装します：</p>
+<pre>
+@router.put("/{user_id}", response_model=UserResponse)
+async def update_user(
+user_id: int,
+user_update: UserUpdate,
+db: Session = Depends(get_db)
+):
+db_user = db.query(User).filter(User.id == user_id).first()
+if db_user is None:
+raise HTTPException(
+status_code=status.HTTP_404_NOT_FOUND,
+detail="User not found"
+)
+update_data = user_update.dict(exclude_unset=True)
+# メールアドレスの重複チェック（変更される場合）
+if "email" in update_data:
+existing_user = db.query(User).filter(
+User.email == update_data["email"],
+User.id != user_id
+).first()
+if existing_user:
+raise HTTPException(
+status_code=status.HTTP_400_BAD_REQUEST,
+detail="Email already registered"
+)
+for field, value in update_data.items():
+setattr(db_user, field, value)
+db_user.updated_at = datetime.utcnow()
+db.commit()
+db.refresh(db_user)
+return db_user
+</pre>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E8%AA%8D%E8%A8%BC%E6%A9%9F%E8%83%BD%E4%BB%98%E3%81%8D%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%81%AE%E5%AE%9F%E8%A3%85.jpg" alt="認証機能付きエンドポイントの実装" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">認証機能付きエンドポイントの実装</h2>
+<h3 id="rtoc-11">JWT認証の設定</h3>
+<p>Claude Codeを活用して、セキュアなJWT認証システムを構築します：</p>
+<pre>
+from jose import JWTError, jwt
+from datetime import datetime, timedelta
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+SECRET_KEY = "your-secret-key-here"
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES = 30
+security = HTTPBearer()
+def create_access_token(data: dict, expires_delta: Optional[timedelta] = None):
+to_encode = data.copy()
+if expires_delta:
+expire = datetime.utcnow() + expires_delta
+else:
+expire = datetime.utcnow() + timedelta(minutes=15)
+to_encode.update({"exp": expire})
+encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+return encoded_jwt
+async def get_current_user(
+credentials: HTTPAuthorizationCredentials = Depends(security),
+db: Session = Depends(get_db)
+):
+credentials_exception = HTTPException(
+status_code=status.HTTP_401_UNAUTHORIZED,
+detail="Could not validate credentials",
+headers={"WWW-Authenticate": "Bearer"},
+)
+try:
+payload = jwt.decode(credentials.credentials, SECRET_KEY, algorithms=[ALGORITHM])
+user_id: int = payload.get("sub")
+if user_id is None:
+raise credentials_exception
+except JWTError:
+raise credentials_exception
+user = db.query(User).filter(User.id == user_id).first()
+if user is None:
+raise credentials_exception
+return user
+</pre>
+<h3 id="rtoc-12">ログインエンドポイント</h3>
+<pre>
+@router.post("/login")
+async def login(
+form_data: OAuth2PasswordRequestForm = Depends(),
+db: Session = Depends(get_db)
+):
+user = authenticate_user(db, form_data.username, form_data.password)
+if not user:
+raise HTTPException(
+status_code=status.HTTP_401_UNAUTHORIZED,
+detail="Incorrect username or password",
+headers={"WWW-Authenticate": "Bearer"},
+)
+access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+access_token = create_access_token(
+data={"sub": str(user.id)}, expires_delta=access_token_expires
+)
+return {"access_token": access_token, "token_type": "bearer"}
+def authenticate_user(db: Session, username: str, password: str):
+user = db.query(User).filter(User.username == username).first()
+if not user or not pwd_context.verify(password, user.hashed_password):
+return False
+return user
+</pre>
+<h3 id="rtoc-13">保護されたエンドポイント</h3>
+<pre>
+@router.get("/profile", response_model=UserResponse)
+async def get_profile(current_user: User = Depends(get_current_user)):
+return current_user
+@router.delete("/{user_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_user(
+user_id: int,
+current_user: User = Depends(get_current_user),
+db: Session = Depends(get_db)
+):
+# 管理者権限の確認または自分のアカウントの削除のみ許可
+if current_user.id != user_id and not current_user.is_admin:
+raise HTTPException(
+status_code=status.HTTP_403_FORBIDDEN,
+detail="Not enough permissions"
+)
+db_user = db.query(User).filter(User.id == user_id).first()
+if db_user is None:
+raise HTTPException(
+status_code=status.HTTP_404_NOT_FOUND,
+detail="User not found"
+)
+db.delete(db_user)
+db.commit()
+</pre>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">エラーハンドリングとバリデーション</h2>
+<p>Claude Codeを使用して、堅牢なエラーハンドリング機能を実装します：</p>
+<pre>
+from fastapi import Request
+from fastapi.responses import JSONResponse
+@app.exception_handler(ValueError)
+async def value_error_handler(request: Request, exc: ValueError):
+return JSONResponse(
+status_code=400,
+content={"message": "Invalid value", "detail": str(exc)}
+)
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request: Request, exc: HTTPException):
+return JSONResponse(
+status_code=exc.status_code,
+content={"message": exc.detail}
+)
+</pre>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%86%E3%82%B9%E3%83%88%E3%81%AE%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90.jpg" alt="テストの自動生成" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">テストの自動生成</h2>
+<p>Claude Codeはテストコードの生成も支援します：</p>
+<pre>
+import pytest
+from fastapi.testclient import TestClient
+from app.main import app
+client = TestClient(app)
+def test_create_user():
+response = client.post(
+"/users/",
+json={
+"email": "test@example.com",
+"username": "testuser",
+"password": "testpass123"
+}
+)
+assert response.status_code == 201
+data = response.json()
+assert data["email"] == "test@example.com"
+assert data["username"] == "testuser"
+def test_get_user():
+response = client.get("/users/1")
+assert response.status_code == 200
+</pre>
+<h2 id="rtoc-16" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">パフォーマンス最適化</h2>
+<p>Claude Codeを活用して、高性能なエンドポイントを作成するための最適化手法：</p>
+<h3 id="rtoc-17">非同期処理の実装</h3>
+<pre>
+import asyncio
+from typing import List
+@router.get("/users/bulk", response_model=List[UserResponse])
+async def get_users_bulk(
+user_ids: List[int],
+db: Session = Depends(get_db)
+):
+async def get_user_async(user_id: int):
+return db.query(User).filter(User.id == user_id).first()
+tasks = [get_user_async(user_id) for user_id in user_ids]
+users = await asyncio.gather(*tasks)
+return [user for user in users if user is not None]
+</pre>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%81%BE%E3%81%A8%E3%82%81-18.jpg" alt="まとめ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-18" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude CodeとFastAPIの組み合わせにより、効率的で高品質なAPI開発が可能になります。AI支援による開発では、コード生成の速度向上だけでなく、セキュリティ対策やテスト実装なども自動化できるため、開発者はより創造的な作業に集中できます。<br>
+継続的なスキル向上のために、Claude Codeの新機能をキャッチアップし、FastAPIのベストプラクティスと組み合わせることで、さらなる開発効率の向上を図りましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">API開発 · AI生成ツール · Web開発 · 機械学習 · Python · FastAPI · Backend · エンドポイント · Claude Code</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%A7python%E3%81%AE%E9%AB%98%E9%80%9F%E3%83%87%E3%83%90%E3%83%83%E3%82%B0%E3%82%92%E5%AE%9F%E7%8F%BE%E3%81%99%E3%82%8B%E5%AE%9F%E8%B7%B5%E7%9A%84%E6%89%8B%E6%B3%95/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude CodeでPythonの高速デバッグを実現する実践的手法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%81%A7go%E8%A8%80%E8%AA%9E%E3%81%AE%E4%B8%A6%E8%A1%8C%E5%87%A6%E7%90%86%E3%83%90%E3%82%B0%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E4%BF%AE%E6%AD%A3%E3%81%99%E3%82%8B%E5%AE%9F/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude CodeでGo言語の並行処理バグを効率的に修正する実践ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

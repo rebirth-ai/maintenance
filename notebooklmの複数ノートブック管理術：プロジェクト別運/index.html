@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMの複数ノートブック管理術：プロジェクト別運用法</title>
+<meta name="description" content="NotebookLMで複数ノートブックを効率的に管理する方法を解説。プロジェクト別の分割戦略、統合テクニック、運用ルールの設定方法まで詳しく紹介。業務効率を大幅に向上させる実践的なノウハウを身につけて、AI活用のプロを目指しましょう。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%AE%E8%A4%87%E6%95%B0%E3%83%8E%E3%83%BC%E3%83%88%E3%83%96%E3%83%83%E3%82%AF%E7%AE%A1%E7%90%86%E8%A1%93%EF%BC%9A%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E5%88%A5%E9%81%8B/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMの複数ノートブック管理術：プロジェクト別運用法">
+<meta property="og:description" content="NotebookLMで複数ノートブックを効率的に管理する方法を解説。プロジェクト別の分割戦略、統合テクニック、運用ルールの設定方法まで詳しく紹介。業務効率を大幅に向上させる実践的なノウハウを身につけて、AI活用のプロを目指しましょう。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%AE%E8%A4%87%E6%95%B0%E3%83%8E%E3%83%BC%E3%83%88%E3%83%96%E3%83%83%E3%82%AF%E7%AE%A1%E7%90%86%E8%A1%93%EF%BC%9A%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E5%88%A5%E9%81%8B/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%81%AE%E8%A4%87%E6%95%B0%E3%83%8E%E3%83%BC%E3%83%88%E3%83%96%E3%83%83%E3%82%AF%E7%AE%A1%E7%90%86%E8%A1%93%EF%BC%9A%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E5%88%A5%E9%81%8B%E7%94%A8%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMの複数ノートブック管理術：プロジェクト別運用法", "datePublished": "2026-02-08T11:42:10+09:00", "dateModified": "2026-02-08T11:42:10+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%AE%E8%A4%87%E6%95%B0%E3%83%8E%E3%83%BC%E3%83%88%E3%83%96%E3%83%83%E3%82%AF%E7%AE%A1%E7%90%86%E8%A1%93%EF%BC%9A%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E5%88%A5%E9%81%8B/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%81%AE%E8%A4%87%E6%95%B0%E3%83%8E%E3%83%BC%E3%83%88%E3%83%96%E3%83%83%E3%82%AF%E7%AE%A1%E7%90%86%E8%A1%93%EF%BC%9A%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E5%88%A5%E9%81%8B%E7%94%A8%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-08T11:42:10+09:00">2026年2月8日</time></p><h1>NotebookLMの複数ノートブック管理術：プロジェクト別運用法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/notebooklm%E3%81%AE%E8%A4%87%E6%95%B0%E3%83%8E%E3%83%BC%E3%83%88%E3%83%96%E3%83%83%E3%82%AF%E7%AE%A1%E7%90%86%E8%A1%93%EF%BC%9A%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E5%88%A5%E9%81%8B%E7%94%A8%E6%B3%95.jpg" alt="NotebookLMの複数ノートブック管理術：プロジェクト別運用法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMで複数ノートブックを効率的に管理する方法を解説。プロジェクト別の分割戦略、統合テクニック、運用ルールの設定方法まで詳しく紹介。業務効率を大幅に向上させる実践的なノウハウを身につけて、AI活用のプロを目指しましょう。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMの複数ノートブック管理が重要な理由</a></li><li class="rtoc-item"><a href="#rtoc-2">プロジェクト別ノートブック分割の基本戦略</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">1. 機能別分割アプローチ</a></li><li class="rtoc-item"><a href="#rtoc-4">2. 時系列別分割アプローチ</a></li><li class="rtoc-item"><a href="#rtoc-5">3. 組織別分割アプローチ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">効率的な統合テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">共通リソースノートブックの活用</a></li><li class="rtoc-item"><a href="#rtoc-8">クロスリファレンス機能の活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">運用ルールの設定方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">命名規則の統一</a></li><li class="rtoc-item"><a href="#rtoc-11">更新・メンテナンススケジュール</a></li><li class="rtoc-item"><a href="#rtoc-12">アクセス権限管理</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">実践的な運用フロー</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">新規プロジェクト開始時</a></li><li class="rtoc-item"><a href="#rtoc-15">プロジェクト進行中の管理</a></li><li class="rtoc-item"><a href="#rtoc-16">プロジェクト完了時の処理</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">複数ノートブック運用の注意点とベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">情報の重複を避ける工夫</a></li><li class="rtoc-item"><a href="#rtoc-19">検索効率を保つテクニック</a></li><li class="rtoc-item"><a href="#rtoc-20">チーム間の連携強化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-21">高度な運用テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-22">テンプレート化による効率化</a></li><li class="rtoc-item"><a href="#rtoc-23">分析とレポーティング</a></li></ul></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMの複数ノートブック管理が重要な理由</h2>
+<p>NotebookLMを本格的に業務で活用する際、単一のノートブックだけでは限界があります。複数のプロジェクトを並行して進める現代のビジネス環境において、情報を適切に整理・管理することは生産性に直結する重要な要素です。<br>
+複数ノートブックを戦略的に管理することで、以下のようなメリットが得られます：<br>
+- <strong>情報の混在防止</strong>：異なるプロジェクトの情報が混ざることを避け、各プロジェクトに集中できます<br>
+- <strong>アクセス権限の細分化</strong>：チームメンバーごとに必要な情報のみを共有できます<br>
+- <strong>検索効率の向上</strong>：関連する情報が一つのノートブックにまとまっているため、目的の情報を素早く見つけられます<br>
+- <strong>バックアップとリスク分散</strong>：一つのノートブックに問題が発生しても、他のプロジェクトへの影響を最小限に抑えられます</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E5%88%A5%E3%83%8E%E3%83%BC%E3%83%88%E3%83%96%E3%83%83%E3%82%AF%E5%88%86%E5%89%B2%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%88%A6%E7%95%A5.jpg" alt="プロジェクト別ノートブック分割の基本戦略" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">プロジェクト別ノートブック分割の基本戦略</h2>
+<h3 id="rtoc-3">1. 機能別分割アプローチ</h3>
+<p>最も基本的な分割方法は、機能やプロジェクトの性質に基づく分類です。例えば：<br>
+<strong>マーケティング部門の場合</strong><br>
+- ブランディング戦略ノートブック<br>
+- SNS運用ノートブック<br>
+- 広告キャンペーンノートブック<br>
+- 市場調査ノートブック<br>
+<strong>開発部門の場合</strong><br>
+- 要件定義ノートブック<br>
+- 技術仕様ノートブック<br>
+- テスト結果ノートブック<br>
+- 運用保守ノートブック</p>
+<h3 id="rtoc-4">2. 時系列別分割アプローチ</h3>
+<p>長期間にわたるプロジェクトでは、時系列での分割が効果的です：<br>
+- <strong>フェーズ1：企画・設計段階</strong><br>
+- <strong>フェーズ2：開発・制作段階</strong><br>
+- <strong>フェーズ3：テスト・検証段階</strong><br>
+- <strong>フェーズ4：リリース・運用段階</strong></p>
+<h3 id="rtoc-5">3. 組織別分割アプローチ</h3>
+<p>大規模な組織では、部署やチーム別の分割も重要です：<br>
+- 経営企画ノートブック<br>
+- 人事部ノートブック<br>
+- 財務部ノートブック<br>
+- 営業部ノートブック</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効率的な統合テクニック</h2>
+<h3 id="rtoc-7">共通リソースノートブックの活用</h3>
+<p>複数のプロジェクトで共通して使用する情報は、専用の「共通リソースノートブック」を作成して管理します。<br>
+<strong>共通リソースに含める情報</strong><br>
+- 会社の基本情報・方針<br>
+- 業界のトレンド情報<br>
+- 競合他社の分析データ<br>
+- よく使用するテンプレート<br>
+- 参考文献・リンク集</p>
+<h3 id="rtoc-8">クロスリファレンス機能の活用</h3>
+<p>NotebookLM内で異なるノートブック間の関連性を示すために、明確な参照システムを構築します：<br>
+- <strong>プロジェクトコード</strong>の統一（例：MKT-2024-001）<br>
+- <strong>関連ノートブック</strong>の明記<br>
+- <strong>更新履歴</strong>の記録<br>
+- <strong>責任者</strong>の明確化</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E9%81%8B%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95.jpg" alt="運用ルールの設定方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">運用ルールの設定方法</h2>
+<h3 id="rtoc-10">命名規則の統一</h3>
+<p>ノートブックの命名には一貫性のあるルールを設けることが重要です：<br>
+<strong>推奨命名パターン</strong><br>
+[部署略称]_[プロジェクト名]_[年度]_[バージョン]<br>
+例：<br>
+MKT_BrandRenewal_2024_v1<br>
+DEV_WebSystem_2024_Phase1<br>
+HR_RecruitmentCampaign_2024_Q1</p>
+<h3 id="rtoc-11">更新・メンテナンススケジュール</h3>
+<p>定期的な見直しと整理を行うためのスケジュールを設定します：<br>
+<strong>週次メンテナンス</strong><br>
+- 不要な情報の削除<br>
+- 新しい情報の整理<br>
+- リンクの確認<br>
+<strong>月次レビュー</strong><br>
+- ノートブック構成の見直し<br>
+- 使用頻度の分析<br>
+- 統合・分割の検討<br>
+<strong>四半期整理</strong><br>
+- アーカイブ化の実行<br>
+- 新規ノートブックの計画<br>
+- 運用ルールの見直し</p>
+<h3 id="rtoc-12">アクセス権限管理</h3>
+<p>チーム運用では明確な権限管理が必要です：<br>
+<strong>権限レベル設定</strong><br>
+- <strong>管理者</strong>：全ノートブックの編集・削除権限<br>
+- <strong>編集者</strong>：担当ノートブックの編集権限<br>
+- <strong>閲覧者</strong>：参照のみの権限</p>
+<h2 id="rtoc-13" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的な運用フロー</h2>
+<h3 id="rtoc-14">新規プロジェクト開始時</h3>
+<p>1. <strong>ノートブック作成</strong><br>
+- 命名規則に従ったノートブック作成<br>
+- 基本的なセクション構成の設定<br>
+- 関連メンバーの権限設定<br>
+2. <strong>初期セットアップ</strong><br>
+- プロジェクト概要の記録<br>
+- 目標・スケジュールの設定<br>
+- 必要なソースの追加<br>
+3. <strong>チーム共有</strong><br>
+- メンバーへの通知<br>
+- 使用方法の説明<br>
+- 更新ルールの周知</p>
+<h3 id="rtoc-15">プロジェクト進行中の管理</h3>
+<p><strong>週次の定例作業</strong><br>
+- 進捗状況の更新<br>
+- 新しい資料の追加<br>
+- 課題・リスクの記録<br>
+<strong>情報の整理</strong><br>
+- 重要度による分類<br>
+- 古い情報のアーカイブ化<br>
+- 検索しやすい構造の維持</p>
+<h3 id="rtoc-16">プロジェクト完了時の処理</h3>
+<p>1. <strong>最終整理</strong><br>
+- 最終成果物の記録<br>
+- 学んだ教訓の文書化<br>
+- 次回への引き継ぎ事項の整理<br>
+2. <strong>アーカイブ化</strong><br>
+- 完了プロジェクトのアーカイブ移動<br>
+- 必要に応じた圧縮・統合<br>
+- アクセス権限の調整</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E8%A4%87%E6%95%B0%E3%83%8E%E3%83%BC%E3%83%88%E3%83%96%E3%83%83%E3%82%AF%E9%81%8B%E7%94%A8%E3%81%AE%E6%B3%A8%E6%84%8F%E7%82%B9%E3%81%A8%E3%83%99%E3%82%B9%E3%83%88%E3%83%97%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%82%B9.jpg" alt="複数ノートブック運用の注意点とベストプラクティス" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">複数ノートブック運用の注意点とベストプラクティス</h2>
+<h3 id="rtoc-18">情報の重複を避ける工夫</h3>
+<p>複数ノートブック運用では情報の重複が課題となります：<br>
+<strong>重複防止策</strong><br>
+- 情報の「マスター」となるノートブックを明確化<br>
+- 他のノートブックでは参照リンクのみを記載<br>
+- 定期的な重複チェックの実施</p>
+<h3 id="rtoc-19">検索効率を保つテクニック</h3>
+<p>ノートブックが増えると検索が困難になる可能性があります：<br>
+<strong>検索効率化のポイント</strong><br>
+- 統一されたタグ付けルール<br>
+- キーワードの標準化<br>
+- 概要ページでの全体マップ作成</p>
+<h3 id="rtoc-20">チーム間の連携強化</h3>
+<p><strong>定期的な情報共有</strong><br>
+- 月次の全体共有会議<br>
+- ノートブック更新状況の報告<br>
+- 課題・改善点の検討<br>
+<strong>コミュニケーションルール</strong><br>
+- 重要な更新時の通知方法<br>
+- 質問・相談の窓口設定<br>
+- フィードバック収集システム</p>
+<h2 id="rtoc-21" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度な運用テクニック</h2>
+<h3 id="rtoc-22">テンプレート化による効率化</h3>
+<p>よく使用するノートブック構成をテンプレート化することで、新規プロジェクトの立ち上げが迅速になります：<br>
+<strong>基本テンプレート構成例</strong><br>
+- プロジェクト概要<br>
+- 目標・KPI設定<br>
+- スケジュール・マイルストーン<br>
+- リソース・参考資料<br>
+- 進捗管理・課題管理<br>
+- 成果物・報告書</p>
+<h3 id="rtoc-23">分析とレポーティング</h3>
+<p>複数ノートブックから得られるデータを活用して、組織全体の知見を蓄積します：<br>
+- プロジェクト成功要因の分析<br>
+- よく参照される情報の特定<br>
+- 効率的な作業パターンの発見<br>
+- 改善提案の作成<br>
+NotebookLMの複数ノートブック管理は、単なるツールの使い分けではなく、組織の知識管理戦略の中核となる重要な取り組みです。適切な分割戦略と統合テクニック、そして継続可能な運用ルールを確立することで、AI活用による生産性向上を最大限に実現できます。<br>
+始めは小さなプロジェクトから実践し、徐々に規模を拡大していくことで、自社に最適な運用方法を見つけることができるでしょう。継続的な改善と最適化を心がけることが、成功への鍵となります。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">NotebookLM · ワークフロー · 複数ノートブック · 情報整理 · 知識管理 · チーム運用 · 生産性向上 · AI活用 · プロジェクト管理 · 業務効率化</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7%E6%89%8B%E6%9B%B8%E3%81%8D%E3%83%A1%E3%83%A2%E3%82%92%E6%B4%BB%E7%94%A8%EF%BC%81ocr%E7%B2%BE%E5%BA%A6%E3%82%92%E5%90%91%E4%B8%8A%E3%81%95%E3%81%9B%E3%82%8B%E3%83%97%E3%83%AD/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMで手書きメモを活用！OCR精度を向上させるプロンプトテクニック</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%AE%E5%85%B1%E6%9C%89%E8%A8%AD%E5%AE%9A%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E6%A8%A9%E9%99%90%E7%AE%A1%E7%90%86%E3%81%A8%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E6%B4%BB/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMの共有設定完全ガイド：権限管理と効果的な活用法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

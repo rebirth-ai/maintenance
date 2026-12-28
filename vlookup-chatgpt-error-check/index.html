@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLOOKUPのエラーをChatGPTに相談するには｜列番号・範囲・一致条件を確かめる - Re-BIRTH株式会社</title>
+<meta name="description" content="VLOOKUPのエラーをChatGPTに相談するときに伝える式・参照範囲・欲しい答えを整理。3列の表で6列目を指定した例から、列番号と完全一致の条件を確かめます。エラーが消えた後の値の照合と、見つからないコードの扱いも解説します。">
+<link rel="canonical" href="https://re-birth-ai.com/vlookup-chatgpt-error-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="VLOOKUPのエラーをChatGPTに相談するには｜列番号・範囲・一致条件を確かめる - Re-BIRTH株式会社">
+<meta property="og:description" content="VLOOKUPのエラーをChatGPTに相談するときに伝える式・参照範囲・欲しい答えを整理。3列の表で6列目を指定した例から、列番号と完全一致の条件を確かめます。エラーが消えた後の値の照合と、見つからないコードの扱いも解説します。">
+<meta property="og:url" content="https://re-birth-ai.com/vlookup-chatgpt-error-check/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/10/rebirth-first6-article-f1318ab92a7b6f81b103fccc-059e887b91c5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "VLOOKUPのエラーをChatGPTに相談するには｜列番号・範囲・一致条件を確かめる", "datePublished": "2026-10-17T17:22:11+09:00", "dateModified": "2026-11-16T14:44:08+09:00", "mainEntityOfPage": "https://re-birth-ai.com/vlookup-chatgpt-error-check/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/10/rebirth-first6-article-f1318ab92a7b6f81b103fccc-059e887b91c5.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-10-17T17:22:11+09:00">2026年10月17日</time></p><h1>VLOOKUPのエラーをChatGPTに相談するには｜列番号・範囲・一致条件を確かめる</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/10/rebirth-first6-article-f1318ab92a7b6f81b103fccc-059e887b91c5.jpg" alt="VLOOKUPのエラーをChatGPTに相談するには｜列番号・範囲・一致条件を確かめる" fetchpriority="high" decoding="async"></figure><div class="entry-content"><style data-rebirth-article-css="article-f1318ab92a7b6f81b103fccc">
+.rb-visual-05-r003{--lesson-green:#126348;--lesson-ink:#172f36;color:var(--lesson-ink);line-height:1.85;min-width:0;max-width:100%;font-size:1rem} .rb-visual-05-r003 *{box-sizing:border-box} .rb-visual-05-r003 p,.rb-visual-05-r003 li{overflow-wrap:anywhere} .rb-visual-05-r003>h2{margin:2.8em 0 1em;scroll-margin-top:100px} .rb-visual-05-r003 .lesson-figure{margin:1.4em 0 2em;padding:1em;border:1px solid #bfd1ca;border-radius:8px;background:#fff;min-width:0;max-width:100%} .rb-visual-05-r003 figcaption{font-weight:700;font-size:.88em;margin:0 0 1em;color:#36574b} .rb-visual-05-r003 .lesson-scroll{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain;border:1px solid #bfd1ca} .rb-visual-05-r003 table{border-collapse:collapse;width:100%;min-width:560px;line-height:1.65;font-size:.92em;margin:0;background:#fff} .rb-visual-05-r003 caption{caption-side:top;text-align:left;padding:.8em;background:#eef5f0;font-weight:700} .rb-visual-05-r003 td,.rb-visual-05-r003 th{border:1px solid #d0ddd6;padding:.8em;text-align:left;vertical-align:top;color:var(--lesson-ink);background:transparent;overflow-wrap:anywhere} .rb-visual-05-r003 th{background:#eff5f1;font-weight:700} .rb-visual-05-r003 .lesson-result{border-top:2px solid var(--lesson-green);padding-top:.8em;margin-top:1em} .rb-visual-05-r003 .lesson-compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em} .rb-visual-05-r003 .lesson-compare>div{background:#f3f7f4;border-top:3px solid #126348;padding:.8em;min-width:0} .rb-visual-05-r003 .lesson-steps{padding-left:1.8em} .rb-visual-05-r003 .lesson-steps li{padding:.65em 0 .65em .2em;border-bottom:1px solid #d0ddd6} .rb-visual-05-r003 code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.93em;white-space:normal;overflow-wrap:anywhere;color:inherit;background:transparent} .rb-visual-05-r003 .formula-line{font-size:1.1em;background:#edf5f0;padding:.8em} .rb-visual-05-r003 mark{background:#ffe6a4;color:#172f36;padding:0 .14em} .rb-visual-05-r003 blockquote{border-left:3px solid #afc7ba;padding:.8em 1em;margin:1.5em 0;background:#f6f9f7} .rb-visual-05-r003 a{overflow-wrap:anywhere;text-decoration:underline} .rb-visual-05-r003 :focus-visible{outline:3px solid #245ca8;outline-offset:3px} .rb-visual-05-r003 .lesson-disclosure{font-size:.9em;border-left:3px solid #69877a;padding:.8em 1em;background:#f5f8f6} @media(max-width:600px){.rb-visual-05-r003 .lesson-compare{grid-template-columns:1fr} .rb-visual-05-r003 .lesson-figure{padding:.75em} .rb-visual-05-r003 table{min-width:530px;font-size:.88em} .rb-visual-05-r003 td,.rb-visual-05-r003 th{padding:.7em} .rb-visual-05-r003>h2{font-size:1.4em}}
+
+</style>
+<div class="rb-visual-05-r003">
+<p>VLOOKUPの式をChatGPTに相談するなら、エラー名だけでなく、式、参照する表の範囲、取り出したい値を一緒に示します。まず小さな表で、正しい答えを自分でも確認できるようにしておきましょう。</p>
+<p>下の例の誤りは、3列の参照範囲に対して「6列目」を指定していることです。金額のF列は、範囲内では3列目に当たります。列番号を直した後も、欲しい金額が返るかを元の表と照合しましょう。</p>
+<p class="lesson-disclosure">商品コードと金額を使った架空例で、修正する引数と期待する答えを確かめます。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">式・参照範囲・欲しい答えを一緒に用意する</a></li><li class="rtoc-item"><a href="#rtoc-2">列番号は、指定した範囲の左端から数える</a></li><li class="rtoc-item"><a href="#rtoc-3">元表を変えない条件で、ChatGPTへの依頼文を作る</a></li><li class="rtoc-item"><a href="#rtoc-4">エラーが消えても、返った値を元表と照合する</a></li><li class="rtoc-item"><a href="#rtoc-5">見つからないコードを、0円だと判断しない</a></li><li class="rtoc-item"><a href="#rtoc-6">参照資料</a></li></ol></div><h2 id="rtoc-1">式・参照範囲・欲しい答えを一緒に用意する</h2>
+<figure class="lesson-figure">
+<figcaption>商品コード「002」から金額1800を取り出す例</figcaption>
+<p><strong>B2の文字列「002」</strong>をD列で探し、同じ行のF列から金額<strong>1800</strong>を取り出します。</p>
+<div class="lesson-scroll" tabindex="0" role="region" aria-label="D1:F6：D2:F6は3列、5データ行">
+<table>
+<caption>D1:F6：D2:F6は3列、5データ行</caption>
+<thead>
+<tr>
+<th scope="col">行</th>
+<th scope="col">D｜範囲内1列目</th>
+<th scope="col">E｜範囲内2列目</th>
+<th scope="col">F｜範囲内3列目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">1</th>
+<td>商品コード</td>
+<td>品名</td>
+<td>金額</td>
+</tr>
+<tr>
+<th scope="row">2</th>
+<td>001</td>
+<td>用紙</td>
+<td>1200</td>
+</tr>
+<tr>
+<th scope="row">3</th>
+<td><strong>002 ← B2と一致</strong></td>
+<td>封筒</td>
+<td><mark>1800 ← 欲しい答え</mark></td>
+</tr>
+<tr>
+<th scope="row">4</th>
+<td>003</td>
+<td>ファイル</td>
+<td>900</td>
+</tr>
+<tr>
+<th scope="row">5</th>
+<td>004</td>
+<td>ラベル</td>
+<td>1500</td>
+</tr>
+<tr>
+<th scope="row">6</th>
+<td>005</td>
+<td>筆記具</td>
+<td>700</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="lesson-result"><strong>誤りの位置：</strong><code>=VLOOKUP(B2,D2:F6,<mark>6</mark>,FALSE)</code><br>D2:F6は3列なので、列番号6は範囲を超えます。公式仕様では<strong>#REF!</strong>に当たります。</p>
+</figure>
+<p>次の架空の表をD1:F6に置く想定です。見出しは1行目で、データはD2:F6の5行です。商品コードは、先頭の0も含めて文字列として扱います。</p>
+<div class="lesson-scroll" tabindex="0" role="region" aria-label="架空データと確認項目">
+<table>
+<caption>商品コード・品名・金額の架空データ</caption>
+<thead>
+<tr>
+<th scope="col">商品コード（D列）</th>
+<th scope="col">品名（E列）</th>
+<th scope="col" style="text-align: right;">金額（F列）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">001</th>
+<td>用紙</td>
+<td style="text-align: right;">1200</td>
+</tr>
+<tr>
+<th scope="row">002</th>
+<td>封筒</td>
+<td style="text-align: right;">1800</td>
+</tr>
+<tr>
+<th scope="row">003</th>
+<td>ファイル</td>
+<td style="text-align: right;">900</td>
+</tr>
+<tr>
+<th scope="row">004</th>
+<td>ラベル</td>
+<td style="text-align: right;">1500</td>
+</tr>
+<tr>
+<th scope="row">005</th>
+<td>筆記具</td>
+<td style="text-align: right;">700</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>検索用のB2にも、文字列の「002」が入っているとします。欲しい答えは1800です。封筒という品名でも、表の2行目という行番号でもありません。金額が欲しいことまで伝えます。</p>
+<p>確認する誤った式の例は、次のとおりです。</p>
+<p><code>=VLOOKUP(B2,D2:F6,6,FALSE)</code></p>
+<p>式の3番目の引数「6」は、参照範囲の何列目を返すかの指定です。Microsoftの公式資料は、指定した列番号が表の列数を超えると#REF!になると説明しています。[1] 参照先は3列だけです。6列目はありません。この例は、公式仕様に照らして列番号を見直す練習です。</p>
+<h2 id="rtoc-2">列番号は、指定した範囲の左端から数える</h2>
+<figure class="lesson-figure">
+<figcaption>修正するのは列番号：D2:F6では金額のF列が3列目</figcaption>
+<p class="formula-line"><code>=VLOOKUP(B2,D2:F6,<mark>3</mark>,FALSE)</code></p>
+<div class="lesson-scroll" tabindex="0" role="region" aria-label="各引数と元の表の対応">
+<table>
+<caption>各引数と元の表の対応</caption>
+<thead>
+<tr>
+<th scope="col">引数</th>
+<th scope="col">意味</th>
+<th scope="col">今回の条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">B2</th>
+<td>検索値</td>
+<td>文字列「002」、先頭0を保持</td>
+</tr>
+<tr>
+<th scope="row">D2:F6</th>
+<td>先頭列で検索する範囲</td>
+<td>D列が商品コード</td>
+</tr>
+<tr>
+<th scope="row">3</th>
+<td>範囲の左端から数えた列番号</td>
+<td>D=1 → E=2 → <strong>F=3（金額）</strong></td>
+</tr>
+<tr>
+<th scope="row">FALSE</th>
+<td>完全一致</td>
+<td>省略しない</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="lesson-result"><strong>期待結果：</strong>002の行のF列＝1800。シート全体のF=6と、範囲内F=3を混同しない。</p>
+<p><strong>参照範囲にも注意：</strong>E2:F6に変えると、先頭列は商品コードではなく品名になります。元表の列を増やしたり、コードの先頭の0を削除したりせず、まず列番号を見直してください。</p>
+</figure>
+<p>F列はシート全体では6列目ですが、VLOOKUPの列番号は、参照範囲の左端を1として数えます。[1] 今回のD2:F6では、D列が1、E列が2、F列が3です。</p>
+<p>したがって、金額を返す式の期待例は次の形になります。</p>
+<p><code>=VLOOKUP(B2,D2:F6,3,FALSE)</code></p>
+<p>この例では、元表と商品コードを保ったまま、列番号6を3へ直す案を確かめます。エラーを消すためだけに表の列を増やす必要はありません。</p>
+<p>検索するコードが範囲の先頭列にあることも確認してください。VLOOKUPの検索値は、指定した表の先頭列で探されます。[1] この例ではD列の商品コードがその役割です。範囲をE2:F6に変えると、先頭列は品名になり、同じ前提では使えません。</p>
+<p>末尾のFALSEは完全一致の指定です。公式資料では、TRUEまたは省略時は近似一致となり、先頭列が数値順またはアルファベット順に並んでいることを前提にすると説明されています。[1] 商品コードの一致を確認する今回は、FALSEを省略しない形で照合します。</p>
+<h2 id="rtoc-3">元表を変えない条件で、ChatGPTへの依頼文を作る</h2>
+<p>表と式を渡したうえで、答えてほしい点を絞ります。次は、上の架空データを使う依頼文です。</p>
+<blockquote>
+<p>D1:F6は架空の練習用表で、D列が商品コード、E列が品名、F列が金額です。データは「001・用紙・1200」「002・封筒・1800」「003・ファイル・900」「004・ラベル・1500」「005・筆記具・700」の5行です。商品コードと検索用B2の「002」は文字列で、先頭の0を保ちます。式は =VLOOKUP(B2,D2:F6,6,FALSE) です。商品コードから金額1800を取り出したい場合、どの引数を見直すべきか、参照範囲の列数と対応づけて説明してください。修正案は元表や検索コードを変えず、完全一致のまま示してください。列の追加、型変換、エラーの空欄置換はせず、入力が足りなければ確認事項を挙げてください。</p>
+</blockquote>
+<p>この依頼文では、元の式だけでなく、欲しい値と変えてはいけない入力も示しています。AIが別の金額を仮定して表を作り直したり、コードを勝手に短くしたりしたら、提案は採用しません。</p>
+<p>実際の業務表を扱う場合は、AIサービスへ送信してよい範囲を先に確認してください。顧客情報や社外秘の金額をそのまま貼らず、架空データや機密情報を含まない要約で、式の関係を説明できないか検討します。この例も、実在の取引データを使うことを前提にしていません。</p>
+<h2 id="rtoc-4">エラーが消えても、返った値を元表と照合する</h2>
+<figure class="lesson-figure">
+<figcaption>列番号を変えたときの期待値：エラーがなくても金額とは限らない</figcaption>
+<div class="lesson-scroll" tabindex="0" role="region" aria-label="B2が文字列002の場合">
+<table>
+<caption>B2が文字列002の場合</caption>
+<thead>
+<tr>
+<th scope="col">列番号</th>
+<th scope="col">返す対象・期待値</th>
+<th scope="col">判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">6</th>
+<td>範囲を超過 → #REF!</td>
+<td>参照範囲は3列</td>
+</tr>
+<tr>
+<th scope="row">2</th>
+<td>E列 → 封筒</td>
+<td>値は返る設計でも金額ではない</td>
+</tr>
+<tr>
+<th scope="row">3</th>
+<td>F列 → <strong>1800</strong></td>
+<td>元の表の金額1800を返す</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="lesson-result"><strong>境界確認：</strong>001なら1200、005なら700が期待値です。表の先頭行と最終行も検索範囲に含まれるかを確認します。</p>
+</figure>
+<p>列番号を2にした式では、返す対象はE列の品名です。この例で期待する値は「封筒」になります。エラー表示がなくても、欲しい金額1800とは違います。</p>
+<p>この違いは、式を眺めるだけでなく、何を答え合わせするかを決めておくと見つけやすくなります。</p>
+<div class="lesson-scroll" tabindex="0" role="region" aria-label="架空データと確認項目">
+<table>
+<caption>検索条件と期待する答えの確認表</caption>
+<thead>
+<tr>
+<th scope="col">確認する入力・指定</th>
+<th scope="col">表と数式から求めた期待値</th>
+<th scope="col">確認する点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">コード002、列番号3、完全一致</th>
+<td>1800</td>
+<td>金額を返す設計か</td>
+</tr>
+<tr>
+<th scope="row">コード002、列番号2、完全一致</th>
+<td>封筒</td>
+<td>品名を返していないか</td>
+</tr>
+<tr>
+<th scope="row">コード001、列番号3、完全一致</th>
+<td>1200</td>
+<td>データの先頭行を含むか</td>
+</tr>
+<tr>
+<th scope="row">コード005、列番号3、完全一致</th>
+<td>700</td>
+<td>データの最終行を含むか</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>提案された式を試すときは、この期待値と返った値を比べてください。エラーが消えたかだけでなく、金額と品名を取り違えていないかも確認できます。</p>
+<p>修正案を試す段階では、元の表を残した検証用のコピーを使い、コードと金額を見比べます。この例はB2の1件を調べる式です。複数行へコピーする場合の参照範囲のずれなどは、別に確認してください。</p>
+<h2 id="rtoc-5">見つからないコードを、0円だと判断しない</h2>
+<figure class="lesson-figure">
+<figcaption>コード「999」が見つからないときに確認すること</figcaption>
+<ol class="lesson-steps">
+<li><strong>入力：</strong>B2は文字列「999」。</li>
+<li><strong>検索：</strong>D2:F6の001〜005に一致なし。</li>
+<li><strong>期待される状態：</strong>完全一致で見つからない場合は <code>#N/A</code>。</li>
+<li><strong>確認：</strong>コードが表にあるか、検索範囲から行が漏れていないかを調べます。セルの表示に加え、値と型も確認します。</li>
+</ol>
+<p class="lesson-result"><strong>#N/Aは、金額が0円という意味ではありません。</strong>エラーを空欄で隠す前に、コードと検索範囲を確認します。コードの規則が分からないまま、先頭の0を削除しないでください。</p>
+</figure>
+<p>B2が文字列の「999」なら、今回の表には一致する商品コードがありません。Microsoftは、完全一致で値が見つからないときの#N/Aを説明しています。[1] この場合に調べるのは、コードが元表に存在するか、検索範囲から対象行が漏れていないかです。</p>
+<p>見つからないことと、金額が0円であることは違います。エラーを空欄に置き換えるだけでは、参照範囲やコードの問題を直したことにはなりません。</p>
+<p>入力の型も確認します。公式資料は、数値や日付を探す際、表の先頭列の値が文字列として保存されていると、想定外の値になる場合があると注意しています。[1] 今回の商品コードは、両側を文字列としてそろえた想定です。「002」と表示されているだけで、元の値や型まで同じだと決めつけないようにしましょう。</p>
+<p>ただし、先頭の0を落としてよいかは、コードのルール次第です。型が違いそうだからと元データを一括変換せず、何を同じコードとして扱うかを確認してから対応します。</p>
+<p>ChatGPTに相談するときは、式・参照表・欲しい値をそろえ、元表を変えない条件を添えます。提案された列番号と一致条件を確かめ、検証用のコピーで答えを照合してから、実データへの適用を検討してください。</p>
+<h2 id="rtoc-6">参照資料</h2>
+<p>確認日：2026年10月16日。数式と期待値は公式仕様と架空の表に基づく例です。利用するExcelで試し、元表の値と照合してください。</p>
+<ol>
+<li>Microsoft Support「VLOOKUP function」：<a href="https://support.microsoft.com/en-us/office/vlookup-function-0bbc8083-26fe-4963-8ab8-93a18ad188a1" target="_blank" rel="noopener noreferrer noopener noreferrer">https://support.microsoft.com/en-us/office/vlookup-function-0bbc8083-26fe-4963-8ab8-93a18ad188a1</a></li>
+</ol>
+</div>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">Excel · 業務効率化 · ChatGPT</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/excel-filter-function/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Excelのデータ抽出をAIに頼むプロンプト｜FILTER関数の条件と結果を確かめる</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/teams-transcription-ai-minutes/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Teamsの文字起こしで議事録を作るには｜AI要約との違い・開始前の確認</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

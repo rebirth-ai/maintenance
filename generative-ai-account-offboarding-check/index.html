@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成AIの退職者権限を点検するには｜APIキー・外部連携の確認手順</title>
+<meta name="description" content="情報システム・開発担当者向けの生成AI退職者権限点検。組織メンバー、共通ログイン、APIキー、外部連携を分け、引継ぎ先、停止対象、解除後の確認結果を記録します。秘密値は台帳に残しません。">
+<link rel="canonical" href="https://re-birth-ai.com/generative-ai-account-offboarding-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="生成AIの退職者権限を点検するには｜APIキー・外部連携の確認手順">
+<meta property="og:description" content="情報システム・開発担当者向けの生成AI退職者権限点検。組織メンバー、共通ログイン、APIキー、外部連携を分け、引継ぎ先、停止対象、解除後の確認結果を記録します。秘密値は台帳に残しません。">
+<meta property="og:url" content="https://re-birth-ai.com/generative-ai-account-offboarding-check/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-fixed-20261122-10176.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "生成AIの退職者権限を点検するには｜APIキー・外部連携の確認手順", "datePublished": "2026-11-26T09:00:00+09:00", "dateModified": "2026-11-22T19:58:12+09:00", "mainEntityOfPage": "https://re-birth-ai.com/generative-ai-account-offboarding-check/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-fixed-20261122-10176.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-26T09:00:00+09:00">2026年11月26日</time></p><h1>生成AIの退職者権限を点検するには｜APIキー・外部連携の確認手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rebirth-fixed-20261122-10176.jpg" alt="生成AIの退職者権限を点検するには｜APIキー・外部連携の確認手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p class="rebirth-short-answer">退職者の生成AI利用を点検する情報システム担当者は、組織メンバー、共通ログイン、APIキー、外部アプリ連携を別々に確認します。利用先と共有資産の引継ぎ先を特定し、停止対象を決めてから、各管理画面で解除と影響を確かめます。</p>
+<p class="rebirth-article-scope">対象は、サービスや連携の管理権限を持つ情報システム・開発担当者です。成果物は、接続ごとの停止・引継ぎの記録と確認結果です。総務が行う契約窓口への連絡や請求確認とは分け、サービスごとの操作は現在の公式案内と社内の権限に従います。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">接続ごとに解除の確認を残す</a></li><li class="rtoc-item"><a href="#rtoc-2">生成AIアカウントは、ログイン情報だけではない</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">人のログイン、組織のメンバー、共有資産を分ける</a></li><li class="rtoc-item"><a href="#rtoc-4">APIキーと外部アプリの接続も確認する</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">まず利用先を一覧にして担当者と資産を結び付ける</a></li><li class="rtoc-item"><a href="#rtoc-6">退職・契約終了時は、引継ぎと停止を順番に行う</a></li><li class="rtoc-item"><a href="#rtoc-7">異動時は削除ではなく、権限と所有者を組み替える</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">新しい役割に必要な範囲だけを付ける</a></li><li class="rtoc-item"><a href="#rtoc-9">個人用のAPIキーを他の人へ渡さない</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">共有アカウントや個人契約が見つかったら、例外として記録する</a></li><li class="rtoc-item"><a href="#rtoc-11">定期点検では、利用者・鍵・請求の記録を照合する</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">完了記録に「誰が・何を・いつ確認したか」を残す</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">参照資料</a></li></ol></div><h2 id="rtoc-1">接続ごとに解除の確認を残す</h2>
+<table>
+<caption>情報システム担当者が残す接続別の確認記録</caption>
+<thead>
+<tr>
+<th scope="col">接続</th>
+<th scope="col">確認すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">組織メンバー</th>
+<td>対象の役割、共有資産の後任、メンバー変更後の状態を確認する。</td>
+</tr>
+<tr>
+<th scope="row">共通ログイン</th>
+<td>会社のログイン連携と、サービス固有のログイン経路を分けて確認する。</td>
+</tr>
+<tr>
+<th scope="row">APIキー</th>
+<td>キーの識別名、利用処理、責任者を確認する。秘密値そのものは記録せず、停止が他の業務へ及ぼす影響も確かめる。</td>
+</tr>
+<tr>
+<th scope="row">外部アプリ連携</th>
+<td>接続先、許可範囲、解除する担当者と結果を確認する。</td>
+</tr>
+</tbody>
+</table>
+<p>停止する前に、組織で使い続ける処理や共有資産まで失わないかを担当者と確認します。完了記録には、確認した接続、実施者、実施日、解除後に確かめた状態、残る例外を残します。契約の費用処理は、権限解除とは別の担当へ渡します。</p>
+<p>大切なのは、対象を特定したうえで必要な業務資産を引き継ぎ、不要になった権限を止め、その結果を記録することです。アカウントの削除を急ぐと、必要な作業ファイルにアクセスできなくなったり、使われていない鍵や接続が残ったりするおそれがあります。製品ごとの操作やデータ保持、契約上の扱いは異なるため、利用中のサービスの最新ヘルプと契約を確認してください。</p>
+<h2 id="rtoc-2">生成AIアカウントは、ログイン情報だけではない</h2>
+<p>「アカウント」と一言で呼んでいても、管理する対象はいくつかに分かれます。最初に、誰の権限を外すのか、どの作業を引き継ぐのかを分けて考えましょう。</p>
+<h3 id="rtoc-3">人のログイン、組織のメンバー、共有資産を分ける</h3>
+<p>社員がブラウザーからログインする個人アカウントと、会社の契約内にあるワークスペースのメンバー資格は、別々に管理されることがあります。ワークスペースは、複数人で利用するサービス内の組織領域です。そこに保存された会話、ファイル、プロジェクトの所有者が、ログインする人と一致するとは限りません。</p>
+<p>棚卸しでは、本人が使うログイン、会社側の管理画面に登録されたメンバー、仕事で使うデータの所有者を別々の項目として記録します。会社メールでサインインしていても、個人の契約や個人所有のアカウントである場合があります。メールアドレスだけを見て「会社の管理対象」と判断せず、契約名義と管理者も確かめてください。</p>
+<h3 id="rtoc-4">APIキーと外部アプリの接続も確認する</h3>
+<p>APIキーは、プログラムがAIサービスのAPIへリクエストを送る際に、認証に使う秘密情報です。人のログインを無効にしても、その人が作ったAPIキーを使う処理が別に残る可能性があります。また、OAuth連携は、別のアプリにAIサービスやデータへのアクセスを許可する仕組みです。接続元のアプリ名、許可範囲、管理者を確認し、不要になった連携をサービスの手順に沿って取り消します。</p>
+<p>OpenAIはAPIキーをメンバー間で共有せず、メンバーごとに固有のキーを使うよう案内しています。これはOpenAIの案内であり、他社サービスの仕様を示すものではありません。APIを使っている場合は、対象サービスの管理画面と開発担当者に、キーの所有者・使い道・保管場所を確認してください。</p>
+<h2 id="rtoc-5">まず利用先を一覧にして担当者と資産を結び付ける</h2>
+<p>退職や異動が決まってから初めて利用サービスを探すと、申告されていないツールや自動処理を見落とすことがあります。サービスごとに、アカウントと作業資産を整理して書き出す台帳を用意しましょう。パスワードやAPIキーの実値は台帳に書かず、管理された保管先の名前だけを記録します。</p>
+<table>
+<caption>生成AIの利用先と認証・共有資産の記録欄</caption>
+<thead>
+<tr>
+<th>記録する項目</th>
+<th>台帳に残す内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>サービスと契約</td>
+<td>製品名、契約名義、利用部門、管理画面の場所、契約や更新の確認先</td>
+</tr>
+<tr>
+<td>利用者と権限</td>
+<td>会社メールやログインID、組織のメンバーか個人契約か、役割、最終確認日</td>
+</tr>
+<tr>
+<td>プログラム用の認証情報</td>
+<td>キーの識別名、利用する処理、管理責任者、秘密情報の保管先。キーの値そのものは記録しない</td>
+</tr>
+<tr>
+<td>外部アプリとの接続</td>
+<td>接続先のアプリ、許可した範囲、連携を管理する担当者</td>
+</tr>
+<tr>
+<td>共有資産</td>
+<td>ワークスペース、プロジェクト、ファイル、履歴など、引き継ぐ必要があるものと所有者</td>
+</tr>
+<tr>
+<td>費用と連絡先</td>
+<td>請求先、支払担当、利用継続を決める人、解約や変更の問い合わせ先</td>
+</tr>
+</tbody>
+</table>
+<p>全サービスに同じ項目を当てはめる必要はありません。該当しない項目は「なし」、まだ調べていない項目は「未確認」と記録し、推測で埋めないようにします。個人アカウントと会社のワークスペース、APIキー、連携アプリ、共有データの関係を図にしておくと、ひとりの利用者に複数の管理対象が結び付いていることを把握しやすくなります。</p>
+<figure class="wp-block-image size-large"><img alt="生成AIの台帳で、利用者・ワークスペース・APIキー・外部アプリ・共有データ・請求担当を関連付けて確認する図解" src="/wp-content/uploads/2026/11/rb-generative-ai-account-offboarding-check-e2dfa8b84176-inline-two.png" width="1200" height="800" loading="lazy" decoding="async"></p>
+<figcaption>人のログインと、組織の権限・認証情報・共有資産を分けて台帳に記録します。</figcaption>
+</figure>
+<h2 id="rtoc-6">退職・契約終了時は、引継ぎと停止を順番に行う</h2>
+<p>退職や委託契約の終了を処理するときは、個人アカウントの削除だけで終えず、必要な資産の引継ぎと各サービスの権限変更を一つの作業として管理します。次の流れは一般的な運用案です。実際の処理時期や担当者は、社内規程とサービスの仕様に合わせて決めてください。</p>
+<figure class="wp-block-image size-large"><img alt="退職・異動の通知から利用先の棚卸し、業務資産の引継ぎ、権限変更、利用停止の確認までを示す手順図" src="/wp-content/uploads/2026/11/rb-generative-ai-account-offboarding-check-dc87973845a8-inline-one.png" width="1200" height="800" loading="lazy" decoding="async"></p>
+<figcaption>対象を特定してから引き継ぎ、不要な権限を止め、最後に結果を記録します。</figcaption>
+</figure>
+<ol>
+<li><strong>処理の責任者を決める。</strong>人事や業務責任者からの連絡を受け、AIサービスを確認する管理担当を明確にします。利用部門、システム管理者、契約担当のどこまで確認するかも整理します。</li>
+<li><strong>本人の利用先を洗い出す。</strong>台帳をもとに、個人ログイン、ワークスペースのメンバー、APIキー、外部アプリとの接続、共有データを照合します。台帳にない利用先が見つかった場合は、契約・管理者・利用目的を確認してから処理対象に加えます。</li>
+<li><strong>必要な業務資産を引き継ぐ。</strong>業務で継続して必要なファイルやプロジェクトがあるか、所有者を変更できるか、エクスポートや保管が許可されているかを確認します。個人情報や機密情報の持ち出し、不要な複製を避け、社内ルールと契約に沿った方法だけを使います。</li>
+<li><strong>人の権限とプログラムの認証を分けて止める。</strong>管理画面からメンバーを停止・削除する手順、会社の認証基盤を使っている場合の処理、APIキーの失効、外部アプリの接続解除を別項目として確認します。キーを止めると自動処理が動かなくなることがあるため、利用先を特定して担当者へ影響を確かめます。</li>
+<li><strong>変更後の状態を確認する。</strong>管理画面のメンバー一覧、キーの状態、連携一覧、引き継いだ資産の所有者を再確認します。確認日時、確認した画面や記録、未完了の項目と次の担当者を台帳へ残します。秘密情報そのものや個人データを証拠として貼り付けないようにします。</li>
+</ol>
+<p>SSO（会社の認証基盤を使って複数サービスへログインする方式）を利用している場合も、認証基盤の利用停止とサービス側のメンバー削除・既存セッションの扱いが同じとは限りません。自動で連動するか、別の管理画面で確認する必要があるかを、サービスの説明で確かめてください。データが削除される時期や履歴の保持期間も、製品ごとに確認が必要です。</p>
+<h2 id="rtoc-7">異動時は削除ではなく、権限と所有者を組み替える</h2>
+<p>退職と異動を同じ処理にすると、異動した人の新しい業務に必要な権限まで失ったり、前の部署のデータをそのまま見られる状態にしたりすることがあります。異動では「前の役割から外す項目」と「新しい役割で与える項目」を別々に確認します。</p>
+<h3 id="rtoc-8">新しい役割に必要な範囲だけを付ける</h3>
+<p>まず、新しい部署で使うAIサービス、データ、操作範囲を責任者と確認します。必要な範囲が決まったら、新しい役割に対応した権限を付け、本人が利用できることを確かめます。そのうえで、前の部署の機密データや管理機能への権限を外します。サービスが役割別の権限を提供しない場合は、その制約を台帳に記し、追加の管理方法を検討します。</p>
+<p>共有のワークスペースやプロジェクトがある場合は、メンバー資格だけでなく、所有者・管理者・請求担当も見直します。担当者個人が所有者のままだと、次の担当が変更や停止を行えないことがあります。変更後の所有者を記録し、実際に管理画面で確認してください。</p>
+<h3 id="rtoc-9">個人用のAPIキーを他の人へ渡さない</h3>
+<p>異動した人のAPIキーをそのまま後任へ渡すのではなく、誰が使う処理なのかを確かめ、製品の推奨方法に沿って再設定します。OpenAIは、APIキーの共有を避けること、期限付きキーや定期的な入れ替えを検討することを案内しています。キーの更新では、後任の処理が新しい設定で動くことを確認してから、不要になった旧キーを失効させます。手順はサービスによって異なるため、実際の画面と最新の案内を確認してください。</p>
+<p>APIや接続設定の違いを確認する際は、<a href="/openai-claude-api-integration-comparison-checklist/">OpenAI APIとClaude APIの認証・入力・応答の確認票</a>が参考になります。また、利用者が参照できる文書や権限をどう試すかは、<a href="/enterprise-ai-chatbot-comparison/">企業向けAIチャットボットの比較方法</a>で扱っています。この記事ではサービスの比較ではなく、担当者が変わるときの運用を扱います。</p>
+<h2 id="rtoc-10">共有アカウントや個人契約が見つかったら、例外として記録する</h2>
+<p>台帳を作ると、会社のメールアドレスで登録されていない個人契約や、複数人が同じログイン情報を使っている状態が見つかることがあります。その場で利用履歴やアカウントを一括削除せず、契約名義、管理者、利用している業務、データの所有者、解約や移行の条件を確認します。</p>
+<p>利用者ごとの権限を設定できないサービスでは、誰がアクセスできるのかを把握し、共有情報の範囲を限定できるか確認します。個人用パスワードを共有する状態を続けるのではなく、組織の管理機能や個人別アカウントへ移せるかを検討してください。移行できない場合は、制約と暫定的な管理担当を台帳に記録し、契約や社内方針を確認するまで機密情報を追加しない選択肢もあります。</p>
+<p>削除を実行する前には、必要なデータが別の担当者から見られるか、データの保管・削除条件が契約に合うか、継続課金や自動処理への影響がないかを確認します。サービスがデータの所有者変更やエクスポートを提供しない場合は、推測で手順を作らず、サービス提供元の案内やサポート窓口で条件を確かめます。</p>
+<h2 id="rtoc-11">定期点検では、利用者・鍵・請求の記録を照合する</h2>
+<p>退職・異動時の処理だけでは、日常の利用開始や連携変更で追加されたアカウントを把握できないことがあります。担当者を決め、台帳を定期的に更新する日を設定しましょう。確認頻度は利用量、扱う情報、契約内容に応じて決めます。人事異動やサービス契約の変更があれば、次回の定期点検を待たずに台帳を更新します。</p>
+<h3 id="rtoc-12">完了記録に「誰が・何を・いつ確認したか」を残す</h3>
+<p>点検では、在籍者とサービスのメンバー一覧、担当者と台帳の所有者、APIキーや連携アプリの管理先、契約・請求の担当を照合します。実際のキー値やパスワードを書き写す必要はありません。管理画面で確認した日時、処理担当、対象サービス、対応結果、未確認の項目、次の見直し日を残せば、後から作業の抜けを調べやすくなります。</p>
+<table>
+<caption>点検の状態と次の対応</caption>
+<thead>
+<tr>
+<th>状態</th>
+<th>記録例</th>
+<th>次の対応</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>確認済み</td>
+<td>ワークスペースのメンバー一覧と台帳を照合した</td>
+<td>確認日と担当を記録する</td>
+</tr>
+<tr>
+<td>未確認</td>
+<td>APIキーの利用先が特定できていない</td>
+<td>開発担当に処理名と保管先を確認する</td>
+</tr>
+<tr>
+<td>要引継ぎ</td>
+<td>共有プロジェクトの所有者が異動予定者のまま</td>
+<td>後任と業務責任者を確認してから変更する</td>
+</tr>
+<tr>
+<td>例外</td>
+<td>個人契約のため会社の管理画面に表示されない</td>
+<td>名義・業務利用・契約条件を確認し、制約を記録する</td>
+</tr>
+</tbody>
+</table>
+<p>未確認の項目を「対応済み」と数えず、誰に何を確かめれば閉じられるかを書きます。NISTのSP 800-53は、情報システムと組織向けのセキュリティ・プライバシー管理策をまとめた資料です。自社の管理方法を検討する際の参考にはできますが、ここで示す台帳や頻度を、そのまま各社共通の義務や認証要件と扱うものではありません。</p>
+<h2 id="rtoc-13">参照資料</h2>
+<ul>
+<li><a href="https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety" rel="noopener noreferrer noopener noreferrer" target="_blank">OpenAI Help Center: Best practices for API key safety</a>（メンバー別のAPIキー、キー共有の回避、期限設定・ローテーションに関する案内。2026年11月19日確認）</li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final" rel="noopener noreferrer noopener noreferrer" target="_blank">NIST SP 800-53 Rev. 5: Security and Privacy Controls for Information Systems and Organizations</a>（情報システムと組織に向けたセキュリティ・プライバシー管理策のカタログ。2026年11月19日確認）</li>
+</ul>
+<p>ここで示した台帳項目と流れは一般的な運用例です。個々のサービスのログイン、権限、キー、データ保持、解約や請求の条件は、利用中の製品・契約・社内ルールで確認してください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-invoice-reading-validation-workflow/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">請求書AI読取の検証方法｜項目別の正誤と修正時間を記録する</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/human-in-the-loop-publication/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Human in the Loopの実践｜公開する記事と条件を決めてAIに任せる</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>経費精算の勘定科目をAIに提案させるには｜社内ルールと証憑を照合する手順</title>
+<meta name="description" content="経費精算でAIに勘定科目を提案させる方法を解説。社内ルールと証憑を照合し、不足・複合取引・税区分は経理担当者へ戻す手順を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-expense-account-code-review/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="経費精算の勘定科目をAIに提案させるには｜社内ルールと証憑を照合する手順">
+<meta property="og:description" content="経費精算でAIに勘定科目を提案させる方法を解説。社内ルールと証憑を照合し、不足・複合取引・税区分は経理担当者へ戻す手順を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-expense-account-code-review/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-expense-account-code-review-bffe8111e5ac-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "経費精算の勘定科目をAIに提案させるには｜社内ルールと証憑を照合する手順", "datePublished": "2026-12-02T18:00:00+09:00", "dateModified": "2026-12-02T18:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-expense-account-code-review/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-expense-account-code-review-bffe8111e5ac-thumbnail.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-02T18:00:00+09:00">2026年12月2日</time></p><h1>経費精算の勘定科目をAIに提案させるには｜社内ルールと証憑を照合する手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-ai-expense-account-code-review-bffe8111e5ac-thumbnail.jpg" alt="経費精算の勘定科目をAIに提案させるには｜社内ルールと証憑を照合する手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>経費精算の勘定科目をAIに提案させるなら、社内で承認済みの科目表と判断ルールを渡し、証憑から確認できた事実に基づく候補と理由だけを返させます。科目の確定、税区分、規程にない支出、証憑不足の扱いは経理担当者が確認し、候補をそのまま仕訳登録しない流れにします。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">AIに任せるのは「候補作り」まで</a></li><li class="rtoc-item"><a href="#rtoc-2">先に社内の科目表と判断ルールを整える</a></li><li class="rtoc-item"><a href="#rtoc-3">入力は事実・ルール・依頼を分ける</a></li><li class="rtoc-item"><a href="#rtoc-4">架空の例で候補と根拠を照合する</a></li><li class="rtoc-item"><a href="#rtoc-5">候補・要確認・差戻しを分ける</a></li><li class="rtoc-item"><a href="#rtoc-6">税務上の記録と科目候補は別に確認する</a></li><li class="rtoc-item"><a href="#rtoc-7">小さく試し、誤りの種類を記録する</a></li><li class="rtoc-item"><a href="#rtoc-8">運用を始める前の確認票</a></li><li class="rtoc-item"><a href="#rtoc-9">参照資料</a></li></ol></div><h2 id="rtoc-1">AIに任せるのは「候補作り」まで</h2>
+<p>経費精算の自動化を考えるとき、レシートの読み取り、勘定科目の提案、税区分の判断、会計システムへの登録を一つの仕事にまとめると、どこで誤りが起きたかを追いにくくなります。まず工程を分け、AIに任せる部分と人が承認する部分を明示します。</p>
+<p>今回の対象は、証憑の内容を社内の科目表に照らし、候補を出す工程です。証憑から読めない目的や、社内ルールに書かれていない条件をAIに推測させません。候補の根拠になった原文、確認が必要な項目、判断できない理由を一緒に返させます。</p>
+<p><strong>AIの回答は仕訳の確定ではありません。</strong>担当者は候補と証憑、社内ルールを照合し、承認後に会計ソフトへ登録します。会計ソフトへの自動登録まで行うなら、候補提案とは別の権限・承認・取消手順を設計してください。</p>
+<h2 id="rtoc-2">先に社内の科目表と判断ルールを整える</h2>
+<p>AIの入力に社内の科目表をそのまま添付するだけでは不十分です。科目名に加え、どの支出に使うか、似た科目との分け方、例外時の確認先を短く記載します。会社ごとに科目名や運用が異なるため、一般的な勘定科目の説明を社内ルールの代わりにしないことが大切です。</p>
+<table>
+<caption>科目候補を作る前に整理する社内ルールの例（科目名・条件は説明用）</caption>
+<thead>
+<tr>
+<th scope="col">社内科目の例</th>
+<th scope="col">候補にする条件</th>
+<th scope="col">人へ回す条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ソフトウェア利用料</td>
+<td>月額・年額のクラウドサービス利用で、契約期間と利用目的が確認できる</td>
+<td>初期設定費・機器購入など別の項目が同じ証憑に含まれる</td>
+</tr>
+<tr>
+<td>支払手数料</td>
+<td>決済・振込など、社内ルールで手数料に分類すると定めた費用</td>
+<td>商品代金やサービス利用料と一体で、内訳が読み取れない</td>
+</tr>
+<tr>
+<td>通信費</td>
+<td>通信回線や会社携帯など、社内ルールで通信費と定めた支出</td>
+<td>私用分との按分や、利用者・利用期間が確認できない</td>
+</tr>
+</tbody>
+</table>
+<p>この表は分類方法を説明するための架空例であり、特定企業の会計方針や一般的な会計処理を示すものではありません。実際に使うときは、自社の経理規程や科目表の正本を担当者が確認し、承認された最新版だけを入力に使います。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-expense-account-code-review-bc333ddb0a43-inline-one.png" alt="証憑の事実確認から社内科目表との照合、人による承認までの流れ" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<p>図の流れを作業にすると、「証憑の事実を抜き出す」「ルールに一致する科目候補を探す」「不足や例外を分ける」「人が承認する」の四段階です。金額や店名の読み取りが合っているかを確かめる工程と、どの科目にするかを決める工程も、記録上は分けておきます。</p>
+<h2 id="rtoc-3">入力は事実・ルール・依頼を分ける</h2>
+<p>AIへ渡す情報は、証憑から読めた事実、社内の分類ルール、AIにしてほしい作業の三つに分けます。領収書の記載を確認せずに「会議費にして」などと結論だけ指示すると、誤った前提を見つけられません。</p>
+<pre><code>【証憑から読み取った事実】
+発行元：証憑に記載された名称
+日付：証憑に記載された日付
+金額：証憑に記載された金額と税込・税抜の別
+内容：証憑に記載された品目・サービス
+利用目的：申請者が記入した目的（未記入なら「未記入」）
+
+【社内ルール】
+科目名：承認済み科目表の名称
+使用条件：科目表または経理規程に書かれた条件
+似た科目との区別：社内で承認済みの定義
+例外・不足時：候補を出さず、確認先へ回す条件
+
+【依頼】
+条件に一致する候補を最大1つ示す。
+根拠に使った証憑上の事実と社内ルールを分けて記す。
+不足・矛盾・複合取引・税区分の疑問があれば「要確認」とし、推測で補わない。
+この結果だけで仕訳を登録しない。</code></pre>
+<p>申請者が書く利用目的は、証憑に印刷された事実とは別の情報です。「取引先との打ち合わせ」と申告されていても、参加者や社内規程上の条件が確認できなければ、目的をAIが補ってはなりません。証憑にない情報は、根拠の出どころを明記するか、未確認として扱います。</p>
+<h2 id="rtoc-4">架空の例で候補と根拠を照合する</h2>
+<p><strong>【架空の例】</strong>以下は説明用の入力と判断例です。実在の会社、実際の申請、AIへの実入力や生成結果ではありません。科目名と条件も、この例だけの仮定です。</p>
+<p>仮に社内ルールが「業務用クラウドサービスの定期利用料は『ソフトウェア利用料』、決済時の振込・決済手数料は『支払手数料』」と定めているとします。架空の証憑には「業務用タスク管理サービス、月額利用料、5,500円、2026年10月分」と記載があり、申請者は「プロジェクト管理に使用」と記入しています。</p>
+<p>この条件では、AIへの依頼結果として期待するのは、例えば「候補：ソフトウェア利用料」「根拠：証憑の『月額利用料』と社内ルールの『業務用クラウドサービスの定期利用料』が一致」「要確認：税区分は経理担当者が証憑と適用条件を確認」といった形式です。この文章は結果の書式を示したもので、実際のAI出力や処理実績ではありません。</p>
+<p>人は、証憑に記載されたサービス・期間・金額と申請目的が揃っているかを照合します。もし同じ請求に端末購入や初期設定作業が含まれていれば、単一の科目候補にまとめず、明細を分ける必要があるか経理へ回します。証憑が「利用料」としか示していないのに、年額契約や業務利用をAIが付け足した場合も差し戻します。</p>
+<p>架空例で確認するポイントは、科目名がもっともらしいかだけではありません。<strong>候補が、どの原文とどの社内ルールに結び付いているか</strong>、根拠にない目的や税区分を追加していないか、例外を人へ渡せるかを見ます。</p>
+<h2 id="rtoc-5">候補・要確認・差戻しを分ける</h2>
+<p>すべての申請に必ず科目を返す設計にしないでください。科目表に一致する候補があっても、証憑の情報が足りなければ判断を保留します。どこから人が確認するかを先に決めると、AIが自信ありげに不足情報を補う状況を運用で止めやすくなります。</p>
+<table>
+<caption>経理担当者へ渡す条件と、AIに返させる状態</caption>
+<thead>
+<tr>
+<th scope="col">確認できた状態</th>
+<th scope="col">AIの返答</th>
+<th scope="col">次の担当作業</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>証憑の内容と社内ルールが一つの候補に一致</td>
+<td>候補・一致した原文・ルールを提示</td>
+<td>証憑と入力情報を確認して承認する</td>
+</tr>
+<tr>
+<td>日付・金額・品目など必要な事実が不足</td>
+<td>「要確認」と不足項目を表示</td>
+<td>申請者へ確認し、証憑を補う</td>
+</tr>
+<tr>
+<td>複数品目、按分、例外的な支出が含まれる</td>
+<td>候補を確定せず「経理確認」へ回す</td>
+<td>経理規程や個別条件を照合する</td>
+</tr>
+<tr>
+<td>税区分・控除可否など税務上の判断を含む</td>
+<td>科目候補と切り離して「税務確認」と表示</td>
+<td>担当者が最新の根拠資料を確認する</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-expense-account-code-review-7eb3a7d0cb1d-inline-two.png" alt="科目ルールとの一致、不足、複合取引に応じて候補提示か経理確認へ分ける判断図" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<p>例外を受け取る窓口も、試験前に決めます。「経理へ確認」とだけ表示して担当部署や申請者の次の行動が分からないなら、業務フローは完成していません。申請画面に戻すのか、経理担当の確認待ち一覧へ送るのか、誰が回答し、何を記録するかまで決めてください。</p>
+<h2 id="rtoc-6">税務上の記録と科目候補は別に確認する</h2>
+<p>勘定科目の候補が出たことは、税務上必要な確認が終わったことを意味しません。国税庁は、仕入税額控除のために保存する帳簿の記載事項として、取引相手、年月日、取引内容、支払対価の額などを説明しています。請求書等の記載事項にも、取引内容や金額、適用税率、消費税額等が含まれます。適用される条件は取引や特例によって異なるため、個別の判断は最新の公式情報と社内の専門担当者に確認してください。</p>
+<p>そのため、AIの結果には「科目候補」と「証憑・帳簿の確認事項」を別の項目として持たせます。科目候補が正しそうでも、相手先、日付、内容、金額が原資料と一致するかは別に照合します。税率の異なる取引が混在している場合や、適用条件が読み取れない場合は、科目候補だけで処理を進めず、経理担当者へ回します。</p>
+<p>この記事の手順は、税務判断を自動化する方法や法令上の適合を保証するものではありません。AIを使う場合も、会社の経理規程、証憑の保存方法、利用サービスの情報管理条件を担当者が確認します。</p>
+<h2 id="rtoc-7">小さく試し、誤りの種類を記録する</h2>
+<p>試験では、科目表の代表的な支出だけでなく、証憑不足、複数品目、用途の記入漏れ、似た科目、税区分が不明なケースも用意します。最初は架空データで画面や出力形式を確かめ、実データを使う段階は会社が承認したサービス・アカウント・保存条件を確認してからにします。</p>
+<p>試験記録には、入力した証憑情報、参照した科目表の版、出力候補、根拠として挙げた原文、担当者の判断、修正理由を残します。誤りは「読み取り間違い」「科目表にルールがない」「例外を候補にした」「税区分まで推測した」など原因別に分けます。修正したら、同じ入力だけでなく、似た例外にも同じ振り分けができるかを確認します。</p>
+<p>これは品質や処理時間を保証する実験ではありません。数件の架空例だけで精度や削減時間を推定せず、承認者が確認した記録を基に、業務範囲を段階的に判断します。NISTのAIリスク管理枠組みは任意利用の指針で、AIの設計・開発・利用・評価における信頼性の考慮を支援するものです。ここで示す試験記録も、その考え方を経費処理に合わせた実務上の提案であり、NISTへの適合認定を意味しません。</p>
+<h2 id="rtoc-8">運用を始める前の確認票</h2>
+<p>開始前に、次の項目を経理・情報管理・システム担当者で埋めます。一つでも未決なら、自動処理へ進めず、決定する人と期限を記録してください。</p>
+<ul>
+<li>参照する科目表・経理規程の正本、版、更新責任者</li>
+<li>証憑から読み取る事実と、申請者が入力する目的の区分</li>
+<li>候補を出さず人へ回す条件と、実際に対応する窓口</li>
+<li>税区分・按分・複合取引の判断者</li>
+<li>AIサービスへ入力できる情報、保存・再利用の条件</li>
+<li>承認後に登録する人、登録の取消・訂正手順、記録の保存先</li>
+<li>試験結果を見直す担当者と、科目表を更新したときの再確認方法</li>
+</ul>
+<p>OpenAIのStructured Outputsのように、対応するAPIで出力形式をJSON Schemaに合わせる機能を使えば、候補・根拠・要確認理由などの欄を揃える助けになります。ただし、形式が合っていても、社内ルールとの一致や証憑の正しさが自動で保証されるわけではありません。OpenAIの公式資料も、拒否・未完了・APIエラーへの対応や、スキーマに含まれない業務ルールの検証は別途必要と説明しています。別の製品では同じ機能があると決めつけず、利用する製品の仕様を個別に確認してください。</p>
+<p>次にAIチャットや業務ツールを選ぶ場合は、<a href="/generative-ai-chat-types-response-action/">生成AIチャットの種類を整理する記事</a>で、文章を作るだけか、資料を検索するか、外部処理まで行うかを分けてから比較すると、必要な権限を絞りやすくなります。経費精算ではまず「候補提示」と「承認後の登録」を分離し、誰が何を確かめるかが決まってから、システム連携を検討してください。</p>
+<p>AIに経費精算の勘定科目を提案させるときは、社内ルールの候補、証憑上の根拠、判断できない条件を同じ記録に残します。AIが答えを返したかではなく、担当者が原資料と照合して承認できたかを完了条件にすれば、曖昧な申請を自動で確定する流れを避けられます。</p>
+<h2 id="rtoc-9">参照資料</h2>
+<ul>
+<li>国税庁「<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6497.htm" target="_blank" rel="noopener noreferrer noopener noreferrer">No.6497 仕入税額控除のために保存する帳簿および請求書等の記載事項</a>」—帳簿・請求書等の記載事項。</li>
+<li>NIST「<a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer noopener noreferrer">AI Risk Management Framework</a>」—任意利用のAIリスク管理枠組みの説明。</li>
+<li>OpenAI「<a href="https://developers.openai.com/api/docs/guides/structured-outputs" target="_blank" rel="noopener noreferrer noopener noreferrer">Structured model outputs</a>」—スキーマ準拠出力と、拒否・エラー・業務ルール検証の説明。</li>
+</ul>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-agent-company-social-links/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">会社SNSのリンクをホームページに載せる前に｜個人用と会社発信を分けた実例</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/generative-ai-product-copy-evidence-check/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">生成AIの商品説明文を公開前に確認する｜仕様・価格・保証の根拠照合</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

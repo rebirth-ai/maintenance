@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeのサブエージェント完全ガイド｜並列エージェントで開発を自動化する実践手順 - Re-BIRTH株式会社</title>
+<meta name="description" content="Claude Codeのサブエージェントを実運用ベースで解説。.claude/agents/の設定ファイルの書…">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code-subagents-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Codeのサブエージェント完全ガイド｜並列エージェントで開発を自動化する実践手順 - Re-BIRTH株式会社">
+<meta property="og:description" content="Claude Codeのサブエージェントを実運用ベースで解説。.claude/agents/の設定ファイルの書…">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code-subagents-guide/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/06/claude-code-subagents-v2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeのサブエージェント完全ガイド｜並列エージェントで開発を自動化する実践手順", "datePublished": "2026-06-02T14:37:36+09:00", "dateModified": "2026-06-02T17:48:13+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code-subagents-guide/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/06/claude-code-subagents-v2.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-06-02T14:37:36+09:00">2026年6月2日</time></p><h1>Claude Codeのサブエージェント完全ガイド｜並列エージェントで開発を自動化する実践手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/06/claude-code-subagents-v2.jpg" alt="Claude Codeのサブエージェント完全ガイド｜並列エージェントで開発を自動化する実践手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>Claude Code を使い込むと、1つのセッションにすべてを任せるより「役割ごとに分けた<strong>サブエージェント</strong>」へ仕事を振り分けたほうが、速く・正確に・コンテキスト切れせずに進むことに気づきます。本記事では、Claude Code のサブエージェントを実際に運用した手順を、設定ファイルの中身・呼び出し方・並列実行・つまずいた罠まで、コピペで再現できる形で解説します。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">サブエージェントとは？通常のClaude Codeと何が違うのか</a></li><li class="rtoc-item"><a href="#rtoc-2">サブエージェントの作り方：.claude/agents/ に1ファイル置くだけ</a></li><li class="rtoc-item"><a href="#rtoc-3">呼び出し方：自動委譲と明示呼び出しの2通り</a></li><li class="rtoc-item"><a href="#rtoc-4">実践：複数サブエージェントの並列実行でレビュー時間を短縮</a></li><li class="rtoc-item"><a href="#rtoc-5">運用でつまずいた3つの罠と解決策</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">1. 全部 opus にして遅い・高コストになった</a></li><li class="rtoc-item"><a href="#rtoc-7">2. tools を絞らず、レビュー役がファイルを書き換えた</a></li><li class="rtoc-item"><a href="#rtoc-8">3. サブエージェントに文脈を渡し忘れて的外れな結論が返った</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">Codex CLI・Cursorとの違い</a></li><li class="rtoc-item"><a href="#rtoc-10">まとめ</a></li></ol></div><h2 id="rtoc-1">サブエージェントとは？通常のClaude Codeと何が違うのか</h2>
+<p>サブエージェントとは、特定の役割（例：コードレビュー、テスト実行、調査）に特化させた<strong>独立コンテキストのClaude</strong>です。メインのセッションから仕事を切り出して渡すと、サブエージェントは<strong>自分専用の会話履歴・専用のツール権限・専用のシステムプロンプト</strong>で作業し、結論だけをメインに返します。</p>
+<p>これが効くのは次の3点です。</p>
+<ul>
+<li><strong>コンテキスト汚染を防ぐ</strong>：大量のファイルを読む調査タスクを切り出せば、メインの会話に検索ノイズが流れ込まない。返ってくるのは要約だけ。</li>
+<li><strong>役割ごとに最適化できる</strong>：レビュー役は厳しめのプロンプト、生成役は別プロンプト、とキャラを分けられる。</li>
+<li><strong>並列で同時に走らせられる</strong>：独立しているので、複数のサブエージェントを一度に起動して待ち時間を短縮できる。</li>
+</ul>
+<h2 id="rtoc-2">サブエージェントの作り方：.claude/agents/ に1ファイル置くだけ</h2>
+<p>サブエージェントは <code>.claude/agents/</code> ディレクトリ（プロジェクト単位）または <code>~/.claude/agents/</code>（全プロジェクト共通）に Markdown ファイルを1つ置くだけで定義できます。先頭の YAML フロントマターで設定し、本文がそのエージェントのシステムプロンプトになります。</p>
+<pre><code>---
+name: code-reviewer
+description: 変更差分をレビューしてバグと改善点を指摘する専門エージェント
+model: sonnet
+tools: Read, Grep, Bash
+---
+
+あなたはシニアのコードレビュアーです。与えられた差分に対して：
+1. 明確なバグ（null参照・境界条件・例外未処理）を最優先で指摘
+2. 命名・重複・過剰な複雑さなど可読性の問題を指摘
+3. 確信度の低い指摘は「要確認」と明示する
+指摘は file:line 形式で、修正案を添えて返してください。</code></pre>
+<p>各フィールドの意味は次の通りです。</p>
+<table>
+<thead>
+<tr>
+<th>フィールド</th>
+<th>役割</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>エージェントの識別名（呼び出しに使う）</td>
+<td>code-reviewer</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>「いつ使うか」。Claudeはこれを見て自動委譲を判断する</td>
+<td>差分レビュー専門</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>使うモデル。軽い作業はhaiku、難所はopusと使い分け</td>
+<td>sonnet / opus / haiku</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>許可するツール。絞るほど安全で速い</td>
+<td>Read, Grep, Bash</td>
+</tr>
+</tbody>
+</table>
+<p><code>tools</code> を省略するとメインと同じ全ツールを継承します。レビュー役に <code>Write</code> を与えない、のように<strong>最小権限で絞る</strong>のがコツです。</p>
+<h2 id="rtoc-3">呼び出し方：自動委譲と明示呼び出しの2通り</h2>
+<p>定義したサブエージェントは2つの方法で起動します。</p>
+<p><strong>① 自動委譲</strong>：タスク内容が <code>description</code> に合致すると、Claude Code が自動でそのサブエージェントに振ります。明示しなくても「差分をレビューして」と頼めば code-reviewer が呼ばれます。</p>
+<p><strong>② 明示呼び出し</strong>：確実に使わせたいときは名前を指定します。</p>
+<pre><code>use the code-reviewer subagent to review my staged changes</code></pre>
+<p>登録済みのサブエージェント一覧は <code>/agents</code> コマンドで確認・編集できます。</p>
+<h2 id="rtoc-4">実践：複数サブエージェントの並列実行でレビュー時間を短縮</h2>
+<p>サブエージェントの真価は<strong>並列実行</strong>にあります。たとえば「バグ」「セキュリティ」「パフォーマンス」の3観点でレビューしたいとき、3つのサブエージェントを<strong>同時に</strong>起動すれば、直列で3回回すより待ち時間が大幅に減ります。1つのメッセージで複数のエージェントを呼べば、Claude Code はそれらを並行して走らせます。</p>
+<p>実運用での体感差は次の通りでした（中規模の差分・3観点レビューの例）。</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>進め方</th>
+<th>体感の待ち時間</th>
+<th>コンテキスト</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直列（1セッション）</td>
+<td>1つのClaudeに3観点を順番に</td>
+<td>長い（観点ごとに積み上がる）</td>
+<td>後半ほどノイズで劣化</td>
+</tr>
+<tr>
+<td>並列サブエージェント</td>
+<td>3エージェントを同時起動→結論だけ集約</td>
+<td>最も遅い1本ぶんで済む</td>
+<td>各自クリーンなまま</td>
+</tr>
+</tbody>
+</table>
+<p>ポイントは「メインは指揮に専念し、重い読み込みは各サブエージェントに閉じ込める」こと。返ってくるのが要約だけなので、メインの会話は最後まで見通しよく保てます。</p>
+<h2 id="rtoc-5">運用でつまずいた3つの罠と解決策</h2>
+<h3 id="rtoc-6">1. 全部 opus にして遅い・高コストになった</h3>
+<p>最初はすべて高性能モデルにしていましたが、単純な検索や定型整形まで重いモデルを使うと遅く高くつきます。<strong>調査・整形は haiku、レビューは sonnet、設計判断は opus</strong> と <code>model</code> をタスク難度で割り当てたら、速度とコストが両立しました。</p>
+<h3 id="rtoc-7">2. tools を絞らず、レビュー役がファイルを書き換えた</h3>
+<p>レビュー専用のつもりが <code>tools</code> 未指定で <code>Write</code> を継承しており、勝手に修正してしまうことがありました。<strong>役割に必要なツールだけを明示</strong>（レビューは <code>Read, Grep</code> のみ）すれば、想定外の副作用を防げます。</p>
+<h3 id="rtoc-8">3. サブエージェントに文脈を渡し忘れて的外れな結論が返った</h3>
+<p>サブエージェントはメインの会話を自動では共有しません。<strong>渡すときに「対象ファイル・前提・期待する出力形式」を明記</strong>する必要があります。指示テンプレートを <code>CLAUDE.md</code> に書いておくと、毎回ブレずに渡せます。</p>
+<h2 id="rtoc-9">Codex CLI・Cursorとの違い</h2>
+<p>同じ「AIコーディング」でも設計思想が異なります。用途で選ぶのが現実的です。</p>
+<table>
+<thead>
+<tr>
+<th>ツール</th>
+<th>強み</th>
+<th>サブエージェント的な分業</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td>ターミナル常駐・ファイル定義のサブエージェント・並列実行・CLAUDE.md/MCP拡張</td>
+<td>得意（役割をファイルで量産できる）</td>
+</tr>
+<tr>
+<td>Codex CLI</td>
+<td>OpenAIモデルでのCLI補完・コード生成</td>
+<td>分業より単体補完寄り</td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>エディタ統合のUX・補完とチャットの一体感</td>
+<td>IDE内作業に最適</td>
+</tr>
+</tbody>
+</table>
+<p>「役割を分けて並列で回し、結論を集約する」運用を重視するなら、ファイル定義でエージェントを増やせる Claude Code が扱いやすい、というのが実運用の結論です。</p>
+<h2 id="rtoc-10">まとめ</h2>
+<p>Claude Code のサブエージェントは、<code>.claude/agents/</code> に1ファイル置くだけで始められ、<strong>独立コンテキスト・最小権限・並列実行</strong>の3点で効きます。まずは「レビュー役」を1つ作り、<code>model</code> と <code>tools</code> をタスクに合わせて絞るところから試してみてください。役割が増えるほど、メインのClaudeは"指揮官"として身軽になり、開発全体のスピードと精度が上がります。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/%E6%9C%80%E6%96%B0%E7%94%BB%E5%83%8F%E7%94%9F%E6%88%90ai%E3%83%A2%E3%83%87%E3%83%AB%E5%AE%8C%E5%85%A8%E6%AF%94%E8%BC%83%EF%BC%81%E6%80%A7%E8%83%BD%E3%83%BB%E6%96%99%E9%87%91%E3%83%BB%E7%89%B9%E5%BE%B4/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">最新画像生成AIモデル完全比較！性能・料金・特徴を徹底解説</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/codex-cli-guide/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">OpenAI Codex CLIの使い方完全ガイド｜インストール・承認モード・Claude Codeとの違い</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

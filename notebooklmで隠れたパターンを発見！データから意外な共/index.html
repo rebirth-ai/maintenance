@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMで隠れたパターンを発見！データから意外な共通点を抽出する高度テクニック</title>
+<meta name="description" content="NotebookLMの高度な分析機能を活用して、複雑なデータセットから意外な共通点やパターンを抽出する実践的テクニックを詳しく解説。効果的なプロンプト設計から具体的な分析手法、ビジネス活用事例まで、データインサイト発見のノウハウを包括的に紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%A7%E9%9A%A0%E3%82%8C%E3%81%9F%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E3%82%92%E7%99%BA%E8%A6%8B%EF%BC%81%E3%83%87%E3%83%BC%E3%82%BF%E3%81%8B%E3%82%89%E6%84%8F%E5%A4%96%E3%81%AA%E5%85%B1/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMで隠れたパターンを発見！データから意外な共通点を抽出する高度テクニック">
+<meta property="og:description" content="NotebookLMの高度な分析機能を活用して、複雑なデータセットから意外な共通点やパターンを抽出する実践的テクニックを詳しく解説。効果的なプロンプト設計から具体的な分析手法、ビジネス活用事例まで、データインサイト発見のノウハウを包括的に紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%A7%E9%9A%A0%E3%82%8C%E3%81%9F%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E3%82%92%E7%99%BA%E8%A6%8B%EF%BC%81%E3%83%87%E3%83%BC%E3%82%BF%E3%81%8B%E3%82%89%E6%84%8F%E5%A4%96%E3%81%AA%E5%85%B1/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E9%9A%A0%E3%82%8C%E3%81%9F%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E3%82%92%E7%99%BA%E8%A6%8B%EF%BC%81%E3%83%87%E3%83%BC%E3%82%BF%E3%81%8B%E3%82%89%E6%84%8F%E5%A4%96%E3%81%AA%E5%85%B1%E9%80%9A%E7%82%B9%E3%82%92%E6%8A%BD%E5%87%BA%E3%81%99%E3%82%8B%E9%AB%98%E5%BA%A6%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMで隠れたパターンを発見！データから意外な共通点を抽出する高度テクニック", "datePublished": "2026-01-27T17:28:03+09:00", "dateModified": "2026-01-27T17:28:03+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%A7%E9%9A%A0%E3%82%8C%E3%81%9F%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E3%82%92%E7%99%BA%E8%A6%8B%EF%BC%81%E3%83%87%E3%83%BC%E3%82%BF%E3%81%8B%E3%82%89%E6%84%8F%E5%A4%96%E3%81%AA%E5%85%B1/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E9%9A%A0%E3%82%8C%E3%81%9F%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E3%82%92%E7%99%BA%E8%A6%8B%EF%BC%81%E3%83%87%E3%83%BC%E3%82%BF%E3%81%8B%E3%82%89%E6%84%8F%E5%A4%96%E3%81%AA%E5%85%B1%E9%80%9A%E7%82%B9%E3%82%92%E6%8A%BD%E5%87%BA%E3%81%99%E3%82%8B%E9%AB%98%E5%BA%A6%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-27T17:28:03+09:00">2026年1月27日</time></p><h1>NotebookLMで隠れたパターンを発見！データから意外な共通点を抽出する高度テクニック</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E9%9A%A0%E3%82%8C%E3%81%9F%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E3%82%92%E7%99%BA%E8%A6%8B%EF%BC%81%E3%83%87%E3%83%BC%E3%82%BF%E3%81%8B%E3%82%89%E6%84%8F%E5%A4%96%E3%81%AA%E5%85%B1%E9%80%9A%E7%82%B9%E3%82%92%E6%8A%BD%E5%87%BA%E3%81%99%E3%82%8B%E9%AB%98%E5%BA%A6%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="NotebookLMで隠れたパターンを発見！データから意外な共通点を抽出する高度テクニック" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMの高度な分析機能を活用して、複雑なデータセットから意外な共通点やパターンを抽出する実践的テクニックを詳しく解説。効果的なプロンプト設計から具体的な分析手法、ビジネス活用事例まで、データインサイト発見のノウハウを包括的に紹介します。</p>
+</div>
+<p>NotebookLMは単なる文書管理ツールを超えて、複雑なデータセットから隠れたパターンや意外な共通点を発見できる強力な分析プラットフォームです。適切なテクニックを使用することで、表面的な分析では見えてこない深いインサイトを抽出し、ビジネスや研究に革新的な価値をもたらすことができます。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMによるパターン発見の基本原理</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">データソースの多様性確保</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">意外な共通点抽出のための高度プロンプト設計</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">横断的関連性分析プロンプト</a></li><li class="rtoc-item"><a href="#rtoc-5">逆説的パターン発見プロンプト</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">具体的な分析手法とテクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">多次元クロス分析</a></li><li class="rtoc-item"><a href="#rtoc-8">異常値からの共通点抽出</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">業界別活用事例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">小売業での顧客行動分析</a></li><li class="rtoc-item"><a href="#rtoc-11">人事分野での離職要因分析</a></li><li class="rtoc-item"><a href="#rtoc-12">製品開発での市場ニーズ分析</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">高度な分析のためのデータ準備戦略</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">メタデータの充実</a></li><li class="rtoc-item"><a href="#rtoc-15">データクリーニングと標準化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-16">プロンプトエンジニアリングの応用技術</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-17">段階的深掘り手法</a></li><li class="rtoc-item"><a href="#rtoc-18">仮説検証型プロンプト</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">抽出された共通点の活用戦略</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-20">ビジネス戦略への転換</a></li><li class="rtoc-item"><a href="#rtoc-21">継続的モニタリング体制</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-22">分析結果の可視化と共有</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-23">ストーリーテリング手法</a></li><li class="rtoc-item"><a href="#rtoc-24">段階的詳細レベル</a></li></ul></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMによるパターン発見の基本原理</h2>
+<p>NotebookLMは、アップロードされた複数の文書やデータソースを横断的に分析し、人間では気づきにくい関連性や共通点を特定する能力を持っています。この機能を最大限に活用するためには、データの準備段階から戦略的にアプローチする必要があります。</p>
+<h3 id="rtoc-2">データソースの多様性確保</h3>
+<p>効果的なパターン発見のためには、異なる形式、時期、観点からのデータを組み合わせることが重要です。例えば、顧客アンケート、売上データ、マーケティング資料、競合分析レポートなど、多様なソースからの情報を統合することで、単独では見えない関連性が浮かび上がります。<br>
+NotebookLMは、PDF、テキストファイル、Googleドキュメントなど様々な形式のファイルを同時に処理できるため、データソースの制約を気にすることなく包括的な分析が可能です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E6%84%8F%E5%A4%96%E3%81%AA%E5%85%B1%E9%80%9A%E7%82%B9%E6%8A%BD%E5%87%BA%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E9%AB%98%E5%BA%A6%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E8%A8%AD%E8%A8%88.jpg" alt="意外な共通点抽出のための高度プロンプト設計" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">意外な共通点抽出のための高度プロンプト設計</h2>
+<h3 id="rtoc-4">横断的関連性分析プロンプト</h3>
+<p>「これらのデータソース間で、一見関連がなさそうな要素同士の意外な共通点や相関関係を特定してください。特に、時系列的なパターン、地理的分布、顧客属性、製品特性の組み合わせに注目して分析してください。」<br>
+このようなプロンプトにより、NotebookLMは表面的な類似点ではなく、深層的な関連性を探索します。</p>
+<h3 id="rtoc-5">逆説的パターン発見プロンプト</h3>
+<p>「一般的な仮説や常識とは逆の結果を示すデータポイントを抽出し、その背景にある共通要因を分析してください。特に、期待される結果と実際の結果に乖離がある事例に焦点を当ててください。」<br>
+このアプローチにより、予想外の市場動向や顧客行動パターンを発見できます。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">具体的な分析手法とテクニック</h2>
+<h3 id="rtoc-7">多次元クロス分析</h3>
+<p>複数のデータディメンションを組み合わせて分析することで、単一軸では見えない共通点を抽出できます。例えば、時間軸、地域軸、製品カテゴリ軸を同時に考慮することで、季節性と地域性と製品特性の三次元的な関連性が明らかになります。<br>
+NotebookLMに対して「時期別、地域別、カテゴリ別のデータを三次元マトリックスとして捉え、交差点で発生している特異なパターンを特定してください」というプロンプトを使用します。</p>
+<h3 id="rtoc-8">異常値からの共通点抽出</h3>
+<p>統計的に異常とされるデータポイントに共通する要素を分析することで、新たなビジネス機会や改善点を発見できます。<br>
+「データ全体の中で統計的に異常値とされる事例を特定し、それらの異常値に共通する背景要因や環境条件を分析してください」というプロンプトが効果的です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E6%A5%AD%E7%95%8C%E5%88%A5%E6%B4%BB%E7%94%A8%E4%BA%8B%E4%BE%8B.jpg" alt="業界別活用事例" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">業界別活用事例</h2>
+<h3 id="rtoc-10">小売業での顧客行動分析</h3>
+<p>ある小売チェーンでは、NotebookLMを使用して購買データ、気象データ、イベント情報を統合分析しました。その結果、雨の日の売上減少が特定の商品カテゴリでは逆に増加するという意外なパターンを発見。この洞察により、天候連動型の商品配置戦略を構築し、売上向上を実現しました。</p>
+<h3 id="rtoc-11">人事分野での離職要因分析</h3>
+<p>人事担当者がEmployee satisfaction surveys、performance reviews、workplace analytics dataをNotebookLMで分析したところ、高パフォーマーの離職と特定の研修プログラム受講時期に相関があることを発見。この意外な共通点から、研修内容の見直しと適切なタイミングでのキャリア相談制度導入により、人材流出を大幅に削減しました。</p>
+<h3 id="rtoc-12">製品開発での市場ニーズ分析</h3>
+<p>製品開発チームが顧客フィードバック、競合製品情報、技術トレンドレポートをNotebookLMで統合分析したところ、一見無関係に見える複数の顧客要望に共通する根本ニーズを特定。この洞察により、市場に新たなカテゴリを創出する革新的製品の開発に成功しました。</p>
+<h2 id="rtoc-13" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度な分析のためのデータ準備戦略</h2>
+<h3 id="rtoc-14">メタデータの充実</h3>
+<p>各データソースにコンテキスト情報を付与することで、NotebookLMの分析精度が向上します。日付、場所、対象者属性、収集方法など、可能な限り詳細なメタデータを含めることが重要です。</p>
+<h3 id="rtoc-15">データクリーニングと標準化</h3>
+<p>異なるソースからのデータを統合する際は、用語の統一、数値形式の標準化、欠損データの処理を事前に行うことで、より正確な共通点抽出が可能になります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%AE%E5%BF%9C%E7%94%A8%E6%8A%80%E8%A1%93.jpg" alt="プロンプトエンジニアリングの応用技術" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-16" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">プロンプトエンジニアリングの応用技術</h2>
+<h3 id="rtoc-17">段階的深掘り手法</h3>
+<p>1. 「まず、データ全体の概要パターンを抽出してください」<br>
+2. 「次に、パターン間の関連性を分析してください」<br>
+3. 「最後に、関連性の背景にある根本要因を推論してください」<br>
+この段階的アプローチにより、表面的な共通点から本質的な洞察まで体系的に抽出できます。</p>
+<h3 id="rtoc-18">仮説検証型プロンプト</h3>
+<p>「以下の仮説を検証し、支持する証拠と反証する証拠の両方を提示した上で、より正確な結論を導出してください：[具体的仮説]」<br>
+このアプローチにより、バイアスを排除した客観的な分析結果を得られます。</p>
+<h2 id="rtoc-19" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">抽出された共通点の活用戦略</h2>
+<h3 id="rtoc-20">ビジネス戦略への転換</h3>
+<p>発見された意外な共通点を実際のビジネス戦略に落とし込むためには、以下のステップが重要です：<br>
+1. 共通点の再現性検証<br>
+2. 市場規模とインパクトの評価<br>
+3. 実装可能性の検討<br>
+4. ROI予測とリスク評価</p>
+<h3 id="rtoc-21">継続的モニタリング体制</h3>
+<p>発見されたパターンの持続性を監視し、環境変化に応じた戦略調整を行うための仕組み構築が必要です。NotebookLMを使用した定期的な分析更新により、常に最新の洞察を維持できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E5%88%86%E6%9E%90%E7%B5%90%E6%9E%9C%E3%81%AE%E5%8F%AF%E8%A6%96%E5%8C%96%E3%81%A8%E5%85%B1%E6%9C%89.jpg" alt="分析結果の可視化と共有" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-22" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">分析結果の可視化と共有</h2>
+<p>NotebookLMの分析結果を効果的に可視化し、組織内で共有するためには、以下の要素が重要です：</p>
+<h3 id="rtoc-23">ストーリーテリング手法</h3>
+<p>発見された共通点を単純な事実として提示するのではなく、ビジネスコンテキストに沿った説得力のあるストーリーとして構成することで、意思決定者の理解と行動を促進できます。</p>
+<h3 id="rtoc-24">段階的詳細レベル</h3>
+<p>エグゼクティブサマリーから詳細分析まで、聞き手のレベルに応じた情報提示を心がけることが重要です。<br>
+NotebookLMを活用した意外な共通点抽出は、従来のデータ分析では発見困難な革新的洞察をもたらします。適切なテクニックとプロンプト設計により、ビジネスの新たな可能性を切り拓く強力なツールとして活用できるでしょう。継続的な実践と改善により、データから価値ある洞察を抽出する能力を向上させ、競争優位性の確立につなげることが可能です。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">プロンプトエンジニアリング · ビジネス分析 · パターン発見 · NotebookLM · インサイト · 共通点抽出 · AI活用 · 意思決定支援 · データサイエンス · データ分析</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7%E7%89%B9%E5%AE%9A%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%AE%E3%81%BF%E3%82%92%E5%8F%82%E7%85%A7%E3%81%95%E3%81%9B%E3%82%8B%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%AA%E3%83%B3/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMで特定のソースのみを参照させるフィルタリングテクニック完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%A750%E6%96%87%E5%AD%97%EF%BD%9E1000%E6%96%87%E5%AD%97%E3%81%AE%E8%A6%81%E7%B4%84%E3%82%92%E4%BD%BF%E3%81%84%E5%88%86%E3%81%91%E3%82%8B%E5%BF%9C%E7%94%A8%E3%83%86%E3%82%AF%E3%83%8B/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMで50文字～1000文字の要約を使い分ける応用テクニック</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

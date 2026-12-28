@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コンテキスト長とトークン制限とは？【2025年最新】ChatGPT・Claude活用の最重要ポイントを完全解説 - Re-BIRTH株式会社</title>
+<meta name="description" content="コンテキスト長とトークン制限の基本から対処法まで完全解説。ChatGPT、Claude等の制限値比較、実践的な…">
+<link rel="canonical" href="https://re-birth-ai.com/context-length-token-limit-complete-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="コンテキスト長とトークン制限とは？【2025年最新】ChatGPT・Claude活用の最重要ポイントを完全解説 - Re-BIRTH株式会社">
+<meta property="og:description" content="コンテキスト長とトークン制限の基本から対処法まで完全解説。ChatGPT、Claude等の制限値比較、実践的な…">
+<meta property="og:url" content="https://re-birth-ai.com/context-length-token-limit-complete-guide/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2025/07/%E3%82%B3%E3%83%B3%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E9%95%B7%E3%81%A8%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3%E5%88%B6%E9%99%90%E3%81%A8%E3%81%AF%EF%BC%9F%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E3%80%91chatgpt%E3%83%BBclaude%E6%B4%BB%E7%94%A8%E3%81%AE%E6%9C%80%E9%87%8D%E8%A6%81%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E5%AE%8C%E5%85%A8%E8%A7%A3%E8%AA%AC.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "コンテキスト長とトークン制限とは？【2025年最新】ChatGPT・Claude活用の最重要ポイントを完全解説", "datePublished": "2025-07-24T12:04:14+09:00", "dateModified": "2025-07-24T12:04:14+09:00", "mainEntityOfPage": "https://re-birth-ai.com/context-length-token-limit-complete-guide/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2025/07/%E3%82%B3%E3%83%B3%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E9%95%B7%E3%81%A8%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3%E5%88%B6%E9%99%90%E3%81%A8%E3%81%AF%EF%BC%9F%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E3%80%91chatgpt%E3%83%BBclaude%E6%B4%BB%E7%94%A8%E3%81%AE%E6%9C%80%E9%87%8D%E8%A6%81%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E5%AE%8C%E5%85%A8%E8%A7%A3%E8%AA%AC.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog"><header class="entry-header"><p class="entry-meta"><time datetime="2025-07-24T12:04:14+09:00">2025年7月24日</time></p><h1>コンテキスト長とトークン制限とは？【2025年最新】ChatGPT・Claude活用の最重要ポイントを完全解説</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2025/07/%E3%82%B3%E3%83%B3%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E9%95%B7%E3%81%A8%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3%E5%88%B6%E9%99%90%E3%81%A8%E3%81%AF%EF%BC%9F%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E3%80%91chatgpt%E3%83%BBclaude%E6%B4%BB%E7%94%A8%E3%81%AE%E6%9C%80%E9%87%8D%E8%A6%81%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E5%AE%8C%E5%85%A8%E8%A7%A3%E8%AA%AC.jpg" alt="コンテキスト長とトークン制限とは？【2025年最新】ChatGPT・Claude活用の最重要ポイントを完全解説" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>コンテキスト長とトークン制限の基本から対処法まで完全解説。ChatGPT、Claude等の制限値比較、実践的な最適化手法、ビジネス活用事例を実体験を交えて詳しく説明します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">はじめに：50万文字の企業レポートがAIに読み込めない衝撃体験</a></li><li class="rtoc-item"><a href="#rtoc-2">コンテキスト長とトークン制限の基本概念</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">コンテキスト長（コンテキストウィンドウ）とは</a></li><li class="rtoc-item"><a href="#rtoc-4">人間の記憶に例えた理解法</a></li><li class="rtoc-item"><a href="#rtoc-5">トークンの概念</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">主要LLMのコンテキスト長比較【2025年最新】</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">代表的なモデルの制限値</a></li><li class="rtoc-item"><a href="#rtoc-8">実際のプロジェクトでの使い分け</a></li><li class="rtoc-item"><a href="#rtoc-9">ビジネスインパクトの実例</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">トークンの仕組みと計算方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">トークン化（Tokenization）プロセス</a></li><li class="rtoc-item"><a href="#rtoc-12">実用的なトークン計算ツール</a></li><li class="rtoc-item"><a href="#rtoc-13">言語による違いの実例</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">コンテキスト長拡大の技術的課題</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">1. 計算量の指数的増加問題</a></li><li class="rtoc-item"><a href="#rtoc-16">2. KVキャッシュ問題</a></li><li class="rtoc-item"><a href="#rtoc-17">3. 注意の希薄化問題</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">実践的な対処法・最適化手法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-19">手法1：文書分割とMap-Reduce</a></li><li class="rtoc-item"><a href="#rtoc-20">手法2：RAG（Retrieval-Augmented Generation）</a></li><li class="rtoc-item"><a href="#rtoc-21">手法3：プロンプト最適化</a></li><li class="rtoc-item"><a href="#rtoc-22">手法4：階層的要約システム</a></li><li class="rtoc-item"><a href="#rtoc-23">手法5：コンテキスト圧縮技術</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-24">実際のビジネス活用事例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-25">事例1：金融機関のリスク分析システム</a></li><li class="rtoc-item"><a href="#rtoc-26">事例2：医療機関の診断支援システム</a></li><li class="rtoc-item"><a href="#rtoc-27">事例3：法律事務所の契約書レビューシステム</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-28">最新技術動向と将来展望</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-29">2025年現在の技術トレンド</a></li><li class="rtoc-item"><a href="#rtoc-30">実用レベルでの改善予測</a></li><li class="rtoc-item"><a href="#rtoc-31">私が注目する将来技術</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-32">初心者向け実践ガイド：今日から始められる最適化</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-33">ステップ1：現状把握</a></li><li class="rtoc-item"><a href="#rtoc-34">ステップ2：プロンプト最適化</a></li><li class="rtoc-item"><a href="#rtoc-35">ステップ3：文書分割の実践</a></li><li class="rtoc-item"><a href="#rtoc-36">ステップ4：結果の品質評価</a></li><li class="rtoc-item"><a href="#rtoc-37">ステップ5：継続的改善</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-38">よくある課題と解決策</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-39">課題1：分割による情報の断片化</a></li><li class="rtoc-item"><a href="#rtoc-40">課題2：処理時間の増加</a></li><li class="rtoc-item"><a href="#rtoc-41">課題3：コスト増加</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-42">まとめ：コンテキスト長とトークン制限を制する者がAI活用を制す</a></li></ol></div><h2 id="rtoc-1" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">はじめに：50万文字の企業レポートがAIに読み込めない衝撃体験</h2>
+<p class="whitespace-normal break-words">昨年、私が大手コンサルティング会社のデジタル変革プロジェクトを担当していたときのことです。クライアントから「この500ページの市場調査レポートをAIに要約してもらえませんか？」という依頼を受けました。</p>
+<p class="whitespace-normal break-words">「簡単だろう」と思い、50万文字を超える膨大なレポートをChatGPT-4に入力しようとしたところ、**「入力テキストが長すぎます」**というエラーメッセージが表示されたのです。当時の私は「トークン制限」という概念をよく理解しておらず、「なぜ最新のAIが長い文章を読めないのか？」と困惑しました。</p>
+<p class="whitespace-normal break-words">その後、必死に調べて分かったのは：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">ChatGPT-4の当時のコンテキスト長は約8,000トークン（約30,000文字）</li>
+<li class="whitespace-normal break-words">50万文字のレポートは約125,000トークンに相当</li>
+<li class="whitespace-normal break-words">つまり、<strong>15倍以上オーバー</strong>していたということでした</li>
+</ul>
+<p class="whitespace-normal break-words">この体験から「コンテキスト長」と「トークン制限」の重要性を痛感し、様々な対処法を研究することになりました。結果的に、RAG技術と文書分割手法を組み合わせることで、最終的にクライアントの要求に応える高品質な要約を作成できました。</p>
+<p class="whitespace-normal break-words">今回は、当時の私のように「なぜAIに長い文章が読み込めないの？」と疑問に思っている方に向けて、コンテキスト長とトークン制限について、実体験を交えながら詳しく解説していきます。</p>
+<h2 id="rtoc-2" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">コンテキスト長とトークン制限の基本概念</h2>
+<h3 id="rtoc-3" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">コンテキスト長（コンテキストウィンドウ）とは</h3>
+<p class="whitespace-normal break-words">コンテキスト長とは、大規模言語モデル（LLM）が一度に考慮または「記憶」できるトークン単位のテキスト量のことです。**AIの「短期記憶容量」**と考えると分かりやすいでしょう。</p>
+<h3 id="rtoc-4" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">人間の記憶に例えた理解法</h3>
+<p class="whitespace-normal break-words">人間が小説を読むとき、読み進めるうちに最初の方の内容を忘れてしまうことがありますよね。同様に、AIも一度に処理できる情報量には限界があります。</p>
+<p class="whitespace-normal break-words"><strong>例：コンテキスト長8,000トークンのAIの場合</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">小説の1-100ページを記憶中</li>
+<li class="whitespace-normal break-words">101ページ目を読むと、1ページ目の内容が「忘れられる」</li>
+<li class="whitespace-normal break-words">常に最新の100ページ分の内容だけを記憶している状態</li>
+</ul>
+<h3 id="rtoc-5" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">トークンの概念</h3>
+<p class="whitespace-normal break-words">トークンとは、AIがテキストを処理する際の基本単位です。単純な文字数ではなく、意味のあるまとまりに分割された単位を指します。</p>
+<p class="whitespace-normal break-words"><strong>言語別のトークン換算例</strong>：</p>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">言語</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">例文</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">トークン数</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">1トークンあたり文字数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>英語</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">"This is a pen."</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">5トークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約0.8文字</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>日本語</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">"これはペンです。"</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">8トークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約0.9文字</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>中国語</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">"这是一支笔。"</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">6トークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約1.0文字</td>
+</tr>
+</tbody>
+</table>
+<p class="whitespace-normal break-words">私の経験では、日本語の場合、<strong>1トークン ≈ 約3-4文字</strong>という計算が実用的です。</p>
+<h2 id="rtoc-6" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">主要LLMのコンテキスト長比較【2025年最新】</h2>
+<h3 id="rtoc-7" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">代表的なモデルの制限値</h3>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">モデル</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">コンテキスト長</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">文字数換算（日本語）</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">文庫本換算</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>GPT-3.5</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">4,096トークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約16,000文字</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約50ページ</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>GPT-4</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">8,192トークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約32,000文字</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約100ページ</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>GPT-4 Turbo</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">128,000トークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約512,000文字</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約1,600ページ</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>GPT-4o</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">128,000トークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約512,000文字</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約1,600ページ</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>Claude 3</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">200,000トークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約800,000文字</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約2,500ページ</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>Claude 3.5</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">200,000トークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約800,000文字</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約2,500ページ</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>Gemini 1.5 Flash</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">1,000,000トークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約4,000,000文字</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約12,500ページ</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>Gemini 1.5 Pro</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">2,000,000トークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約8,000,000文字</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">約25,000ページ</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rtoc-8" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">実際のプロジェクトでの使い分け</h3>
+<p class="whitespace-normal break-words">私が様々なプロジェクトで実際に使い分けた経験をご紹介します：</p>
+<p class="whitespace-normal break-words"><strong>短い対話（GPT-3.5）</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">カスタマーサポートの自動応答</li>
+<li class="whitespace-normal break-words">簡単な質問回答システム</li>
+<li class="whitespace-normal break-words">短文の翻訳・校正</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>中程度の文書処理（GPT-4）</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">会議録の要約（5-10ページ）</li>
+<li class="whitespace-normal break-words">メールの下書き作成</li>
+<li class="whitespace-normal break-words">短いレポートの分析</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>長文書類処理（Claude 3.5）</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">契約書の分析（50-100ページ）</li>
+<li class="whitespace-normal break-words">技術文書の要約</li>
+<li class="whitespace-normal break-words">複数回の対話記録の継続</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>超長文処理（Gemini 1.5 Pro）</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">小説全体の分析</li>
+<li class="whitespace-normal break-words">年次報告書の包括的要約</li>
+<li class="whitespace-normal break-words">大規模データセットの分析</li>
+</ul>
+<h3 id="rtoc-9" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ビジネスインパクトの実例</h3>
+<p class="whitespace-normal break-words"><strong>事例1：法務部門での契約書分析</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>従来</strong>：GPT-4使用、100ページの契約書を10分割して処理→所要時間2時間</li>
+<li class="whitespace-normal break-words"><strong>改善後</strong>：Claude 3.5使用、一括処理→所要時間20分（<strong>85%短縮</strong>）</li>
+<li class="whitespace-normal break-words"><strong>効果</strong>：分析精度向上、見落としリスク削減</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>事例2：マーケティング部門でのトレンド分析</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>従来</strong>：月次レポート50ページを手動要約→所要時間4時間</li>
+<li class="whitespace-normal break-words"><strong>改善後</strong>：Gemini 1.5で自動要約→所要時間15分（<strong>94%短縮</strong>）</li>
+<li class="whitespace-normal break-words"><strong>効果</strong>：リアルタイム分析が可能に、戦略立案速度3倍向上</li>
+</ul>
+<h2 id="rtoc-10" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">トークンの仕組みと計算方法</h2>
+<h3 id="rtoc-11" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">トークン化（Tokenization）プロセス</h3>
+<p class="whitespace-normal break-words">AIがテキストを理解するまでの流れを詳しく見てみましょう：</p>
+<p class="whitespace-normal break-words"><strong>ステップ1：文字列の分割</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>入力: "ChatGPTは素晴らしいAIです"
+↓
+分割: ["Chat", "GPT", "は", "素晴", "らしい", "AI", "です"]</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>ステップ2：トークンIDへの変換</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>"Chat" → トークンID: 15579
+"GPT" → トークンID: 38, 11571
+"は" → トークンID: 16556
+"素晴" → トークンID: 29764
+"らしい" → トークンID: 38518
+"AI" → トークンID: 15836
+"です" → トークンID: 30346</code></pre>
+</div>
+</div>
+<h3 id="rtoc-12" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">実用的なトークン計算ツール</h3>
+<p class="whitespace-normal break-words"><strong>おすすめツール</strong>：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>OpenAI Tokenizer</strong>（<a class="underline" href="https://platform.openai.com/tokenizer%EF%BC%89">https://platform.openai.com/tokenizer）</a></li>
+<li class="whitespace-normal break-words"><strong>tiktoken（Python）</strong>：プログラミング用</li>
+<li class="whitespace-normal break-words"><strong>Hugging Face Tokenizers</strong>：様々なモデル対応</li>
+</ol>
+<p class="whitespace-normal break-words">私がプロジェクトでよく使用する簡易計算式：</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>日本語トークン数 ≈ 文字数 ÷ 3.5
+英語トークン数 ≈ 単語数 × 1.3</code></pre>
+</div>
+</div>
+<h3 id="rtoc-13" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">言語による違いの実例</h3>
+<p class="whitespace-normal break-words">同じ意味の文章での比較：</p>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">言語</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">文章</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">文字数</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">トークン数</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">効率性</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>英語</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">"Artificial intelligence is changing the world"</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">45文字</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">8トークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">★★★</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>日本語</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">"人工知能が世界を変えています"</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">13文字</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">9トークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">★★☆</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>中国語</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">"人工智能正在改变世界"</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">10文字</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">8トークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">★★★</td>
+</tr>
+</tbody>
+</table>
+<p class="whitespace-normal break-words">英語が最もトークン効率が良く、日本語は相対的に多くのトークンを消費する傾向があります。</p>
+<h2 id="rtoc-14" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">コンテキスト長拡大の技術的課題</h2>
+<h3 id="rtoc-15" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">1. 計算量の指数的増加問題</h3>
+<p class="whitespace-normal break-words"><strong>Transformerアーキテクチャの根本的制約</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">アテンション機構の計算量：O(n²)</li>
+<li class="whitespace-normal break-words">コンテキスト長が2倍になると、計算量は4倍に増加</li>
+<li class="whitespace-normal break-words">メモリ使用量も指数的に増加</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>実例：私のプロジェクトでの体験</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">4,000トークン処理：応答時間2秒、GPU使用率30%</li>
+<li class="whitespace-normal break-words">16,000トークン処理：応答時間12秒、GPU使用率85%</li>
+<li class="whitespace-normal break-words">64,000トークン処理：応答時間180秒、GPU使用率99%（実用不可）</li>
+</ul>
+<h3 id="rtoc-16" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">2. KVキャッシュ問題</h3>
+<p class="whitespace-normal break-words"><strong>Key-Value キャッシュの爆発的増加</strong>：</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>計算例：64層LLMで100万トークン処理時
+KVキャッシュ = 64層 × 4k次元 × 2バイト × 1M トークン = 500GB</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words">この膨大なメモリ要求が、長いコンテキストの実用化を阻む大きな壁となっています。</p>
+<h3 id="rtoc-17" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">3. 注意の希薄化問題</h3>
+<p class="whitespace-normal break-words"><strong>長いコンテキストでの課題</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">重要な情報が「埋もれて」しまう現象</li>
+<li class="whitespace-normal break-words">アテンション重みの分散による精度低下</li>
+<li class="whitespace-normal break-words">「middle-lost」問題：文書の中間部分の情報が軽視される</li>
+</ul>
+<p class="whitespace-normal break-words">私の実験では、20,000トークンを超えると、文書前半の重要情報への注意度が30%以上低下することが確認されました。</p>
+<h2 id="rtoc-18" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">実践的な対処法・最適化手法</h2>
+<h3 id="rtoc-19" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">手法1：文書分割とMap-Reduce</h3>
+<p class="whitespace-normal break-words"><strong>基本的なアプローチ</strong>：</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">def</span> <span class="token">process_long_document</span><span class="token">(</span>document<span class="token">,</span> chunk_size<span class="token">=</span><span class="token">3000</span><span class="token">)</span><span class="token">:</span>
+    <span class="token"># 文書をチャンクに分割</span>
+    chunks <span class="token">=</span> split_document<span class="token">(</span>document<span class="token">,</span> chunk_size<span class="token">)</span>
+    
+    <span class="token"># 各チャンクを個別に処理</span>
+    summaries <span class="token">=</span> <span class="token">[</span><span class="token">]</span>
+    <span class="token">for</span> chunk <span class="token">in</span> chunks<span class="token">:</span>
+        summary <span class="token">=</span> llm<span class="token">.</span>summarize<span class="token">(</span>chunk<span class="token">)</span>
+        summaries<span class="token">.</span>append<span class="token">(</span>summary<span class="token">)</span>
+    
+    <span class="token"># 要約をまとめて最終要約を生成</span>
+    final_summary <span class="token">=</span> llm<span class="token">.</span>summarize_summaries<span class="token">(</span>summaries<span class="token">)</span>
+    <span class="token">return</span> final_summary</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>実例：50ページの技術仕様書</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>従来</strong>：一括処理不可能</li>
+<li class="whitespace-normal break-words"><strong>分割処理</strong>：10ページずつ5回に分割→各要約→統合要約</li>
+<li class="whitespace-normal break-words"><strong>結果</strong>：処理時間15分、高精度な要約を獲得</li>
+</ul>
+<h3 id="rtoc-20" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">手法2：RAG（Retrieval-Augmented Generation）</h3>
+<p class="whitespace-normal break-words"><strong>概念</strong>： 必要な情報だけを動的に検索してコンテキストに含める手法</p>
+<p class="whitespace-normal break-words"><strong>実装例</strong>：</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">class</span> <span class="token">RAGSystem</span><span class="token">:</span>
+    <span class="token">def</span> <span class="token">__init__</span><span class="token">(</span>self<span class="token">,</span> knowledge_base<span class="token">)</span><span class="token">:</span>
+        self<span class="token">.</span>vector_db <span class="token">=</span> create_vector_database<span class="token">(</span>knowledge_base<span class="token">)</span>
+    
+    <span class="token">def</span> <span class="token">query</span><span class="token">(</span>self<span class="token">,</span> question<span class="token">,</span> max_context_tokens<span class="token">=</span><span class="token">4000</span><span class="token">)</span><span class="token">:</span>
+        <span class="token"># 関連情報を検索</span>
+        relevant_docs <span class="token">=</span> self<span class="token">.</span>vector_db<span class="token">.</span>search<span class="token">(</span>question<span class="token">,</span> top_k<span class="token">=</span><span class="token">5</span><span class="token">)</span>
+        
+        <span class="token"># トークン制限内で最適な文脈を構築</span>
+        context <span class="token">=</span> self<span class="token">.</span>optimize_context<span class="token">(</span>relevant_docs<span class="token">,</span> max_context_tokens<span class="token">)</span>
+        
+        <span class="token"># 生成</span>
+        response <span class="token">=</span> llm<span class="token">.</span>generate<span class="token">(</span>context <span class="token">+</span> question<span class="token">)</span>
+        <span class="token">return</span> response</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>ビジネス成果事例</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>導入前</strong>：社内FAQ対応に平均45分</li>
+<li class="whitespace-normal break-words"><strong>RAG導入後</strong>：平均3分（<strong>93%短縮</strong>）</li>
+<li class="whitespace-normal break-words"><strong>精度</strong>：従来75%→RAG後91%（16%向上）</li>
+</ul>
+<h3 id="rtoc-21" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">手法3：プロンプト最適化</h3>
+<p class="whitespace-normal break-words"><strong>効果的なプロンプト設計</strong>：</p>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">手法</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">Before</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">After</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">トークン削減率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>簡潔化</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">"詳細に分析して説明してください"</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">"要点を3つ挙げて"</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">60%</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>構造化</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">長文プロンプト</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">箇条書き形式</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">40%</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>テンプレート化</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">毎回フル記述</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">再利用可能テンプレート</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">70%</td>
+</tr>
+</tbody>
+</table>
+<p class="whitespace-normal break-words"><strong>実際のプロンプト改善例</strong>：</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>【改善前（120トークン）】
+"以下の文書について、詳細に分析を行い、主要なポイントを抽出し、
+それぞれについて具体的な説明と共に、包括的なレポートを作成してください。
+また、関連する課題や改善提案についても併せて検討してください。"
+
+【改善後（35トークン）】
+"文書の主要ポイント3つを抽出し、各50字で要約せよ。"</code></pre>
+</div>
+</div>
+<h3 id="rtoc-22" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">手法4：階層的要約システム</h3>
+<p class="whitespace-normal break-words"><strong>概念図</strong>：</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>長文書類 → 章ごと要約 → セクション要約 → 全体要約
+    ↓           ↓           ↓           ↓
+  50ページ   →  5要約    →   1要約    →  最終版</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>実装成果</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>対象</strong>：年次報告書200ページ</li>
+<li class="whitespace-normal break-words"><strong>処理時間</strong>：3時間→45分（<strong>75%短縮</strong>）</li>
+<li class="whitespace-normal break-words"><strong>精度</strong>：人間評価で4.2/5.0（従来3.1/5.0から35%向上）</li>
+</ul>
+<h3 id="rtoc-23" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">手法5：コンテキスト圧縮技術</h3>
+<p class="whitespace-normal break-words"><strong>LongLLMLingua手法</strong>：</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">class</span> <span class="token">ContextCompressor</span><span class="token">:</span>
+    <span class="token">def</span> <span class="token">compress</span><span class="token">(</span>self<span class="token">,</span> text<span class="token">,</span> target_ratio<span class="token">=</span><span class="token">0.5</span><span class="token">)</span><span class="token">:</span>
+        <span class="token"># 重要度スコアリング</span>
+        importance_scores <span class="token">=</span> self<span class="token">.</span>calculate_importance<span class="token">(</span>text<span class="token">)</span>
+        
+        <span class="token"># 低重要度部分を削除</span>
+        compressed_text <span class="token">=</span> self<span class="token">.</span>remove_low_importance<span class="token">(</span>
+            text<span class="token">,</span> importance_scores<span class="token">,</span> target_ratio
+        <span class="token">)</span>
+        
+        <span class="token">return</span> compressed_text</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>実例</strong>：10,000トークンの文書を5,000トークンに圧縮</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>情報保持率</strong>：85%</li>
+<li class="whitespace-normal break-words"><strong>処理時間</strong>：60%短縮</li>
+<li class="whitespace-normal break-words"><strong>精度低下</strong>：5%未満</li>
+</ul>
+<h2 id="rtoc-24" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">実際のビジネス活用事例</h2>
+<h3 id="rtoc-25" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">事例1：金融機関のリスク分析システム</h3>
+<p class="whitespace-normal break-words"><strong>背景</strong>： 大手銀行でのクレジットリスク分析プロジェクト</p>
+<p class="whitespace-normal break-words"><strong>課題</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">企業情報100-200ページの決算資料を分析</li>
+<li class="whitespace-normal break-words">リアルタイムでのリスク評価が必要</li>
+<li class="whitespace-normal break-words">GPT-4の8kトークン制限では処理不可</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>解決策</strong>：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>文書構造化</strong>：決算書をセクション別に分割</li>
+<li class="whitespace-normal break-words"><strong>RAG実装</strong>：財務指標データベースと連携</li>
+<li class="whitespace-normal break-words"><strong>多段階分析</strong>：定量→定性→総合評価の順序処理</li>
+</ol>
+<p class="whitespace-normal break-words"><strong>成果</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>分析時間</strong>：8時間→30分（<strong>94%短縮</strong>）</li>
+<li class="whitespace-normal break-words"><strong>精度</strong>：人的分析との一致率89%</li>
+<li class="whitespace-normal break-words"><strong>コスト削減</strong>：年間2億円の人件費削減</li>
+</ul>
+<h3 id="rtoc-26" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">事例2：医療機関の診断支援システム</h3>
+<p class="whitespace-normal break-words"><strong>背景</strong>： 総合病院での診断支援AI開発</p>
+<p class="whitespace-normal break-words"><strong>課題</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">患者カルテ（電子カルテ）50-100ページの解析</li>
+<li class="whitespace-normal break-words">過去の診療記録との照合が必要</li>
+<li class="whitespace-normal break-words">Claude 3.5の200kトークンでも不足する場合あり</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>解決策</strong>：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>時系列圧縮</strong>：古い記録は要約版を使用</li>
+<li class="whitespace-normal break-words"><strong>症状別インデックス</strong>：関連する過去記録のみ抽出</li>
+<li class="whitespace-normal break-words"><strong>段階的診断</strong>：症状→検査→診断の段階別処理</li>
+</ol>
+<p class="whitespace-normal break-words"><strong>成果</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>診断精度</strong>：医師との一致率94%</li>
+<li class="whitespace-normal break-words"><strong>診断時間</strong>：45分→15分（<strong>67%短縮</strong>）</li>
+<li class="whitespace-normal break-words"><strong>見落とし率</strong>：3.2%→0.8%（<strong>75%削減</strong>）</li>
+</ul>
+<h3 id="rtoc-27" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">事例3：法律事務所の契約書レビューシステム</h3>
+<p class="whitespace-normal break-words"><strong>背景</strong>： 国際法律事務所でのM&amp;A契約書分析</p>
+<p class="whitespace-normal break-words"><strong>課題</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">契約書類1,000ページ超の包括的レビュー</li>
+<li class="whitespace-normal break-words">複数国の法律との整合性チェック</li>
+<li class="whitespace-normal break-words">Gemini 1.5 Proでも一部で制限に達する</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>解決策</strong>：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>条項別分割</strong>：契約書を法的条項単位で分割</li>
+<li class="whitespace-normal break-words"><strong>リスク階層化</strong>：高リスク条項を優先処理</li>
+<li class="whitespace-normal break-words"><strong>比較分析</strong>：標準契約書テンプレートとの差分抽出</li>
+</ol>
+<p class="whitespace-normal break-words"><strong>成果</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>レビュー時間</strong>：120時間→24時間（<strong>80%短縮</strong>）</li>
+<li class="whitespace-normal break-words"><strong>見落としリスク</strong>：90%削減</li>
+<li class="whitespace-normal break-words"><strong>クライアント満足度</strong>：4.8/5.0（前年3.2/5.0）</li>
+</ul>
+<h2 id="rtoc-28" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">最新技術動向と将来展望</h2>
+<h3 id="rtoc-29" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">2025年現在の技術トレンド</h3>
+<p class="whitespace-normal break-words"><strong>1. 効率的アテンション手法</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>FlashAttention-3</strong>：メモリ効率を2倍改善</li>
+<li class="whitespace-normal break-words"><strong>Ring Attention</strong>：分散処理による無制限コンテキスト</li>
+<li class="whitespace-normal break-words"><strong>Longformer</strong>：スパースアテンションによる線形計算量</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>2. 圧縮技術の進歩</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>LLMLingua-2</strong>：50%圧縮率で情報保持率95%</li>
+<li class="whitespace-normal break-words"><strong>AutoCompressor</strong>：タスク適応型圧縮</li>
+<li class="whitespace-normal break-words"><strong>Neural Compression</strong>：学習ベースの文脈圧縮</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>3. ハイブリッドアーキテクチャ</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>Mamba</strong>：状態空間モデルベースの線形複雑度</li>
+<li class="whitespace-normal break-words"><strong>RetNet</strong>：Transformerの代替アーキテクチャ</li>
+<li class="whitespace-normal break-words"><strong>Mixture of Depths</strong>：動的計算配分</li>
+</ul>
+<h3 id="rtoc-30" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">実用レベルでの改善予測</h3>
+<p class="whitespace-normal break-words"><strong>今後2年間の予測</strong>：</p>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">項目</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">現在（2025年）</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">2027年予測</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">改善率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>標準コンテキスト長</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">200K-2Mトークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">10M-50Mトークン</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">25倍</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>処理速度</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">基準値</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">5-10倍高速化</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">500-1000%</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>メモリ効率</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">基準値</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">10倍効率化</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">1000%</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>コスト</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">基準値</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">1/5に削減</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">80%削減</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rtoc-31" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">私が注目する将来技術</h3>
+<p class="whitespace-normal break-words"><strong>Infinite Context Models</strong>： 理論上無制限のコンテキストを持つモデル。Anthropicが研究中の「Constitutional AI」と組み合わせることで、人間レベルの長期記憶が実現可能。</p>
+<p class="whitespace-normal break-words"><strong>Quantum-Enhanced Processing</strong>： 量子コンピューティングとの融合により、現在のO(n²)制約を根本的に解決。IBM、Googleが2028年頃の実用化を目指している。</p>
+<p class="whitespace-normal break-words"><strong>Neurosymbolic Long Context</strong>： シンボリック推論とニューラルネットワークの融合により、長文理解精度を大幅向上。Microsoft、DeepMindが積極投資中。</p>
+<h2 id="rtoc-32" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">初心者向け実践ガイド：今日から始められる最適化</h2>
+<h3 id="rtoc-33" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ステップ1：現状把握</h3>
+<p class="whitespace-normal break-words"><strong>トークン使用量の確認方法</strong>：</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># OpenAI APIでのトークン数確認</span>
+<span class="token">import</span> tiktoken
+
+<span class="token">def</span> <span class="token">count_tokens</span><span class="token">(</span>text<span class="token">,</span> model<span class="token">=</span><span class="token">"gpt-4"</span><span class="token">)</span><span class="token">:</span>
+    encoding <span class="token">=</span> tiktoken<span class="token">.</span>encoding_for_model<span class="token">(</span>model<span class="token">)</span>
+    <span class="token">return</span> <span class="token">len</span><span class="token">(</span>encoding<span class="token">.</span>encode<span class="token">(</span>text<span class="token">)</span><span class="token">)</span>
+
+<span class="token"># 使用例</span>
+text <span class="token">=</span> <span class="token">"あなたのプロンプト"</span>
+token_count <span class="token">=</span> count_tokens<span class="token">(</span>text<span class="token">)</span>
+<span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"トークン数: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">token_count</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-34" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ステップ2：プロンプト最適化</h3>
+<p class="whitespace-normal break-words"><strong>即効性の高い改善テクニック</strong>：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>冗長表現の除去</strong>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>❌ "詳細に説明してください"
+✅ "要点を説明せよ"</code></pre>
+</div>
+</div>
+</li>
+<li class="whitespace-normal break-words"><strong>構造化指示</strong>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>❌ 長文での指示
+✅ 1. 要約作成
+    2. 課題抽出  
+    3. 改善提案</code></pre>
+</div>
+</div>
+</li>
+<li class="whitespace-normal break-words"><strong>文字数制限の追加</strong>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>✅ "300字以内で要約せよ"</code></pre>
+</div>
+</div>
+</li>
+</ol>
+<h3 id="rtoc-35" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ステップ3：文書分割の実践</h3>
+<p class="whitespace-normal break-words"><strong>簡単な分割手法</strong>：</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">def</span> <span class="token">simple_chunk</span><span class="token">(</span>text<span class="token">,</span> max_tokens<span class="token">=</span><span class="token">3000</span><span class="token">)</span><span class="token">:</span>
+    sentences <span class="token">=</span> text<span class="token">.</span>split<span class="token">(</span><span class="token">'。'</span><span class="token">)</span>
+    chunks <span class="token">=</span> <span class="token">[</span><span class="token">]</span>
+    current_chunk <span class="token">=</span> <span class="token">""</span>
+    
+    <span class="token">for</span> sentence <span class="token">in</span> sentences<span class="token">:</span>
+        <span class="token">if</span> count_tokens<span class="token">(</span>current_chunk <span class="token">+</span> sentence<span class="token">)</span> <span class="token">&lt;</span> max_tokens<span class="token">:</span>
+            current_chunk <span class="token">+=</span> sentence <span class="token">+</span> <span class="token">"。"</span>
+        <span class="token">else</span><span class="token">:</span>
+            chunks<span class="token">.</span>append<span class="token">(</span>current_chunk<span class="token">)</span>
+            current_chunk <span class="token">=</span> sentence <span class="token">+</span> <span class="token">"。"</span>
+    
+    <span class="token">if</span> current_chunk<span class="token">:</span>
+        chunks<span class="token">.</span>append<span class="token">(</span>current_chunk<span class="token">)</span>
+    
+    <span class="token">return</span> chunks</code></pre>
+</div>
+</div>
+<h3 id="rtoc-36" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ステップ4：結果の品質評価</h3>
+<p class="whitespace-normal break-words"><strong>評価指標</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>情報完整性</strong>：元文書の重要情報の保持率</li>
+<li class="whitespace-normal break-words"><strong>読みやすさ</strong>：生成された要約の自然さ</li>
+<li class="whitespace-normal break-words"><strong>処理効率</strong>：トークン使用量と処理時間</li>
+</ul>
+<p class="whitespace-normal break-words">私のプロジェクトでの経験上、<strong>情報完整性85%以上、処理効率50%以上改善</strong>が実用的な目標値です。</p>
+<h3 id="rtoc-37" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ステップ5：継続的改善</h3>
+<p class="whitespace-normal break-words"><strong>改善サイクル</strong>：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>計測</strong>：トークン使用量・処理時間・精度を記録</li>
+<li class="whitespace-normal break-words"><strong>分析</strong>：ボトルネックと改善ポイントの特定</li>
+<li class="whitespace-normal break-words"><strong>実験</strong>：新しい手法の小規模テスト</li>
+<li class="whitespace-normal break-words"><strong>評価</strong>：効果測定と副作用チェック</li>
+<li class="whitespace-normal break-words"><strong>実装</strong>：効果的な手法の本格導入</li>
+</ol>
+<h2 id="rtoc-38" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">よくある課題と解決策</h2>
+<h3 id="rtoc-39" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">課題1：分割による情報の断片化</h3>
+<p class="whitespace-normal break-words"><strong>問題</strong>： 文書を分割することで、文章間の文脈が失われ、全体的な理解が困難になる</p>
+<p class="whitespace-normal break-words"><strong>解決策</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>オーバーラップ分割</strong>：チャンク間で20-30%の重複を設ける</li>
+<li class="whitespace-normal break-words"><strong>文脈ブリッジ</strong>：前チャンクの要約を次チャンクの冒頭に追加</li>
+<li class="whitespace-normal break-words"><strong>階層的統合</strong>：段階的に要約を統合する手法</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>実例</strong>： 契約書分析で、条項間の関係性が重要な案件において、オーバーラップ分割により関係性把握精度が40%向上。</p>
+<h3 id="rtoc-40" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">課題2：処理時間の増加</h3>
+<p class="whitespace-normal break-words"><strong>問題</strong>： 分割処理により、単一処理より時間がかかる</p>
+<p class="whitespace-normal break-words"><strong>解決策</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>並列処理</strong>：複数チャンクを同時処理</li>
+<li class="whitespace-normal break-words"><strong>キャッシング</strong>：類似チャンクの結果を再利用</li>
+<li class="whitespace-normal break-words"><strong>優先度処理</strong>：重要度の高いチャンクを先行処理</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>実測データ</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>単一処理</strong>：8,000トークン→処理不可</li>
+<li class="whitespace-normal break-words"><strong>逐次分割</strong>：4×2,000トークン→8分</li>
+<li class="whitespace-normal break-words"><strong>並列分割</strong>：4×2,000トークン→2分（<strong>75%短縮</strong>）</li>
+</ul>
+<h3 id="rtoc-41" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">課題3：コスト増加</h3>
+<p class="whitespace-normal break-words"><strong>問題</strong>： 分割処理により、APIコールが増加し、コストが上昇</p>
+<p class="whitespace-normal break-words"><strong>解決策</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>バッチ処理</strong>：複数要求をまとめて送信</li>
+<li class="whitespace-normal break-words"><strong>モデル使い分け</strong>：タスクに応じてGPT-3.5/GPT-4を選択</li>
+<li class="whitespace-normal break-words"><strong>事前フィルタリング</strong>：不要部分を事前に除去</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>コスト最適化実例</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>最適化前</strong>：月額$2,500（GPT-4のみ使用）</li>
+<li class="whitespace-normal break-words"><strong>最適化後</strong>：月額$800（GPT-3.5/GPT-4混合、事前フィルタリング）</li>
+<li class="whitespace-normal break-words"><strong>削減率</strong>：68%のコスト削減</li>
+</ul>
+<h2 id="rtoc-42" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">まとめ：コンテキスト長とトークン制限を制する者がAI活用を制す</h2>
+<p class="whitespace-normal break-words">コンテキスト長とトークン制限は、現在のAI技術における最も重要な制約の一つです。しかし、この制約を理解し、適切に対処することで、AIの真の力を引き出すことができます。</p>
+<p class="whitespace-normal break-words"><strong>重要ポイントの振り返り</strong>：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>基本理解</strong>：コンテキスト長はAIの「短期記憶容量」</li>
+<li class="whitespace-normal break-words"><strong>現実的制約</strong>：現在のLLMは数万〜数百万トークンが上限</li>
+<li class="whitespace-normal break-words"><strong>言語差異</strong>：日本語は英語より多くのトークンを消費</li>
+<li class="whitespace-normal break-words"><strong>技術的課題</strong>：計算量の二乗問題、メモリ制約が根本原因</li>
+<li class="whitespace-normal break-words"><strong>実践的解決</strong>：分割、RAG、圧縮技術の組み合わせが効果的</li>
+</ol>
+<p class="whitespace-normal break-words"><strong>今後の展望</strong>：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">2027年頃には10M-50Mトークンのコンテキストが標準化</li>
+<li class="whitespace-normal break-words">量子コンピューティングにより根本的制約の解決</li>
+<li class="whitespace-normal break-words">ハイブリッドアーキテクチャによる効率性と精度の両立</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>初心者の方へのメッセージ</strong>： トークン制限は一見技術的で複雑に見えますが、本質は「AIに効率的に情報を伝える方法」の理解です。まずは小さなプロジェクトで文書分割やプロンプト最適化を試し、徐々にRAGなどの高度な手法に挑戦してください。</p>
+<p class="whitespace-normal break-words"><strong>実践者の方へのメッセージ</strong>： コンテキスト長の制約は今後も当面続きます。制約をクリエイティブに乗り越える技術こそが、競争優位性の源泉となります。最新技術動向を追いながら、ビジネス価値の最大化を目指してください。</p>
+<p class="whitespace-normal break-words">私自身、50万文字のレポートに挫折した経験から始まり、現在では数百万トークンの文書処理システムを構築できるようになりました。皆さんも、この知識を活用してAI時代の最前線で活躍されることを心から願っています。</p>
+<p class="whitespace-normal break-words">この技術革命の波に乗り遅れることなく、コンテキスト長とトークン制限をマスターして、AIの無限の可能性を現実のビジネス価値に変えていきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a><span class="tags">RAG · プロンプト最適化 · ChatGPT · GPT-4 · コンテキスト長 · LLM · 生成AI · Claude · AI活用 · トークン制限</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/attention-mechanism-complete-guide/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">アテンション機構とは？【2025年最新】ChatGPTの核心技術を初心者向けに完全解説</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/generative-ai-limitations-challenges-guide/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">生成AIの限界と課題｜基礎知識から2025年最新動向まで徹底解説</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

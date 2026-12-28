@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI Codex CLIの使い方完全ガイド｜インストール・承認モード・Claude Codeとの違い - Re-BIRTH株式会社</title>
+<meta name="description" content="OpenAI Codex CLIの使い方を実践ベースで解説。npmインストールでつまずくパッケージ名の罠、co…">
+<link rel="canonical" href="https://re-birth-ai.com/codex-cli-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="OpenAI Codex CLIの使い方完全ガイド｜インストール・承認モード・Claude Codeとの違い - Re-BIRTH株式会社">
+<meta property="og:description" content="OpenAI Codex CLIの使い方を実践ベースで解説。npmインストールでつまずくパッケージ名の罠、co…">
+<meta property="og:url" content="https://re-birth-ai.com/codex-cli-guide/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/06/codex-cli-guide-v2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "OpenAI Codex CLIの使い方完全ガイド｜インストール・承認モード・Claude Codeとの違い", "datePublished": "2026-06-02T14:37:39+09:00", "dateModified": "2026-06-02T17:48:15+09:00", "mainEntityOfPage": "https://re-birth-ai.com/codex-cli-guide/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/06/codex-cli-guide-v2.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-codex"><header class="entry-header"><p class="entry-meta"><time datetime="2026-06-02T14:37:39+09:00">2026年6月2日</time></p><h1>OpenAI Codex CLIの使い方完全ガイド｜インストール・承認モード・Claude Codeとの違い</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/06/codex-cli-guide-v2.jpg" alt="OpenAI Codex CLIの使い方完全ガイド｜インストール・承認モード・Claude Codeとの違い" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>OpenAI の <strong>Codex CLI</strong> は、ターミナルに常駐してコードを読み・書き・実行してくれる軽量なコーディングエージェントです。本記事では Codex CLI の使い方を、インストールでつまずきやすい点・3つの承認モード・サンドボックスの罠・Claude Code との違いまで、実際に動かした手順ベースで解説します。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Codex CLIとは？ターミナル常駐のコーディングエージェント</a></li><li class="rtoc-item"><a href="#rtoc-2">インストール：パッケージ名の罠に注意</a></li><li class="rtoc-item"><a href="#rtoc-3">初期設定：codex auth で認証する</a></li><li class="rtoc-item"><a href="#rtoc-4">3つの承認モードを理解する</a></li><li class="rtoc-item"><a href="#rtoc-5">つまずいた罠：サンドボックスでnpm installが失敗する</a></li><li class="rtoc-item"><a href="#rtoc-6">Claude Codeとの違い：どう使い分けるか</a></li><li class="rtoc-item"><a href="#rtoc-7">まとめ</a></li></ol></div><h2 id="rtoc-1">Codex CLIとは？ターミナル常駐のコーディングエージェント</h2>
+<p>Codex CLI は、エディタではなく<strong>ターミナル上で動く</strong>エージェント型のコーディング支援ツールです。自然言語で「このバグを直して」「テストを追加して」と頼むと、Codex がリポジトリ内のファイルを読み、必要な編集を提案・適用し、コマンドの実行まで行います。GitHub 上でも「ターミナルで動く軽量コーディングエージェント」と説明されています。</p>
+<h2 id="rtoc-2">インストール：パッケージ名の罠に注意</h2>
+<p>npm でグローバルインストールします。Node.js は 18 以上（Windows では 22 推奨）が必要です。</p>
+<pre><code>npm install -g @openai/codex</code></pre>
+<p>ここで<strong>最も多い失敗が、パッケージ名を間違えること</strong>です。次のように打つと別物（あるいは存在しないパッケージ）を取りに行って失敗します。</p>
+<pre><code># ❌ よくある間違い
+npm install -g codex
+
+# ✅ 正しい
+npm install -g @openai/codex</code></pre>
+<p>前提条件を整理します。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>要件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node.js</td>
+<td>18以上（Windowsは22推奨）</td>
+</tr>
+<tr>
+<td>パッケージ</td>
+<td><code>@openai/codex</code>（スコープ付き）</td>
+</tr>
+<tr>
+<td>アカウント</td>
+<td>OpenAI APIアカウント（ChatGPT Plus/Proに付属）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rtoc-3">初期設定：codex auth で認証する</h2>
+<p>インストール後、認証を行います。</p>
+<pre><code>codex auth</code></pre>
+<p>OpenAI の API キーで認証します。ChatGPT Plus / Pro のサブスクリプションがあれば、その枠で利用できます。認証が済めば、リポジトリのディレクトリで <code>codex</code> と打つだけで対話が始まります。</p>
+<h2 id="rtoc-4">3つの承認モードを理解する</h2>
+<p>Codex CLI は「どこまで自動で実行してよいか」を<strong>承認モード</strong>で制御できます。作業の安全度に応じて選びます。</p>
+<table>
+<thead>
+<tr>
+<th>モード</th>
+<th>できること</th>
+<th>向いている場面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read-only</td>
+<td>読み取り・助言のみ。編集や実行はしない</td>
+<td>まず相談したい・本番に近い環境</td>
+</tr>
+<tr>
+<td>Auto（既定）</td>
+<td>作業ディレクトリ内なら読み・編集・実行。範囲外は都度確認</td>
+<td>通常の開発作業</td>
+</tr>
+<tr>
+<td>Full Access</td>
+<td>ネットワークアクセス含め広い自律権限</td>
+<td>信頼できる隔離環境での一括作業</td>
+</tr>
+</tbody>
+</table>
+<p>迷ったら既定の Auto で始め、慣れてきたら用途で切り替えるのが安全です。</p>
+<h2 id="rtoc-5">つまずいた罠：サンドボックスでnpm installが失敗する</h2>
+<p>Codex CLI はコマンド実行時に<strong>サンドボックスでネットワークアクセスを遮断</strong>します（特に Windows は AppContainer ベースで書き込み・通信を制限）。このため、エージェントに <code>npm install</code> を実行させようとすると、ネットワークが塞がれて失敗することがあります。</p>
+<p>解決策はシンプルで、<strong>依存パッケージは Codex を呼ぶ前に自分でインストールしておく</strong>ことです。</p>
+<pre><code># 先に依存を入れてから
+npm install
+# そのあとで codex を起動して作業を任せる
+codex</code></pre>
+<p>「ネットワークが要る作業は事前に済ませ、Codex にはオフラインで完結する編集・実行を任せる」と覚えておくと詰まりません。</p>
+<h2 id="rtoc-6">Claude Codeとの違い：どう使い分けるか</h2>
+<p>Codex CLI と Claude Code はどちらも「ターミナルで動くエージェント」ですが、得意領域が異なります。</p>
+<table>
+<thead>
+<tr>
+<th>観点</th>
+<th>Codex CLI</th>
+<th>Claude Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>モデル</td>
+<td>OpenAI系</td>
+<td>Anthropic Claude系</td>
+</tr>
+<tr>
+<td>権限制御</td>
+<td>承認モード（Read-only/Auto/Full）＋サンドボックス</td>
+<td>ツール許可・権限モード</td>
+</tr>
+<tr>
+<td>役割分担</td>
+<td>単体の作業エージェント寄り</td>
+<td>サブエージェントをファイルで定義し並列運用しやすい</td>
+</tr>
+<tr>
+<td>拡張</td>
+<td>CLIツール連携</td>
+<td>CLAUDE.md / MCP / hooks で拡張</td>
+</tr>
+</tbody>
+</table>
+<p>単体タスクをサッと回すなら Codex CLI、役割を分けて並列で大きめの作業を進めるなら Claude Code、と<strong>両方を併用</strong>するのが実用的です。同じ作業を両者に投げて結果を比べると、それぞれの癖も見えてきます。</p>
+<h2 id="rtoc-7">まとめ</h2>
+<p>Codex CLI は <code>npm install -g @openai/codex</code> でインストールし、<code>codex auth</code> で認証すればすぐ使えます。ポイントは<strong>パッケージ名（スコープ付き）・承認モードの選択・サンドボックスのネットワーク制限</strong>の3つ。まずは Auto モードで小さなタスクから任せ、依存インストールは事前に済ませる運用に慣れていきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/codex/" rel="category tag">ブログ（Codex）</a></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code-subagents-guide/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Codeのサブエージェント完全ガイド｜並列エージェントで開発を自動化する実践手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/what-is-openclaw/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">OpenClawとは？自分専用AIエージェントを構築する仕組みとSOUL.mdの書き方</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

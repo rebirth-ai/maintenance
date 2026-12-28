@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIが作ったaltテキストを公開前に確認するには？画像の役割・事実・文脈を照合する手順</title>
+<meta name="description" content="AIが作った画像altテキストを公開前に確認する手順を解説。画像の役割、見える事実、ページ文脈を人が照合し、採用・修正・空のalt・保留に分ける方法を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-image-alt-text-review/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIが作ったaltテキストを公開前に確認するには？画像の役割・事実・文脈を照合する手順">
+<meta property="og:description" content="AIが作った画像altテキストを公開前に確認する手順を解説。画像の役割、見える事実、ページ文脈を人が照合し、採用・修正・空のalt・保留に分ける方法を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-image-alt-text-review/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-image-alt-text-review-212bd95ebd73-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIが作ったaltテキストを公開前に確認するには？画像の役割・事実・文脈を照合する手順", "datePublished": "2026-12-04T18:00:00+09:00", "dateModified": "2026-12-04T18:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-image-alt-text-review/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Organization", "name": "Re-BIRTH株式会社"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-image-alt-text-review-212bd95ebd73-thumbnail.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-04T18:00:00+09:00">2026年12月4日</time></p><h1>AIが作ったaltテキストを公開前に確認するには？画像の役割・事実・文脈を照合する手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-ai-image-alt-text-review-212bd95ebd73-thumbnail.jpg" alt="AIが作ったaltテキストを公開前に確認するには？画像の役割・事実・文脈を照合する手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>AIが提案した画像のaltテキストは、そのまま公開せず、画像の役割（情報・装飾・リンク機能・複雑図表）、見えている事実、ページ文脈を人が照合して採否を決めます。AIには候補作りを任せ、役割や事実の確定と公開判断は担当者が行います。</p>
+<p>画像に付けるaltテキストは、画像そのものの説明だけでなく、ページ内でその画像が何を伝えるかを補う文章です。生成AIは候補作りを助けますが、画像に写っていない商品名や数字、ページにない意味まで自然な文で補うことがあります。公開前の確認では「文章として自然か」より、「実物と文脈で裏付けられるか」を先に見ます。</p>
+<p>この記事は、altテキストの基本的な書き方やSEO効果を網羅するものではありません。画像の役割を決め、AIが作った候補を根拠と照らし、採用・修正・空欄・保留のいずれかに分けて記録する手順に絞ります。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">AI案をそのまま公開すると、画像と文章の両方でずれが起きる</a></li><li class="rtoc-item"><a href="#rtoc-2">最初に決めるのは、画像がページで果たす役割</a></li><li class="rtoc-item"><a href="#rtoc-3">AIに渡すのは画像だけでなく、判断に必要な文脈</a></li><li class="rtoc-item"><a href="#rtoc-4">公開前は「画像・根拠・文脈」の順に照合する</a></li><li class="rtoc-item"><a href="#rtoc-5">架空の例で、どこを「保留」にするか</a></li><li class="rtoc-item"><a href="#rtoc-6">採否を決める確認票と、次に行うこと</a></li></ol></div><h2 id="rtoc-1">AI案をそのまま公開すると、画像と文章の両方でずれが起きる</h2>
+<p>AIの説明文は流暢でも、画像の一部を誤認したり、周囲の文章から事実を補ってしまったりします。例えば、装飾用の抽象図形を「売上が伸びたグラフ」と説明する、写真の人物や製品を根拠なく特定する、図表にない増減率を付け足す、といったずれです。もっともらしさは、正しさの証拠になりません。</p>
+<p>もう一つのずれは、画像の役割を見ずに「画像に何が写っているか」だけを書いてしまうことです。本文のすぐ隣に同じ説明がある画像、リンクボタンとして使うロゴ、数値を示す図表では、必要な代替テキストが異なります。画像ファイル単体ではなく、ページ上の位置・前後の文・リンク先まで一緒に確認します。</p>
+<p><a href="https://developers.google.com/search/docs/appearance/google-images?hl=ja">Google Search Centralの画像SEOベストプラクティス</a>は、altテキストを画像の理解に使う情報の一つとして説明し、ページの内容と文脈に合う有用な記述を勧めています。キーワードを詰め込む方法は避けるべきです。これは検索順位を保証する話ではありません。検索向けの語句を足す前に、読み手に必要な情報を正確に伝えるための確認材料として扱います。</p>
+<h2 id="rtoc-2">最初に決めるのは、画像がページで果たす役割</h2>
+<p>AIに画像を渡す前に、人が画像の用途を分類します。<a href="https://www.w3.org/WAI/tutorials/images/decision-tree/">W3C WAIの画像の判断手順</a>も、画像に文字が含まれるか、リンクやボタンとして働くか、ページに意味を加えるか、複雑な情報を示すかを順に確認します。分類が違えば、同じ画像でも適切なaltの扱いが変わります。</p>
+<table>
+<caption>画像の役割ごとに、alt案を採否する基準</caption>
+<thead>
+<tr>
+<th scope="col">役割</th>
+<th scope="col">確認すること</th>
+<th scope="col">採否の目安</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">情報を伝える画像</th>
+<td>ページで説明している要点、写真や図に実際に見える内容</td>
+<td>意味を短く補う。根拠のない人物名・数値・評価は加えない</td>
+</tr>
+<tr>
+<th scope="row">装飾画像</th>
+<td>画像がなくても同じ情報が本文にあり、画像自体に追加の意味がないか</td>
+<td>読み上げで重複させないよう、空のalt（alt=""）にする選択肢がある</td>
+</tr>
+<tr>
+<th scope="row">リンク・ボタン画像</th>
+<td>押すと何が開くか、何を実行するか</td>
+<td>見た目ではなく、行き先や操作を伝える</td>
+</tr>
+<tr>
+<th scope="row">複雑な図表</th>
+<td>図が示す関係や要点と、細部を本文で読めるか</td>
+<td>altだけに全情報を押し込まず、要約と本文・表の説明を分ける</td>
+</tr>
+</tbody>
+</table>
+<p>この分類は画像ファイルの種類で機械的に決めるものではありません。例えば同じロゴでも、ページ上部の飾りなら装飾、トップページへ戻るリンクなら機能画像として扱う場合があります。画像の意味は、利用者がそのページで何をしようとしているかから判断します。AIに分類を丸投げせず、担当者が先に役割を選びましょう。</p>
+<p><img src="/wp-content/uploads/2026/11/rb-ai-image-alt-text-review-57530f84c543-inline-one.png" alt="情報画像・装飾画像・機能画像・複雑な図表でaltの判断が分かれることを示す図" width="1200" height="800" loading="lazy" decoding="async"></p>
+<h2 id="rtoc-3">AIに渡すのは画像だけでなく、判断に必要な文脈</h2>
+<p>候補を作るときは、画像の識別子とページ情報を一緒に用意します。最低限、次の項目を一枚の確認票にまとめると、候補の根拠を後から追いやすくなります。</p>
+<ul>
+<li><strong>画像の識別子：</strong>ファイル名や掲載予定ページ。顧客名など、不要な個人情報は含めません。</li>
+<li><strong>画像の役割：</strong>情報・装飾・リンク機能・複雑図表のどれか。複数の意味がある場合は主目的を記します。</li>
+<li><strong>周辺の文章：</strong>見出し、直前直後の説明、画像のキャプション。画像が本文のどの説明を補うかを示します。</li>
+<li><strong>確認に使う資料：</strong>製品名、日付、数値、固有名詞などを記す場合の正本や参照箇所。資料がなければ推測させません。</li>
+<li><strong>リンク先・操作：</strong>画像がリンクやボタンなら、遷移先または操作内容を記録します。</li>
+</ul>
+<p>社内資料や顧客画像を外部AIサービスに送る場合は、利用規程と送信先を先に確認してください。送信が認められていない、または判断できない画像は、AIに渡さず人が確認します。公開済みの画像であっても、個人情報や未公開情報が写っていないかは別途確認が必要です。</p>
+<p>依頼文は、AIの役割を「候補作成」に限定します。たとえば、次のように入力します。</p>
+<blockquote>
+<p>以下の画像について、指定した役割とページ文脈に合うalt候補を一つ作ってください。画像に見えない名称・数値・属性は推測せず、裏付けのない語を使わないでください。装飾画像なら空のaltを提案し、複雑な図表なら本文側で説明すべき内容を分けてください。まず見える事実、候補文、根拠がないため保留すべき点を分けて出力してください。採用判断は人が行います。</p>
+</blockquote>
+<p>この文面は入力方法の説明用テンプレートです。特定のAIサービスの実出力や、精度を測った結果ではありません。候補が返っても、画像の役割や事実が確定したわけではないため、次の照合に進みます。</p>
+<h2 id="rtoc-4">公開前は「画像・根拠・文脈」の順に照合する</h2>
+<p>確認は、文章の言い回しを整える前に、画像と根拠の一致から始めます。各項目を通過できなければ「修正」または「保留」にして、未確認のまま公開工程へ渡さない運用にします。</p>
+<ol>
+<li><strong>画像を実際に見る：</strong>AI候補の名詞・数字・色・動作が画像内で確認できるかを見ます。文字入り画像は原文と照合し、読めない文字や小さな記号を推測で補いません。</li>
+<li><strong>事実の出所を確かめる：</strong>型番、社名、人物、製品の特徴、グラフの値は、承認済みの資料に照らします。見た目だけで確定できない情報が候補に入っていたら削るか、根拠を確認するまで保留します。</li>
+<li><strong>役割に合う形へ直す：</strong>情報画像ならページに必要な要点、装飾画像なら空のalt、機能画像なら行き先・操作、複雑な図表なら本文側の説明を確認します。画像の見た目を長々と描写すること自体を目的にしません。</li>
+<li><strong>周辺文脈と重複を確認する：</strong>見出しや本文ですでに十分説明している情報を繰り返していないか、逆に画像だけにしかない重要情報を落としていないかを読みます。画像の前後を含めて読んで初めて、必要な追加情報が分かります。</li>
+<li><strong>読み上げ時の意味を確かめる：</strong>画像がリンクなら、リンク先・操作が説明されるかを確認します。装飾なのに読み上げが増えていないか、情報画像の説明が本文から孤立していないかも見ます。可能なら公開前の確認環境で、読み上げ順やリンクの目的を確かめます。</li>
+<li><strong>判断を記録する：</strong>画像ID、選んだ役割、AI候補、修正後のalt、根拠資料、確認者、確認日、結果を残します。結果は「採用」「修正」「空のalt」「保留」のいずれかにそろえ、差し戻し理由も短く記録します。</li>
+</ol>
+<p>Google Search Centralの説明では、Googleはaltテキストだけでなく、画像のコンピュータビジョンやページ内容も合わせて画像の主題を理解します。したがって、altにキーワードを追加してページ文脈との不一致を埋めるのではなく、画像・本文・出典の整合を取ることが先です。検索上の効果を数値で約束する必要もありません。</p>
+<p><img src="/wp-content/uploads/2026/11/rb-ai-image-alt-text-review-5803f4b949c7-inline-two.png" alt="画像をAI案・根拠・ページ文脈と照合し、採用・修正・空のalt・保留に分ける公開前確認フロー" width="1200" height="800" loading="lazy" decoding="async"></p>
+<h2 id="rtoc-5">架空の例で、どこを「保留」にするか</h2>
+<p><strong>以下は架空・説明用の例で、実際のAI出力や顧客事例ではありません。</strong>ページの区切りに置いた青い抽象模様をAIが「売上が前年比で30％伸びたグラフ」と説明したとします。担当者が画像を見ると、軸・凡例・数字はなく、見出しと本文にも売上の話はありません。</p>
+<p>この場合、「30％」を別の言い方に直して候補を活かすのではなく、まず根拠のない主張を削除します。画像が区切りの装飾で追加情報を伝えていないなら、担当者が役割を装飾と判断し、空のaltを選べます。画像が実は情報を伝える図だったと分かった場合は、元資料と本文で何を説明すべきかを確認してから候補を作り直します。例にある数値は説明用に作ったもので、実績を示しません。</p>
+<p>別の担当者が同じ画像を見ても判断を追えるように、「青い抽象背景。区切り用。本文に追加情報なし」のような確認根拠を残します。AIの流暢さではなく、画像とページ上の役割を判断の起点にするのが要点です。</p>
+<h2 id="rtoc-6">採否を決める確認票と、次に行うこと</h2>
+<table>
+<caption>一枚ごとの確認結果と次の処理</caption>
+<thead>
+<tr>
+<th scope="col">結果</th>
+<th scope="col">該当する状態</th>
+<th scope="col">次の処理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">採用</th>
+<td>画像・根拠・役割・文脈のすべてが一致</td>
+<td>担当者と確認日を残して公開工程へ渡す</td>
+</tr>
+<tr>
+<th scope="row">修正</th>
+<td>意味は合うが、誤認・重複・過剰な描写がある</td>
+<td>確認できる事実だけに直し、再度全項目を見る</td>
+</tr>
+<tr>
+<th scope="row">空のalt</th>
+<td>画像が装飾で、追加の意味を伝えていない</td>
+<td>装飾と判断した理由を記録する</td>
+</tr>
+<tr>
+<th scope="row">保留</th>
+<td>役割、資料、画像の文字、送信可否などが未確認</td>
+<td>確認担当と必要資料を決め、確認完了まで公開しない</td>
+</tr>
+</tbody>
+</table>
+<p>小規模なチームでも、画像ごとにこの結果と根拠を残せば、後任が「なぜ空欄なのか」「どの資料で製品名を確かめたか」を追えます。特に一括生成の候補では、同じプロンプトを使ったことを理由に一括採用せず、画像単位で照合します。候補が似ていても、画像の役割やページ文脈が同じとは限りません。</p>
+<p>altテキストの基本的な考え方や書き方を確認したい場合は、<a href="/alt-text-seo-accessibility-guide/">オルタナティブテキスト活用完全ガイド</a>も参照できます。この記事は基本ルールの繰り返しではなく、AI案を公開前に検品して、判断の根拠を残す運用に焦点を当てています。次は手元の画像を少数選び、役割・根拠・採否を記録して一巡してみてください。</p>
+<p>AIは候補づくりに使い、最終判断は人が担います。画像の役割、見える事実、資料の裏付け、本文との関係をこの順で照合し、確かめられないものは保留する。この運用なら、速さを求める工程でも、読み手に誤った説明を届けるリスクを抑えながら、誰が何を確認したかを引き継げます。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">Webアクセシビリティ</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>Re-BIRTH株式会社</h3><p>Re-BIRTH株式会社は、その名が示す通り「Birth（創造）」と「Reverse（復活）」という二つの理念を核に、AI技術を通じた新しい価値創造と可能性の復活を追求します。私たちは、テクノロジーの力で埋もれていた潜在能力を呼び覚まし、ビジネスと社会に革新的な変革をもたらすことを目指します。</p>
+</section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-web-form-error-message-review/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AIでWebフォームのエラー表示を見直すには｜原因・入力欄・次の操作を照合する</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-website-broken-link-check/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AIでWebサイトのリンク切れを確認するには｜404と転送先を見分ける手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeで美しいコードを作る！綺麗な変数名の命名テクニック</title>
+<meta name="description" content="Claude Codeを使って美しく読みやすいコードを生成するための変数命名規則を徹底解説。適切なプロンプト設計から具体的な命名パターン、実践的なテクニックまで、プロ級のコード品質を実現する方法を詳しく紹介します。開発効率とコードの可読性を劇的に向上させましょう。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7%E7%BE%8E%E3%81%97%E3%81%84%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E4%BD%9C%E3%82%8B%EF%BC%81%E7%B6%BA%E9%BA%97%E3%81%AA%E5%A4%89%E6%95%B0%E5%90%8D%E3%81%AE%E5%91%BD%E5%90%8D%E3%83%86/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Codeで美しいコードを作る！綺麗な変数名の命名テクニック">
+<meta property="og:description" content="Claude Codeを使って美しく読みやすいコードを生成するための変数命名規則を徹底解説。適切なプロンプト設計から具体的な命名パターン、実践的なテクニックまで、プロ級のコード品質を実現する方法を詳しく紹介します。開発効率とコードの可読性を劇的に向上させましょう。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7%E7%BE%8E%E3%81%97%E3%81%84%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E4%BD%9C%E3%82%8B%EF%BC%81%E7%B6%BA%E9%BA%97%E3%81%AA%E5%A4%89%E6%95%B0%E5%90%8D%E3%81%AE%E5%91%BD%E5%90%8D%E3%83%86/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7%E7%BE%8E%E3%81%97%E3%81%84%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E4%BD%9C%E3%82%8B%EF%BC%81%E7%B6%BA%E9%BA%97%E3%81%AA%E5%A4%89%E6%95%B0%E5%90%8D%E3%81%AE%E5%91%BD%E5%90%8D%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeで美しいコードを作る！綺麗な変数名の命名テクニック", "datePublished": "2026-02-23T09:33:20+09:00", "dateModified": "2026-02-23T09:33:20+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7%E7%BE%8E%E3%81%97%E3%81%84%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E4%BD%9C%E3%82%8B%EF%BC%81%E7%B6%BA%E9%BA%97%E3%81%AA%E5%A4%89%E6%95%B0%E5%90%8D%E3%81%AE%E5%91%BD%E5%90%8D%E3%83%86/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7%E7%BE%8E%E3%81%97%E3%81%84%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E4%BD%9C%E3%82%8B%EF%BC%81%E7%B6%BA%E9%BA%97%E3%81%AA%E5%A4%89%E6%95%B0%E5%90%8D%E3%81%AE%E5%91%BD%E5%90%8D%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-23T09:33:20+09:00">2026年2月23日</time></p><h1>Claude Codeで美しいコードを作る！綺麗な変数名の命名テクニック</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%A7%E7%BE%8E%E3%81%97%E3%81%84%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E4%BD%9C%E3%82%8B%EF%BC%81%E7%B6%BA%E9%BA%97%E3%81%AA%E5%A4%89%E6%95%B0%E5%90%8D%E3%81%AE%E5%91%BD%E5%90%8D%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="Claude Codeで美しいコードを作る！綺麗な変数名の命名テクニック" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeを使って美しく読みやすいコードを生成するための変数命名規則を徹底解説。適切なプロンプト設計から具体的な命名パターン、実践的なテクニックまで、プロ級のコード品質を実現する方法を詳しく紹介します。開発効率とコードの可読性を劇的に向上させましょう。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude Codeの変数命名における重要性</a></li><li class="rtoc-item"><a href="#rtoc-2">基本的な命名規則の設定方法</a></li><li class="rtoc-item"><a href="#rtoc-3">プロンプト設計のベストプラクティス</a></li><li class="rtoc-item"><a href="#rtoc-4">言語別の命名規則対応</a></li><li class="rtoc-item"><a href="#rtoc-5">実践的な命名テクニック</a></li><li class="rtoc-item"><a href="#rtoc-6">コード品質向上のための追加指示</a></li><li class="rtoc-item"><a href="#rtoc-7">エラーパターンと改善方法</a></li><li class="rtoc-item"><a href="#rtoc-8">プロジェクト規模に応じた命名戦略</a></li><li class="rtoc-item"><a href="#rtoc-9">まとめと今後の活用方針</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeの変数命名における重要性</h2>
+<p>プログラミングにおいて変数名は、コードの可読性と保守性を左右する重要な要素です。特にClaude Codeのような<a>AI生成ツール</a>を使用する場合、適切な命名規則を指示することで、人間が書いたかのような美しいコードを生成できます。<br>
+変数名が適切でないコードは、後から見返したときに理解が困難になり、バグの温床となりやすくなります。Claude Codeに綺麗な変数名をつけさせることで、チーム開発での効率性向上や、長期的なプロジェクト維持が格段に楽になります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E5%91%BD%E5%90%8D%E8%A6%8F%E5%89%87%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95.jpg" alt="基本的な命名規則の設定方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">基本的な命名規則の設定方法</h2>
+<p>Claude Codeに美しい変数名を生成させるためには、まずプロンプトで明確な命名規則を指定することが重要です。以下のような基本原則を含めた指示を行いましょう。<br>
+<strong>意味のある名前の使用</strong><br>
+変数名は、その変数が何を表しているかを一目で理解できるものにします。例えば、ユーザーの年齢を格納する変数であれば「userAge」や「currentUserAge」のように、用途が明確に分かる名前を指定します。<br>
+<strong>適切な長さのバランス</strong><br>
+短すぎる変数名（a、b、xなど）は避け、かといって過度に長い名前も可読性を損ないます。「getUserInformationFromDatabaseByIdNumber」のような冗長な命名ではなく、「getUserById」程度の適切な長さを目指します。<br>
+<strong>一貫性のある命名規約</strong><br>
+プロジェクト全体で統一された命名規約を使用することが重要です。キャメルケース（camelCase）、スネークケース（snake_case）、パスカルケース（PascalCase）など、使用する言語や組織の規約に合わせて統一します。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">プロンプト設計のベストプラクティス</h2>
+<p>Claude Codeに綺麗な変数名を生成させるためのプロンプト設計には、いくつかのコツがあります。<br>
+<strong>具体的な命名規則の指定</strong><br>
+単に「綺麗な変数名をつけて」と指示するだけでなく、具体的な規則を明示します。「変数名はキャメルケースを使用し、動詞＋名詞の組み合わせで機能を明確に表現してください」のような詳細な指示が効果的です。<br>
+<strong>コンテキストの提供</strong><br>
+変数が使用される文脈や目的を明確に伝えることで、より適切な命名が可能になります。「ECサイトの商品管理システムで使用する」「ユーザー認証機能に関連する」など、具体的な用途を説明しましょう。<br>
+<strong>サンプル例の提示</strong><br>
+理想的な変数名の例をいくつか示すことで、Claude Codeが期待する命名スタイルを理解しやすくなります。「productPrice、isValidUser、calculateTotalAmountのような命名を参考にしてください」といった具体例を含めます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E8%A8%80%E8%AA%9E%E5%88%A5%E3%81%AE%E5%91%BD%E5%90%8D%E8%A6%8F%E5%89%87%E5%AF%BE%E5%BF%9C.jpg" alt="言語別の命名規則対応" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-4" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">言語別の命名規則対応</h2>
+<p>プログラミング言語によって慣習的な命名規則が異なるため、Claude Codeにも言語固有の規則を理解させる必要があります。<br>
+<strong>JavaScript/TypeScript</strong><br>
+JavaScriptでは通常キャメルケースが使用されます。関数名は動詞で始まり（getUserData、calculateTotal）、真偽値を表す変数には「is」「has」「can」などの接頭辞を使用します（isVisible、hasPermission、canEdit）。<br>
+<strong>Python</strong><br>
+Pythonではスネークケースが標準的です。関数名や変数名は小文字とアンダースコアを使用し（user_name、get_product_list、is_valid_email）、定数は全て大文字で表現します（MAX_RETRY_COUNT、DEFAULT_TIMEOUT）。<br>
+<strong>Java/C#</strong><br>
+JavaやC#では、変数名はキャメルケース、クラス名はパスカルケースを使用します。メンバ変数には適切な可視性修飾子を付け、メソッド名は動詞で始めることが一般的です。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的な命名テクニック</h2>
+<p>Claude Codeでより効果的な変数命名を実現するための実践的なテクニックを紹介します。<br>
+<strong>ドメイン固有語彙の活用</strong><br>
+業務領域に特化した用語を積極的に使用することで、より意味のある変数名を生成できます。金融システムであれば「accountBalance」「transactionHistory」「creditLimit」など、そのドメインでよく使われる用語を指定しましょう。<br>
+<strong>階層的な命名構造</strong><br>
+複雑なデータ構造を扱う場合は、階層的な命名を活用します。「user.profile.personalInfo.firstName」のように、データの構造が名前から理解できるような命名を指示します。<br>
+<strong>時制の適切な使用</strong><br>
+処理の状態や時制を明確に表現する変数名を使用します。「previousValue」「currentState」「nextProcessStep」など、時間的な関係性が分かる命名を心がけます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%82%B3%E3%83%BC%E3%83%89%E5%93%81%E8%B3%AA%E5%90%91%E4%B8%8A%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E8%BF%BD%E5%8A%A0%E6%8C%87%E7%A4%BA.jpg" alt="コード品質向上のための追加指示" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">コード品質向上のための追加指示</h2>
+<p>変数名だけでなく、全体的なコード品質を向上させるための追加的な指示も効果的です。<br>
+<strong>コメントとの連携</strong><br>
+変数名だけでなく、必要に応じて適切なコメントも生成するよう指示します。「複雑な処理や業務ロジックには、変数名に加えて説明コメントも併記してください」といった指示を含めましょう。<br>
+<strong>リファクタリング観点の考慮</strong><br>
+将来的なコード修正や機能拡張を考慮した命名を指示します。「拡張性を考慮し、機能追加時にも破綻しない汎用的な変数名を使用してください」のような観点を含めます。<br>
+<strong>チーム開発への配慮</strong><br>
+他の開発者が見ても理解しやすい命名を心がけるよう指示します。「新しいチームメンバーが見ても即座に理解できる、自己説明的な変数名を使用してください」といった指示が効果的です。</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">エラーパターンと改善方法</h2>
+<p>Claude Codeでよくある命名の問題とその改善方法を理解しておくことも重要です。<br>
+<strong>過度に省略された名前</strong><br>
+「usr」「pwd」「btn」のような過度な省略は避け、「user」「password」「button」のように適度に読みやすい形を指定します。<br>
+<strong>意味の曖昧な名前</strong><br>
+「data」「info」「item」のような汎用的すぎる名前ではなく、「customerData」「productInfo」「orderItem」のように具体性のある名前を使用します。<br>
+<strong>不適切な略語の使用</strong><br>
+業界標準でない独自の略語は避け、一般的に理解される略語のみを使用するよう指示します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E8%A6%8F%E6%A8%A1%E3%81%AB%E5%BF%9C%E3%81%98%E3%81%9F%E5%91%BD%E5%90%8D%E6%88%A6%E7%95%A5.jpg" alt="プロジェクト規模に応じた命名戦略" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">プロジェクト規模に応じた命名戦略</h2>
+<p>プロジェクトの規模や複雑さに応じて、命名戦略を調整することも重要です。<br>
+<strong>小規模プロジェクト</strong><br>
+シンプルで直感的な命名を重視し、過度に複雑な階層構造は避けます。<br>
+<strong>中規模プロジェクト</strong><br>
+モジュール間の関係性を意識した命名規則を設定し、名前空間の概念を取り入れます。<br>
+<strong>大規模プロジェクト</strong><br>
+厳格な命名規約を設定し、チーム間での一貫性を重視した指示を行います。</p>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめと今後の活用方針</h2>
+<p>Claude Codeに綺麗な変数名をつけさせることは、単なる見た目の美しさだけでなく、コードの可読性、保守性、そしてチーム開発の効率性に直結する重要な技術です。<br>
+適切なプロンプト設計と明確な命名規則の指示により、人間の開発者が書いたかのような高品質なコードを生成できます。継続的にフィードバックを行い、プロジェクトの特性に合わせて命名規則を調整していくことで、より効果的な<a>Claude Code</a>の活用が可能になるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">実践テクニック · 開発効率化 · 変数命名 · プログラミング · コーディング規約 · AI生成ツール · コード品質 · プロンプト設計 · Claude Code · 命名規則</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%AEdiff%E5%87%BA%E5%8A%9B%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AE%E5%AE%9F%E8%B7%B5%E3%82%AC%E3%82%A4%E3%83%89/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Codeのdiff出力を効率的に読み取るための実践ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%81%A7jsdoc%E3%83%BBdocstring%E8%87%AA%E5%8B%95%E4%BD%9C%E6%88%90%EF%BC%81%E5%AE%9F%E7%94%A8%E7%9A%84%E3%81%AA%E3%82%B3%E3%83%BC%E3%83%89%E6%96%87%E6%9B%B8%E5%8C%96%E8%A1%93/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude CodeでJSDoc・Docstring自動作成！実用的なコード文書化術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

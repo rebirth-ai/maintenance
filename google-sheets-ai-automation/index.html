@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スプレッドシートAI自動化完全ガイド！業務効率を劇的に向上させる連携術</title>
+<meta name="description" content="スプレッドシートでAIを使う前に、内蔵Geminiと外部APIの違い、利用条件、送信範囲を整理。架空の5行で数式の対象範囲、返金、未入力を確かめる方法を紹介します。実データへ進む前の権限・費用と、運用担当へ引き継ぐ項目も確認できます。">
+<link rel="canonical" href="https://re-birth-ai.com/google-sheets-ai-automation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="スプレッドシートAI自動化完全ガイド！業務効率を劇的に向上させる連携術">
+<meta property="og:description" content="スプレッドシートでAIを使う前に、内蔵Geminiと外部APIの違い、利用条件、送信範囲を整理。架空の5行で数式の対象範囲、返金、未入力を確かめる方法を紹介します。実データへ進む前の権限・費用と、運用担当へ引き継ぐ項目も確認できます。">
+<meta property="og:url" content="https://re-birth-ai.com/google-sheets-ai-automation/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/10/rebirth-first6-article-3156b886e6b64badb1816221-fb227fa99ecc.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "スプレッドシートとAIを連携する方法｜Geminiと外部APIの選び方", "datePublished": "2026-10-17T23:29:50+09:00", "dateModified": "2026-11-16T14:43:49+09:00", "mainEntityOfPage": "https://re-birth-ai.com/google-sheets-ai-automation/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/10/rebirth-first6-article-3156b886e6b64badb1816221-fb227fa99ecc.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-10-17T23:29:50+09:00">2026年10月17日</time></p><h1>スプレッドシートとAIを連携する方法｜Geminiと外部APIの選び方</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/10/rebirth-first6-article-3156b886e6b64badb1816221-fb227fa99ecc.jpg" alt="スプレッドシートとAIを連携する方法｜Geminiと外部APIの選び方" fetchpriority="high" decoding="async"></figure><div class="entry-content"><style data-rebirth-article-css="article-3156b886e6b64badb1816221">
+.rb-lesson-02-r003 {color:#172c3e;line-height:1.9;overflow-wrap:anywhere;min-width:0;}
+.rb-lesson-02-r003 figure {margin:2rem 0;padding:1.2rem 0;border-top:3px solid #145e72;border-bottom:1px solid #b9cdd3;}
+.rb-lesson-02-r003 figcaption {font-weight:700;line-height:1.65;margin-bottom:1.2rem;color:#264c5b;font-size:.94rem;}
+.rb-lesson-02-r003 figure p {margin:.7rem 0;}
+.rb-lesson-02-r003 figure b {display:block;color:#133a4a;}
+.rb-lesson-02-r003 .evidence-rail,.rb-lesson-02-r003 .steps,.rb-lesson-02-r003 .route-branches,.rb-lesson-02-r003 .sum-rail,.rb-lesson-02-r003 .api-route {padding:0;margin:1rem 0;list-style:none;}
+.rb-lesson-02-r003 .evidence-rail>li {display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;padding:1rem 0;border-bottom:1px solid #b9cdd3;}
+.rb-lesson-02-r003 .evidence-rail>li>div+div {border-left:3px solid #145e72;padding-left:1rem;}
+.rb-lesson-02-r003 q {display:block;font-weight:600;padding:.5rem 0;}
+.rb-lesson-02-r003 dl {display:grid;grid-template-columns:7em 1fr;gap:.4rem;}
+.rb-lesson-02-r003 dt {font-weight:700;}
+.rb-lesson-02-r003 dd {margin:0;}
+.rb-lesson-02-r003 .two-checks {display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.rb-lesson-02-r003 .two-checks>div {border:1px solid #b9cdd3;padding:1rem;}
+.rb-lesson-02-r003 .steps {counter-reset:step;}
+.rb-lesson-02-r003 .steps li {counter-increment:step;border-left:3px solid #145e72;padding:.6rem 1rem;margin-bottom:.8rem;}
+.rb-lesson-02-r003 .steps li>b::before {content:counter(step) ' / ';}
+.rb-lesson-02-r003 .route-branches {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;}
+.rb-lesson-02-r003 .route-branches li {background:#f2f7f8;border-left:3px solid #145e72;padding:1rem;}
+.rb-lesson-02-r003 .route-branches strong {display:block;margin:.6rem 0;}
+.rb-lesson-02-r003 .branch-root {border-bottom:2px solid #145e72;padding:.5rem 0;}
+.rb-lesson-02-r003 .caution {border-left:4px solid #93600a;padding:.8rem 1rem;background:#fff8e9;}
+.rb-lesson-02-r003 .formula {padding:1rem;background:#edf5f7;border-left:4px solid #145e72;}
+.rb-lesson-02-r003 .sum-rail li {display:grid;grid-template-columns:8em 1fr;border-bottom:1px solid #c9d8dd;padding:.6rem;}
+.rb-lesson-02-r003 .api-route {counter-reset:api;}
+.rb-lesson-02-r003 .api-route li {counter-increment:api;border-left:3px solid #145e72;padding:.3rem 1rem;margin-bottom:1rem;}
+.rb-lesson-02-r003 .api-route li>b::before {content:counter(api) ' → ';}
+.rb-lesson-02-r003 code {white-space:normal;overflow-wrap:anywhere;}
+.rb-lesson-02-r003 pre {white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f2f5f7;}
+.rb-lesson-02-r003 table {border-collapse:collapse;width:100%;font-size:.95em;}
+.rb-lesson-02-r003 caption {text-align:left;font-weight:700;padding:.6rem 0;}
+.rb-lesson-02-r003 th,.rb-lesson-02-r003 td {padding:.7rem;border:1px solid #b9cdd3;vertical-align:top;text-align:left;}
+.rb-lesson-02-r003 thead th {background:#e8f1f4;color:#173e4e;}
+.rb-lesson-02-r003 tbody th {font-weight:700;background:#f5f8f9;}
+.rb-lesson-02-r003 .lesson-scroll {max-width:100%;overflow-x:auto;margin:1.2rem 0;}
+.rb-lesson-02-r003 .lesson-scroll table {min-width:34rem;}
+.rb-lesson-02-r003 .lesson-scroll:focus {outline:3px solid #145e72;outline-offset:3px;}
+.rb-lesson-02-r003 details {margin:1rem 0;border:1px solid #b9cdd3;padding:.8rem;}
+.rb-lesson-02-r003 summary {cursor:pointer;font-weight:700;}
+@media(max-width:640px){.rb-lesson-02-r003 .evidence-rail>li,.rb-lesson-02-r003 .two-checks,.rb-lesson-02-r003 .route-branches{grid-template-columns:1fr;}.rb-lesson-02-r003 .sum-rail li{grid-template-columns:6.5em 1fr;}.rb-lesson-02-r003 th,.rb-lesson-02-r003 td{padding:.5rem;}}
+
+</style>
+<div class="rb-lesson-02-r003">
+<p data-sourceblock="sb-001">スプレッドシートにAIを取り入れるなら、スプレッドシート内のGeminiを使う方法と、外部のAIサービスと連携する方法を分けて考えます。表の中で数式やデータについて相談したいのか、決めた範囲を別のサービスへ送り、結果を表へ戻す仕組みが必要なのかで、準備が変わります。</p>
+<p data-sourceblock="sb-002">どちらの方法でも、入力してよいデータの確認が必要です。まず利用条件を確かめ、下の架空データ5行で数式の対象範囲や空欄の扱いを試しましょう。外部APIについては、送信・書き戻し・失敗時の対応を決めるための確認事項を扱います。接続用のコードや、自動運用の実装手順は含みません。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">表の中で相談するか、外部サービスにつなぐかを決める</a></li><li class="rtoc-item"><a href="#rtoc-2">Geminiは利用条件とファイル形式を確かめてから試す</a></li><li class="rtoc-item"><a href="#rtoc-3">架空の5行で、数式と未入力の扱いを確かめる</a></li><li class="rtoc-item"><a href="#rtoc-4">外部APIでは、送信範囲と失敗した後の扱いを先に決める</a></li><li class="rtoc-item"><a href="#rtoc-5">検証結果と未確認事項を残して、運用担当へ引き継ぐ</a></li><li class="rtoc-item"><a href="#rtoc-6">参照資料</a></li></ol></div><h2 id="rtoc-1" data-sourceblock="sb-003">表の中で相談するか、外部サービスにつなぐかを決める</h2>
+<figure data-lesson="sheets-routes">
+<figcaption>スプレッドシートでAIを使う方法：作業に合う選択肢と確認事項</figcaption>
+<p class="branch-root"><b>まず、AIに任せたい作業を決める</b></p>
+<ul class="route-branches">
+<li><b>数式だけで集計できる場合</b><strong>既存の数式を使う</strong>
+<p>AI連携を作る必要はありません。</p>
+</li>
+<li><b>表を開きながら相談したい場合</b><strong>スプレッドシート内のGeminiを確認</strong>
+<p>対象機能、契約プラン、組織での利用可否、ファイル形式を確認します。提案された内容は元の表と照合します。</p>
+</li>
+<li><b>別のAIサービスが必要な場合</b><strong>外部APIによる連携を検討</strong>
+<p>社内の送信許可を確認し、読み取る範囲、送る情報、結果の書き戻し先を決めます。自動実行には別途設計が必要です。</p>
+</li>
+</ul>
+<p class="caution">機能が表示されない場合は、まずプランや管理設定を確認してください。代わりに別サービスへ実データを送る前にも、社内の許可が必要です。</p>
+</figure>
+<table data-sourceblock="sb-004">
+<caption>やりたいこと別の確認先</caption>
+<thead>
+<tr>
+<th scope="col">やりたいこと</th>
+<th scope="col">最初に確認すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">数式や表の作成案を、表を開きながら相談する</th>
+<td>スプレッドシート内のGeminiで対象機能を使えるか。</td>
+</tr>
+<tr>
+<th scope="row">別のAIサービスへ決めた範囲を送り、結果を戻す</th>
+<td>社内の送信許可と、外部APIを使う必要性・接続方法。</td>
+</tr>
+<tr>
+<th scope="row">既存の数式で集計できる作業を済ませる</th>
+<td>AIとの連携を作らず、通常の数式だけで足りるか。</td>
+</tr>
+</tbody>
+</table>
+<p data-sourceblock="sb-005">Google スプレッドシートのGeminiには、数式や表の作成などを支援する機能があります。[1] 依頼した結果が業務上正しいかどうかは、元の表と照らして判断してください。</p>
+<p data-sourceblock="sb-006">別のAIサービスを使う必要がある場合は、Google Apps Scriptを使った連携も検討先です。Apps ScriptはGoogleのサービスを操作するためのプログラム環境で、外部にHTTPリクエストを送る機能としてUrlFetchAppが用意されています。[2] 表のどの範囲を読み、何を送り、返ってきた情報をどこへ書くかを、自分たちの処理として設計します。</p>
+<p data-sourceblock="sb-007">「自然な言葉で相談すること」と「繰り返しの処理を自動実行すること」は、分けて考えましょう。数式を一度提案してもらいたいだけなら、先に定期実行の仕組みまで作る必要はありません。外部AIの選定が必要な理由も含め、対象にする作業を一つに絞ります。</p>
+<h2 id="rtoc-2" data-sourceblock="sb-008">Geminiは利用条件とファイル形式を確かめてから試す</h2>
+<figure data-lesson="gemini-path">
+<figcaption>Geminiを試す前の確認と操作の流れ（公式ヘルプ［1］に基づく）</figcaption>
+<ol class="steps">
+<li><b>条件</b>対象プラン・組織の利用可否・入力可能な情報を確認</li>
+<li><b>準備</b>Excelは元を残し、検証用コピーをGoogle スプレッドシート形式で保存</li>
+<li><b>操作</b>パソコンで表を開き、「Geminiに相談」を選ぶ</li>
+<li><b>結果の確認</b>提案された式や表を元の表と照合。形式変更後の数式と表示も比べる</li>
+</ol>
+</figure>
+<p data-sourceblock="sb-009">Googleの公式ヘルプでは、スプレッドシートでGeminiを使うために、対象となるGoogle WorkspaceまたはGoogle AIプランが必要とされています。[1] すべてのアカウントで同じ機能を無償利用できるとは限りません。管理者がいる環境では、組織での利用可否も確認してください。</p>
+<p data-sourceblock="sb-010">パソコンで対象のスプレッドシートを開き、「Geminiに相談」から操作するのが公式に案内されている経路です。Excel形式のファイルを使っている場合は、Google スプレッドシート形式で保存する必要があります。[1] 元のExcelファイルを残したまま検証用のコピーを用意すると、形式を変えた後に数式や表示を比べられます。</p>
+<p data-sourceblock="sb-011">Geminiを使う場合も、入力してよい情報かどうかの確認は必要です。顧客名、連絡先、個人情報や機密情報を、そのまま動作確認に使うのは避けましょう。機能が表示されないときは、別の外部サービスへ実データを送り直す前に、プランや管理設定などの利用条件を確認します。</p>
+<h2 id="rtoc-3" data-sourceblock="sb-012">架空の5行で、数式と未入力の扱いを確かめる</h2>
+<figure data-lesson="sheets-expected">
+<figcaption>総務の合計を求める例：既知の金額は3000、S05の金額は未確認</figcaption>
+<dl class="range-legend">
+<dt>入力 A1:C6</dt>
+<dd>1行目は見出し、2〜6行目はデータ</dd>
+<dt>条件 B2:B6</dt>
+<dd>部門が「総務」の行を判定</dd>
+<dt>合計 C2:C6</dt>
+<dd>条件に合う行の金額を合計</dd>
+</dl>
+<p class="formula"><code>=SUMIF(B2:B6,"総務",C2:C6)</code></p>
+<ol class="sum-rail">
+<li><b>S01・総務</b><span>1000 を含める</span></li>
+<li><b>S02・営業</b><span>2000 は含めない</span></li>
+<li><b>S03・総務</b><span>2500 を含める</span></li>
+<li><b>S04・総務</b><span>返金 −500 も含める</span></li>
+<li><b>S05・総務</b><span>C6は空欄の想定。値を推測しない</span></li>
+</ol>
+<div class="two-checks">
+<div><b>入力済みの金額の合計</b><strong>1000 ＋ 2500 − 500 ＝ 3000</strong></div>
+<div><b>別途確認する金額</b><strong>S05は金額未確認。0円確定ではありません。</strong></div>
+</div>
+<p class="caution">B2:B5までを対象にする、返金を除外して3500とする、空欄を0円確定にする説明は依頼どおりではありません。</p>
+</figure>
+<p data-sourceblock="sb-013">最初は、正解を自分で確認できる小さな表を用意します。次の例をA1:C6に置く想定です。1行目が見出し、2〜6行目がデータに当たります。</p>
+<div aria-label="架空入力 A1:C6：C6は空欄の想定" class="lesson-scroll" data-sourceblock="sb-014" role="region" tabindex="0">
+<table>
+<caption>架空入力 A1:C6：C6は空欄の想定</caption>
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">部門</th>
+<th scope="col">金額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">S01</th>
+<td>総務</td>
+<td>1000</td>
+</tr>
+<tr>
+<th scope="row">S02</th>
+<td>営業</td>
+<td>2000</td>
+</tr>
+<tr>
+<th scope="row">S03</th>
+<td>総務</td>
+<td>2500</td>
+</tr>
+<tr>
+<th scope="row">S04</th>
+<td>総務</td>
+<td>-500</td>
+</tr>
+<tr>
+<th scope="row">S05</th>
+<td>総務</td>
+<td>未入力</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-sourceblock="sb-015">この表は説明用の架空データです。試す際は、表中で「未入力」と示したC6を空欄にしてください。「未入力」という文字をセルに入れる想定ではありません。</p>
+<p data-sourceblock="sb-016">総務の金額を合計する数式の期待例は、<code>=SUMIF(B2:B6,"総務",C2:C6)</code>です。SUMIFは指定した条件に合う行の値を合計する関数です。[4] 部門を見る範囲がB2:B6、合計する範囲がC2:C6になっているかを、列名と合わせて確認します。</p>
+<p data-sourceblock="sb-017">入力済みの金額の合計は3000です。S05の金額は未確認なので、合計の確認とは別に調べます。空欄を0円と確定したものとして扱わないでください。</p>
+<p data-sourceblock="sb-018">表の内容を示したうえで、依頼文は次のように組み立てられます。</p>
+<blockquote data-sourceblock="sb-019">
+<p>A1:C6は架空の検証用データです。B列が「総務」の行について、C列の合計を求める数式を提案してください。元の表を変更せず、金額が未入力のIDを別に挙げてください。返金の負の金額も含め、空欄の値は推測しないでください。</p>
+</blockquote>
+<p data-sourceblock="sb-020">確認するのは、数式、合計額、未入力のIDです。もっともらしい説明が返ってきても、対象範囲がB2:B5までになっていたり、返金を除いて3500としていたりすれば、依頼どおりとはいえません。元の入力と、提案された式や説明を見比べます。</p>
+<p data-sourceblock="sb-021">この集計は、AIを使わずSUMIFだけでも求められます。AIに相談する練習では、正しい式が返るかに加え、指定範囲、返金、空欄を説明どおりに扱っているかを確かめてください。この式と合計3000は、架空の表から求めた答え合わせ用の例です。</p>
+<h2 id="rtoc-4" data-sourceblock="sb-022">外部APIでは、送信範囲と失敗した後の扱いを先に決める</h2>
+<figure data-lesson="api-conditions">
+<figcaption>外部API連携の設計チェック：送信前・書き戻し・途中で止まったとき</figcaption>
+<ol class="api-route">
+<li><b>送信前：二種類の許可を確認</b>
+<p>Google側で外部リクエストが許可されても、社内の送信許可を得たことにはなりません。送信先、対象の列と行、閲覧・編集・実行の権限を確認します。</p>
+</li>
+<li><b>入力：必要な範囲だけ</b>
+<p>総務の合計だけなら顧客氏名やメールアドレスは不要。認証情報をセルや共有文に貼らない。</p>
+</li>
+<li><b>出力：別列・別シートで照合</b>
+<p>元データへすぐ上書きせず、行ID、元の値、返答を見比べます。書き戻し先が空いているか、同じIDを二度処理していないかも確認します。</p>
+</li>
+<li><b>途中で止まったら、完了した範囲を確認</b>
+<p>行IDごとに「未処理」「確認待ち」「確定」などを記録する設計が考えられます。エラーが出ても、一部は書き込まれている可能性があるため、すぐに全件を再送しません。</p>
+</li>
+</ol>
+<div class="two-checks">
+<div><b>条件が決まった場合</b></p>
+<p>料金・上限・保存条件・送信したデータの再利用条件・戻し方を確認し、少量から検証。</p>
+</div>
+<div><b>許可や料金上限が未決の場合</b></p>
+<p>実データを送らず検証用コピーにとどめる。</p>
+</div>
+</div>
+<p class="caution">Apps Scriptは割り当てを超えると処理が止まる場合があります。外部AIの料金や上限は別の条件なので、使うサービスごとに確認してください。</p>
+</figure>
+<p data-sourceblock="sb-023">外部サービスに処理を依頼する窓口をAPIと呼びます。Apps ScriptのUrlFetchAppを使う場合、公式資料には外部リクエスト用の認可範囲が必要と記されています。[2] 実行を許可する前に、どのサービスへ何を送る処理なのかを確認してください。Google側の許可と、社内でその情報を送ってよいかの判断は別です。</p>
+<p data-sourceblock="sb-024">たとえば総務の金額を合計するだけなら、顧客の氏名やメールアドレスまで送る必要はありません。外部へ送る列と行を明示し、必要のない項目を含めない設計にします。表を誰と共有するかと、外部APIの認証情報を誰が扱うかは、それぞれ決めます。閲覧・編集・実行の権限も、担当者と確認してください。認証情報をセルや共有用の説明文に貼ることは避けてください。</p>
+<p data-sourceblock="sb-025">返答を受け取った後も、元データへすぐ上書きする設計にはしません。検証段階では別の列やシートに結果を置き、対象行のID、元の値、返ってきた値を照合する方法が考えられます。書き戻す列が空か、同じIDを二度処理していないかも、確認項目に入れます。</p>
+<p data-sourceblock="sb-026">Apps Scriptには日次の割り当てや実行制限があり、超過すると例外が発生して処理が止まる場合があります。上限は変更され得るため、本番設計時には公式の割り当て表を確認します。[3] 外部AI側の料金、送信量、保存条件、送信したデータの再利用条件や利用規約は、選ぶサービスについて別途確認が必要です。認証情報の保管方法も実装担当と決めます。無料枠や上限値はサービスによって異なるため、契約時の条件を確認してください。</p>
+<p data-sourceblock="sb-027">途中で止まった処理をやり直すときは、対象範囲をそのまま再送する前に、どこまで完了したかを確認します。たとえば行IDごとに「未処理」「確認待ち」「確定」を記録するのは、実行管理の設計例です。エラーになったことだけを根拠に、結果が一つも書かれていないとは判断しません。</p>
+<h2 id="rtoc-5" data-sourceblock="sb-028">検証結果と未確認事項を残して、運用担当へ引き継ぐ</h2>
+<p data-sourceblock="sb-029">数式の相談では、架空の5行を使って空欄や返金を含む結果を確かめます。外部API連携を作る場合は、重複IDや処理途中の停止も試験項目として実装担当へ渡します。検証前に期待する結果を決めておくと、誤りが式の提案にあるのか、入力範囲や書き戻しの処理にあるのかを切り分けやすくなります。</p>
+<p data-sourceblock="sb-030">本番利用を判断する際は、入力可能なデータ、閲覧・実行の権限、利用料金と上限、誤処理から戻す方法を担当者間で確認します。元の表のコピーを保ち、少量で始めて費用と制限、書き戻した結果を確認してから、反映する範囲を広げてください。少量の例が合ったことは、大量のデータや別の業務でも正しく動く証明にはなりません。</p>
+<p data-sourceblock="sb-031">運用担当へ引き継ぐときは、使う式や処理の版、対象範囲、期待値と確認結果、未確認の項目、反映先、戻すための元ファイルを一緒に残します。今回の例なら「既知の合計は3000、S05は金額未確認」の両方を渡し、未確認を0円として扱わないでください。利用許可や料金上限が決まっていなければ、実データを送らず検証用のコピーにとどめます。</p>
+<p data-sourceblock="sb-032">通常の数式だけで済むなら、AI連携を作る必要はありません。AIを使う場合は、任せたい作業を一つに絞ります。数式の相談で足りるならGeminiの利用条件から、外部サービスが必要なら送信範囲や実行管理から確かめます。小さな表で入力と期待する結果を照合し、実データを使う前に権限・費用・戻し方を判断しましょう。</p>
+<h2 id="rtoc-6" data-sourceblock="sb-033">参照資料</h2>
+<p data-sourceblock="sb-034">機能・利用条件に関する確認日：2026年10月16日。契約や提供条件は利用時に公式情報を再確認してください。架空データの数値は、集計結果の照合を説明するための計算例です。</p>
+<ol data-sourceblock="sb-035">
+<li><a href="https://support.google.com/docs/answer/14356410?hl=ja" target="_blank" rel="noopener noreferrer noopener noreferrer">Google ドキュメント エディタ ヘルプ「Google スプレッドシートでGeminiを使用して共同編集する」</a></li>
+<li><a href="https://developers.google.com/apps-script/reference/url-fetch/url-fetch-app" target="_blank" rel="noopener noreferrer noopener noreferrer">Google for Developers「Class UrlFetchApp」</a></li>
+<li><a href="https://developers.google.com/apps-script/guides/services/quotas" target="_blank" rel="noopener noreferrer noopener noreferrer">Google for Developers「Quotas for Google Services」</a></li>
+<li><a href="https://support.google.com/docs/answer/3093583?hl=ja" target="_blank" rel="noopener noreferrer noopener noreferrer">Google ドキュメント エディタ ヘルプ「SUMIF」</a></li>
+</ol>
+</div>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">Google Apps Script · ChatGPT API · スプレッドシート</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/teams-transcription-ai-minutes/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Teamsの文字起こしで議事録を作るには｜AI要約との違い・開始前の確認</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-seo-article-outline/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">ClaudeでSEO記事の構成案を作るプロンプト｜根拠を確認して本文へ進む</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

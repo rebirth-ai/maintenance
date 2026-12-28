@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>設備点検記録をAIで整理するには｜異常・未確認・対応期限を分ける手順</title>
+<meta name="description" content="設備点検記録をAIで整理する手順を、異常候補・未確認事項・対応期限の分け方から解説。架空例と照合表で、AIの下書きを原文と確認し、安全判断を担当者に残す方法を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-equipment-inspection-record-review/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="設備点検記録をAIで整理するには｜異常・未確認・対応期限を分ける手順">
+<meta property="og:description" content="設備点検記録をAIで整理する手順を、異常候補・未確認事項・対応期限の分け方から解説。架空例と照合表で、AIの下書きを原文と確認し、安全判断を担当者に残す方法を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-equipment-inspection-record-review/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-equipment-inspection-record-review-1dbb119d025e-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "設備点検記録をAIで整理するには｜異常・未確認・対応期限を分ける手順", "datePublished": "2026-12-07T09:00:00+09:00", "dateModified": "2026-12-07T09:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-equipment-inspection-record-review/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-equipment-inspection-record-review-1dbb119d025e-thumbnail.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-07T09:00:00+09:00">2026年12月7日</time></p><h1>設備点検記録をAIで整理するには｜異常・未確認・対応期限を分ける手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-ai-equipment-inspection-record-review-1dbb119d025e-thumbnail.jpg" alt="設備点検記録をAIで整理するには｜異常・未確認・対応期限を分ける手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>設備点検記録をAIで整理するときは、原文から異常候補・未確認事項・対応期限の候補を拾い、設備ID・日時・根拠の箇所と一緒に並べます。AIには分類と転記用の下書きまでを任せ、設備を動かしてよいか、停止すべきかは、社内手順に沿って権限のある担当者が判断します。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">AIに任せるのは分類と下書きまで</a></li><li class="rtoc-item"><a href="#rtoc-2">入力前に、対象と記録の出どころをそろえる</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">1. 一つの点検業務に範囲を区切る</a></li><li class="rtoc-item"><a href="#rtoc-4">2. 使ってよい資料か確かめる</a></li><li class="rtoc-item"><a href="#rtoc-5">3. 事実、未確認、推測を分ける</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">架空の記録で、出力の形を先に確かめる</a></li><li class="rtoc-item"><a href="#rtoc-7">AIへの依頼は、根拠と「分からない」の扱いを書く</a></li><li class="rtoc-item"><a href="#rtoc-8">出力を採用する前に、原文と四つの観点で照合する</a></li><li class="rtoc-item"><a href="#rtoc-9">小さく試し、誤りの種類を記録する</a></li><li class="rtoc-item"><a href="#rtoc-10">安全と情報管理の線引きを先に決める</a></li><li class="rtoc-item"><a href="#rtoc-11">まとめ：AIの候補を、人が根拠付きで確定する</a></li><li class="rtoc-item"><a href="#rtoc-12">次に読む記事</a></li><li class="rtoc-item"><a href="#rtoc-13">公式資料</a></li></ol></div><h2 id="rtoc-1">AIに任せるのは分類と下書きまで</h2>
+<p>点検記録には、測定値、目視した状態、作業者の所見、未確認の項目、対応内容が混在します。AIに「異常を判定して」とだけ依頼すると、記録に書かれた事実と、モデルが補った説明が同じ文章に見えるおそれがあります。最初に役割を分け、AIは記録から候補を拾う、人は原文を照合し、責任者は既存の基準に従って処置を決める流れにします。</p>
+<p>ここでいう「異常候補」は、点検記録や社内の判定基準と照らすための目印です。<mark>安全上の可否や機器を動かしてよいかは、AIの回答だけで確定しないでください。</mark>法令・メーカーの取扱説明書・設備ごとの点検基準・緊急時の手順がある場合は、それらを優先してください。</p>
+<h2 id="rtoc-2">入力前に、対象と記録の出どころをそろえる</h2>
+<h3 id="rtoc-3">1. 一つの点検業務に範囲を区切る</h3>
+<p>いきなり全設備の記録をまとめず、「毎日の始業前点検」「月次の定期点検」のように、同じ様式・同じ判断基準で扱える範囲を一つ選びます。点検表の版、対象設備、対象期間、記入方法を確認し、異なる設備や様式の記録を混在させないようにします。点検の目的や合格基準が決まっていない場合は、AIに推測させず、先に設備管理の担当者へ確認します。</p>
+<h3 id="rtoc-4">2. 使ってよい資料か確かめる</h3>
+<p>入力する前に、組織が承認したAIサービスか、点検記録の持ち出し・入力が許可されているかを確認します。氏名、個人の連絡先、顧客名、施設の詳細、セキュリティに関わる記述など、作業に不要な情報は渡しません。識別情報を削っても、設備番号と場所、日付、故障内容の組合せから設備や施設が分かることがあります。迷う場合は入力を止め、社内の情報管理手順に従います。</p>
+<h3 id="rtoc-5">3. 事実、未確認、推測を分ける</h3>
+<p>「温度が高い」「異音がした」のように原文にある観測内容と、「部品が劣化しているかもしれない」のような原因推測を別欄にします。未測定・未確認は空欄のままにせず「未確認」と記録します。期限も同様に、記録や承認済みの規程に記載がある場合だけ転記し、記載がなければ「原文に記載なし」とします。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-equipment-inspection-record-review-705fe135dfef-inline-one.png" alt="設備点検記録の整理の流れ。元記録からAIが候補を抽出し、担当者が原文を照合した後、責任者が既存の手順に沿って判断する。" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-6">架空の記録で、出力の形を先に確かめる</h2>
+<p>以下は<strong>架空・説明用の例</strong>です。実際の設備記録やAIの出力、現場での実演ではありません。値や固有名詞は例の説明だけに使っています。</p>
+<p><strong>入力例:</strong> 点検記録（架空）「設備P-04、2026年11月28日14時10分。運転ランプが点灯しない。異音は未確認。対応期限の記載なし。」</p>
+<p><strong>整理案（人が作った見本）:</strong> 記録された事実＝運転ランプが点灯しない／未確認＝異音／対応期限＝原文に記載なし／根拠＝原文の該当箇所／状態＝担当者確認待ち。</p>
+<p>この例で重要なのは、「運転ランプが点灯しない」という記録と「異音は未確認」を別々に残すことです。期限の記載がないからといって、AIが「今日中」などの期限を付け足してはいけません。見本の内容を、設備の故障原因や運転可否を示すものとして扱わないでください。</p>
+<table>
+<caption>AIの整理案に残す項目と、人が確認する根拠</caption>
+<thead>
+<tr>
+<th scope="col">項目</th>
+<th scope="col">記録する内容</th>
+<th scope="col">確認のしかた</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">設備・日時</th>
+<td>設備ID、設置場所、点検日時</td>
+<td>点検表の見出し・記入欄と照合する</td>
+</tr>
+<tr>
+<th scope="row">観測事実</th>
+<td>原文に書かれた測定値・状態・作業内容</td>
+<td>数値・単位・否定語を原文と一つずつ照合する</td>
+</tr>
+<tr>
+<th scope="row">未確認</th>
+<td>未測定・未確認・読み取れない項目</td>
+<td>空欄や曖昧な記載を、正常・異常へ勝手に置き換えない</td>
+</tr>
+<tr>
+<th scope="row">期限・処置</th>
+<td>原文または承認済み規程に根拠がある内容</td>
+<td>根拠がなければ「未記載」とし、担当者が決める</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rtoc-7">AIへの依頼は、根拠と「分からない」の扱いを書く</h2>
+<p>依頼文では、AIにしてほしい作業だけでなく、使える資料、出力欄、推測を許さない項目も書きます。OpenAIの公式ドキュメントでは、APIにプロンプトを渡してテキストを生成する例や、JSON形式の構造化出力が紹介されています。出力欄をそろえる設計の参考にはできますが、形式が整っていることは、設備記録の事実が正しいことの証明にはなりません。</p>
+<pre><code>あなたは点検記録の整理を補助します。以下の原文に書かれた事実だけを抽出してください。
+原因の推測、期限の補完、正常・異常の最終判定、運転可否の決定はしないでください。
+設備ID／点検日時／原文の観測内容／未確認事項／期限（根拠の記載がなければ「原文に記載なし」）／根拠となる原文の箇所／担当者が確認する項目、の順で整理してください。
+判読できない箇所や記録が矛盾する箇所は、埋めずに「要確認」とし、該当箇所を示してください。
+
+【点検記録の原文】
+（承認済みの範囲で、必要な記録だけを入力）</code></pre>
+<p>実際に使う際は、社内の点検表にある項目名へ合わせます。「異常候補」の基準をAIに作らせるのではなく、既に承認された判定基準を参照できる場合に限り、その基準名・版・該当箇所を明記します。基準がない、複数の版が混在する、原文と手順が食い違う場合は、結果を確定させずに担当者へ戻します。</p>
+<h2 id="rtoc-8">出力を採用する前に、原文と四つの観点で照合する</h2>
+<p>AIの回答を台帳へ転記する前に、少なくとも設備ID、日時、観測内容、未確認事項を原文と照らします。とくに「なし」「未確認」「以上・以下」など、意味を反転させる語と、数値・単位・小数点を確認します。出力に根拠の位置が付いていない項目は、その場で採用せず、原文のどこに基づくのかを担当者が特定します。</p>
+<p>期限や担当者は、記録上の事実と、次の作業を決める人の判断を分けます。AIが担当名を見つけても、それが実際の承認者や作業者とは限りません。期限が記載されていない場合は「未記載」のままにし、誰がいつ決めるかを社内の役割分担に沿って確認します。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-equipment-inspection-record-review-03e9c53fcd3c-inline-two.png" alt="点検記録の採用判断フロー。原文と一致すれば人が次の確認へ進め、曖昧な箇所は未確認へ戻し、安全判断が必要な場合は既存手順に沿って責任者へ引き継ぐ。" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<table>
+<caption>整理案を見た後の判断と次の行動</caption>
+<thead>
+<tr>
+<th scope="col">照合結果</th>
+<th scope="col">記録の状態</th>
+<th scope="col">次の行動</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">原文と一致し、根拠位置も特定できる</th>
+<td>候補を担当者が確認済み</td>
+<td>承認された台帳・記録様式へ転記する</td>
+</tr>
+<tr>
+<th scope="row">数値、否定語、設備IDなどが不一致</th>
+<td>未確認</td>
+<td>採用せず、原文または記入者へ戻して確認する</td>
+</tr>
+<tr>
+<th scope="row">原文が曖昧、記録同士が矛盾</th>
+<td>要確認</td>
+<td>AIに補完させず、担当者が確認できるまで保留する</td>
+</tr>
+<tr>
+<th scope="row">安全上の処置・運転可否に関わる</th>
+<td>人の判断が必要</td>
+<td>既存の緊急・安全手順に従い、権限のある責任者へつなぐ</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rtoc-9">小さく試し、誤りの種類を記録する</h2>
+<p>運用を始める前に、まず個人情報や機密情報を含まない架空の記録で、依頼文と出力欄が意図どおりかを確認します。例には、通常の記録だけでなく、空欄、読み取りにくい値、否定語、単位の違い、期限の記載がない場合も入れます。AIが何を「要確認」に戻すのか、期限や処置を勝手に補わないかを見ます。</p>
+<p>架空例での確認と、実記録を使った運用試験は区別します。実記録を試す場合は、入力許可、担当者、対象範囲、保存先を社内で決めてから行います。確認した件数、誤りの種類、修正した人、使用した点検表の版を残せば、次に依頼文や対象範囲を見直す材料になります。記録のない段階で「精度が上がった」「作業時間を削減した」とは言えません。</p>
+<p>最初の確認で見つけたいのは、平均的な出力の見栄えではなく、危険な取り違えの有無です。例えば、未確認の項目を「異常なし」と書き換える、測定値の単位を落とす、期限を創作する、設備IDを別の行から混ぜる誤りは、採用前に必ず見つけられる照合手順が必要です。重大な誤りが残るなら、実務の入力を広げず、原文の分割方法や依頼文、担当者の確認欄を修正します。</p>
+<h2 id="rtoc-10">安全と情報管理の線引きを先に決める</h2>
+<p>点検記録を扱うAIサービスには、入力できる情報、保存・共有の扱い、利用権限など、組織で決めた条件があります。設備の場所や状態が外部に知られると困る場合は、記録の匿名化だけで十分かを情報管理担当者へ確認します。承認された環境以外への入力、記録の外部共有、指示されていない台帳の書き換えは行いません。</p>
+<p>「AI事業者ガイドライン」は、経済産業省の公開ページで第1.1版の本編・概要・別添が案内されています。ここで紹介した点検記録の整理表は、現場の安全基準や法令の代わりではありません。AIを業務で使う際の組織内ルールは、<a href="https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20240419_report.html">経済産業省のガイドライン</a>や、自社の情報管理・安全手順を確認して定めてください。</p>
+<h2 id="rtoc-11">まとめ：AIの候補を、人が根拠付きで確定する</h2>
+<p>設備点検記録にAIを使うときは、対象を一つの点検業務に区切り、事実・未確認・推測を混ぜずに整理することから始めます。出力には原文の根拠位置を残し、設備ID、日時、数値、否定語、期限を照合します。AIの文章を読みやすく整えることより、原文と一致しない項目を採用しない仕組みを先に作ることが大切です。</p>
+<p>次の作業は、対象にする点検表を一つ選び、入力許可と記録様式を確かめることです。架空の記録で抽出欄を試し、曖昧な記載が「要確認」に戻るかを確認します。実運用へ進む場合も、設備の安全判断は既存手順と権限者に残し、検証結果を記録してから範囲を広げてください。</p>
+<h2 id="rtoc-12">次に読む記事</h2>
+<p>点検記録の確認欄や担当の流れを固めたら、現場で使う手順書に反映します。<a href="/ai-work-manual-procedure-exception-review/">業務マニュアルをAIで作るには｜実際の手順・例外・承認者を残す書き方</a>では、作業条件・例外・承認者を整理し、最終承認まで進める方法を紹介しています。この記事で整理した「要確認」の扱いを、手順書の停止条件や引き継ぎ欄へ反映すると、記録確認の次の作業が明確になります。</p>
+<h2 id="rtoc-13">公式資料</h2>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/guides/prompt-engineering">OpenAI: Prompt engineering</a>（プロンプトと構造化出力に関する公式ドキュメント。形式指定は設備記録の事実確認の代わりにはなりません）</li>
+<li><a href="https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20240419_report.html">経済産業省: AI事業者ガイドライン</a>（第1.1版の本編・概要・別添の掲載ページ）</li>
+</ul>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-agent-permission-scope-read-edit-send/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AIエージェントの権限設計とは？閲覧・編集・送信を分ける手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-agent-first-research-task/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AIエージェントに最初に任せる仕事｜26資料を検討メモにした実例</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

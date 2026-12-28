@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude CodeでPandasを活用！データ処理高速化の実践テクニック</title>
+<meta name="description" content="Claude Codeを使ったPandasによるデータ処理高速化テクニックを詳しく解説。データサイエンティストが知るべき効率的なコード生成から最適化まで、実践的な手法を具体例とともに紹介します。業務効率を劇的に向上させる秘訣をお教えします。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7pandas%E3%82%92%E6%B4%BB%E7%94%A8%EF%BC%81%E3%83%87%E3%83%BC%E3%82%BF%E5%87%A6%E7%90%86%E9%AB%98%E9%80%9F%E5%8C%96%E3%81%AE%E5%AE%9F%E8%B7%B5%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude CodeでPandasを活用！データ処理高速化の実践テクニック">
+<meta property="og:description" content="Claude Codeを使ったPandasによるデータ処理高速化テクニックを詳しく解説。データサイエンティストが知るべき効率的なコード生成から最適化まで、実践的な手法を具体例とともに紹介します。業務効率を劇的に向上させる秘訣をお教えします。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7pandas%E3%82%92%E6%B4%BB%E7%94%A8%EF%BC%81%E3%83%87%E3%83%BC%E3%82%BF%E5%87%A6%E7%90%86%E9%AB%98%E9%80%9F%E5%8C%96%E3%81%AE%E5%AE%9F%E8%B7%B5%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E3%81%A7pandas%E3%82%92%E6%B4%BB%E7%94%A8%EF%BC%81%E3%83%87%E3%83%BC%E3%82%BF%E5%87%A6%E7%90%86%E9%AB%98%E9%80%9F%E5%8C%96%E3%81%AE%E5%AE%9F%E8%B7%B5%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude CodeでPandasを活用！データ処理高速化の実践テクニック", "datePublished": "2026-03-02T20:12:04+09:00", "dateModified": "2026-03-02T20:12:04+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7pandas%E3%82%92%E6%B4%BB%E7%94%A8%EF%BC%81%E3%83%87%E3%83%BC%E3%82%BF%E5%87%A6%E7%90%86%E9%AB%98%E9%80%9F%E5%8C%96%E3%81%AE%E5%AE%9F%E8%B7%B5%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E3%81%A7pandas%E3%82%92%E6%B4%BB%E7%94%A8%EF%BC%81%E3%83%87%E3%83%BC%E3%82%BF%E5%87%A6%E7%90%86%E9%AB%98%E9%80%9F%E5%8C%96%E3%81%AE%E5%AE%9F%E8%B7%B5%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-02T20:12:04+09:00">2026年3月2日</time></p><h1>Claude CodeでPandasを活用！データ処理高速化の実践テクニック</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude-code%E3%81%A7pandas%E3%82%92%E6%B4%BB%E7%94%A8%EF%BC%81%E3%83%87%E3%83%BC%E3%82%BF%E5%87%A6%E7%90%86%E9%AB%98%E9%80%9F%E5%8C%96%E3%81%AE%E5%AE%9F%E8%B7%B5%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="Claude CodeでPandasを活用！データ処理高速化の実践テクニック" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeを使ったPandasによるデータ処理高速化テクニックを詳しく解説。データサイエンティストが知るべき効率的なコード生成から最適化まで、実践的な手法を具体例とともに紹介します。業務効率を劇的に向上させる秘訣をお教えします。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude CodeとPandasの組み合わせが変える データ処理の世界</a></li><li class="rtoc-item"><a href="#rtoc-2">データサイエンティストが直面する課題とClaude Codeの解決策</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">従来の課題</a></li><li class="rtoc-item"><a href="#rtoc-4">Claude Codeによる解決</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">Pandasデータ処理における高速化の基本原理</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">ベクトル化処理の重要性</a></li><li class="rtoc-item"><a href="#rtoc-7">メモリ効率の最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">Claude Codeを活用した実践的データ処理テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">データクレンジングの自動化</a></li><li class="rtoc-item"><a href="#rtoc-10">集約処理の高速化</a></li><li class="rtoc-item"><a href="#rtoc-11">結合処理の最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">高度なデータ変換テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">時系列データの効率的処理</a></li><li class="rtoc-item"><a href="#rtoc-14">カテゴリカルデータの最適処理</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">パフォーマンス監視と最適化</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">処理時間の測定と分析</a></li><li class="rtoc-item"><a href="#rtoc-17">メモリ使用量の最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">実際の業務での活用事例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-19">金融データ分析での活用</a></li><li class="rtoc-item"><a href="#rtoc-20">マーケティングデータの統合分析</a></li><li class="rtoc-item"><a href="#rtoc-21">製造業での品質管理データ分析</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-22">エラーハンドリングとデバッグ支援</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-23">自動エラー検出機能</a></li><li class="rtoc-item"><a href="#rtoc-24">デバッグ支援機能</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-25">今後の展望と継続的な改善</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-26">AIによる継続学習</a></li><li class="rtoc-item"><a href="#rtoc-27">新機能への対応</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-28">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude CodeとPandasの組み合わせが変える データ処理の世界</h2>
+<p>データサイエンスの現場では、日々膨大なデータを処理する必要があります。従来の手作業でのコード作成では時間がかかりすぎ、プロジェクトの進行に支障をきたすケースも少なくありません。そこで注目されているのが、Claude CodeとPandasを組み合わせたデータ処理の高速化手法です。<br>
+Claude Codeは、自然言語での指示からPythonコードを生成できるAIツールです。特にPandasライブラリとの親和性が高く、複雑なデータ操作を瞬時にコード化できる能力を持っています。この革新的な組み合わせにより、データサイエンティストの業務効率は飛躍的に向上します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%83%87%E3%83%BC%E3%82%BF%E3%82%B5%E3%82%A4%E3%82%A8%E3%83%B3%E3%83%86%E3%82%A3%E3%82%B9%E3%83%88%E3%81%8C%E7%9B%B4%E9%9D%A2%E3%81%99%E3%82%8B%E8%AA%B2%E9%A1%8C%E3%81%A8claude-code%E3%81%AE%E8%A7%A3%E6%B1%BA%E7%AD%96.jpg" alt="データサイエンティストが直面する課題とClaude Codeの解決策" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">データサイエンティストが直面する課題とClaude Codeの解決策</h2>
+<h3 id="rtoc-3">従来の課題</h3>
+<p>データサイエンティストが日常業務で直面する主な課題は以下の通りです。<br>
+<strong>時間のかかるコード作成</strong><br>
+複雑なデータ変換やクレンジング処理のコードを一から書くのは時間がかかります。特に、複数のテーブルを結合したり、条件に応じたデータフィルタリングを行ったりする際は、数時間から数日を要することもあります。<br>
+<strong>構文エラーやバグの発生</strong><br>
+手作業でコードを書く際には、構文エラーやロジックミスが発生しやすく、デバッグに多くの時間を費やすことになります。<br>
+<strong>最適化の難しさ</strong><br>
+Pandasの高速化テクニックは多岐にわたり、すべてを習得するのは困難です。また、データサイズやタイプに応じた最適な処理方法を選択するのも専門知識が必要です。</p>
+<h3 id="rtoc-4">Claude Codeによる解決</h3>
+<p>Claude Codeは、これらの課題を根本的に解決します。自然言語での指示により、最適化されたPandasコードを瞬時に生成し、エラーの少ない高品質なコードを提供します。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Pandasデータ処理における高速化の基本原理</h2>
+<h3 id="rtoc-6">ベクトル化処理の重要性</h3>
+<p>Pandasの高速化において最も重要な概念がベクトル化処理です。ループ処理を避け、配列全体に対して一括で処理を行うことで、処理速度を大幅に向上させることができます。<br>
+Claude Codeは、ユーザーの意図を理解し、自動的にベクトル化された処理を生成します。例えば、「売上データから前年同月比を計算したい」という指示に対して、効率的なベクトル化処理を含むコードを提供します。</p>
+<h3 id="rtoc-7">メモリ効率の最適化</h3>
+<p>大容量データの処理では、メモリ効率も重要な要素です。Claude Codeは、データ型の最適化やチャンク処理など、メモリ使用量を抑える手法を自動的に組み込んだコードを生成します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/claude-code%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%83%87%E3%83%BC%E3%82%BF%E5%87%A6%E7%90%86%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="Claude Codeを活用した実践的データ処理テクニック" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeを活用した実践的データ処理テクニック</h2>
+<h3 id="rtoc-9">データクレンジングの自動化</h3>
+<p>データクレンジングは、データサイエンスプロジェクトの中で最も時間を要する作業の一つです。Claude Codeを使用することで、複雑なクレンジング処理も簡単な指示で実現できます。<br>
+「欠損値を前方埋めで補完し、外れ値を四分位範囲法で検出して除去する」といった指示により、最適化されたPandasコードが生成されます。生成されたコードは、単純なfillna()やdrop()の組み合わせではなく、パフォーマンスを考慮した効率的な処理となっています。</p>
+<h3 id="rtoc-10">集約処理の高速化</h3>
+<p>大規模データセットでの集約処理は、処理時間がボトルネックになりがちです。Claude Codeは、groupbyやpivot_table、aggなどの関数を最適に組み合わせ、高速な集約処理コードを生成します。<br>
+「顧客別・月別の売上合計、平均、標準偏差を計算し、前月比も同時に算出する」という複雑な要求に対しても、一度の指示で完結したコードが得られます。</p>
+<h3 id="rtoc-11">結合処理の最適化</h3>
+<p>複数のデータフレームを結合する処理は、データサイズが大きくなるほど処理時間が増大します。Claude Codeは、結合キーのデータ型最適化や適切な結合手法の選択を含む、高度に最適化された結合処理コードを生成します。</p>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度なデータ変換テクニック</h2>
+<h3 id="rtoc-13">時系列データの効率的処理</h3>
+<p>時系列データの処理では、日付型の変換、リサンプリング、移動平均の計算など、特殊な処理が必要です。Claude Codeは、これらの処理を効率的に行うコードを生成し、特に大容量の時系列データにおいて威力を発揮します。<br>
+「日次データを週次に集約し、12週移動平均を計算して季節性を除去する」といった指示により、最適化されたresample()とrolling()を組み合わせたコードが生成されます。</p>
+<h3 id="rtoc-14">カテゴリカルデータの最適処理</h3>
+<p>カテゴリカルデータの処理において、Claude Codeは適切なデータ型の選択と効率的なエンコーディング手法を提案します。特に、高カーディナリティのカテゴリカル変数に対しては、メモリ効率とパフォーマンスを両立させる処理方法を自動選択します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%83%91%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%B3%E3%82%B9%E7%9B%A3%E8%A6%96%E3%81%A8%E6%9C%80%E9%81%A9%E5%8C%96.jpg" alt="パフォーマンス監視と最適化" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">パフォーマンス監視と最適化</h2>
+<h3 id="rtoc-16">処理時間の測定と分析</h3>
+<p>Claude Codeが生成するコードには、必要に応じてパフォーマンス測定機能も組み込まれます。timeitやcProfile等を活用した詳細な性能分析コードも同時に生成され、ボトルネックの特定が容易になります。</p>
+<h3 id="rtoc-17">メモリ使用量の最適化</h3>
+<p>大容量データ処理において、メモリ使用量の管理は重要です。Claude Codeは、memory_usage()やinfo()を活用したメモリ使用量監視コードと、適切なデータ型変換による最適化コードを組み合わせて提供します。</p>
+<h2 id="rtoc-18" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実際の業務での活用事例</h2>
+<h3 id="rtoc-19">金融データ分析での活用</h3>
+<p>金融業界では、リアルタイムでの大容量データ処理が求められます。Claude Codeを活用することで、「過去5年間の日次株価データから、各銘柄のボラティリティとシャープレシオを計算し、業種別に集約する」といった複雑な処理も、数分でコード化できます。</p>
+<h3 id="rtoc-20">マーケティングデータの統合分析</h3>
+<p>マーケティング分野では、複数チャネルからのデータを統合し、顧客行動を分析する必要があります。Claude Codeにより、「WebアクセスログとCRMデータ、購買履歴を顧客IDで結合し、RFM分析とクラスタリングを実行する」処理が効率化されます。</p>
+<h3 id="rtoc-21">製造業での品質管理データ分析</h3>
+<p>製造業では、センサーデータや検査データの分析が重要です。「温度・湿度・圧力の時系列データから異常値を検出し、製品不良との相関を分析する」といった処理も、Claude Codeにより迅速にコード化できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%82%A8%E3%83%A9%E3%83%BC%E3%83%8F%E3%83%B3%E3%83%89%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%87%E3%83%90%E3%83%83%E3%82%B0%E6%94%AF%E6%8F%B4.jpg" alt="エラーハンドリングとデバッグ支援" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-22" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">エラーハンドリングとデバッグ支援</h2>
+<h3 id="rtoc-23">自動エラー検出機能</h3>
+<p>Claude Codeが生成するコードには、適切なエラーハンドリングが組み込まれています。データ型の不一致やNull値の存在など、よくある問題に対する事前チェック機能も含まれ、実行時エラーを大幅に削減できます。</p>
+<h3 id="rtoc-24">デバッグ支援機能</h3>
+<p>コードの動作確認やデバッグを支援する機能も充実しています。中間結果の出力や処理ステップの可視化コードも同時に生成され、問題の特定と解決が容易になります。</p>
+<h2 id="rtoc-25" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">今後の展望と継続的な改善</h2>
+<h3 id="rtoc-26">AIによる継続学習</h3>
+<p>Claude Codeは、ユーザーのフィードバックや処理結果を学習し、より最適なコードの生成が可能になります。使用を重ねるほど、個々のプロジェクトや業務に特化したコード生成が実現されます。</p>
+<h3 id="rtoc-27">新機能への対応</h3>
+<p>Pandasライブラリは継続的にアップデートされ、新機能が追加されています。Claude Codeも最新のPandas機能に対応し、常に最適化された最新のコードを提供します。</p>
+<h2 id="rtoc-28" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude CodeとPandasの組み合わせは、データサイエンティストの業務効率を革命的に向上させる技術です。複雑なデータ処理を自然言語での指示により瞬時にコード化し、高速化とエラー削減を同時に実現します。<br>
+従来、数時間から数日を要していたコード作成が数分で完了し、品質の高い最適化されたコードが得られることで、データサイエンティストはより創造的で価値の高い分析業務に集中できるようになります。<br>
+今後もClaude Codeの機能向上により、データ処理の効率化はさらに進展することが期待されます。データサイエンス分野における生産性向上の鍵となる技術として、積極的な活用をお勧めします。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">データ分析 · Claude Code · データ処理 · AI生成ツール · 業務効率化 · 高速化 · Python · データサイエンティスト · 機械学習</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%A7%E9%9A%9C%E5%AE%B3%E5%BE%A9%E6%97%A7%E6%89%8B%E9%A0%86%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E4%BD%9C%E6%88%90%EF%BD%9Csre%E5%BF%85%E6%90%BA%E3%83%84%E3%83%BC%E3%83%AB/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Codeで障害復旧手順書を自動作成｜SRE必携ツール</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%81%A7playwright-e2e%E3%83%86%E3%82%B9%E3%83%88%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%EF%BC%81qa%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%AE%E6%96%B0%E5%B8%B8%E8%AD%98/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude CodeでPlaywright E2Eテスト自動生成！QA効率化の新常識</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

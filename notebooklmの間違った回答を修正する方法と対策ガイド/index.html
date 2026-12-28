@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMの間違った回答を修正する方法と対策ガイド</title>
+<meta name="description" content="NotebookLMが間違った回答を生成した際の修正方法を詳しく解説。誤情報の原因分析から効果的な指示方法、品質向上のテクニックまで、より正確な結果を得るための実践的なガイドです。AI生成ツールを効果的に活用するためのコツを身につけましょう。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%AE%E9%96%93%E9%81%95%E3%81%A3%E3%81%9F%E5%9B%9E%E7%AD%94%E3%82%92%E4%BF%AE%E6%AD%A3%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E5%AF%BE%E7%AD%96%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMの間違った回答を修正する方法と対策ガイド">
+<meta property="og:description" content="NotebookLMが間違った回答を生成した際の修正方法を詳しく解説。誤情報の原因分析から効果的な指示方法、品質向上のテクニックまで、より正確な結果を得るための実践的なガイドです。AI生成ツールを効果的に活用するためのコツを身につけましょう。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%AE%E9%96%93%E9%81%95%E3%81%A3%E3%81%9F%E5%9B%9E%E7%AD%94%E3%82%92%E4%BF%AE%E6%AD%A3%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E5%AF%BE%E7%AD%96%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E9%96%93%E9%81%95%E3%81%A3%E3%81%9F%E5%9B%9E%E7%AD%94%E3%82%92%E4%BF%AE%E6%AD%A3%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E5%AF%BE%E7%AD%96%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMの間違った回答を修正する方法と対策ガイド", "datePublished": "2026-01-30T07:20:29+09:00", "dateModified": "2026-01-30T07:20:29+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%AE%E9%96%93%E9%81%95%E3%81%A3%E3%81%9F%E5%9B%9E%E7%AD%94%E3%82%92%E4%BF%AE%E6%AD%A3%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E5%AF%BE%E7%AD%96%E3%82%AC%E3%82%A4%E3%83%89/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E9%96%93%E9%81%95%E3%81%A3%E3%81%9F%E5%9B%9E%E7%AD%94%E3%82%92%E4%BF%AE%E6%AD%A3%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E5%AF%BE%E7%AD%96%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-30T07:20:29+09:00">2026年1月30日</time></p><h1>NotebookLMの間違った回答を修正する方法と対策ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E9%96%93%E9%81%95%E3%81%A3%E3%81%9F%E5%9B%9E%E7%AD%94%E3%82%92%E4%BF%AE%E6%AD%A3%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E5%AF%BE%E7%AD%96%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="NotebookLMの間違った回答を修正する方法と対策ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMが間違った回答を生成した際の修正方法を詳しく解説。誤情報の原因分析から効果的な指示方法、品質向上のテクニックまで、より正確な結果を得るための実践的なガイドです。AI生成ツールを効果的に活用するためのコツを身につけましょう。</p>
+</div>
+<p>NotebookLMは革新的なAI生成ツールとして多くのユーザーに利用されていますが、時として間違った回答や不正確な情報を生成することがあります。このような状況に遭遇した際、適切な対処方法を知っているかどうかが、ツールの有効活用を左右する重要な要素となります。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMで誤情報が生成される主な原因</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">ソース資料の品質による影響</a></li><li class="rtoc-item"><a href="#rtoc-3">質問の曖昧性と指示の不備</a></li><li class="rtoc-item"><a href="#rtoc-4">AI固有の限界</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">間違った回答を発見した際の即座の対応方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">エラーの種類と程度の評価</a></li><li class="rtoc-item"><a href="#rtoc-7">ソース資料の再確認</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">効果的な修正指示の出し方</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">具体的な問題点の指摘</a></li><li class="rtoc-item"><a href="#rtoc-10">正しい情報の提供</a></li><li class="rtoc-item"><a href="#rtoc-11">段階的なアプローチ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">予防策：質の高い質問をするためのテクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">5W1Hを活用した質問構成</a></li><li class="rtoc-item"><a href="#rtoc-14">文脈の明確化</a></li><li class="rtoc-item"><a href="#rtoc-15">段階的な質問設計</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-16">ソース資料の品質向上策</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-17">信頼できる情報源の選択</a></li><li class="rtoc-item"><a href="#rtoc-18">情報の最新性チェック</a></li><li class="rtoc-item"><a href="#rtoc-19">複数の資料による裏付け</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">修正後の検証方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">クロスチェックの実施</a></li><li class="rtoc-item"><a href="#rtoc-22">専門家による確認</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-23">継続的な改善のためのフィードバック活用</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-24">誤答パターンの記録</a></li><li class="rtoc-item"><a href="#rtoc-25">成功事例の蓄積</a></li></ul></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMで誤情報が生成される主な原因</h2>
+<p>NotebookLMが間違った回答を生成する背景には、複数の要因が存在します。まず最も重要な点として、アップロードされたソース資料の品質と内容が直接的に影響することが挙げられます。</p>
+<h3 id="rtoc-2">ソース資料の品質による影響</h3>
+<p>NotebookLMは提供されたソース資料に基づいて回答を生成するため、元資料に誤情報や古い情報が含まれている場合、それらをベースとした不正確な回答が生成されてしまいます。また、専門的な内容を扱う際に、文脈の理解が不十分になることで、情報の解釈に誤りが生じる可能性もあります。</p>
+<h3 id="rtoc-3">質問の曖昧性と指示の不備</h3>
+<p>質問や指示があいまいな場合、NotebookLMは推測に基づいて回答を構成せざるを得ません。この過程で、意図しない方向に解釈が進み、結果として間違った回答が生成されることがあります。</p>
+<h3 id="rtoc-4">AI固有の限界</h3>
+<p>AIツールである以上、NotebookLMにも技術的な限界が存在します。複雑な推論や最新の情報への対応、文脈の深い理解などにおいて、完璧な精度を期待することは現実的ではありません。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E9%96%93%E9%81%95%E3%81%A3%E3%81%9F%E5%9B%9E%E7%AD%94%E3%82%92%E7%99%BA%E8%A6%8B%E3%81%97%E3%81%9F%E9%9A%9B%E3%81%AE%E5%8D%B3%E5%BA%A7%E3%81%AE%E5%AF%BE%E5%BF%9C%E6%96%B9%E6%B3%95.jpg" alt="間違った回答を発見した際の即座の対応方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">間違った回答を発見した際の即座の対応方法</h2>
+<p>NotebookLMが生成した回答に誤りを発見した場合、まず冷静に状況を分析することが重要です。感情的になることなく、システマティックなアプローチで対処することで、効果的な解決策を見つけることができます。</p>
+<h3 id="rtoc-6">エラーの種類と程度の評価</h3>
+<p>最初に行うべきことは、発生した誤りの性質と深刻度を正確に評価することです。単純な事実の間違いなのか、論理的な飛躍があるのか、それとも完全に関係のない情報が含まれているのかを判断します。<br>
+軽微な誤りの場合は、追加の質問やより具体的な指示で修正できる可能性が高くなります。一方、根本的な理解の誤りがある場合は、アプローチそのものを見直す必要があります。</p>
+<h3 id="rtoc-7">ソース資料の再確認</h3>
+<p>間違った回答が生成された際は、まずソース資料を再確認することが重要です。誤情報の原因が元資料にある場合、資料の修正や別の信頼できる資料への置き換えを検討する必要があります。</p>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的な修正指示の出し方</h2>
+<p>NotebookLMに対して修正を求める際は、具体的で明確な指示を出すことが成功の鍵となります。曖昧な指示では、再び誤った結果を生成するリスクが高まります。</p>
+<h3 id="rtoc-9">具体的な問題点の指摘</h3>
+<p>修正を求める際は、「間違っている」という漠然とした指摘ではなく、「○○の部分で、実際は××であるべきところが△△と記載されている」といった具体的な指摘を行います。これにより、NotebookLMはより正確な修正を行うことができます。</p>
+<h3 id="rtoc-10">正しい情報の提供</h3>
+<p>可能な場合は、正しい情報を明確に提示します。「前回の回答を修正してください。正しくは以下の通りです：[正確な情報]」という形で指示することで、修正の精度を大幅に向上させることができます。</p>
+<h3 id="rtoc-11">段階的なアプローチ</h3>
+<p>複雑な修正が必要な場合は、一度に全てを修正しようとするのではなく、段階的にアプローチすることが効果的です。最も重要な誤りから順番に対処し、各段階で結果を確認しながら進めます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E4%BA%88%E9%98%B2%E7%AD%96%EF%BC%9A%E8%B3%AA%E3%81%AE%E9%AB%98%E3%81%84%E8%B3%AA%E5%95%8F%E3%82%92%E3%81%99%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AE%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="予防策：質の高い質問をするためのテクニック" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">予防策：質の高い質問をするためのテクニック</h2>
+<p>間違った回答を事前に防ぐためには、適切な質問技法を身につけることが重要です。明確で具体的な質問は、より正確な回答を導き出す確率を高めます。</p>
+<h3 id="rtoc-13">5W1Hを活用した質問構成</h3>
+<p>Who（誰が）、What（何を）、When（いつ）、Where（どこで）、Why（なぜ）、How（どのように）の要素を明確にした質問を構成することで、NotebookLMがより正確な回答を生成しやすくなります。</p>
+<h3 id="rtoc-14">文脈の明確化</h3>
+<p>質問をする際は、必要な文脈情報を含めることが重要です。前提条件や背景情報を明示することで、NotebookLMはより適切な判断を下すことができます。</p>
+<h3 id="rtoc-15">段階的な質問設計</h3>
+<p>複雑な内容については、一度に全てを質問するのではなく、段階的に質問を展開していく方法が効果的です。基本的な確認から始めて、徐々に詳細な内容に踏み込むアプローチを採用します。</p>
+<h2 id="rtoc-16" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ソース資料の品質向上策</h2>
+<p>NotebookLMの回答品質を向上させるためには、アップロードするソース資料の品質向上が不可欠です。信頼性の高い資料を選択し、適切に整理することで、誤情報の発生リスクを大幅に軽減できます。</p>
+<h3 id="rtoc-17">信頼できる情報源の選択</h3>
+<p>学術論文、公式文書、権威ある機関が発行する資料など、信頼性の高い情報源を優先的に選択します。個人のブログやSNSの投稿などは、事実確認が困難な場合があるため、慎重に扱う必要があります。</p>
+<h3 id="rtoc-18">情報の最新性チェック</h3>
+<p>古い情報に基づいた回答を避けるため、アップロードする資料の日付を確認し、可能な限り最新の情報を使用します。特に技術的な内容や法的な情報については、最新性が極めて重要です。</p>
+<h3 id="rtoc-19">複数の資料による裏付け</h3>
+<p>重要な情報については、複数の独立した資料から同様の内容を確認できることが理想的です。これにより、単一の資料に含まれる誤情報の影響を最小限に抑えることができます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E4%BF%AE%E6%AD%A3%E5%BE%8C%E3%81%AE%E6%A4%9C%E8%A8%BC%E6%96%B9%E6%B3%95.jpg" alt="修正後の検証方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">修正後の検証方法</h2>
+<p>NotebookLMが修正した回答についても、その正確性を検証することが重要です。修正されたからといって必ずしも完全に正確とは限らないため、適切な検証プロセスを実施する必要があります。</p>
+<h3 id="rtoc-21">クロスチェックの実施</h3>
+<p>修正された回答について、他の信頼できる情報源との比較検証を行います。独立した資料で同様の結論が得られるかどうかを確認することで、修正の妥当性を評価できます。</p>
+<h3 id="rtoc-22">専門家による確認</h3>
+<p>可能な場合は、該当分野の専門家に修正内容を確認してもらうことも有効です。特に専門性の高い内容については、AI生成の結果を人間の専門知識で検証することが重要です。</p>
+<h2 id="rtoc-23" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">継続的な改善のためのフィードバック活用</h2>
+<p>NotebookLMをより効果的に活用するためには、使用体験から得られる教訓を活かし、継続的な改善を図ることが重要です。</p>
+<h3 id="rtoc-24">誤答パターンの記録</h3>
+<p>発生した誤答のパターンを記録し、分析することで、将来的な誤りを予防できます。どのような状況で誤りが発生しやすいかを理解することで、より適切な使用方法を確立できます。</p>
+<h3 id="rtoc-25">成功事例の蓄積</h3>
+<p>一方で、正確で有用な回答が得られた際の条件や方法も記録し、成功パターンとして活用します。効果的な質問方法や資料の組み合わせを蓄積することで、全体的な成果向上につながります。<br>
+NotebookLMは強力なAI生成ツールですが、完璧ではありません。間違った回答が生成された際の適切な対処方法を理解し、予防策を講じることで、このツールの真価を最大限に引き出すことができます。継続的な学習と改善により、より効果的なAI活用を実現していきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">指示方法 · NotebookLM · 品質向上 · AI生成ツール · トラブル解決 · 回答修正 · エラー対処 · 情報精度 · 誤情報修正 · AIツール活用</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8%E5%88%B6%E9%99%90%E3%82%92%E8%A7%A3%E6%B1%BA%EF%BC%81%E5%AE%B9%E9%87%8F%E4%B8%8D%E8%B6%B3%E3%81%AE%E5%8E%9F%E5%9B%A0%E3%81%A8%E5%AF%BE%E5%87%A6/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMストレージ制限を解決！容量不足の原因と対処法完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%82%B9%E3%83%9E%E3%83%9B%E7%94%BB%E9%9D%A2%E5%B4%A9%E3%82%8C%E3%81%AE%E5%AE%8C%E5%85%A8%E8%A7%A3%E6%B1%BA%E6%B3%95%EF%BD%9C%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E5%88%A5%E5%AF%BE%E7%AD%96/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMスマホ画面崩れの完全解決法｜ブラウザ別対策</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

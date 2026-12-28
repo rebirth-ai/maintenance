@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaudeでJSON形式出力を実現する効果的なプロンプト設計術</title>
+<meta name="description" content="ClaudeでJSON形式の出力を確実に生成するためのプロンプト設計方法を詳しく解説。基本的な指示方法から高度なテクニック、エラー対処法まで、実用的な例とともに紹介します。データ処理や自動化に活用したい方必見の内容です。">
+<link rel="canonical" href="https://re-birth-ai.com/claude%E3%81%A7json%E5%BD%A2%E5%BC%8F%E5%87%BA%E5%8A%9B%E3%82%92%E5%AE%9F%E7%8F%BE%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E8%A8%AD%E8%A8%88/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="ClaudeでJSON形式出力を実現する効果的なプロンプト設計術">
+<meta property="og:description" content="ClaudeでJSON形式の出力を確実に生成するためのプロンプト設計方法を詳しく解説。基本的な指示方法から高度なテクニック、エラー対処法まで、実用的な例とともに紹介します。データ処理や自動化に活用したい方必見の内容です。">
+<meta property="og:url" content="https://re-birth-ai.com/claude%E3%81%A7json%E5%BD%A2%E5%BC%8F%E5%87%BA%E5%8A%9B%E3%82%92%E5%AE%9F%E7%8F%BE%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E8%A8%AD%E8%A8%88/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E3%81%A7json%E5%BD%A2%E5%BC%8F%E5%87%BA%E5%8A%9B%E3%82%92%E5%AE%9F%E7%8F%BE%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E8%A8%AD%E8%A8%88%E8%A1%93.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ClaudeでJSON形式出力を実現する効果的なプロンプト設計術", "datePublished": "2026-03-21T07:20:30+09:00", "dateModified": "2026-03-21T07:20:30+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude%E3%81%A7json%E5%BD%A2%E5%BC%8F%E5%87%BA%E5%8A%9B%E3%82%92%E5%AE%9F%E7%8F%BE%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E8%A8%AD%E8%A8%88/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E3%81%A7json%E5%BD%A2%E5%BC%8F%E5%87%BA%E5%8A%9B%E3%82%92%E5%AE%9F%E7%8F%BE%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E8%A8%AD%E8%A8%88%E8%A1%93.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-uncategorized"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-21T07:20:30+09:00">2026年3月21日</time></p><h1>ClaudeでJSON形式出力を実現する効果的なプロンプト設計術</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude%E3%81%A7json%E5%BD%A2%E5%BC%8F%E5%87%BA%E5%8A%9B%E3%82%92%E5%AE%9F%E7%8F%BE%E3%81%99%E3%82%8B%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E8%A8%AD%E8%A8%88%E8%A1%93.jpg" alt="ClaudeでJSON形式出力を実現する効果的なプロンプト設計術" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>ClaudeでJSON形式の出力を確実に生成するためのプロンプト設計方法を詳しく解説。基本的な指示方法から高度なテクニック、エラー対処法まで、実用的な例とともに紹介します。データ処理や自動化に活用したい方必見の内容です。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">JSON形式出力の重要性とClaudeの活用メリット</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">JSON出力の主な活用場面</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">基本的なJSON出力プロンプトの設計</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">基本プロンプトの構造</a></li><li class="rtoc-item"><a href="#rtoc-5">実践的な基本例</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">高度なJSON出力テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">1. スキーマ定義による制御</a></li><li class="rtoc-item"><a href="#rtoc-8">2. 条件分岐を含むJSON生成</a></li><li class="rtoc-item"><a href="#rtoc-9">3. 配列とオブジェクトの組み合わせ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">エラーを避けるための重要なポイント</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">1. 明確な型指定</a></li><li class="rtoc-item"><a href="#rtoc-12">2. エスケープ処理の指示</a></li><li class="rtoc-item"><a href="#rtoc-13">3. 日本語文字の適切な処理</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">複数レコード生成のベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">バッチ生成の効率的な方法</a></li><li class="rtoc-item"><a href="#rtoc-16">関連データの一貫性保持</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">動的コンテンツ生成での活用</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">テンプレート駆動の生成</a></li><li class="rtoc-item"><a href="#rtoc-19">A/Bテスト用データ生成</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">エラートラブルシューティング</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">よくあるエラーと対処法</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-22">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">JSON形式出力の重要性とClaudeの活用メリット</h2>
+<p>現代のデータ処理において、JSON（JavaScript Object Notation）形式は最も広く使用される構造化データフォーマットの一つです。API連携、データベース操作、Webアプリケーション開発など、様々な場面でJSON形式のデータが求められます。<br>
+ClaudeのようなAIアシスタントを活用してJSON形式のデータを生成できれば、データ作成の自動化や効率化が大幅に向上します。しかし、適切なプロンプト設計なしに一貫性のある正しいJSON出力を得ることは困難です。</p>
+<h3 id="rtoc-2">JSON出力の主な活用場面</h3>
+<p>- <strong>API開発</strong>: レスポンスデータのモック作成<br>
+- <strong>テストデータ生成</strong>: アプリケーションテスト用データセット作成<br>
+- <strong>データ変換</strong>: 既存データの構造化・標準化<br>
+- <strong>設定ファイル生成</strong>: アプリケーション設定の自動生成<br>
+- <strong>レポート作成</strong>: 分析結果の構造化出力</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AAjson%E5%87%BA%E5%8A%9B%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%81%AE%E8%A8%AD%E8%A8%88.jpg" alt="基本的なJSON出力プロンプトの設計" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">基本的なJSON出力プロンプトの設計</h2>
+<p>ClaudeにJSON形式で出力させるための基本的なアプローチは、明確で具体的な指示を与えることです。以下は効果的な基本プロンプトの例です。</p>
+<h3 id="rtoc-4">基本プロンプトの構造</h3>
+<p>以下の条件に従ってJSON形式で出力してください：<br>
+1. 出力形式はvalid JSONのみ<br>
+2. 余分な説明文は含めない<br>
+3. UTF-8エンコーディングで出力<br>
+4. インデントは2スペース<br>
+[具体的なデータ要求]<br>
+出力例：<br>
+{<br>
+"field1": "value1",<br>
+"field2": "value2"<br>
+}</p>
+<h3 id="rtoc-5">実践的な基本例</h3>
+<p>「商品情報をJSON形式で出力してください」という曖昧な指示ではなく、以下のように具体的に指定します：<br>
+以下の商品情報をJSON形式で出力してください。<br>
+商品名：ワイヤレスイヤホン<br>
+価格：15000円<br>
+カテゴリ：電子機器<br>
+在庫：50個<br>
+必須フィールド：<br>
+- name（文字列）<br>
+- price（数値）<br>
+- category（文字列）<br>
+- stock（数値）<br>
+JSON形式のみで回答してください。<br>
+期待される出力：<br>
+json<br>
+{<br>
+"name": "ワイヤレスイヤホン",<br>
+"price": 15000,<br>
+"category": "電子機器",<br>
+"stock": 50<br>
+}</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度なJSON出力テクニック</h2>
+<h3 id="rtoc-7">1. スキーマ定義による制御</h3>
+<p>より複雑なJSON構造を生成する場合、事前にスキーマを定義することで一貫性のある出力を得られます。<br>
+以下のJSONスキーマに従って、ユーザー情報を生成してください：<br>
+{<br>
+"type": "object",<br>
+"properties": {<br>
+"user": {<br>
+"type": "object",<br>
+"properties": {<br>
+"id": {"type": "integer"},<br>
+"profile": {<br>
+"type": "object",<br>
+"properties": {<br>
+"name": {"type": "string"},<br>
+"email": {"type": "string"},<br>
+"preferences": {<br>
+"type": "array",<br>
+"items": {"type": "string"}<br>
+}<br>
+}<br>
+}<br>
+}<br>
+}<br>
+}<br>
+}<br>
+3つのサンプルユーザー情報をこのスキーマに従って生成してください。</p>
+<h3 id="rtoc-8">2. 条件分岐を含むJSON生成</h3>
+<p>複雑なビジネスロジックを含むJSONを生成する場合のプロンプト例：<br>
+以下の条件に基づいて注文情報JSONを生成してください：<br>
+条件：<br>
+- 合計金額が10000円以上の場合、送料無料<br>
+- 会員の場合、5%割引適用<br>
+- 在庫が5個以下の場合、警告フラグを設定<br>
+商品：ノートパソコン（85000円、在庫3個）<br>
+顧客：会員、住所は東京都<br>
+出力フィールド：<br>
+- order_id, customer_info, items, subtotal, discount, shipping_fee, total, warnings<br>
+JSON形式で出力してください。</p>
+<h3 id="rtoc-9">3. 配列とオブジェクトの組み合わせ</h3>
+<p>複雑なデータ構造を持つJSONの生成例：<br>
+ECサイトのカテゴリ階層をJSON形式で出力してください。<br>
+要件：<br>
+- 3階層のカテゴリ構造<br>
+- 各カテゴリにID、名前、商品数を含む<br>
+- 子カテゴリは配列で管理<br>
+- 最低でも2つの大カテゴリ、各大カテゴリに3つの中カテゴリ<br>
+フィールド定義：<br>
+- id: 数値<br>
+- name: 文字列<br>
+- product_count: 数値<br>
+- children: 配列（子カテゴリ）<br>
+JSON形式のみで回答してください。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%82%A8%E3%83%A9%E3%83%BC%E3%82%92%E9%81%BF%E3%81%91%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AE%E9%87%8D%E8%A6%81%E3%81%AA%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88.jpg" alt="エラーを避けるための重要なポイント" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">エラーを避けるための重要なポイント</h2>
+<h3 id="rtoc-11">1. 明確な型指定</h3>
+<p>Claudeに型を明確に伝えることで、正しいJSON形式を得られます：<br>
+以下のデータをJSON形式で出力してください。<br>
+データ型を厳密に守ってください：<br>
+- id: 整数型<br>
+- name: 文字列型<br>
+- active: ブール型<br>
+- score: 浮動小数点型<br>
+- tags: 文字列配列<br>
+- created_at: ISO8601形式の日時文字列<br>
+サンプルデータを3件生成してください。</p>
+<h3 id="rtoc-12">2. エスケープ処理の指示</h3>
+<p>特殊文字を含むデータの場合：<br>
+以下の内容をJSON形式で出力してください。<br>
+文字列内の引用符、改行、バックスラッシュは適切にエスケープしてください。<br>
+タイトル：彼は「こんにちは」と言った<br>
+説明：改行を含む<br>
+長い説明文です<br>
+パス：C:\Users\Documents\file.txt<br>
+フィールド：title, description, file_path</p>
+<h3 id="rtoc-13">3. 日本語文字の適切な処理</h3>
+<p>日本語を含むJSON出力時の注意点：<br>
+- UTF-8エンコーディングを使用<br>
+- 日本語文字はエスケープしない（そのまま出力）<br>
+- 文字コードの問題を避ける<br>
+以下の日本語データをJSON形式で出力してください：<br>
+[日本語データの詳細]</p>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">複数レコード生成のベストプラクティス</h2>
+<h3 id="rtoc-15">バッチ生成の効率的な方法</h3>
+<p>以下の仕様に従って、従業員データを10件JSON配列形式で生成してください：<br>
+各従業員の必須フィールド：<br>
+- employee_id: 1001から連番<br>
+- name: 日本人の名前<br>
+- department: ["営業", "開発", "人事", "経理"]からランダム選択<br>
+- salary: 250000-800000の範囲<br>
+- join_date: 2020-01-01から2023-12-31の範囲<br>
+- skills: 3-5個のスキル配列<br>
+出力形式：<br>
+{<br>
+"employees": [<br>
+{従業員データ1},<br>
+{従業員データ2},<br>
+...<br>
+]<br>
+}<br>
+validなJSONのみで回答してください。</p>
+<h3 id="rtoc-16">関連データの一貫性保持</h3>
+<p>以下の関連データをJSON形式で出力してください。<br>
+データ間の整合性を保ってください：<br>
+1. 部署マスタ（3部署）<br>
+2. 各部署に所属する従業員（部署ごとに2-4人）<br>
+3. 各従業員のプロジェクト参加履歴（0-3プロジェクト）<br>
+出力構造：<br>
+{<br>
+"departments": [...],<br>
+"employees": [...],<br>
+"projects": [...]<br>
+}<br>
+部署IDと従業員の所属、プロジェクト参加者IDの整合性を保ってください。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E5%8B%95%E7%9A%84%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E7%94%9F%E6%88%90%E3%81%A7%E3%81%AE%E6%B4%BB%E7%94%A8.jpg" alt="動的コンテンツ生成での活用" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">動的コンテンツ生成での活用</h2>
+<h3 id="rtoc-18">テンプレート駆動の生成</h3>
+<p>以下のテンプレートに基づいて、ブログ記事のメタデータをJSON形式で生成してください：<br>
+記事カテゴリ：技術・ライフスタイル・ビジネス<br>
+各カテゴリから2記事ずつ<br>
+テンプレート：<br>
+{<br>
+"article_id": "自動生成ID",<br>
+"title": "魅力的なタイトル",<br>
+"category": "カテゴリ名",<br>
+"tags": ["関連タグ配列"],<br>
+"meta_description": "SEO用説明文（120文字以内）",<br>
+"publish_date": "2024年の日付",<br>
+"author": "架空の著者名",<br>
+"reading_time": "予想読書時間（分）"<br>
+}<br>
+6記事分の配列で出力してください。</p>
+<h3 id="rtoc-19">A/Bテスト用データ生成</h3>
+<p>A/Bテスト用のバナー設定をJSON形式で生成してください：<br>
+テストパターン：<br>
+- パターンA：青色ベース、テキスト中心<br>
+- パターンB：赤色ベース、画像中心<br>
+各パターンで3つのバリエーション、計6パターン生成<br>
+出力フィールド：<br>
+- test_id, pattern_type, variant_id, color_scheme, content_type,<br>
+headline, description, button_text, image_url, target_audience<br>
+JSON配列形式で出力してください。</p>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">エラートラブルシューティング</h2>
+<h3 id="rtoc-21">よくあるエラーと対処法</h3>
+<p>1. <strong>不正なJSON構文</strong><br>
+- カンマの位置エラー<br>
+- 引用符の不一致<br>
+- 括弧の対応ミス<br>
+対処法：<br>
+出力前にJSON構文チェックを行ってください。<br>
+以下の点を確認：<br>
+- 全ての文字列が引用符で囲まれている<br>
+- オブジェクトと配列の括弧が正しく対応<br>
+- 最後の要素の後にカンマがない<br>
+- エスケープ文字が適切に使用されている<br>
+検証後、正しいJSONのみを出力してください。<br>
+2. <strong>データ型の不整合</strong><br>
+以下のデータ型チェックリストに従って出力してください：<br>
+- 数値フィールドは引用符なし<br>
+- 文字列フィールドは引用符で囲む<br>
+- ブール値はtrue/false（文字列ではない）<br>
+- null値は引用符なしでnull<br>
+- 配列は[]、オブジェクトは{}<br>
+3. <strong>文字エンコーディング問題</strong><br>
+日本語文字を含む場合：<br>
+- UTF-8エンコーディングを使用<br>
+- 日本語はそのまま記述（\uエスケープ不要）<br>
+- 特殊文字のみ適切にエスケープ</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%81%BE%E3%81%A8%E3%82%81-35.jpg" alt="まとめ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-22" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>ClaudeでJSON形式の出力を得るには、明確で具体的なプロンプト設計が不可欠です。基本的な指示から始まり、スキーマ定義、型指定、エラー対策まで体系的にアプローチすることで、一貫性のある高品質なJSON出力を実現できます。<br>
+効果的なプロンプト設計のポイント：<br>
+- 出力形式の明確な指定<br>
+- データ型の厳密な定義<br>
+- サンプル出力例の提示<br>
+- エラー対策の組み込み<br>
+- バリデーション指示の追加<br>
+これらの技術を活用することで、Claudeを使った効率的なJSON生成が可能になり、開発作業の大幅な効率化が実現できるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/uncategorized/" rel="category tag">Uncategorized</a><span class="tags">プロンプト設計 · Claude · 構造化データ · 自動化ツール · JSON出力 · API開発 · AI活用 · データ生成 · テストデータ · プロンプトエンジニアリング</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A2%E3%83%BC%E3%83%80%E3%83%AB%E6%A9%9F%E8%83%BD%E3%81%A7%E6%A5%AD%E5%8B%99%E9%9D%A9%E6%96%B0%EF%BC%81%E7%94%BB%E5%83%8F%E3%83%BB%E6%96%87%E6%9B%B8%E3%83%BB/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claudeマルチモーダル機能で業務革新！画像・文書・音声処理の完全活用ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude%E3%81%A7markdown%E8%A1%A8%E5%BD%A2%E5%BC%8F%E5%87%BA%E5%8A%9B%E3%82%92%E5%AE%8C%E7%92%A7%E3%81%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E3%81%99%E3%82%8B%E5%91%BD%E4%BB%A4%E6%B3%95/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">ClaudeでMarkdown表形式出力を完璧にマスターする命令法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

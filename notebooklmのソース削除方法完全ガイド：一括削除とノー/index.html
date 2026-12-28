@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMのソース削除方法完全ガイド：一括削除とノートブック消去</title>
+<meta name="description" content="NotebookLMでソースやノートブックを削除する方法を徹底解説。個別削除から一括削除まで、効率的な管理方法とトラブル対処法も紹介。データ整理で作業効率を向上させましょう。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E5%89%8A%E9%99%A4%E6%96%B9%E6%B3%95%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E4%B8%80%E6%8B%AC%E5%89%8A%E9%99%A4%E3%81%A8%E3%83%8E%E3%83%BC/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMのソース削除方法完全ガイド：一括削除とノートブック消去">
+<meta property="og:description" content="NotebookLMでソースやノートブックを削除する方法を徹底解説。個別削除から一括削除まで、効率的な管理方法とトラブル対処法も紹介。データ整理で作業効率を向上させましょう。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E5%89%8A%E9%99%A4%E6%96%B9%E6%B3%95%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E4%B8%80%E6%8B%AC%E5%89%8A%E9%99%A4%E3%81%A8%E3%83%8E%E3%83%BC/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E5%89%8A%E9%99%A4%E6%96%B9%E6%B3%95%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E4%B8%80%E6%8B%AC%E5%89%8A%E9%99%A4%E3%81%A8%E3%83%8E%E3%83%BC%E3%83%88%E3%83%96%E3%83%83%E3%82%AF%E6%B6%88%E5%8E%BB.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMのソース削除方法完全ガイド：一括削除とノートブック消去", "datePublished": "2026-01-18T23:40:46+09:00", "dateModified": "2026-01-18T23:40:46+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E5%89%8A%E9%99%A4%E6%96%B9%E6%B3%95%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E4%B8%80%E6%8B%AC%E5%89%8A%E9%99%A4%E3%81%A8%E3%83%8E%E3%83%BC/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E5%89%8A%E9%99%A4%E6%96%B9%E6%B3%95%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E4%B8%80%E6%8B%AC%E5%89%8A%E9%99%A4%E3%81%A8%E3%83%8E%E3%83%BC%E3%83%88%E3%83%96%E3%83%83%E3%82%AF%E6%B6%88%E5%8E%BB.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-18T23:40:46+09:00">2026年1月18日</time></p><h1>NotebookLMのソース削除方法完全ガイド：一括削除とノートブック消去</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E5%89%8A%E9%99%A4%E6%96%B9%E6%B3%95%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E4%B8%80%E6%8B%AC%E5%89%8A%E9%99%A4%E3%81%A8%E3%83%8E%E3%83%BC%E3%83%88%E3%83%96%E3%83%83%E3%82%AF%E6%B6%88%E5%8E%BB.jpg" alt="NotebookLMのソース削除方法完全ガイド：一括削除とノートブック消去" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMでソースやノートブックを削除する方法を徹底解説。個別削除から一括削除まで、効率的な管理方法とトラブル対処法も紹介。データ整理で作業効率を向上させましょう。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMの削除機能を理解しよう</a></li><li class="rtoc-item"><a href="#rtoc-2">ソース削除の基本操作</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">個別ソース削除の手順</a></li><li class="rtoc-item"><a href="#rtoc-4">削除時の注意点</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">複数ソースの効率的な削除方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">選択削除の活用</a></li><li class="rtoc-item"><a href="#rtoc-7">段階的削除のアプローチ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">ノートブック全体の削除方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">ノートブック削除の基本手順</a></li><li class="rtoc-item"><a href="#rtoc-10">ノートブック削除前の確認事項</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">一括削除の効率的な手法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">プロジェクト単位での整理</a></li><li class="rtoc-item"><a href="#rtoc-13">定期的なメンテナンス</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">削除操作のトラブルシューティング</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">よくある問題と対処法</a></li><li class="rtoc-item"><a href="#rtoc-16">パフォーマンス向上のための削除戦略</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">データバックアップと削除前の準備</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">重要データの識別</a></li><li class="rtoc-item"><a href="#rtoc-19">バックアップ手順</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">削除後の環境最適化</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">ワークフローの見直し</a></li><li class="rtoc-item"><a href="#rtoc-22">継続的な管理体制の構築</a></li></ul></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMの削除機能を理解しよう</h2>
+<p>Googleが提供するAI研究アシスタント「NotebookLM」を使用していると、次第にノートブックやソースファイルが蓄積されていきます。効率的に作業を進めるためには、不要になったデータを適切に削除し、整理された環境を維持することが重要です。<br>
+NotebookLMでは、個別のソース削除からノートブック全体の削除まで、様々な削除オプションが用意されています。しかし、これらの機能を正しく理解せずに使用すると、重要なデータを誤って削除してしまう可能性もあります。<br>
+本記事では、NotebookLMにおける削除機能の全てを詳しく解説し、安全かつ効率的にデータを管理する方法をご紹介します。</p>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ソース削除の基本操作</h2>
+<h3 id="rtoc-3">個別ソース削除の手順</h3>
+<p>NotebookLM内で不要になったソースファイルを削除する基本的な手順は以下の通りです：<br>
+<strong>Step 1: ノートブックにアクセス</strong><br>
+まず、削除したいソースが含まれているノートブックを開きます。ダッシュボードから対象のノートブックをクリックしてアクセスしてください。<br>
+<strong>Step 2: ソース一覧の確認</strong><br>
+ノートブック内の左側パネルに、アップロードされているソースファイル一覧が表示されます。削除したいソースファイルを特定しましょう。<br>
+<strong>Step 3: ソースの選択と削除</strong><br>
+削除したいソースファイルにカーソルを合わせると、右側に「…」（三点リーダー）のメニューボタンが表示されます。このボタンをクリックし、表示されるドロップダウンメニューから「削除」または「Remove」を選択します。<br>
+<strong>Step 4: 削除の確認</strong><br>
+削除を実行する前に、確認ダイアログが表示されます。本当に削除してよいか確認し、「削除」ボタンをクリックして完了です。</p>
+<h3 id="rtoc-4">削除時の注意点</h3>
+<p>ソースファイルを削除する際は、以下の点に注意が必要です：<br>
+- <strong>削除は元に戻せません</strong>：一度削除したソースファイルは復元できないため、慎重に判断してください<br>
+- <strong>関連する会話への影響</strong>：削除したソースに基づいて生成された過去の会話内容には影響しませんが、今後の質問でそのソースは参照されなくなります<br>
+- <strong>ノートへの影響</strong>：削除したソースから生成されたノートも削除される可能性があります</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">複数ソースの効率的な削除方法</h2>
+<h3 id="rtoc-6">選択削除の活用</h3>
+<p>複数のソースを効率的に削除したい場合、以下の方法が有効です：<br>
+<strong>一覧表示での複数選択</strong><br>
+ソース一覧画面で、削除したい複数のファイルを選択できる場合があります。チェックボックスが表示されている場合は、複数選択してまとめて削除操作を行えます。<br>
+<strong>フィルタリング機能の活用</strong><br>
+ソースが多数ある場合は、種類や作成日でフィルタリングして、削除対象を絞り込むことができます。これにより、効率的に不要なソースを特定できます。</p>
+<h3 id="rtoc-7">段階的削除のアプローチ</h3>
+<p>大量のソースを一度に削除するのではなく、段階的に削除することをお勧めします：<br>
+<strong>Phase 1: 明らかに不要なファイルの削除</strong><br>
+まず、重複ファイルや明らかに古くなったソースから削除を開始します。<br>
+<strong>Phase 2: 使用頻度の低いファイルの整理</strong><br>
+次に、最近使用していないソースファイルを確認し、本当に必要かどうか検討します。<br>
+<strong>Phase 3: 最終的な整理</strong><br>
+残ったソースファイルを再確認し、最終的な整理を行います。</p>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ノートブック全体の削除方法</h2>
+<h3 id="rtoc-9">ノートブック削除の基本手順</h3>
+<p>ノートブック全体を削除したい場合の手順は以下の通りです：<br>
+<strong>Step 1: ダッシュボードへの移動</strong><br>
+NotebookLMのメイン画面（ダッシュボード）に戻ります。<br>
+<strong>Step 2: ノートブックの選択</strong><br>
+削除したいノートブックを特定します。ノートブック一覧から対象を見つけてください。<br>
+<strong>Step 3: メニューオプションの選択</strong><br>
+ノートブックの右上または右下に表示されている「…」メニューをクリックします。<br>
+<strong>Step 4: 削除オプションの実行</strong><br>
+表示されるメニューから「削除」または「Delete」を選択し、確認ダイアログで削除を確定します。</p>
+<h3 id="rtoc-10">ノートブック削除前の確認事項</h3>
+<p>ノートブック全体を削除する前に、以下の項目を必ず確認してください：<br>
+<strong>重要なソースファイルの有無</strong><br>
+削除するノートブック内に、他では入手困難な重要なソースファイルが含まれていないか確認します。<br>
+<strong>生成されたノートやメモ</strong><br>
+AIによって生成された有用なノートや分析結果が含まれていないか確認し、必要に応じてバックアップを取ります。<br>
+<strong>共有設定の確認</strong><br>
+他のユーザーと共有しているノートブックの場合は、削除前に関係者に連絡を取ることをお勧めします。</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">一括削除の効率的な手法</h2>
+<h3 id="rtoc-12">プロジェクト単位での整理</h3>
+<p>効率的な一括削除を行うためには、プロジェクト単位での整理が重要です：<br>
+<strong>プロジェクトの完了確認</strong><br>
+完了したプロジェクトに関連するノートブックは、一括して削除の対象とすることができます。<br>
+<strong>アーカイブ前の最終確認</strong><br>
+削除前に、プロジェクトの成果物や重要な発見事項を別途保存しているか確認します。</p>
+<h3 id="rtoc-13">定期的なメンテナンス</h3>
+<p>NotebookLMを効率的に使用するためには、定期的なメンテナンスが重要です：<br>
+<strong>週次レビューの実施</strong><br>
+週に一度、不要になったソースファイルやノートブックがないか確認します。<br>
+<strong>月次の大規模整理</strong><br>
+月に一度は、より包括的な整理を行い、使用しなくなったデータを削除します。</p>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">削除操作のトラブルシューティング</h2>
+<h3 id="rtoc-15">よくある問題と対処法</h3>
+<p><strong>削除ボタンが表示されない</strong><br>
+権限の問題や一時的なシステムエラーが原因の可能性があります。ページを再読み込みするか、ブラウザを再起動してみてください。<br>
+<strong>削除処理が完了しない</strong><br>
+大きなファイルや多数のソースを含むノートブックの削除には時間がかかる場合があります。処理が完了するまで待機してください。<br>
+<strong>誤削除してしまった場合</strong><br>
+残念ながら、NotebookLMには標準的な復元機能がありません。重要なデータは事前にバックアップを取ることを強くお勧めします。</p>
+<h3 id="rtoc-16">パフォーマンス向上のための削除戦略</h3>
+<p><strong>ストレージ容量の最適化</strong><br>
+不要なファイルを定期的に削除することで、利用可能なストレージ容量を確保し、システムのパフォーマンスを向上させることができます。<br>
+<strong>検索効率の改善</strong><br>
+ソースファイルの数を適切に管理することで、必要な情報をより迅速に検索できるようになります。</p>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">データバックアップと削除前の準備</h2>
+<h3 id="rtoc-18">重要データの識別</h3>
+<p>削除作業を開始する前に、保持すべき重要なデータを明確に識別することが重要です：<br>
+<strong>オリジナル研究資料</strong><br>
+再入手が困難なオリジナルの研究資料や文書は、削除前に別途バックアップを取ってください。<br>
+<strong>AI生成の洞察やメモ</strong><br>
+NotebookLMのAI機能によって生成された有用な洞察や分析結果は、テキストファイルとして保存することをお勧めします。</p>
+<h3 id="rtoc-19">バックアップ手順</h3>
+<p><strong>エクスポート機能の活用</strong><br>
+可能な場合は、NotebookLMのエクスポート機能を使用してデータを外部に保存します。<br>
+<strong>手動でのコピー保存</strong><br>
+エクスポート機能がない場合は、重要なテキストや分析結果を手動でコピーして、別のドキュメントに保存してください。</p>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">削除後の環境最適化</h2>
+<h3 id="rtoc-21">ワークフローの見直し</h3>
+<p>データ削除後は、より効率的なワークフローを構築する良い機会です：<br>
+<strong>ノートブック構成の最適化</strong><br>
+残されたノートブックの構成を見直し、より論理的で使いやすい構造に再編成します。<br>
+<strong>タグ付けシステムの導入</strong><br>
+今後のデータ管理を効率化するため、一貫したタグ付けシステムを導入することを検討してください。</p>
+<h3 id="rtoc-22">継続的な管理体制の構築</h3>
+<p><strong>定期削除スケジュールの設定</strong><br>
+月次や週次での定期削除スケジュールを設定し、継続的にシステムを整理された状態に保ちます。<br>
+<strong>使用ガイドラインの策定</strong><br>
+チームで使用している場合は、ソースファイルの命名規則や削除ルールを明文化し、メンバー間で共有してください。<br>
+NotebookLMの削除機能を適切に活用することで、より整理された効率的な研究環境を維持できます。定期的なメンテナンスと適切なバックアップ戦略により、安全かつ効果的にデータ管理を行っていきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">ノートブック消去 · ワークフロー最適化 · データ管理 · NotebookLM · 整理方法 · トラブルシューティング · ソース削除 · 一括削除 · AI生成ツール · バックアップ</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%82%92%E3%82%B9%E3%83%9E%E3%83%9B%E3%81%A7%E6%B4%BB%E7%94%A8%EF%BC%81iphone%E3%83%BBandroid%E5%AF%BE%E5%BF%9C%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMをスマホで活用！iPhone・Android対応の使い方完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm-audio-overview%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%AF%BE%E5%BF%9C%E9%9F%B3%E5%A3%B0%E8%A7%A3%E8%AA%AC%E3%81%AE%E7%94%9F%E6%88%90%E6%89%8B/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLM Audio Overview完全ガイド：日本語対応音声解説の生成手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

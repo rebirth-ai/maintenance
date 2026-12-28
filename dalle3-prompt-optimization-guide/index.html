@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DALL-E 3プロンプト最適化ガイド｜理想の画像を生成！ - Re-BIRTH株式会社</title>
+<meta name="description" content="OpenAIの最新画像生成AI「DALL-E 3」で理想の画像を生成するためのプロンプト最適化テクニックを徹底…">
+<link rel="canonical" href="https://re-birth-ai.com/dalle3-prompt-optimization-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="DALL-E 3プロンプト最適化ガイド｜理想の画像を生成！ - Re-BIRTH株式会社">
+<meta property="og:description" content="OpenAIの最新画像生成AI「DALL-E 3」で理想の画像を生成するためのプロンプト最適化テクニックを徹底…">
+<meta property="og:url" content="https://re-birth-ai.com/dalle3-prompt-optimization-guide/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2025/06/dall-e-3%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E6%9C%80%E9%81%A9%E5%8C%96%E3%82%AC%E3%82%A4%E3%83%89%EF%BD%9C%E7%90%86%E6%83%B3%E3%81%AE%E7%94%BB%E5%83%8F%E3%82%92%E7%94%9F%E6%88%90%EF%BC%81.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DALL-E 3プロンプト最適化ガイド｜理想の画像を生成！", "datePublished": "2025-06-11T12:40:19+09:00", "dateModified": "2025-06-11T12:40:19+09:00", "mainEntityOfPage": "https://re-birth-ai.com/dalle3-prompt-optimization-guide/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2025/06/dall-e-3%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E6%9C%80%E9%81%A9%E5%8C%96%E3%82%AC%E3%82%A4%E3%83%89%EF%BD%9C%E7%90%86%E6%83%B3%E3%81%AE%E7%94%BB%E5%83%8F%E3%82%92%E7%94%9F%E6%88%90%EF%BC%81.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog"><header class="entry-header"><p class="entry-meta"><time datetime="2025-06-11T12:40:19+09:00">2025年6月11日</time></p><h1>DALL-E 3プロンプト最適化ガイド｜理想の画像を生成！</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2025/06/dall-e-3%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E6%9C%80%E9%81%A9%E5%8C%96%E3%82%AC%E3%82%A4%E3%83%89%EF%BD%9C%E7%90%86%E6%83%B3%E3%81%AE%E7%94%BB%E5%83%8F%E3%82%92%E7%94%9F%E6%88%90%EF%BC%81.jpg" alt="DALL-E 3プロンプト最適化ガイド｜理想の画像を生成！" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>OpenAIの最新画像生成AI「DALL-E 3」で理想の画像を生成するためのプロンプト最適化テクニックを徹底解説。基本的な書き方からプロの技まで、具体例付きで紹介。テーマ別の効果的なプロンプト例や一般的な問題の解決策も網羅。AI画像生成の質を飛躍的に向上させる完全ガイドです。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">DALL-E 3とは？基本情報と他のAIとの違い</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">DALL-E 3の主な特徴</a></li><li class="rtoc-item"><a href="#rtoc-3">他のAI画像生成ツールとの違い</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-4">DALL-E 3プロンプトの基本構造</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">プロンプトの基本要素</a></li><li class="rtoc-item"><a href="#rtoc-6">効果的なプロンプトの長さと詳細度</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">プロンプト最適化の具体的テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">詳細な描写表現を使う</a></li><li class="rtoc-item"><a href="#rtoc-9">アート様式と技法の指定</a></li><li class="rtoc-item"><a href="#rtoc-10">光と色彩の指定</a></li><li class="rtoc-item"><a href="#rtoc-11">カメラ設定と技術的詳細</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">目的別DALL-E 3プロンプト例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">ポートレート・人物画のプロンプト</a></li><li class="rtoc-item"><a href="#rtoc-14">風景・自然のプロンプト</a></li><li class="rtoc-item"><a href="#rtoc-15">商品・プロダクト画像のプロンプト</a></li><li class="rtoc-item"><a href="#rtoc-16">ファンタジー・コンセプトアートのプロンプト</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">プロンプトの問題解決と改善方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">意図した結果が得られない場合</a></li><li class="rtoc-item"><a href="#rtoc-19">テキスト表現の問題と対策</a></li><li class="rtoc-item"><a href="#rtoc-20">複数の要素をバランスよく配置する方法</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-21">最新トレンドとプロンプト技術の進化</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-22">ストーリーテリングアプローチ</a></li><li class="rtoc-item"><a href="#rtoc-23">マルチモーダル的アプローチ</a></li><li class="rtoc-item"><a href="#rtoc-24">最新の生成技術への対応</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-25">まとめ：DALL-E 3プロンプト最適化の鍵</a></li></ol></div><h2 id="rtoc-1" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">DALL-E 3とは？基本情報と他のAIとの違い</h2>
+<p class="whitespace-normal break-words">OpenAIが開発したDALL-E 3は、2023年10月にリリースされた最新の画像生成AIです。私が初めて使った時は、その精度の高さと指示への忠実さに本当に驚きました。</p>
+<p class="whitespace-normal break-words">DALL-E 3は、同社の大規模言語モデルGPT-4と統合されており、自然言語による詳細な指示から高品質な画像を生成できます。以前のバージョンや他のAI画像生成ツールと比較して、特に以下の点が強化されています：</p>
+<h3 id="rtoc-2" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">DALL-E 3の主な特徴</h3>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>プロンプト理解力の向上</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">複雑な指示や文脈を正確に理解</li>
+<li class="whitespace-normal break-words">長文のプロンプトにも対応</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>細部表現の精度</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">人物の手や顔の自然な表現</li>
+<li class="whitespace-normal break-words">テキストの正確な描画能力</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>クリエイティブな解釈能力</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">抽象的な概念も視覚化</li>
+<li class="whitespace-normal break-words">アーティスティックな表現の多様性</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「以前のAIでは『6本指の手』や『不自然な顔』が頻繁に生成されて困っていましたが、DALL-E 3ではそういった問題がほとんどなくなりました」という体験は、多くのユーザーが共感するポイントです。</p>
+<h3 id="rtoc-3" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">他のAI画像生成ツールとの違い</h3>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">機能</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">DALL-E 3</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">Midjourney</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">Stable Diffusion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">プロンプト理解度</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">非常に高い</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">中〜高</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">中（詳細な指示が必要）</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">テキスト描画</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">優れている</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">限定的</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">苦手</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">解像度</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">1024×1024</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">高解像度対応</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">モデルにより異なる</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">カスタマイズ性</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">限定的</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">パラメータ調整可能</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">完全カスタマイズ可能</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">利用環境</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">ChatGPT/API</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">Discord</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">ローカル/クラウド</td>
+</tr>
+</tbody>
+</table>
+<p class="whitespace-normal break-words">「Midjourneyも素晴らしいですが、DALL-E 3はプロンプトの書き方が直感的で、思い通りの結果が得られやすい点が気に入っています」という実感があります。</p>
+<h2 id="rtoc-4" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">DALL-E 3プロンプトの基本構造</h2>
+<p class="whitespace-normal break-words">DALL-E 3で効果的なプロンプトを書くためには、一定の構造を理解しておくと良いでしょう。</p>
+<h3 id="rtoc-5" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">プロンプトの基本要素</h3>
+<p class="whitespace-normal break-words">効果的なプロンプトには以下の要素を含めることをおすすめします：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>主題（Subject）</strong>：何を描くか</li>
+<li class="whitespace-normal break-words"><strong>環境（Setting）</strong>：どこで、どのような状況か</li>
+<li class="whitespace-normal break-words"><strong>スタイル（Style）</strong>：どのような芸術様式や表現技法か</li>
+<li class="whitespace-normal break-words"><strong>技術的詳細（Technical Details）</strong>：画質やカメラ設定など</li>
+<li class="whitespace-normal break-words"><strong>感情・雰囲気（Mood/Atmosphere）</strong>：全体的な印象や感情</li>
+</ol>
+<p class="whitespace-normal break-words">「最初は『猫の絵』とだけ入力していましたが、『窓辺で昼寝する三毛猫、柔らかな午後の日差し、水彩画風、優しい雰囲気』と書くようになってから、格段に満足度の高い画像が生成されるようになりました」という経験は、プロンプト構造の重要性を示しています。</p>
+<h3 id="rtoc-6" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">効果的なプロンプトの長さと詳細度</h3>
+<p class="whitespace-normal break-words">DALL-E 3は長いプロンプトも処理できますが、適切な長さと詳細度のバランスが重要です：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>短すぎるプロンプト</strong>：「赤い花」 → AIの解釈に委ねられ、予測不能な結果になりがち</li>
+<li class="whitespace-normal break-words"><strong>適切な長さと詳細度</strong>：「朝露に濡れた赤いバラ、マクロレンズで撮影、ボケのある背景、柔らかな自然光、鮮やかな色彩」 → 具体的なビジョンを伝えられ、意図に近い結果が得られやすい</li>
+<li class="whitespace-normal break-words"><strong>冗長すぎるプロンプト</strong>：（極端に長く、矛盾する要素を含む） → 混乱を招き、一部の要素が無視される可能性がある</li>
+</ul>
+<p class="whitespace-normal break-words">「プロンプトは小説を書くわけではなく、映画の監督として撮影指示を出すようなイメージで書くと良いですね」というアドバイスは実践的です。</p>
+<h2 id="rtoc-7" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">プロンプト最適化の具体的テクニック</h2>
+<p class="whitespace-normal break-words">より良い結果を得るための具体的なプロンプト最適化テクニックを紹介します。</p>
+<h3 id="rtoc-8" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">詳細な描写表現を使う</h3>
+<p class="whitespace-normal break-words">単純な形容詞よりも、具体的で描写的な表現を使うことで、より意図した結果に近づけることができます：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>基本的な表現</strong>：「美しい風景」</li>
+<li class="whitespace-normal break-words"><strong>最適化した表現</strong>：「霧に包まれた山岳地帯、早朝の柔らかな光、針葉樹の森、遠くに見える湖面の輝き」</li>
+</ul>
+<p class="whitespace-normal break-words">「具体的な描写を入れるようになってから、『これ以上ない！』と思えるような画像に出会う頻度が格段に上がりました」という喜びの声もよく聞きます。</p>
+<h3 id="rtoc-9" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">アート様式と技法の指定</h3>
+<p class="whitespace-normal break-words">特定のアート様式や技法を指定することで、画像の全体的な雰囲気をコントロールできます：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>絵画技法</strong>: 油彩、水彩、アクリル、パステル、インク</li>
+<li class="whitespace-normal break-words"><strong>アート様式</strong>: 印象派、超現実主義、キュビズム、ポップアート</li>
+<li class="whitespace-normal break-words"><strong>視覚スタイル</strong>: アニメ、ピクセルアート、3Dレンダリング、写真リアリズム</li>
+</ul>
+<p class="whitespace-normal break-words">「『油彩画風』と入れるだけで、まるでプロの画家が描いたような質感が出るのは感動的です」という発見は多くのユーザーが経験するものです。</p>
+<h3 id="rtoc-10" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">光と色彩の指定</h3>
+<p class="whitespace-normal break-words">光の状態や色彩を具体的に指定することで、画像の雰囲気を大きく変えることができます：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>光源</strong>: 「自然光」「夕暮れの金色の光」「劇的なスポットライト」</li>
+<li class="whitespace-normal break-words"><strong>時間帯</strong>: 「朝もや」「真昼の強い日差し」「ブルーアワー」「月明かり」</li>
+<li class="whitespace-normal break-words"><strong>色調</strong>: 「暖色系」「パステルカラー」「モノクロ」「高コントラスト」</li>
+</ul>
+<p class="whitespace-normal break-words">「『黄金時間の逆光』と指定したら、まるでプロのポートレート写真のような美しい光の表現が得られて感動しました」という体験談もあります。</p>
+<h3 id="rtoc-11" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">カメラ設定と技術的詳細</h3>
+<p class="whitespace-normal break-words">写真的な表現を求める場合、カメラ設定や技術的な詳細を指定すると効果的です：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>カメラタイプ</strong>: 「一眼レフ」「中判カメラ」「スマートフォンカメラ」</li>
+<li class="whitespace-normal break-words"><strong>レンズ</strong>: 「広角レンズ」「望遠レンズ」「マクロレンズ」「魚眼レンズ」</li>
+<li class="whitespace-normal break-words"><strong>設定</strong>: 「浅い被写界深度」「f/1.4」「長時間露光」「高速シャッター」</li>
+<li class="whitespace-normal break-words"><strong>品質指定</strong>: 「8K」「超高解像度」「シャープな詳細」</li>
+</ul>
+<p class="whitespace-normal break-words">「『85mm f/1.2レンズ、ボケの美しい背景』と指定したら、プロのポートレート写真のような美しい背景ぼけが表現されました」という喜びの声も。</p>
+<h2 id="rtoc-12" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">目的別DALL-E 3プロンプト例</h2>
+<p class="whitespace-normal break-words">実際の使用シーンに応じたプロンプト例を紹介します。</p>
+<h3 id="rtoc-13" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ポートレート・人物画のプロンプト</h3>
+<p class="whitespace-normal break-words">人物を美しく表現するためのプロンプト例：</p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>プロフェッショナルなポートレート写真、30代の女性、自然な表情、優しい微笑み、肩まで届く茶色の髪、屋外の公園、ボケのある緑の背景、柔らかな自然光、85mmレンズ、浅い被写界深度、プロフェッショナルな撮影、高解像度</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words">「人物画では顔のパーツに関する詳細な指定よりも、全体的な雰囲気や光の状態を丁寧に指定する方が、自然で美しい結果が得られることが多いです」というコツも覚えておくと良いでしょう。</p>
+<h3 id="rtoc-14" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">風景・自然のプロンプト</h3>
+<p class="whitespace-normal break-words">印象的な風景画を生成するプロンプト例：</p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>息をのむような山岳風景、雪をかぶった峰々、澄んだ青い湖、早朝の光、霧が谷を覆う、針葉樹の森、小さな木造の山小屋、遠近感のある構図、広角レンズで撮影、鮮明なディテール、National Geographic風の写真、壮大なスケール感</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words">「風景画では『息をのむような』『壮大な』といった感情を喚起する言葉を入れると、より印象的な画像になることが多いです」という発見もありました。</p>
+<h3 id="rtoc-15" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">商品・プロダクト画像のプロンプト</h3>
+<p class="whitespace-normal break-words">商品やプロダクトを魅力的に見せるプロンプト例：</p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>ミニマルなデザインのスマートウォッチ、白い背景、スタジオライティング、製品ディテールが鮮明、正面からの俯瞰アングル、シャープな焦点、プロフェッショナルな製品写真、広告品質、高解像度、商業用途</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words">「商品画像では背景やライティングの指定が特に重要です。『白い背景』『スタジオライティング』といった要素は必ず入れるようにしています」という実用的なアドバイスもあります。</p>
+<h3 id="rtoc-16" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ファンタジー・コンセプトアートのプロンプト</h3>
+<p class="whitespace-normal break-words">創造的なファンタジー画像を生成するプロンプト例：</p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>古代の魔法都市、浮遊する島々、ファンタジー世界、魔法の青い光に照らされた水晶の塔、空飛ぶ船、壮大なスケール、夕暮れの光、金色と紫の色調、細部まで作り込まれたディテール、ファンタジーコンセプトアート、デジタルペインティング、映画のワンシーンのような雰囲気</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words">「ファンタジー要素を求める場合は、現実世界の参照点と想像上の要素をバランスよく混ぜることで、より説得力のある世界観が生まれます」という創作のコツも役立ちます。</p>
+<h2 id="rtoc-17" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">プロンプトの問題解決と改善方法</h2>
+<p class="whitespace-normal break-words">DALL-E 3でよく遭遇する問題とその解決方法を紹介します。</p>
+<h3 id="rtoc-18" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">意図した結果が得られない場合</h3>
+<p class="whitespace-normal break-words">思い通りの結果が得られない場合の対処法：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>プロンプトを具体化する</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">曖昧な表現を具体的な描写に置き換える</li>
+<li class="whitespace-normal break-words">例：「きれいな風景」→「夕暮れ時の海岸線、オレンジ色の空、穏やかな波、砂浜に映る夕日の反射」</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>矛盾する要素を排除する</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">例：「モノクロで、鮮やかな赤い花」という矛盾した指示を避ける</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>重要な要素を前に置く</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">プロンプトの前半に最も重要な要素を配置する</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「最初は思い通りの結果が出なくて諦めかけましたが、プロンプトを具体的に書き直したら驚くほど理想に近い画像が生成されました」という成功体験も参考になります。</p>
+<h3 id="rtoc-19" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">テキスト表現の問題と対策</h3>
+<p class="whitespace-normal break-words">DALL-E 3はテキスト生成が得意ですが、それでも問題が生じることがあります：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>テキストを明確に指定する</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">例：「看板に『COFFEE SHOP』というテキストが明確に書かれている」</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>フォントや書体を指定する</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">例：「太字のサンセリフフォントで書かれたタイトル」</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>テキストの位置を具体的に</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">例：「画像の上部中央に配置されたロゴ」</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「テキストを入れる場合は、『明確に読める』『はっきりと書かれた』といった指示を入れると成功率が上がります」という経験則も役立ちます。</p>
+<h3 id="rtoc-20" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">複数の要素をバランスよく配置する方法</h3>
+<p class="whitespace-normal break-words">複数の要素を含む画像を生成する際のコツ：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>構図を明確に指定する</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">例：「中央に犬、左側に猫、右側に鳥」</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>各要素の大きさや重要度を示す</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">例：「手前に大きな赤いリンゴ、背景に小さな果樹園」</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>シーンとしての文脈を提供する</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">例：「家族の食卓で、皆で料理を囲んでいる様子」</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-normal break-words">「複雑なシーンを求める場合は、映画のワンシーンを説明するように書くと、自然な配置になることが多いです」というアプローチも効果的です。</p>
+<h2 id="rtoc-21" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">最新トレンドとプロンプト技術の進化</h2>
+<p class="whitespace-normal break-words">DALL-E 3のプロンプト技術は日々進化しています。最新のトレンドと今後の展望を紹介します。</p>
+<h3 id="rtoc-22" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ストーリーテリングアプローチ</h3>
+<p class="whitespace-normal break-words">単なる描写ではなく、ストーリー性を持たせたプロンプトが人気です：</p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>古い灯台守の最後の日、荒れた海に沈む夕日を見つめる年老いた男性、長年の孤独と献身を物語る風化した灯台、嵐の前の静けさ、感傷的な雰囲気、シネマティックな構図、劇的な照明</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words">「物語性のあるプロンプトを書くと、単なる綺麗な画像ではなく、感情を揺さぶる作品が生まれることが多いです」という発見は創作の幅を広げてくれます。</p>
+<h3 id="rtoc-23" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">マルチモーダル的アプローチ</h3>
+<p class="whitespace-normal break-words">DALL-E 3では直接的に画像参照はできませんが、言葉で視覚的スタイルを参照する方法が進化しています：</p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>写真家アンセル・アダムスのスタイルで撮影された、モノクロの壮大な山岳風景、ドラマチックな雲、強いコントラスト、精密な細部表現、感情的な深み</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words">「有名な写真家や画家のスタイルを参照すると、単にスタイルを指定するよりも一貫性のある結果が得られることが多いです」という戦略も効果的です。</p>
+<h3 id="rtoc-24" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">最新の生成技術への対応</h3>
+<p class="whitespace-normal break-words">新しい映像技術や表現方法を取り入れたプロンプトも増えています：</p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>ドローン空撮映像のような鳥瞰図、都市の夜景、流れる車のライトトレイル、超広角レンズ、HDR処理、鮮明なディテール、ダイナミックな構図</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words">「最新の撮影技術や表現方法をプロンプトに取り入れることで、現代的でインパクトのある画像が生成できます」というトレンドも見逃せません。</p>
+<h2 id="rtoc-25" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">まとめ：DALL-E 3プロンプト最適化の鍵</h2>
+<p class="whitespace-normal break-words">DALL-E 3でのプロンプト最適化は、単なるテクニックではなく、AIとのコミュニケーション方法を磨く過程です。</p>
+<p class="whitespace-normal break-words">最も重要なのは、具体的かつ描写的な言葉を使うことと、視覚的要素（スタイル、光、色彩、構図など）を明確に指定することです。また、自分の意図を整理し、矛盾なく伝えることも成功の鍵となります。</p>
+<p class="whitespace-normal break-words">「プロンプトの書き方を工夫するようになってから、AIとの対話が創造的なコラボレーションに変わりました。思いもよらない発見や感動を経験できるようになったのは、プロンプト最適化の最大の喜びです」という実感を多くのユーザーが共有しています。</p>
+<p class="whitespace-normal break-words">DALL-E 3の能力を最大限に引き出すためには、継続的な実験と学習が大切です。この記事で紹介したテクニックを出発点に、あなた自身のプロンプトスタイルを見つけ、AIとの創造的な対話を楽しんでください。</p>
+<p class="whitespace-normal break-words">プロンプト作成は芸術であり科学です。論理的な構造と創造的な表現のバランスを探求することで、驚くほど美しく印象的な画像の世界が広がっていくでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a><span class="tags">AI画像生成 · 生成AI · OpenAI · クリエイティブAI · ツール活用 · AIアート · DALL-E 3 · プロンプト最適化 · プロンプトエンジニアリング</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/midjourney-style-settings-guide/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Midjourney スタイル設定完全ガイド｜圧倒的な画像クオリティを実現！</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/leonardo-ai-utilization-guide/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Leonardo.ai活用術完全ガイド｜AI画像生成を極める！</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

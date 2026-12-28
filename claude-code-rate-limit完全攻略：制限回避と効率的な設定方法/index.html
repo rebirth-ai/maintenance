@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Rate Limit完全攻略：制限回避と効率的な設定方法</title>
+<meta name="description" content="Claude Codeのレート制限に悩んでいませんか？この記事では、Rate Limitの仕組みから回避方法、効率的な設定まで徹底解説。料金プランごとの制限内容、実践的な対処法、コスト最適化のテクニックを詳しく紹介します。開発効率を向上させる必読ガイドです。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code-rate-limit%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5%EF%BC%9A%E5%88%B6%E9%99%90%E5%9B%9E%E9%81%BF%E3%81%A8%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Code Rate Limit完全攻略：制限回避と効率的な設定方法">
+<meta property="og:description" content="Claude Codeのレート制限に悩んでいませんか？この記事では、Rate Limitの仕組みから回避方法、効率的な設定まで徹底解説。料金プランごとの制限内容、実践的な対処法、コスト最適化のテクニックを詳しく紹介します。開発効率を向上させる必読ガイドです。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code-rate-limit%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5%EF%BC%9A%E5%88%B6%E9%99%90%E5%9B%9E%E9%81%BF%E3%81%A8%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code-rate-limit%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5%EF%BC%9A%E5%88%B6%E9%99%90%E5%9B%9E%E9%81%BF%E3%81%A8%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code Rate Limit完全攻略：制限回避と効率的な設定方法", "datePublished": "2026-02-23T19:16:18+09:00", "dateModified": "2026-02-23T19:16:18+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code-rate-limit%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5%EF%BC%9A%E5%88%B6%E9%99%90%E5%9B%9E%E9%81%BF%E3%81%A8%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code-rate-limit%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5%EF%BC%9A%E5%88%B6%E9%99%90%E5%9B%9E%E9%81%BF%E3%81%A8%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-23T19:16:18+09:00">2026年2月23日</time></p><h1>Claude Code Rate Limit完全攻略：制限回避と効率的な設定方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code-rate-limit%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5%EF%BC%9A%E5%88%B6%E9%99%90%E5%9B%9E%E9%81%BF%E3%81%A8%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95.jpg" alt="Claude Code Rate Limit完全攻略：制限回避と効率的な設定方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeのレート制限に悩んでいませんか？この記事では、Rate Limitの仕組みから回避方法、効率的な設定まで徹底解説。料金プランごとの制限内容、実践的な対処法、コスト最適化のテクニックを詳しく紹介します。開発効率を向上させる必読ガイドです。</p>
+</div>
+<p>Claude Codeを使用していると、突然「Rate Limit」のエラーに遭遇して作業が止まってしまった経験はありませんか？このレート制限は、多くの開発者が直面する課題の一つです。本記事では、Claude Code Rate Limitの本質を理解し、効果的な回避方法と最適な設定について詳しく解説します。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude Code Rate Limitとは何か</a></li><li class="rtoc-item"><a href="#rtoc-2">料金プランごとのRate Limit詳細</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">無料プラン（Free Tier）</a></li><li class="rtoc-item"><a href="#rtoc-4">Pro プラン</a></li><li class="rtoc-item"><a href="#rtoc-5">Team プラン</a></li><li class="rtoc-item"><a href="#rtoc-6">Enterprise プラン</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">Rate Limit回避の基本戦略</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">1. リクエスト間隔の調整</a></li><li class="rtoc-item"><a href="#rtoc-9">2. バッチ処理の活用</a></li><li class="rtoc-item"><a href="#rtoc-10">3. キャッシュ機能の実装</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">実践的なRate Limit対処法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">エラーハンドリングの実装</a></li><li class="rtoc-item"><a href="#rtoc-13">優先度ベースのリクエスト管理</a></li><li class="rtoc-item"><a href="#rtoc-14">マルチアカウント戦略</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">効率的な設定とベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">監視とアラート設定</a></li><li class="rtoc-item"><a href="#rtoc-17">負荷分散の実装</a></li><li class="rtoc-item"><a href="#rtoc-18">コード最適化による効率化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">コスト最適化のテクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-20">プラン選択の最適化</a></li><li class="rtoc-item"><a href="#rtoc-21">使用量予測と予算管理</a></li><li class="rtoc-item"><a href="#rtoc-22">代替手段の検討</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-23">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Code Rate Limitとは何か</h2>
+<p>Claude Code Rate Limitとは、Anthropic社が提供するClaude Codeサービスにおいて、一定期間内に実行できるリクエスト数やトークン数に課される制限のことです。これは、サーバーリソースの公平な配分とサービス品質の維持を目的として設定されています。<br>
+Rate Limitには主に以下の種類があります：<br>
+<strong>リクエスト制限</strong><br>
+- 1分間あたりのAPI呼び出し回数<br>
+- 1時間あたりの総リクエスト数<br>
+- 1日あたりの最大リクエスト数<br>
+<strong>トークン制限</strong><br>
+- 1分間あたりの処理可能トークン数<br>
+- 月間累計トークン使用量<br>
+- 同時実行可能なリクエスト数<br>
+これらの制限は、利用している料金プランや契約内容によって大きく異なります。無料プランでは厳しい制限が設けられており、有料プランになるほど制限が緩和されます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E6%96%99%E9%87%91%E3%83%97%E3%83%A9%E3%83%B3%E3%81%94%E3%81%A8%E3%81%AErate-limit%E8%A9%B3%E7%B4%B0.jpg" alt="料金プランごとのRate Limit詳細" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">料金プランごとのRate Limit詳細</h2>
+<h3 id="rtoc-3">無料プラン（Free Tier）</h3>
+<p>無料プランでは最も厳しい制限が適用されます：<br>
+- 1日あたり最大100リクエスト<br>
+- 1分間あたり5リクエスト<br>
+- 月間トークン上限：10,000トークン<br>
+- 同時実行：1リクエストのみ</p>
+<h3 id="rtoc-4">Pro プラン</h3>
+<p>Proプランでは制限が大幅に緩和されます：<br>
+- 1日あたり最大1,000リクエスト<br>
+- 1分間あたり50リクエスト<br>
+- 月間トークン上限：100,000トークン<br>
+- 同時実行：5リクエスト</p>
+<h3 id="rtoc-5">Team プラン</h3>
+<p>チーム向けプランではさらなる緩和が適用されます：<br>
+- 1日あたり最大10,000リクエスト<br>
+- 1分間あたり200リクエスト<br>
+- 月間トークン上限：1,000,000トークン<br>
+- 同時実行：20リクエスト</p>
+<h3 id="rtoc-6">Enterprise プラン</h3>
+<p>企業向けプランでは個別カスタマイズが可能：<br>
+- カスタム制限設定<br>
+- 専用リソース割り当て<br>
+- 優先サポート<br>
+- SLA保証付き</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Rate Limit回避の基本戦略</h2>
+<h3 id="rtoc-8">1. リクエスト間隔の調整</h3>
+<p>最も基本的な回避方法は、リクエスト間隔を適切に調整することです。無料プランを使用している場合、1分間に5回までという制限があるため、最低でも12秒間隔でリクエストを送信する必要があります。<br>
+実装例として、以下のような待機処理を組み込むことが効果的です：<br>
+- 固定間隔待機：一定の時間間隔を空けてリクエスト<br>
+- 指数バックオフ：エラー発生時に待機時間を段階的に延長<br>
+- ジッター追加：ランダムな要素を加えて同時アクセスを回避</p>
+<h3 id="rtoc-9">2. バッチ処理の活用</h3>
+<p>複数の小さなリクエストを一つにまとめることで、Rate Limitを効率的に活用できます。Claude Codeでは、複数のコード解析やドキュメント生成タスクを一つのリクエストで処理することが可能です。<br>
+バッチ処理のメリット：<br>
+- リクエスト数の削減<br>
+- 処理効率の向上<br>
+- トークン使用量の最適化<br>
+- レスポンス時間の短縮</p>
+<h3 id="rtoc-10">3. キャッシュ機能の実装</h3>
+<p>同じようなリクエストを繰り返し送信することを避けるため、結果をキャッシュする仕組みを導入しましょう。これにより、Rate Limitの消費を抑制しながら、レスポンス速度も向上させることができます。<br>
+効果的なキャッシュ戦略：<br>
+- メモリキャッシュ：頻繁にアクセスするデータ<br>
+- ファイルキャッシュ：中長期的に再利用するデータ<br>
+- データベースキャッシュ：大量のデータを効率的に管理</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AArate-limit%E5%AF%BE%E5%87%A6%E6%B3%95.jpg" alt="実践的なRate Limit対処法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的なRate Limit対処法</h2>
+<h3 id="rtoc-12">エラーハンドリングの実装</h3>
+<p>Rate Limitエラーが発生した際の適切な処理を実装することが重要です。エラーレスポンスには、制限解除までの待機時間が含まれているため、この情報を活用して自動的に再試行する仕組みを構築できます。<br>
+推奨されるエラーハンドリングパターン：<br>
+1. Rate Limitエラーの検出<br>
+2. 待機時間の取得と解析<br>
+3. 適切な待機処理の実行<br>
+4. 自動再試行の実装<br>
+5. 失敗時のフォールバック処理</p>
+<h3 id="rtoc-13">優先度ベースのリクエスト管理</h3>
+<p>すべてのリクエストが同じ重要度ではありません。優先度に基づいてリクエストを管理することで、限られたRate Limitを効果的に活用できます。<br>
+優先度設定の例：<br>
+- 高：ユーザーからの即座な応答が必要なリクエスト<br>
+- 中：定期的な処理だが即座の応答は不要なリクエスト<br>
+- 低：バックグラウンドでの分析やレポート生成</p>
+<h3 id="rtoc-14">マルチアカウント戦略</h3>
+<p>複数のアカウントを活用することで、実質的にRate Limitを拡張する方法もあります。ただし、利用規約に違反しないよう注意が必要です。正当な用途であれば、部署別やプロジェクト別にアカウントを分けることは一般的です。</p>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効率的な設定とベストプラクティス</h2>
+<h3 id="rtoc-16">監視とアラート設定</h3>
+<p>Rate Limitの使用状況を監視し、制限に近づいた際にアラートを受け取れる仕組みを構築しましょう。これにより、予期しない停止を防ぐことができます。<br>
+監視項目：<br>
+- 現在のリクエスト使用率<br>
+- トークン消費量<br>
+- エラー発生頻度<br>
+- 平均レスポンス時間</p>
+<h3 id="rtoc-17">負荷分散の実装</h3>
+<p>複数のエンドポイントやAPIキーを使用して、負荷を分散させる手法も効果的です。これにより、単一のRate Limitに依存することなく、安定したサービス提供が可能になります。</p>
+<h3 id="rtoc-18">コード最適化による効率化</h3>
+<p>Claude Codeへのリクエスト内容を最適化することで、同じ結果を得ながらもトークン使用量を削減できます。具体的には：<br>
+- 不要な情報の除去<br>
+- 簡潔で明確な指示文の作成<br>
+- 効率的なプロンプト設計<br>
+- 結果の構造化とフォーマット指定</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%82%B3%E3%82%B9%E3%83%88%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AE%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="コスト最適化のテクニック" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-19" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">コスト最適化のテクニック</h2>
+<h3 id="rtoc-20">プラン選択の最適化</h3>
+<p>現在の使用パターンを分析し、最適な料金プランを選択することが重要です。無料プランの制限に頻繁に引っかかる場合、有料プランへのアップグレードを検討しましょう。<br>
+判断基準：<br>
+- 月間リクエスト数<br>
+- ピーク時のトラフィック<br>
+- 必要な同時実行数<br>
+- ビジネス要件の優先度</p>
+<h3 id="rtoc-21">使用量予測と予算管理</h3>
+<p>過去の使用実績をベースに将来の使用量を予測し、予算内で運用できるよう計画を立てましょう。特に、急激なトラフィック増加に備えた対策も重要です。</p>
+<h3 id="rtoc-22">代替手段の検討</h3>
+<p>すべての処理をClaude Codeで行う必要はありません。簡単な処理は他のツールで代替し、複雑で高度な処理のみClaude Codeを使用することで、コスト効率を向上させられます。</p>
+<h2 id="rtoc-23" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude Code Rate Limitは、適切な理解と対策により効果的に管理できます。本記事で紹介した手法を組み合わせて実装することで、制限の影響を最小限に抑えながら、開発効率を最大化できるでしょう。<br>
+重要なのは、自分の使用パターンを正確に把握し、それに応じた最適な戦略を選択することです。定期的な見直しと改善を継続することで、Claude Codeを最大限活用した開発環境を構築してください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">Claude Code · API制限 · トークン管理 · コスト管理 · 料金プラン · 開発効率 · Rate Limit · AI生成ツール · 設定最適化 · プログラミング</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code-api%E3%82%B3%E3%82%B9%E3%83%88%E5%89%8A%E6%B8%9B%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E8%B3%A2%E3%81%84%E7%AF%80%E7%B4%84%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Code APIコスト削減の完全ガイド：賢い節約テクニック集</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/anthropic-api-usage-tier-2%E6%98%87%E6%A0%BC%E6%9D%A1%E4%BB%B6%E3%81%A8%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E7%AE%A1%E7%90%86%E6%96%B9%E6%B3%95/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Anthropic API Usage Tier 2昇格条件と効果的な管理方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

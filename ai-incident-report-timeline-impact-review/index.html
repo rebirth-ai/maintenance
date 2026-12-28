@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIで障害報告を作る｜時系列・影響・未確認を分ける</title>
+<meta name="description" content="AIで障害報告書を作るとき、発生・検知・対応・復旧の時系列、影響範囲、原因の確度をどう分けるか。架空例と確認表で、未確認を確定事項にしない作り方を解説します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-incident-report-timeline-impact-review/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIで障害報告を作る｜時系列・影響・未確認を分ける">
+<meta property="og:description" content="AIで障害報告書を作るとき、発生・検知・対応・復旧の時系列、影響範囲、原因の確度をどう分けるか。架空例と確認表で、未確認を確定事項にしない作り方を解説します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-incident-report-timeline-impact-review/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-incident-report-timeline-impact-review-a0c209b0d0b6-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIで障害報告を作る｜時系列・影響・未確認を分ける", "datePublished": "2026-11-30T18:00:00+09:00", "dateModified": "2026-11-30T18:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-incident-report-timeline-impact-review/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-incident-report-timeline-impact-review-a0c209b0d0b6-thumbnail.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-30T18:00:00+09:00">2026年11月30日</time></p><h1>AIで障害報告を作る｜時系列・影響・未確認を分ける</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-ai-incident-report-timeline-impact-review-a0c209b0d0b6-thumbnail.jpg" alt="AIで障害報告を作る｜時系列・影響・未確認を分ける" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>障害報告の未確認を残すため、AIで障害報告書を作るときは、対応記録を発生・検知・対応・復旧の時系列に分け、影響範囲と原因の確度を別欄にして下書きさせます。AIが補った時刻や因果関係は採用せず、担当者が監視ログや作業記録と照合し、確認できない項目は「調査中」として残してから共有します。</p>
+<nav aria-label="目次">
+<p>この記事で分かること</p>
+<ul>
+<li><a href="#scope">AIに任せる範囲</a></li>
+<li><a href="#records">材料と記録のそろえ方</a></li>
+<li><a href="#example">架空例で見る整理のしかた</a></li>
+<li><a href="#review">根拠と文章の照合</a></li>
+<li><a href="#checklist">共有前の確認表</a></li>
+</ul>
+</nav>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">AIに任せる範囲</a></li><li class="rtoc-item"><a href="#rtoc-2">材料と記録のそろえ方</a></li><li class="rtoc-item"><a href="#rtoc-3">架空例で見る整理のしかた</a></li><li class="rtoc-item"><a href="#rtoc-4">根拠と文章の照合</a></li><li class="rtoc-item"><a href="#rtoc-5">共有前の確認表</a></li><li class="rtoc-item"><a href="#rtoc-6">参考資料</a></li></ol></div><h2 id="rtoc-1">AIに任せる範囲</h2>
+<p>障害報告書では、いつ何が起きたか、どの利用者・機能に影響したか、どの対応を行ったか、何がまだ分かっていないかを分けて伝えます。過去の記録を短くまとめる作業はAIに任せられますが、記録にない発生時刻や原因、影響人数を補って確定する判断は任せません。</p>
+<p>最初に、報告の読み手と用途を決めます。社内の復旧記録なら対応担当が次に確認する情報が中心です。利用者向けのお知らせなら、影響を受けた機能、発生・復旧の状態、利用者が取る必要のある行動を優先します。調査担当者向けの記録と、外部へ出す説明文を一つの出力で兼ねると、内部情報や未確認の原因まで混ざるおそれがあります。</p>
+<p>AIには、与えた記録の範囲から項目を並べる仕事を頼みます。担当者は各項目の根拠へ戻り、記録がなければ「不明」や「調査中」のままにします。<strong>文章を整えることと、事実を確定することは別の作業です。</strong></p>
+<h2 id="rtoc-2">材料と記録のそろえ方</h2>
+<p>入力に使う資料は、社内ルールでそのAIサービスへ渡してよいものに限ります。監視ログ、作業記録、問い合わせの内容に顧客情報や認証情報が含まれる場合、承認されていないサービスへ貼り付けてはいけません。必要な範囲だけを抜き出し、氏名や秘密値を取り除く方法も、組織の手順に従って決めます。</p>
+<p>記録を集めたら、AIへ渡す前に時刻の基準をそろえます。監視画面、アプリケーションログ、担当者の作業メモでタイムゾーンや記録精度が違うことがあります。変換した時刻を使う場合は、元の時刻と変換方法も残します。時刻の順序だけで因果関係を決めず、「この変更のあとにエラーが減った」と「この変更が原因だった」を別の主張として扱います。</p>
+<p>次の図は、報告書を作る前にどの記録をどの順番で使うかを示しています。発生・検知の記録を集め、対応記録と復旧確認をつないだあと、担当者が内容を確定します。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-incident-report-timeline-impact-review-36d369507415-inline-one.png" alt="障害報告の準備を、記録の収集、時系列と影響の整理、担当者による確定の順に示す図" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<p>作業メモには「再起動した」「設定を戻した」などの操作が残っていても、それだけでは利用者側の復旧を確認したことになりません。監視値が通常の範囲に戻った時刻、問い合わせ状況、対象機能の確認結果など、復旧を判断した根拠を別に記録します。根拠が見つからない場合は、操作時刻と復旧時刻を同じものにしないでください。</p>
+<h2 id="rtoc-3">架空例で見る整理のしかた</h2>
+<p>以下は手順を説明するための架空の例で、実際の障害記録やAIの出力ではありません。数字や時刻は説明用であり、実績や復旧時間の目安を示すものではありません。</p>
+<p>説明用の入力として、「10:02に監視の警報」「10:07に担当者が設定を戻した」「10:18に監視画面でエラー率が通常範囲に戻った」という三つの記録があるとします。AIへ「原因も書いて」とだけ頼むと、順番に並んだ記録から、設定変更が原因だったと断定する文章を作る可能性があります。</p>
+<div role="region" aria-label="架空例の障害報告書比較表" tabindex="0" style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch">
+<table style="min-width:680px">
+<caption>架空の障害記録を報告書の欄へ分ける例</caption>
+<thead>
+<tr>
+<th scope="col">報告書の欄</th>
+<th scope="col">入力記録から書ける内容</th>
+<th scope="col">人が確かめること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">時系列</th>
+<td>10:02に警報、10:07に設定を戻す、10:18に監視値が通常範囲へ戻る</td>
+<td>各時刻のタイムゾーンと、記録の元資料</td>
+</tr>
+<tr>
+<th scope="row">影響</th>
+<td>入力記録には利用者や機能への影響が書かれていない</td>
+<td>影響範囲を監視記録や問い合わせ記録で確認できるか</td>
+</tr>
+<tr>
+<th scope="row">原因</th>
+<td>設定変更と監視値の変化は記録にあるが、因果関係は確認されていない</td>
+<td>変更前後の比較や調査結果がそろうまで「調査中」とする</td>
+</tr>
+<tr>
+<th scope="row">復旧</th>
+<td>10:18に監視値が通常範囲へ戻った記録がある</td>
+<td>監視値だけでなく、対象機能の利用も確認したか</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>この例では、原因を「設定変更」と書かず、「10:07に設定を戻し、10:18に監視値が通常範囲へ戻った。原因との因果関係は調査中」と表現します。入力された記録で確認できる事実と、追加の調査が必要な説明を同じ段落へ混ぜないためです。実際の報告では、使ったログの名前や行番号、確認した担当、確認日時を社内の保存ルールに従って残してください。</p>
+<p>プロンプトには、入力範囲と出力欄だけでなく、補完してよい情報と、補完してはいけない情報も書きます。次のように、空欄の扱いを明示すると、未確認事項を「それらしい説明」で埋めることを避けやすくなります。</p>
+<pre><code>目的：障害対応記録を、社内確認用の報告書の下書きに整理する。
+入力：ここに貼った記録だけを使う。記録にない情報は追加しない。
+出力欄：時系列／利用者への影響／実施した対応／復旧確認／原因の状態／次の確認事項。
+ルール：各記述の根拠となる記録名・時刻を添える。原因は「確認済み」と「調査中」を分ける。
+情報が不足する欄は「不明」と記し、時刻・人数・担当者・因果関係を推測で補わない。
+</code></pre>
+<p>OpenAIの公式プロンプトガイドは、モデルへ指示するときに、明確な指示や必要な文脈を示す考え方を説明しています。[1] ただし、形式を細かく指定しても、入力記録の正しさや出力の事実関係が保証されるわけではありません。下書きは必ず元の記録へ戻って確かめます。</p>
+<h2 id="rtoc-4">根拠と文章の照合</h2>
+<p>確認は、報告書の文章を読み返すだけでは足りません。時刻、機能名、影響範囲、対応内容、復旧判断の一文ごとに、元の記録の該当箇所へ戻ります。記録の表現を読みやすく言い換える場合も、「検知した時刻」と「障害が始まった時刻」、「操作した時刻」と「復旧した時刻」を入れ替えないようにします。</p>
+<p>Google SREのポストモーテムの案内は、失敗から学ぶための記録を扱い、個人を責めるのではなく、何が起きたかと改善策を学ぶ姿勢を説明しています。[2] これは特定の業界の運用指針であり、すべての社内報告書に同じ形式を義務づけるものではありません。自社の対応手順や監査要件がある場合は、その決まりを優先してください。</p>
+<p>実際に点検するときは、文章を次の種類に分けると、根拠の不足に気づきやすくなります。</p>
+<ul>
+<li><strong>確認済みの事実</strong>：監視ログや操作記録で日時と内容を確かめられる。</li>
+<li><strong>判断・仮説</strong>：記録から推測した説明で、追加の調査が必要。</li>
+<li><strong>影響の範囲</strong>：対象の機能、利用者、時間帯など、確認できた範囲だけを書く。</li>
+<li><strong>次の対応</strong>：担当者や期限が決まっている場合だけ記載し、未決なら未決と残す。</li>
+</ul>
+<p>根拠が見つからない文は、削るか「調査中」に戻します。<u style="text-decoration-style:dotted;text-decoration-color:#477b9a;text-underline-offset:0.18em">時間的に前後した事実だけで、原因と断定しない</u>ことが大切です。ログの一部しか読めていないなら、報告書の対象範囲もその記録で確かめた範囲までにします。</p>
+<h2 id="rtoc-5">共有前の確認表</h2>
+<p>原因や影響がまだ分からない状態で報告を作ること自体は可能です。ただし、分かっている範囲と調査中の範囲を分け、共有相手が未確定情報を確定事項と読み違えないようにします。<mark>調査中の原因は、確定した原因として共有しないでください。</mark></p>
+<p>次の図は、下書きの一文に根拠があるかを判断するための分岐です。記録があれば出典へ結び、記録がなければ推測で埋めず調査中に戻します。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-incident-report-timeline-impact-review-0b298e32dcb0-inline-two.png" alt="障害報告の記述を、根拠の有無で確認済みと調査中に分ける判断図" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<p>共有前には、少なくとも次の項目を一つずつ確認します。</p>
+<ol>
+<li>時刻は元記録と一致し、タイムゾーンや表示形式の変換が分かるか。</li>
+<li>発生・検知・対応・復旧の順序を分け、同じ時刻として扱っていないか。</li>
+<li>影響の範囲は記録で確認できた対象に限られ、未確認の人数や割合を補っていないか。</li>
+<li>原因は根拠のある結論か、まだ確認中の仮説かが文章で区別されているか。</li>
+<li>利用者向けの文面に、社内限定情報、顧客情報、認証情報や不要な個人名が残っていないか。</li>
+<li>次の確認作業の担当・期限は実際に決まっているか。決まっていなければ、そのまま未定と書いたか。</li>
+</ol>
+<p>誤りを直した後は、報告書全体を元の時系列と照合し直します。一文だけを直すと、影響説明や原因の説明が古いまま残る場合があるためです。社内の承認者が確認し、外部共有の許可がある場合に限って、利用者向けの説明へ整えます。</p>
+<p>障害後の改善策を、生成AIを使う業務の検収条件や保守計画へ移す段階では、<a href="/generative-ai-automation-tool-sales-preparation/">仕様・検収・保守の準備票を使って、再発防止の確認項目を運用へつなげる</a>方法も確認できます。</p>
+<h2 id="rtoc-6">参考資料</h2>
+<ol>
+<li>[1] <a href="https://developers.openai.com/api/docs/guides/prompt-engineering" target="_blank" rel="noopener noreferrer noopener noreferrer">OpenAI, Prompt engineering</a>（明確な指示と必要な文脈を与える考え方）。</li>
+<li>[2] <a href="https://sre.google/workbook/postmortem-culture/" target="_blank" rel="noopener noreferrer noopener noreferrer">Google SRE Workbook, Postmortem Culture: Learning from Failure</a>（障害後の記録と学習、改善策の考え方）。</li>
+</ol>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/youtube-ai-subtitle-meaning-timing-review/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">YouTubeのAI字幕を確認するには｜否定・数値・表示時刻の照合表</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-agent-homepage-blog-search-restore/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">コラムの下にブログ記事を戻すには？最新3件と検索を復旧した実例</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

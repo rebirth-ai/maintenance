@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeでインフラ構成管理を革新！バックエンド自動化の実践ガイド</title>
+<meta name="description" content="Claude Codeを活用したインフラ構成管理と自動化について、バックエンドエンジニア向けに詳しく解説。Infrastructure as Code、CI/CDパイプライン、監視システムの構築からセキュリティ対策まで、実務に活用できるコード生成テクニックを豊富な事例とともに紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E6%A7%8B%E6%88%90%E7%AE%A1%E7%90%86%E3%82%92%E9%9D%A9%E6%96%B0%EF%BC%81%E3%83%90%E3%83%83%E3%82%AF%E3%82%A8%E3%83%B3%E3%83%89%E8%87%AA%E5%8B%95/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Codeでインフラ構成管理を革新！バックエンド自動化の実践ガイド">
+<meta property="og:description" content="Claude Codeを活用したインフラ構成管理と自動化について、バックエンドエンジニア向けに詳しく解説。Infrastructure as Code、CI/CDパイプライン、監視システムの構築からセキュリティ対策まで、実務に活用できるコード生成テクニックを豊富な事例とともに紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E6%A7%8B%E6%88%90%E7%AE%A1%E7%90%86%E3%82%92%E9%9D%A9%E6%96%B0%EF%BC%81%E3%83%90%E3%83%83%E3%82%AF%E3%82%A8%E3%83%B3%E3%83%89%E8%87%AA%E5%8B%95/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E3%81%A7%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E6%A7%8B%E6%88%90%E7%AE%A1%E7%90%86%E3%82%92%E9%9D%A9%E6%96%B0%EF%BC%81%E3%83%90%E3%83%83%E3%82%AF%E3%82%A8%E3%83%B3%E3%83%89%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%AE%E5%AE%9F%E8%B7%B5%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeでインフラ構成管理を革新！バックエンド自動化の実践ガイド", "datePublished": "2026-03-02T17:28:06+09:00", "dateModified": "2026-03-02T17:28:06+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E6%A7%8B%E6%88%90%E7%AE%A1%E7%90%86%E3%82%92%E9%9D%A9%E6%96%B0%EF%BC%81%E3%83%90%E3%83%83%E3%82%AF%E3%82%A8%E3%83%B3%E3%83%89%E8%87%AA%E5%8B%95/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E3%81%A7%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E6%A7%8B%E6%88%90%E7%AE%A1%E7%90%86%E3%82%92%E9%9D%A9%E6%96%B0%EF%BC%81%E3%83%90%E3%83%83%E3%82%AF%E3%82%A8%E3%83%B3%E3%83%89%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%AE%E5%AE%9F%E8%B7%B5%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-02T17:28:06+09:00">2026年3月2日</time></p><h1>Claude Codeでインフラ構成管理を革新！バックエンド自動化の実践ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude-code%E3%81%A7%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E6%A7%8B%E6%88%90%E7%AE%A1%E7%90%86%E3%82%92%E9%9D%A9%E6%96%B0%EF%BC%81%E3%83%90%E3%83%83%E3%82%AF%E3%82%A8%E3%83%B3%E3%83%89%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%AE%E5%AE%9F%E8%B7%B5%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="Claude Codeでインフラ構成管理を革新！バックエンド自動化の実践ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeを活用したインフラ構成管理と自動化について、バックエンドエンジニア向けに詳しく解説。Infrastructure as Code、CI/CDパイプライン、監視システムの構築からセキュリティ対策まで、実務に活用できるコード生成テクニックを豊富な事例とともに紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">バックエンドエンジニアにとってのClaude Code活用価値</a></li><li class="rtoc-item"><a href="#rtoc-2">Infrastructure as Code実装における活用法</a></li><li class="rtoc-item"><a href="#rtoc-3">CI/CDパイプライン構築の自動化</a></li><li class="rtoc-item"><a href="#rtoc-4">監視システム設定の生成</a></li><li class="rtoc-item"><a href="#rtoc-5">セキュリティ強化への活用</a></li><li class="rtoc-item"><a href="#rtoc-6">コンテナオーケストレーション対応</a></li><li class="rtoc-item"><a href="#rtoc-7">パフォーマンス最適化の実践</a></li><li class="rtoc-item"><a href="#rtoc-8">運用自動化スクリプトの生成</a></li><li class="rtoc-item"><a href="#rtoc-9">チーム開発での活用メリット</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">バックエンドエンジニアにとってのClaude Code活用価値</h2>
+<p>現代のバックエンド開発において、インフラ構成管理と自動化は避けて通れない重要な要素となっています。Claude Codeは、これらの複雑な作業を効率化し、品質の高いインフラストラクチャーコードの生成を支援する革新的なAI生成ツールです。<br>
+従来、インフラ構成管理には深い専門知識と膨大な時間が必要でした。しかし、Claude Codeを活用することで、経験豊富なエンジニアの知識を活用しながら、迅速かつ確実にインフラ構成を構築できるようになります。<br>
+特にバックエンドエンジニアにとって、Claude Codeは以下の価値を提供します：<br>
+<strong>開発生産性の向上</strong>：複雑な設定ファイルやスクリプトを短時間で生成し、開発スピードを大幅に向上させます。人的ミスの削減により、デバッグ時間の短縮も期待できます。<br>
+<strong>専門知識の補完</strong>：インフラ領域に精通していないバックエンドエンジニアでも、ベストプラクティスに基づいた構成管理コードを生成できます。<br>
+<strong>一貫性の確保</strong>：チーム全体で統一された品質とスタイルのコードを生成し、保守性の向上を実現します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/infrastructure-as-code%E5%AE%9F%E8%A3%85%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E6%B4%BB%E7%94%A8%E6%B3%95.jpg" alt="Infrastructure as Code実装における活用法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Infrastructure as Code実装における活用法</h2>
+<p>Infrastructure as Code（IaC）は、インフラストラクチャーをコードとして管理する手法であり、現代のバックエンド開発において必須のスキルとなっています。Claude Codeは、主要なIaCツールに対応したコード生成機能を提供しています。<br>
+<strong>Terraformコード生成</strong><br>
+Terraformは最も広く使用されているIaCツールの一つです。Claude Codeを使用することで、AWSやGCP、Azureなどのクラウドプロバイダーに対応したTerraformコードを効率的に生成できます。<br>
+例えば、「AWS上にマルチAZ構成のRDS Auroraクラスターを構築し、読み込み用レプリカを2つ配置するTerraformコードを生成」という要求に対して、Claude Codeは適切なリソース定義、依存関係の設定、セキュリティグループの構成まで含めた包括的なコードを生成します。<br>
+生成されるコードには、変数の定義、出力値の設定、タグ付けのベストプラクティスも含まれており、実際の運用環境でそのまま使用できる品質を持っています。<br>
+<strong>CloudFormationテンプレート作成</strong><br>
+AWS環境においては、CloudFormationが重要な役割を果たします。Claude Codeは、JSON形式とYAML形式の両方でCloudFormationテンプレートを生成でき、スタック間の依存関係や条件分岐を含む複雑なテンプレートも作成可能です。<br>
+特に、ネストされたスタック構成や、パラメーターストアとの連携、カスタムリソースを含むテンプレートの生成において、Claude Codeの威力が発揮されます。<br>
+<strong>Ansibleプレイブック生成</strong><br>
+構成管理ツールとしてAnsibleを採用している環境では、Claude Codeがプレイブックの生成を支援します。サーバーの初期設定からアプリケーションのデプロイまで、段階的な処理を含むプレイブックを自動生成できます。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">CI/CDパイプライン構築の自動化</h2>
+<p>継続的インテグレーションと継続的デプロイメント（CI/CD）は、モダンな開発において不可欠な仕組みです。Claude Codeは、主要なCI/CDプラットフォームに対応したパイプライン設定ファイルの生成を支援します。<br>
+<strong>GitHub Actions設定</strong><br>
+GitHub Actionsのワークフローファイル生成において、Claude Codeは複雑な条件分岐、マトリックス戦略、シークレット管理を含む設定を作成できます。<br>
+例えば、マイクロサービス構成のアプリケーションにおいて、変更されたサービスのみをビルド・デプロイする選択的デプロイメントパイプラインの生成が可能です。テスト実行、セキュリティスキャン、品質ゲートの設定まで含めた包括的なワークフローを一度に生成できます。<br>
+<strong>GitLab CI設定</strong><br>
+GitLab CIの.gitlab-ci.ymlファイル生成では、ステージの定義、ジョブ間の依存関係、環境別のデプロイ戦略を含む設定を作成します。特に、Kubernetesクラスターへのデプロイや、複数環境での並列テスト実行の設定において威力を発揮します。<br>
+<strong>Jenkins Pipeline設定</strong><br>
+Jenkinsfileの生成においては、宣言的パイプラインとスクリプト化パイプラインの両方に対応し、プラグインの活用や通知設定を含む実用的な設定を生成できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E7%9B%A3%E8%A6%96%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E8%A8%AD%E5%AE%9A%E3%81%AE%E7%94%9F%E6%88%90.jpg" alt="監視システム設定の生成" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-4" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">監視システム設定の生成</h2>
+<p>本番環境におけるシステム監視は、サービス品質の維持において重要な要素です。Claude Codeは、主要な監視ツールの設定ファイル生成をサポートしています。<br>
+<strong>Prometheus設定</strong><br>
+Prometheusの監視設定において、Claude Codeはメトリクス収集の設定、アラート定義、サービス・ディスカバリーの設定を生成できます。特に、Kubernetesクラスター監視やマイクロサービスメトリクス収集の設定において、複雑な設定を簡単に生成できます。<br>
+<strong>Grafana ダッシュボード</strong><br>
+視覚的な監視ダッシュボードの作成において、Claude CodeはGrafanaのダッシュボード定義（JSON形式）を生成します。メトリクスの可視化設定、アラート閾値の設定、レスポンシブなレイアウト設計まで含めた実用的なダッシュボードを作成できます。<br>
+<strong>ELK Stack設定</strong><br>
+ログ管理システムの構築において、ElasticsearchやLogstash、Kibanaの設定ファイルを生成し、ログの収集・解析・可視化パイプラインを構築できます。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティ強化への活用</h2>
+<p>現代のインフラ管理において、セキュリティは最優先事項です。Claude Codeは、セキュリティベストプラクティスを組み込んだコード生成を支援します。<br>
+<strong>IAMポリシー生成</strong><br>
+AWSのIAMポリシー作成において、最小権限の原則に基づいたポリシー設計を支援します。複雑な条件分岐や時間制限、IP制限を含むポリシーも適切に生成できます。<br>
+<strong>ネットワークセキュリティ設定</strong><br>
+VPCの設計、セキュリティグループの設定、NACLの構成において、セキュリティを重視した設定を自動生成します。ゼロトラストアーキテクチャーの実装や、マイクロセグメンテーション戦略の適用も支援します。<br>
+<strong>SSL/TLS証明書管理</strong><br>
+Let's Encryptやその他CA認証局との連携設定、証明書の自動更新スクリプトの生成により、セキュアな通信の確保を支援します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E3%82%AA%E3%83%BC%E3%82%B1%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%AF%BE%E5%BF%9C.jpg" alt="コンテナオーケストレーション対応" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">コンテナオーケストレーション対応</h2>
+<p>Kubernetesを中心としたコンテナオーケストレーションにおいて、Claude Codeは強力な支援を提供します。<br>
+<strong>Kubernetesマニフェスト生成</strong><br>
+Deployment、Service、Ingress、ConfigMap、Secretなど、Kubernetesの各種リソース定義を適切に生成します。名前空間の分離、リソース制限、セキュリティコンテキストの設定まで含めた本格的なマニフェストを作成できます。<br>
+<strong>Helmチャート作成</strong><br>
+Helmパッケージマネージャーを活用したアプリケーション配布において、values.yamlファイルやテンプレート定義の生成を支援します。条件分岐やループ処理を含む柔軟なテンプレート設計が可能です。<br>
+<strong>Docker Compose設定</strong><br>
+開発環境やテスト環境での利用に適したDocker Compose設定の生成により、マルチコンテナアプリケーションの管理を簡素化します。</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">パフォーマンス最適化の実践</h2>
+<p>Claude Codeは、インフラ構成のパフォーマンス最適化においても威力を発揮します。<br>
+<strong>負荷分散設定</strong><br>
+ロードバランサーの設定において、健全性チェック、セッション保持、重み付けルーティングなど、高可用性を確保する設定を生成します。<br>
+<strong>キャッシュ設定</strong><br>
+Redis、Memcached、CDNの設定において、キャッシュ戦略の最適化を支援します。TTL設定、無効化戦略、分散キャッシュの構成まで含めた設定を生成できます。<br>
+<strong>データベース最適化</strong><br>
+データベース設定において、接続プール、インデックス戦略、レプリケーション設定の最適化を支援します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E9%81%8B%E7%94%A8%E8%87%AA%E5%8B%95%E5%8C%96%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%81%AE%E7%94%9F%E6%88%90.jpg" alt="運用自動化スクリプトの生成" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">運用自動化スクリプトの生成</h2>
+<p>日常的な運用作業の自動化において、Claude Codeは様々なスクリプト生成を支援します。<br>
+<strong>バックアップスクリプト</strong><br>
+データベースやファイルシステムのバックアップ処理において、世代管理、圧縮、暗号化を含む包括的なバックアップスクリプトを生成します。<br>
+<strong>ヘルスチェックスクリプト</strong><br>
+システムの健全性を監視するスクリプトにおいて、複数のエンドポイントチェック、リソース使用量監視、アラート通知機能を含むスクリプトを作成できます。<br>
+<strong>メンテナンス作業スクリプト</strong><br>
+定期的なメンテナンス作業の自動化において、ログローテーション、一時ファイル削除、統計情報更新などの処理を自動化するスクリプトを生成します。</p>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">チーム開発での活用メリット</h2>
+<p>Claude Codeの活用は、個人の生産性向上だけでなく、チーム全体の開発効率向上にも寄与します。<br>
+<strong>標準化の促進</strong><br>
+チーム内でのコーディング規約や設定標準の統一において、Claude Codeが一貫したコード生成を支援し、レビュー工数の削減と品質向上を実現します。<br>
+<strong>知識共有の促進</strong><br>
+経験豊富なエンジニアの知識をClaude Codeを通じて共有し、チーム全体のスキルレベル向上を支援します。<br>
+<strong>オンボーディングの効率化</strong><br>
+新しいチームメンバーの教育において、Claude Codeを活用することで実践的な学習機会を提供し、早期戦力化を支援します。<br>
+Claude Codeは、バックエンドエンジニアのインフラ構成管理と自動化における強力なパートナーです。適切な活用により、開発生産性の向上、運用品質の向上、チーム全体のスキル向上を実現できます。継続的な学習とツールの活用により、より効率的で信頼性の高いシステム構築を目指しましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">パフォーマンス最適化 · インフラ構成管理 · バックエンドエンジニア · 監視システム · CI/CD · セキュリティ · Kubernetes · Infrastructure as Code · Claude Code</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%A7%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%82%92%E5%BF%A0%E5%AE%9F%E5%86%8D%E7%8F%BE%EF%BC%81%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E5%BF%85/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Codeでデザインを忠実再現！フロントエンジニア必見のテクニック</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%81%A7%E9%9A%9C%E5%AE%B3%E5%BE%A9%E6%97%A7%E6%89%8B%E9%A0%86%E6%9B%B8%E3%82%92%E8%87%AA%E5%8B%95%E4%BD%9C%E6%88%90%EF%BD%9Csre%E5%BF%85%E6%90%BA%E3%83%84%E3%83%BC%E3%83%AB/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Codeで障害復旧手順書を自動作成｜SRE必携ツール</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

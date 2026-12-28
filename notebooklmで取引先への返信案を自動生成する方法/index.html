@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMで取引先への返信案を自動生成する方法</title>
+<meta name="description" content="NotebookLMを活用して取引先への返信メールを効率化する方法を解説。プロンプト設計、実践的な活用事例、注意点まで詳しく紹介。ビジネスコミュニケーションの質を保ちながら時間短縮を実現する具体的手法をお伝えします。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%A7%E5%8F%96%E5%BC%95%E5%85%88%E3%81%B8%E3%81%AE%E8%BF%94%E4%BF%A1%E6%A1%88%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMで取引先への返信案を自動生成する方法">
+<meta property="og:description" content="NotebookLMを活用して取引先への返信メールを効率化する方法を解説。プロンプト設計、実践的な活用事例、注意点まで詳しく紹介。ビジネスコミュニケーションの質を保ちながら時間短縮を実現する具体的手法をお伝えします。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%A7%E5%8F%96%E5%BC%95%E5%85%88%E3%81%B8%E3%81%AE%E8%BF%94%E4%BF%A1%E6%A1%88%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E5%8F%96%E5%BC%95%E5%85%88%E3%81%B8%E3%81%AE%E8%BF%94%E4%BF%A1%E6%A1%88%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMで取引先への返信案を自動生成する方法", "datePublished": "2026-01-23T07:05:45+09:00", "dateModified": "2026-01-23T07:05:45+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%A7%E5%8F%96%E5%BC%95%E5%85%88%E3%81%B8%E3%81%AE%E8%BF%94%E4%BF%A1%E6%A1%88%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E5%8F%96%E5%BC%95%E5%85%88%E3%81%B8%E3%81%AE%E8%BF%94%E4%BF%A1%E6%A1%88%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-23T07:05:45+09:00">2026年1月23日</time></p><h1>NotebookLMで取引先への返信案を自動生成する方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E5%8F%96%E5%BC%95%E5%85%88%E3%81%B8%E3%81%AE%E8%BF%94%E4%BF%A1%E6%A1%88%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg" alt="NotebookLMで取引先への返信案を自動生成する方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMを活用して取引先への返信メールを効率化する方法を解説。プロンプト設計、実践的な活用事例、注意点まで詳しく紹介。ビジネスコミュニケーションの質を保ちながら時間短縮を実現する具体的手法をお伝えします。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMによるメール返信自動生成の基本概念</a></li><li class="rtoc-item"><a href="#rtoc-2">NotebookLMの基本設定とメール返信に向けた準備</a></li><li class="rtoc-item"><a href="#rtoc-3">効果的なプロンプト設計の方法論</a></li><li class="rtoc-item"><a href="#rtoc-4">実践的な活用事例とケーススタディ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">見積もり依頼への対応</a></li><li class="rtoc-item"><a href="#rtoc-6">納期変更要望への対応</a></li><li class="rtoc-item"><a href="#rtoc-7">技術的質問への回答</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">業界別・取引先タイプ別の対応パターン</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">製造業への対応</a></li><li class="rtoc-item"><a href="#rtoc-10">IT・テクノロジー企業への対応</a></li><li class="rtoc-item"><a href="#rtoc-11">サービス業・小売業への対応</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">メール返信品質向上のためのチューニング手法</a></li><li class="rtoc-item"><a href="#rtoc-13">効率化を実現するワークフロー設計</a></li><li class="rtoc-item"><a href="#rtoc-14">データセキュリティと情報管理</a></li><li class="rtoc-item"><a href="#rtoc-15">導入効果の測定と継続的改善</a></li><li class="rtoc-item"><a href="#rtoc-16">まとめと今後の展望</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMによるメール返信自動生成の基本概念</h2>
+<p>現代のビジネス環境において、メールでのコミュニケーションは欠かせない要素となっています。特に取引先とのやり取りでは、適切な文面、迅速な対応、そして一貫性のある品質が求められます。NotebookLMは、これらの要求を満たしながら効率的なメール返信を可能にする革新的なAIツールです。<br>
+NotebookLMの最大の特徴は、ユーザーが提供するドキュメントを深く理解し、その情報を基にした精度の高い回答を生成できることです。この特性を活用することで、取引先の業界知識、過去のやり取り履歴、自社の方針や製品情報などを統合した、文脈に適したメール返信案を自動生成できます。<br>
+従来のテンプレートベースの返信では対応しきれない複雑な案件や、個別性を要求される取引先とのコミュニケーションにおいても、NotebookLMは柔軟かつ適切な返信案を提供します。これにより、担当者の作業負担を大幅に軽減しながら、高品質なビジネスコミュニケーションを維持できるのです。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E5%9F%BA%E6%9C%AC%E8%A8%AD%E5%AE%9A%E3%81%A8%E3%83%A1%E3%83%BC%E3%83%AB%E8%BF%94%E4%BF%A1%E3%81%AB%E5%90%91%E3%81%91%E3%81%9F%E6%BA%96%E5%82%99.jpg" alt="NotebookLMの基本設定とメール返信に向けた準備" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMの基本設定とメール返信に向けた準備</h2>
+<p>メール返信の自動生成を始める前に、NotebookLMに必要な情報を適切に設定することが重要です。まず、自社の基本情報、製品・サービス詳細、価格表、よくある質問とその回答、過去の成功事例などをドキュメントとして準備します。<br>
+これらの情報をNotebookLMにアップロードする際は、構造化された形式で整理することを推奨します。例えば、製品情報については製品名、機能、価格、特徴を明確に分けて記載し、取引先情報については業界、規模、過去の取引履歴、特別な要望などを体系的に整理します。<br>
+さらに、自社のコミュニケーションポリシーや文体ガイドラインもドキュメントに含めることで、生成される返信案が企業のブランドイメージに沿った内容となります。敬語の使い方、専門用語の扱い、連絡先の記載方法なども統一することで、一貫性のある対応を実現できます。<br>
+NotebookLM内でのドキュメント管理においては、定期的な更新も欠かせません。製品情報の変更、価格改定、組織変更などがあった場合は、速やかにドキュメントを更新し、最新の情報に基づいた返信案が生成されるよう維持管理を行います。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的なプロンプト設計の方法論</h2>
+<p>NotebookLMで高品質な返信案を生成するためには、プロンプトの設計が極めて重要です。効果的なプロンプトは、AIに対して具体的かつ明確な指示を与え、期待する成果を確実に得るための鍵となります。<br>
+基本的なプロンプト構造として、まず「役割設定」から始めます。「あなたは経験豊富なビジネスコミュニケーション担当者として」といった前置きにより、AIに適切な文脈を提供します。続いて「タスク定義」で、具体的に何を求めているかを明示します。例えば「取引先からの見積もり依頼に対する返信メールを作成してください」といった具合です。<br>
+次に重要なのが「制約条件」の設定です。文字数制限、使用する敬語レベル、含めるべき情報項目、避けるべき表現などを明確に指定します。「500文字以内で、丁寧語を使用し、必ず次回の打ち合わせ提案を含めること」のような具体的な指示が有効です。<br>
+「出力形式」の指定も欠かせません。件名、宛名、本文、署名といったメールの構成要素を明確に分けて出力するよう指示することで、そのまま使用できる形式での返信案を得られます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA%E6%B4%BB%E7%94%A8%E4%BA%8B%E4%BE%8B%E3%81%A8%E3%82%B1%E3%83%BC%E3%82%B9%E3%82%B9%E3%82%BF%E3%83%87%E3%82%A3.jpg" alt="実践的な活用事例とケーススタディ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-4" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的な活用事例とケーススタディ</h2>
+<h3 id="rtoc-5">見積もり依頼への対応</h3>
+<p>取引先からの見積もり依頼は、ビジネスにおいて頻繁に発生する重要なコミュニケーションです。NotebookLMを活用した場合のプロンプト例を示します。<br>
+「製造業A社からの産業用ロボット見積もり依頼に対して、以下の条件で返信メールを作成してください。<br>
+- 対象製品：産業用ロボットXYZ型<br>
+- 数量：5台<br>
+- 納期希望：3ヶ月後<br>
+- 予算感：未確定<br>
+- 関係性：初回取引<br>
+返信には製品の主要特徴、概算価格、詳細打ち合わせの提案、資料送付の申し出を含め、400文字程度でまとめてください。」<br>
+このプロンプトにより、NotebookLMは製品データベースから該当製品の情報を抽出し、初回取引という関係性を考慮した適切な文面を生成します。</p>
+<h3 id="rtoc-6">納期変更要望への対応</h3>
+<p>納期に関する変更要望は、デリケートな対応が求められるケースです。この場合のアプローチ方法も重要です。<br>
+「既存取引先B社から納期前倒し要望のメールに対する返信を作成してください。<br>
+- 現在の納期：来月末<br>
+- 希望納期：今月末（2週間前倒し）<br>
+- 取引歴：3年間<br>
+- 関係性：良好<br>
+製造工程の確認が必要である旨、可能性を検討する姿勢、回答期限の設定を含めた返信を作成してください。」<br>
+このように具体的な状況設定により、相手の要望を受け止めつつ、現実的な対応を示す返信案が生成されます。</p>
+<h3 id="rtoc-7">技術的質問への回答</h3>
+<p>専門的な技術質問に対する返信も、NotebookLMの得意分野です。技術資料を事前に登録しておくことで、正確性の高い回答を生成できます。<br>
+「IT関連企業C社からセキュリティ仕様に関する技術質問への返信を作成してください。<br>
+- 質問内容：暗号化方式とアクセス制御機能<br>
+- 製品：クラウドストレージサービス<br>
+- 回答レベル：技術担当者向け<br>
+技術仕様書の該当部分を参照し、具体的な仕様値と導入事例を含めた回答を作成してください。」</p>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">業界別・取引先タイプ別の対応パターン</h2>
+<h3 id="rtoc-9">製造業への対応</h3>
+<p>製造業の取引先とのやり取りでは、品質基準、納期厳守、コスト効率性が重視されます。NotebookLMにこれらの要素を考慮した返信パターンを学習させることで、業界特有の要求に応じた適切な対応が可能になります。<br>
+品質管理体系の説明、製造工程の透明性、過去の同業他社での実績紹介などを含めた返信テンプレートを用意し、個別の案件に応じてカスタマイズします。</p>
+<h3 id="rtoc-10">IT・テクノロジー企業への対応</h3>
+<p>IT業界では、技術仕様の詳細、セキュリティ要件、拡張性、保守サポートに関する情報が重要視されます。専門用語の正確な使用と、最新技術動向を踏まえた提案が求められるため、関連する技術文書を定期的に更新し、NotebookLMの知識ベースを充実させる必要があります。</p>
+<h3 id="rtoc-11">サービス業・小売業への対応</h3>
+<p>サービス業や小売業では、顧客満足度、運用の簡便性、コストパフォーマンスが重視される傾向にあります。導入効果の数値化、運用負荷の軽減、投資回収期間の明示などを含めた提案型の返信が効果的です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%83%A1%E3%83%BC%E3%83%AB%E8%BF%94%E4%BF%A1%E5%93%81%E8%B3%AA%E5%90%91%E4%B8%8A%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E3%83%81%E3%83%A5%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E6%89%8B%E6%B3%95.jpg" alt="メール返信品質向上のためのチューニング手法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">メール返信品質向上のためのチューニング手法</h2>
+<p>NotebookLMで生成される返信案の品質を継続的に向上させるためには、体系的なチューニングが必要です。まず、生成された返信案の評価基準を設定します。適切性、丁寧さ、情報の正確性、読みやすさ、行動喚起の明確さなどの観点から評価を行います。<br>
+フィードバックループの構築も重要です。実際に送信した返信に対する取引先の反応や、商談の進展状況を記録し、効果的だった表現や改善が必要な点を識別します。この情報を基にプロンプトの改善や、知識ベースのアップデートを行います。<br>
+A/Bテストの実施も効果的な手法です。同じ種類の問い合わせに対して、異なるアプローチの返信案を生成し、どちらがより良い結果を生むかを比較検証します。例えば、技術的な説明の詳細さを変えたり、提案のトーンを調整したりして、最適なパターンを見つけ出します。</p>
+<h2 id="rtoc-13" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効率化を実現するワークフロー設計</h2>
+<p>NotebookLMを活用したメール返信業務を効率的に運用するためには、適切なワークフロー設計が不可欠です。受信メールの分類から返信案の生成、確認、送信まで一連の流れを体系化します。<br>
+受信メールは、問い合わせタイプ（見積もり依頼、技術質問、納期相談など）、緊急度、取引先の重要度によって分類します。各カテゴリに応じた専用のプロンプトテンプレートを用意し、迅速な対応を可能にします。<br>
+返信案の生成後は、必ず人間による確認工程を設けます。AIが生成した内容の妥当性、個別事情の反映度、企業ポリシーとの整合性をチェックし、必要に応じて修正を加えます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%81%A8%E6%83%85%E5%A0%B1%E7%AE%A1%E7%90%86.jpg" alt="データセキュリティと情報管理" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">データセキュリティと情報管理</h2>
+<p>ビジネスメールには機密情報が含まれることが多いため、NotebookLMを使用する際のセキュリティ対策は極めて重要です。取引先の情報、価格情報、技術仕様などの機密データを適切に保護しながら、効率的な返信生成を実現する必要があります。<br>
+アクセス権限の管理では、職位や担当業務に応じて、NotebookLMで扱える情報のレベルを制限します。営業担当者、技術者、管理職それぞれに適切な権限を設定し、情報漏洩のリスクを最小限に抑えます。<br>
+また、生成された返信案の履歴管理も重要です。どのような情報を基にどのような返信案が生成されたかを記録し、監査可能な状態を維持します。これにより、問題が発生した場合の原因追跡や改善策の検討が可能になります。</p>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">導入効果の測定と継続的改善</h2>
+<p>NotebookLMによるメール返信自動生成の導入効果を適切に測定し、継続的な改善につなげることが重要です。効果測定の指標として、返信作成時間の短縮率、返信品質の維持・向上度、取引先からの満足度、商談成約率の変化などを設定します。<br>
+返信作成時間については、導入前後での作業時間を比較測定し、効率化の程度を定量的に把握します。一般的に、NotebookLMの活用により30-50%の時間短縮が期待できるとされていますが、業務内容や習熟度により効果は変動します。<br>
+品質面では、返信内容の適切性、専門性、丁寧さなどを評価基準として設定し、定期的に抽出調査を実施します。取引先からの追加質問の頻度や、誤解に基づく問い合わせの発生状況なども品質指標として活用できます。</p>
+<h2 id="rtoc-16" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめと今後の展望</h2>
+<p>NotebookLMを活用した取引先への返信案自動生成は、ビジネスコミュニケーションの効率化と品質向上を同時に実現する革新的なアプローチです。適切な準備とプロンプト設計、継続的な改善により、大幅な業務効率化を実現しながら、取引先との良好な関係を維持できます。<br>
+今後は、更なるAI技術の発展により、より高度な文脈理解や個別最適化が可能になると予想されます。音声認識技術との連携による自動議事録からの返信案生成や、感情分析を活用したトーン調整など、新たな可能性も広がっています。<br>
+企業においては、NotebookLMを単なるツールとして捉えるのではなく、ビジネスプロセス全体を最適化する戦略的な要素として位置づけることが重要です。適切な投資と継続的な改善により、競争優位性の源泉として活用していくことが期待されます。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">ビジネス活用 · プロンプト設計 · メール返信 · AI生成ツール · 業務効率化 · ワークフロー · 取引先対応 · NotebookLM · ビジネスコミュニケーション · 自動生成</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7%E6%A5%AD%E7%95%8C%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88%E5%88%86%E6%9E%90%E3%82%92%E9%9D%A9%E6%96%B0%EF%BC%81%E5%B8%82%E5%A0%B4%E8%AA%BF%E6%9F%BB%E3%81%AE%E5%8A%B9%E7%8E%87%E5%8C%96/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMで業界レポート分析を革新！市場調査の効率化手法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%A7%E3%83%97%E3%83%AC%E3%82%BC%E3%83%B3%E8%B3%87%E6%96%99%E3%81%AE%E9%AA%A8%E5%AD%90%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMでプレゼン資料の骨子を効率的に作成する方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

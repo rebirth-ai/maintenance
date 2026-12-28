@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIにExcel数式を作ってもらう方法｜条件と例外をテスト表で確認</title>
+<meta name="description" content="AIにExcel数式を作ってもらうときは、入力条件・空欄・境界値を先に決め、テスト表で期待値を確かめます。架空の割引例を使い、依頼文の作り方からExcelへ反映する前後の確認まで解説します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-excel-formula-test-cases/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIにExcel数式を作ってもらう方法｜条件と例外をテスト表で確認">
+<meta property="og:description" content="AIにExcel数式を作ってもらうときは、入力条件・空欄・境界値を先に決め、テスト表で期待値を確かめます。架空の割引例を使い、依頼文の作り方からExcelへ反映する前後の確認まで解説します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-excel-formula-test-cases/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-fixed-20261122-10218.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIにExcel数式を作ってもらう方法｜条件と例外をテスト表で確認", "datePublished": "2026-11-28T18:00:00+09:00", "dateModified": "2026-11-22T00:52:07+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-excel-formula-test-cases/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-fixed-20261122-10218.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-28T18:00:00+09:00">2026年11月28日</time></p><h1>AIにExcel数式を作ってもらう方法｜条件と例外をテスト表で確認</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rebirth-fixed-20261122-10218.jpg" alt="AIにExcel数式を作ってもらう方法｜条件と例外をテスト表で確認" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>AIにExcelの数式を作ってもらったものの、表示された式をそのまま貼り付けてよいか迷うことがあります。式の形が整っていても、空欄や境界値をどう扱うかが業務の決まりと違えば、結果は期待とずれます。先に条件と正解例を決めておけば、AIの回答を検算する観点がはっきりします。</p>
+<p>この記事では、架空の注文金額を使い、AIへ依頼する前の条件整理、テスト表の作成、Excelへの反映前後の確認を順に説明します。金額・割引率・式・テスト結果はすべて説明用の架空例で、実在する会社の取引データやAIの実測結果ではありません。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">まず式を作る前に入力条件を決める</a></li><li class="rtoc-item"><a href="#rtoc-2">AIへの依頼文は目的と制約を分ける</a></li><li class="rtoc-item"><a href="#rtoc-3">期待値テストで閾値と空欄を確かめる</a></li><li class="rtoc-item"><a href="#rtoc-4">Excelへ反映する前に参照先とコピー動作を検査する</a></li><li class="rtoc-item"><a href="#rtoc-5">運用開始後も根拠と変更履歴を残す</a></li><li class="rtoc-item"><a href="#rtoc-6">参考資料</a></li></ol></div><h2 id="rtoc-1">まず式を作る前に入力条件を決める</h2>
+<p>「割引後の金額を計算する式を作って」とだけ依頼すると、どの金額を基準にするか、境界を含むか、空欄をどうするかが決まりません。最初に、入力列、返したい値、適用条件、例外の扱いを一枚に書き出します。</p>
+<p>例として、B列の注文金額が10万円以上なら5％引きにし、それ未満なら元の金額を返すケースを考えます。B列が空欄なら計算結果も空欄にする、とここでは決めます。値と条件は架空の設定です。実務で使う場合は、割引の適用単位、税や端数の扱い、対象外の注文などを担当者に確認してください。</p>
+<table>
+<thead>
+<tr>
+<th>決める項目</th>
+<th>架空例の設定</th>
+<th>確認する理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>入力</td>
+<td>B列の注文金額</td>
+<td>式が参照する列を間違えないため</td>
+</tr>
+<tr>
+<td>条件</td>
+<td>10万円以上で5％引き</td>
+<td>「以上」か「超」かを明確にするため</td>
+</tr>
+<tr>
+<td>条件に届かない場合</td>
+<td>注文金額をそのまま返す</td>
+<td>割引しない場合の出力を決めるため</td>
+</tr>
+<tr>
+<td>空欄</td>
+<td>結果も空欄にする</td>
+<td>未入力と0円を混同しないため</td>
+</tr>
+<tr>
+<td>端数</td>
+<td>この例では丸め処理を加えない</td>
+<td>丸める場合は単位とタイミングを別に決めるため</td>
+</tr>
+</tbody>
+</table>
+<p>図のように、依頼文を書く前に「入力」「条件」「例外」「期待する結果」を分けると、あとで何を検算すべきかを追いやすくなります。</p>
+<figure class="wp-block-image size-full rebirth-reader-diagram"><img src="/wp-content/uploads/2026/11/rb-ai-excel-formula-test-cases-1ebd9d59ed9d-inline-one.png" alt="AIでExcel数式を作る前に、入力・条件・例外・期待結果をそろえる流れ" style="max-width:100%;height:auto" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<p>Microsoftの公式サポートには、Excelの数式や組み込み関数の概要があります。関数の書き方を調べるときは、利用中のExcelの版や設定も確かめてください。この記事の表は業務要件を整理するための提案で、特定の数式やExcel環境での動作を保証するものではありません。</p>
+<h2 id="rtoc-2">AIへの依頼文は目的と制約を分ける</h2>
+<p>条件が決まったら、AIには完成した式だけでなく、前提と説明も返してもらいます。出力を検討しやすくするため、対象セル、適用条件、空欄、端数、想定する入力範囲を具体的に伝えましょう。式を作らせることと、その式を採用することは別の判断です。</p>
+<p>次の依頼文は、そのまま使える保証付きのテンプレートではなく、条件を漏らさないための架空例です。角括弧の部分は、実際の表に合わせて書き換えます。</p>
+<pre><code>Excelの数式案を1つ作ってください。
+目的：[計算したい結果]
+入力セル：[例 B2。セルに入る値の種類も記載]
+条件：[条件と、境界値を含むか]
+条件に当てはまらない場合：[返す値]
+空欄の扱い：[空欄のまま／0／エラー表示など]
+端数処理：[単位、丸める場合の方法とタイミング。未決なら未決と記載]
+対象外の入力：[文字列、負数、エラー値など。未決なら質問してください]
+数式とあわせて、前提・セル参照・条件ごとの計算例を説明してください。
+条件が足りない場合は、推測で補わず、数式を確定する前に質問してください。</code></pre>
+<p>返答を受け取ったら、式の説明と依頼条件が対応しているかを見ます。「10万円以上」と伝えたのに式が「10万円より大きい」条件になっていないか、空欄を0として扱っていないか、丸めるタイミングを勝手に加えていないかを照らします。説明が曖昧なら、採用せずに条件を確認します。</p>
+<p>AIが複数案を出した場合も、式の短さだけで選ばないでください。関数の種類が違えば、対象のExcelで使えるか、チームが保守できるか、同じ入力に対して期待どおりの値を返すかを確認します。必要ならMicrosoftの公式資料や社内の計算規則を参照し、分からない点を残したまま本番表へ貼り付けないようにします。</p>
+<h2 id="rtoc-3">期待値テストで閾値と空欄を確かめる</h2>
+<p>AIの数式案を受け取ったら、まず実際の業務表ではなく、少数のテスト値を入れた別シートで確かめます。通常値だけでなく、境界の直前と境界そのもの、空欄、0を含めると、条件の読み違いを見つけやすくなります。</p>
+<p>先ほどの架空例では、次の式を候補とします。B2が空欄なら空欄を返し、それ以外は10万円以上かどうかで分岐します。</p>
+<pre><code>=IF(B2="","",IF(B2&gt;=100000,B2*0.95,B2))</code></pre>
+<p>この式は、B2に数値または空欄が入る想定の例です。文字列、負数、Excelのエラー値などを受け取る可能性がある場合は、その入力を許すか、どう表示するかを別に決めてから式とテスト表を作り直してください。</p>
+<table>
+<thead>
+<tr>
+<th>テストID</th>
+<th>B2に入れる値</th>
+<th>期待する結果</th>
+<th>確かめる条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td>空欄</td>
+<td>空欄</td>
+<td>未入力を0と混同しない</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>0円</td>
+<td>0円</td>
+<td>0を有効な数値として扱う</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>99,999円</td>
+<td>99,999円</td>
+<td>閾値の直前では割引しない</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>100,000円</td>
+<td>95,000円</td>
+<td>閾値と同じ値を割引対象にする</td>
+</tr>
+<tr>
+<td>T05</td>
+<td>120,000円</td>
+<td>114,000円</td>
+<td>閾値を超えた値で計算する</td>
+</tr>
+</tbody>
+</table>
+<p>表の結果は、この記事で決めた架空の条件から手計算した期待値です。Excel上で式を実行した結果ではありません。実際のブックで式を試したら、期待値と実際の表示を一行ずつ比較し、差がある場合は式を使わず原因を確認します。</p>
+<figure class="wp-block-image size-full rebirth-reader-diagram"><img src="/wp-content/uploads/2026/11/rb-ai-excel-formula-test-cases-c3a6d6dbfdd3-inline-two.png" alt="空欄・0円・閾値の直前・閾値・閾値超過を並べたExcel数式のテスト表" style="max-width:100%;height:auto" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<p>テスト表では、結果が一致したかだけでなく、何を確かめるケースだったかも記録します。たとえば「T04が一致した」だけでなく、「10万円と同じ金額を割引対象にする条件を確認した」と残せば、後から条件を変えたときに、どの確認をやり直すかが分かります。</p>
+<h2 id="rtoc-4">Excelへ反映する前に参照先とコピー動作を検査する</h2>
+<p>テスト値で結果が合っても、実際の表に適用するときはセル参照をもう一度見ます。B2に入れる式を下の行へコピーしたとき、B3、B4のように参照先が一行ずつ変わる想定か、それとも同じ基準セルを参照する想定かを決めます。意図しない固定参照や列ずれがあれば、数式の計算だけ合っていても表全体の結果は正しくなりません。</p>
+<ul>
+<li>元のファイルを上書きせず、複製したブックや検証用シートで試す。</li>
+<li>式を入れたセルと、式が参照する入力セルを対応づけて確認する。</li>
+<li>先頭行だけでなく、表の途中と末尾の行でも値を照合する。</li>
+<li>行を追加・並べ替えた場合に、参照範囲や集計対象が意図どおりか確認する。</li>
+<li>数式をコピーした後、期待値の表と実際の出力を比較する。</li>
+</ul>
+<p>ここで見るのは、式の計算結果だけではありません。参照する列、行ごとの条件、空欄の扱い、コピー後の範囲が、最初に決めた要件と一致するかを確認します。問題があれば、元の表へ戻せる状態を保ったまま、条件の整理か数式の修正に戻ります。</p>
+<p>同じExcelでも、AIへグラフ案を相談した後の確認は別の作業です。グラフの軸・単位・元表を突き合わせる手順は、<a href="/excel-ai-chart-validation/">AIにExcelグラフを相談する記事</a>で扱っています。ここでは数式の条件と計算結果に焦点を当てています。</p>
+<h2 id="rtoc-5">運用開始後も根拠と変更履歴を残す</h2>
+<p>数式を使うことが決まったら、採用した式だけでなく、計算条件と検算結果を一緒に保存します。最低限、対象ブックの版、対象シートとセル、計算条件、テストID、期待値、実際の値、確認日、確認者を記録すると、後から条件変更の影響を追いやすくなります。ここで挙げた記録項目は、業務で照合しやすくするための提案です。</p>
+<p>割引率、適用開始日、端数処理、入力列を変更した場合は、変更点と関係するテストケースを確認します。条件が変わっていない行まで無用に書き換えるのではなく、まずどの期待値が変わるかを整理してください。AIの回答を再利用する場合も、以前の式が今の業務条件に合っているかを改めて確かめます。</p>
+<p>AIを使うときは、入力してよいデータかどうかも先に確認します。実在の顧客名、注文番号、社内の金額を外部サービスへ入力せず、まずは架空の値で式の考え方を相談できます。実データを使う必要があるなら、利用するサービスの設定・契約条件と社内ルールを確認してから判断します。</p>
+<p>NISTのAI RMF Playbookは、AIリスク管理の成果に沿った提案を「Govern」「Map」「Measure」「Manage」の各機能に整理しています。一方で、すべての組織がそのまま順に実施するチェックリストではないと説明されています。この記事のテスト表も、NISTが定めた手順ではなく、数式の条件を業務内で確かめるための提案です。</p>
+<p>データの整理と数式の作成も、目的を分けて扱いましょう。表記ゆれ・重複・空欄をどう分けるかは、<a href="/chatgpt-data-cleanup-review/">ChatGPTでデータを整理する記事</a>を参照してください。整理案を作ることと、計算式を検算することは別の工程です。</p>
+<p>使い始めるときは、対象の業務を一つ選び、要件を短く記録し、境界値を含むテスト表を作るところから始めます。期待値と実際の結果を照らし、例外条件が未決のまま残っていないことを確認してから、業務表へ反映するか判断してください。</p>
+<h2 id="rtoc-6">参考資料</h2>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/excel/get-started/overview-of-formulas-in-excel" target="_blank" rel="noopener noreferrer noopener noreferrer">Microsoft Support「Overview of formulas in Excel」</a>：Excelの数式と組み込み関数の概要。</li>
+<li><a href="https://airc.nist.gov/airmf-resources/playbook/" target="_blank" rel="noopener noreferrer noopener noreferrer">NIST AI Resource Center「NIST AI RMF Playbook」</a>：AI RMFの機能に沿った提案と、チェックリストそのものではないという説明。</li>
+</ul>
+<p>確認日：2026年11月21日。この記事の例は架空の条件に基づく説明で、AIやExcelでの実行結果、特定サービスの性能評価、実業務での効果を示すものではありません。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-subsidy-guideline-review-workflow/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">補助金の応募条件を自社で照合するには｜公募要領と会社資料の確認表</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-monthly-sales-report-check/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AIで月次売上を分析する前に｜比較条件と一時要因の確認手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lovartキャラクター固定テクニック完全ガイド｜一貫性のある生成方法</title>
+<meta name="description" content="Lovartでキャラクターを固定して一貫性のあるAI画像を生成するテクニックを詳しく解説。プロンプト設定、パラメータ調整、LoRAの活用方法まで、初心者から上級者まで使える実践的なキャラクター固定術をお伝えします。同一キャラクターで複数の作品を制作したい方必見のガイドです。">
+<link rel="canonical" href="https://re-birth-ai.com/lovart%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%9B%BA%E5%AE%9A%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BD%9C%E4%B8%80%E8%B2%AB/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Lovartキャラクター固定テクニック完全ガイド｜一貫性のある生成方法">
+<meta property="og:description" content="Lovartでキャラクターを固定して一貫性のあるAI画像を生成するテクニックを詳しく解説。プロンプト設定、パラメータ調整、LoRAの活用方法まで、初心者から上級者まで使える実践的なキャラクター固定術をお伝えします。同一キャラクターで複数の作品を制作したい方必見のガイドです。">
+<meta property="og:url" content="https://re-birth-ai.com/lovart%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%9B%BA%E5%AE%9A%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BD%9C%E4%B8%80%E8%B2%AB/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/lovart%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%9B%BA%E5%AE%9A%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BD%9C%E4%B8%80%E8%B2%AB%E6%80%A7%E3%81%AE%E3%81%82%E3%82%8B%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Lovartキャラクター固定テクニック完全ガイド｜一貫性のある生成方法", "datePublished": "2026-01-14T19:16:20+09:00", "dateModified": "2026-01-14T19:16:20+09:00", "mainEntityOfPage": "https://re-birth-ai.com/lovart%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%9B%BA%E5%AE%9A%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BD%9C%E4%B8%80%E8%B2%AB/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/lovart%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%9B%BA%E5%AE%9A%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BD%9C%E4%B8%80%E8%B2%AB%E6%80%A7%E3%81%AE%E3%81%82%E3%82%8B%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-lovart"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-14T19:16:20+09:00">2026年1月14日</time></p><h1>Lovartキャラクター固定テクニック完全ガイド｜一貫性のある生成方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/lovart%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E5%9B%BA%E5%AE%9A%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BD%9C%E4%B8%80%E8%B2%AB%E6%80%A7%E3%81%AE%E3%81%82%E3%82%8B%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95.jpg" alt="Lovartキャラクター固定テクニック完全ガイド｜一貫性のある生成方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Lovartでキャラクターを固定して一貫性のあるAI画像を生成するテクニックを詳しく解説。プロンプト設定、パラメータ調整、LoRAの活用方法まで、初心者から上級者まで使える実践的なキャラクター固定術をお伝えします。同一キャラクターで複数の作品を制作したい方必見のガイドです。</p>
+</div>
+<p>AI画像生成ツールの進化により、クリエイターの表現の幅は飛躍的に広がりました。中でもLovartは、高品質な画像生成能力と細かな制御機能で多くのユーザーに支持されています。しかし、多くのユーザーが直面する課題の一つが「キャラクターの一貫性維持」です。<br>
+同一キャラクターで複数の作品を制作したい場合、毎回異なる外見になってしまうことは珍しくありません。この記事では、Lovartにおけるキャラクター固定テクニックを体系的に解説し、一貫性のある画像生成を実現するための実践的な手法をお伝えします。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">キャラクター固定の基本原理</a></li><li class="rtoc-item"><a href="#rtoc-2">効果的なプロンプト設計技法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">基本的な特徴記述</a></li><li class="rtoc-item"><a href="#rtoc-4">プロンプトの構造化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">パラメータ最適化戦略</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">Seed値の活用</a></li><li class="rtoc-item"><a href="#rtoc-7">CFG Scale調整</a></li><li class="rtoc-item"><a href="#rtoc-8">ステップ数の最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">LoRA活用による高精度固定</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">LoRAの基本概念</a></li><li class="rtoc-item"><a href="#rtoc-11">キャラクター特化LoRAの選択</a></li><li class="rtoc-item"><a href="#rtoc-12">重み調整テクニック</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">実践的な固定テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">参照画像の活用</a></li><li class="rtoc-item"><a href="#rtoc-15">ネガティブプロンプトの戦略的活用</a></li><li class="rtoc-item"><a href="#rtoc-16">段階的生成アプローチ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">トラブルシューティング</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">よくある問題と解決策</a></li><li class="rtoc-item"><a href="#rtoc-19">品質向上のためのコツ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">応用テクニックと創作活用</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">シリーズ作品での活用</a></li><li class="rtoc-item"><a href="#rtoc-22">表情バリエーションの作成</a></li><li class="rtoc-item"><a href="#rtoc-23">ポーズ変更時の注意点</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-24">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">キャラクター固定の基本原理</h2>
+<p>キャラクター固定とは、AI生成において同一人物の外見的特徴を保持しながら、異なるポーズや表情、シチュエーションで画像を生成する技術です。Lovartでは、プロンプト設計、パラメータ調整、追加データの活用など、複数のアプローチを組み合わせることで高い一貫性を実現できます。<br>
+最も重要なのは、キャラクターの特徴を詳細に定義することです。髪色、髪型、目の色、顔の形、体型など、視覚的な特徴を具体的に記述することで、AIは一貫したキャラクター像を把握しやすくなります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E8%A8%AD%E8%A8%88%E6%8A%80%E6%B3%95.jpg" alt="効果的なプロンプト設計技法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的なプロンプト設計技法</h2>
+<h3 id="rtoc-3">基本的な特徴記述</h3>
+<p>キャラクター固定の第一歩は、詳細な特徴記述です。以下のような要素を含めることが重要です：<br>
+<strong>顔の特徴</strong><br>
+- 目の色、形、大きさ<br>
+- 髪色、髪型、長さ<br>
+- 肌の色調<br>
+- 顔の輪郭<br>
+- 特徴的な部位（ほくろ、傷跡など）<br>
+<strong>体型・スタイル</strong><br>
+- 身長の印象<br>
+- 体格<br>
+- 特徴的な服装スタイル<br>
+具体例として、「青い瞳の金髪ロングヘアの少女、丸い顔、小柄な体型、白いワンピースを着用」といった記述方法があります。</p>
+<h3 id="rtoc-4">プロンプトの構造化</h3>
+<p>一貫性を高めるためには、プロンプトを構造化することが効果的です。キャラクター固有の特徴を前半に配置し、シチュエーションや動作を後半に記述する方法が推奨されます。<br>
+この構造により、AIはキャラクターの基本情報を優先的に処理し、その上でシーンに応じた調整を行います。結果として、外見の一貫性を保ちながら多様な表現が可能になります。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">パラメータ最適化戦略</h2>
+<h3 id="rtoc-6">Seed値の活用</h3>
+<p>Seed値は画像生成の出発点を決定する重要なパラメータです。同じキャラクターを生成する際は、成功した画像のSeed値を記録し、類似値を使用することで一貫性を向上させることができます。<br>
+ただし、Seed値だけに依存するのではなく、プロンプトとの組み合わせで最適化することが重要です。優れた結果を生み出したSeed値周辺（±10～50程度）で実験を重ねることで、バリエーションを持たせながら一貫性を保てます。</p>
+<h3 id="rtoc-7">CFG Scale調整</h3>
+<p>CFG Scale（Classifier Free Guidance Scale）は、プロンプトへの従順度を調整するパラメータです。キャラクター固定においては、7～12の範囲で調整することが効果的とされています。<br>
+数値が低すぎるとプロンプトの指示が弱くなり、高すぎると不自然な結果になる可能性があります。キャラクターの特徴が安定する値を見つけることが重要です。</p>
+<h3 id="rtoc-8">ステップ数の最適化</h3>
+<p>生成ステップ数は画像品質と一貫性の両方に影響します。一般的に20～50ステップが推奨されますが、キャラクター固定では30～40ステップが安定した結果を生む傾向があります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/lora%E6%B4%BB%E7%94%A8%E3%81%AB%E3%82%88%E3%82%8B%E9%AB%98%E7%B2%BE%E5%BA%A6%E5%9B%BA%E5%AE%9A.jpg" alt="LoRA活用による高精度固定" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">LoRA活用による高精度固定</h2>
+<h3 id="rtoc-10">LoRAの基本概念</h3>
+<p>LoRA（Low-Rank Adaptation）は、特定のスタイルやキャラクターを学習した追加モデルです。Lovartでは、公開されているLoRAや自作LoRAを活用することで、より精密なキャラクター固定が可能になります。</p>
+<h3 id="rtoc-11">キャラクター特化LoRAの選択</h3>
+<p>効果的なキャラクター固定のためには、目的に応じたLoRAの選択が重要です。アニメ風キャラクターなら「anime character LoRA」、リアル系なら「realistic portrait LoRA」など、スタイルに適したものを選択します。</p>
+<h3 id="rtoc-12">重み調整テクニック</h3>
+<p>LoRAの重み（Weight）調整は、0.3～0.8の範囲で行うことが一般的です。重みが強すぎると元の特徴が失われ、弱すぎると効果が得られません。段階的に調整しながら最適値を見つけることが重要です。</p>
+<h2 id="rtoc-13" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的な固定テクニック</h2>
+<h3 id="rtoc-14">参照画像の活用</h3>
+<p>Lovartでは、参照画像（Reference Image）機能を使用してキャラクターの一貫性を高めることができます。理想的なキャラクター画像を参照として設定し、その特徴を他の生成に反映させる手法です。<br>
+参照強度は0.4～0.7程度に設定し、新しいポーズや表情を生成しながら基本的な外見を保持します。複数の参照画像を組み合わせることで、より安定した結果が得られることもあります。</p>
+<h3 id="rtoc-15">ネガティブプロンプトの戦略的活用</h3>
+<p>ネガティブプロンプトは、望ましくない要素を除外するために使用します。キャラクター固定では、「different hair color, different eye color, different face」などを指定し、基本的な特徴の変化を防ぎます。</p>
+<h3 id="rtoc-16">段階的生成アプローチ</h3>
+<p>複雑なシーンでキャラクターを固定する場合、段階的生成が効果的です。まず基本的なポーズでキャラクターを確立し、その後img2img機能を使用してシーンを追加・修正していく手法です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0-4.jpg" alt="トラブルシューティング" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティング</h2>
+<h3 id="rtoc-18">よくある問題と解決策</h3>
+<p><strong>問題1：顔が毎回変わってしまう</strong><br>
+解決策：より詳細な顔の特徴記述を追加し、CFG Scaleを上げる（8～10程度）。<br>
+<strong>問題2：体型が安定しない</strong><br>
+解決策：体型に関する記述を強化し、全身が写る参照画像を使用する。<br>
+<strong>問題3：服装が変化してしまう</strong><br>
+解決策：服装の詳細記述を前半に配置し、色彩や素材まで指定する。</p>
+<h3 id="rtoc-19">品質向上のためのコツ</h3>
+<p>一貫性を保ちながら品質を向上させるためには、以下の点に注意します：<br>
+1. <strong>プロンプトの順序</strong>: 重要な特徴ほど前半に配置<br>
+2. <strong>形容詞の具体化</strong>: 「美しい」ではなく「整った鼻筋の」など<br>
+3. <strong>矛盾する指示の回避</strong>: 相反する特徴を同時に指定しない</p>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">応用テクニックと創作活用</h2>
+<h3 id="rtoc-21">シリーズ作品での活用</h3>
+<p>同一キャラクターでシリーズ作品を制作する場合、「キャラクター設定書」を作成することが効果的です。成功したプロンプト、パラメータ、参照画像をセットで保存し、継続的に使用することで一貫性を保てます。</p>
+<h3 id="rtoc-22">表情バリエーションの作成</h3>
+<p>表情を変える際は、「smiling → laughing → serious」のように段階的に変化させることで、急激な印象変化を避けることができます。表情筋の動きを意識した記述により、自然な変化を実現できます。</p>
+<h3 id="rtoc-23">ポーズ変更時の注意点</h3>
+<p>ポーズを大きく変える場合、体の比率や筋肉の付き方が変化しやすくなります。「maintaining character proportions」などの指示を追加し、体型の一貫性を保つことが重要です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%81%BE%E3%81%A8%E3%82%81-15.jpg" alt="まとめ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-24" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Lovartにおけるキャラクター固定は、プロンプト設計、パラメータ調整、追加機能の活用を組み合わせることで実現できます。最も重要なのは、キャラクターの特徴を詳細に定義し、それを一貫して使用することです。<br>
+成功の鍵は実験と記録にあります。効果的だった設定を蓄積し、継続的に改善を重ねることで、思い通りのキャラクター固定が可能になります。これらのテクニックを活用し、あなたの創作活動をより豊かなものにしてください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/blog-lovart/" rel="category tag">ブログ（Lovart）</a><span class="tags">AI画像生成 · 生成技術 · LoRA · キャラクター固定 · 創作支援 · Lovart · 一貫性 · プロンプト · テクニック · パラメータ調整</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/lovart%E3%83%8D%E3%82%AC%E3%83%86%E3%82%A3%E3%83%96%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5%EF%BC%81%E7%94%BB%E8%B3%AA%E5%90%91%E4%B8%8A%E3%81%AE%E3%81%8A/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Lovartネガティブプロンプト完全攻略！画質向上のおすすめ一覧</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/lovart-vs-seaart-2026%E5%B9%B4%E6%AF%94%E8%BC%83%EF%BC%81%E3%81%A9%E3%81%A3%E3%81%A1%E3%81%8C%E3%81%84%E3%81%84%EF%BC%9F%E5%BE%B9%E5%BA%95%E8%A7%A3%E8%AA%AC/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Lovart vs SeaArt 2026年比較！どっちがいい？徹底解説</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

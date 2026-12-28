@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMでウェブサイトを読み込む方法【2026年最新版】</title>
+<meta name="description" content="NotebookLMにウェブサイトをソースとして追加する手順を詳しく解説。URLの入力方法から読み込み可能なサイトの種類、エラー対処法まで、2026年最新の機能を含めて分かりやすく説明します。AI研究にウェブコンテンツを活用したい方必見の完全ガイドです。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%A7%E3%82%A6%E3%82%A7%E3%83%96%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%82%80%E6%96%B9%E6%B3%95%E3%80%902026%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMでウェブサイトを読み込む方法【2026年最新版】">
+<meta property="og:description" content="NotebookLMにウェブサイトをソースとして追加する手順を詳しく解説。URLの入力方法から読み込み可能なサイトの種類、エラー対処法まで、2026年最新の機能を含めて分かりやすく説明します。AI研究にウェブコンテンツを活用したい方必見の完全ガイドです。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%A7%E3%82%A6%E3%82%A7%E3%83%96%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%82%80%E6%96%B9%E6%B3%95%E3%80%902026%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E3%82%A6%E3%82%A7%E3%83%96%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%82%80%E6%96%B9%E6%B3%95%E3%80%902026%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMでウェブサイトを読み込む方法【2026年最新版】", "datePublished": "2026-01-18T16:09:20+09:00", "dateModified": "2026-01-18T16:09:20+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%A7%E3%82%A6%E3%82%A7%E3%83%96%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%82%80%E6%96%B9%E6%B3%95%E3%80%902026%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E3%82%A6%E3%82%A7%E3%83%96%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%82%80%E6%96%B9%E6%B3%95%E3%80%902026%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-18T16:09:20+09:00">2026年1月18日</time></p><h1>NotebookLMでウェブサイトを読み込む方法【2026年最新版】</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E3%82%A6%E3%82%A7%E3%83%96%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%82%80%E6%96%B9%E6%B3%95%E3%80%902026%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91.jpg" alt="NotebookLMでウェブサイトを読み込む方法【2026年最新版】" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMにウェブサイトをソースとして追加する手順を詳しく解説。URLの入力方法から読み込み可能なサイトの種類、エラー対処法まで、2026年最新の機能を含めて分かりやすく説明します。AI研究にウェブコンテンツを活用したい方必見の完全ガイドです。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMのウェブサイト読み込み機能とは</a></li><li class="rtoc-item"><a href="#rtoc-2">ウェブサイト読み込みの基本手順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">ステップ1：NotebookLMにアクセス</a></li><li class="rtoc-item"><a href="#rtoc-4">ステップ2：ソース追加画面を開く</a></li><li class="rtoc-item"><a href="#rtoc-5">ステップ3：URLの入力</a></li><li class="rtoc-item"><a href="#rtoc-6">ステップ4：読み込み処理の確認</a></li><li class="rtoc-item"><a href="#rtoc-7">ステップ5：読み込み結果の確認</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">読み込み可能なウェブサイトの種類</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">対応しているサイトタイプ</a></li><li class="rtoc-item"><a href="#rtoc-10">読み込みに制限があるサイトタイプ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">効率的な読み込み方法とコツ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">URLの準備と整理</a></li><li class="rtoc-item"><a href="#rtoc-13">ページの品質確認</a></li><li class="rtoc-item"><a href="#rtoc-14">段階的な読み込み</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">読み込み時の注意点とエラー対処法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">よくあるエラーとその原因</a></li><li class="rtoc-item"><a href="#rtoc-17">読み込み品質の改善方法</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">2026年の新機能と改善点</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-19">リアルタイム更新対応</a></li><li class="rtoc-item"><a href="#rtoc-20">マルチページ読み込み</a></li><li class="rtoc-item"><a href="#rtoc-21">改善された解析精度</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-22">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMのウェブサイト読み込み機能とは</h2>
+<p>NotebookLMは、Googleが開発したAI駆動のリサーチツールで、様々な形式のドキュメントをソースとして活用できる革新的なプラットフォームです。その中でも特に注目される機能の一つが、ウェブサイトを直接ソースとして読み込む機能です。<br>
+この機能により、オンライン上の記事、ブログ投稿、ニュース記事、研究論文、企業の公式サイトなど、インターネット上に公開されている様々なコンテンツを、NotebookLMのノートブックに取り込んで分析や要約を行うことができます。<br>
+従来の方法では、ウェブページの内容をコピー＆ペーストしたり、PDFとして保存してからアップロードする必要がありましたが、ウェブサイト読み込み機能を使用することで、URLを入力するだけで瞬時にコンテンツを取り込むことが可能になります。</p>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ウェブサイト読み込みの基本手順</h2>
+<p>NotebookLMでウェブサイトを読み込む手順は非常にシンプルです。以下、ステップバイステップで詳しく説明していきます。</p>
+<h3 id="rtoc-3">ステップ1：NotebookLMにアクセス</h3>
+<p>まず、NotebookLMの公式サイトにアクセスし、Googleアカウントでログインします。既存のノートブックを使用する場合はそのノートブックを開き、新しいノートブックを作成する場合は「新しいノートブック」をクリックして作成してください。</p>
+<h3 id="rtoc-4">ステップ2：ソース追加画面を開く</h3>
+<p>ノートブック画面で、左側のパネルにある「ソースを追加」または「+」ボタンをクリックします。複数のソース追加オプションが表示されますので、その中から「ウェブサイト」または「URL」のオプションを選択します。</p>
+<h3 id="rtoc-5">ステップ3：URLの入力</h3>
+<p>ウェブサイト追加画面が表示されたら、読み込みたいウェブページのURLを入力フィールドに貼り付けます。URLは完全な形式（https://から始まる）で入力することが推奨されます。入力後、「追加」または「読み込み」ボタンをクリックします。</p>
+<h3 id="rtoc-6">ステップ4：読み込み処理の確認</h3>
+<p>NotebookLMがウェブサイトの内容を解析し、読み込み処理を開始します。この処理には数秒から数分かかる場合があります。読み込み中は進行状況が表示され、完了すると左側のソース一覧に新しいソースとして追加されます。</p>
+<h3 id="rtoc-7">ステップ5：読み込み結果の確認</h3>
+<p>読み込みが完了したら、ソース一覧から該当のウェブサイトをクリックして、正しく内容が取り込まれているかを確認します。ページのタイトル、本文、重要な要素が適切に抽出されていることを確認してください。</p>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">読み込み可能なウェブサイトの種類</h2>
+<p>NotebookLMでは様々な種類のウェブサイトを読み込むことができますが、すべてのサイトが対応しているわけではありません。2026年現在の対応状況を詳しく見ていきましょう。</p>
+<h3 id="rtoc-9">対応しているサイトタイプ</h3>
+<p><strong>ニュースサイト・メディアサイト</strong><br>
+主要なニュースサイト、オンラインマガジン、ブログプラットフォームなどは基本的に読み込み可能です。記事の構造が明確で、メタデータが適切に設定されているサイトは特に高い精度で読み込まれます。<br>
+<strong>学術・研究サイト</strong><br>
+大学のウェブサイト、研究機関の公開論文、学術ジャーナルのオンライン版など、教育・研究目的のコンテンツは非常に高い精度で読み込まれます。<br>
+<strong>企業・組織の公式サイト</strong><br>
+企業の公式ウェブサイト、製品ページ、サービス説明ページ、プレスリリースなどのビジネス関連コンテンツも読み込み可能です。<br>
+<strong>Wikipediaや百科事典サイト</strong><br>
+知識ベースとして構造化されたサイトは、NotebookLMが特に得意とする読み込み対象です。リンク構造や引用情報も含めて正確に取り込まれます。</p>
+<h3 id="rtoc-10">読み込みに制限があるサイトタイプ</h3>
+<p><strong>会員制サイト・ログイン必須サイト</strong><br>
+ユーザー認証が必要なサイトは、NotebookLMからアクセスできないため読み込みできません。<br>
+<strong>JavaScript重要度の高いSPA</strong><br>
+Single Page Application（SPA）として構築され、JavaScriptに大きく依存するサイトは、コンテンツの一部しか読み込まれない場合があります。<br>
+<strong>動的コンテンツ中心のサイト</strong><br>
+ソーシャルメディア、動画配信サイト、インタラクティブな要素が中心のサイトは読み込みが困難な場合があります。</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効率的な読み込み方法とコツ</h2>
+<p>ウェブサイトの読み込みを効率的に行うためのコツやベストプラクティスを紹介します。</p>
+<h3 id="rtoc-12">URLの準備と整理</h3>
+<p>読み込みたいウェブサイトのURLは事前にリストアップし、整理しておくことが重要です。特に複数のページを読み込む場合は、関連性の高いページから順番に追加していくことで、ノートブック内での整理がしやすくなります。</p>
+<h3 id="rtoc-13">ページの品質確認</h3>
+<p>読み込み前に、対象のウェブページが適切にフォーマットされているか、内容が最新かつ正確かを確認しましょう。古い情報や不完全なページを読み込んでしまうと、後の分析作業に悪影響を及ぼす可能性があります。</p>
+<h3 id="rtoc-14">段階的な読み込み</h3>
+<p>一度に大量のウェブサイトを読み込むのではなく、段階的に追加することを推奨します。最初は主要な5-10サイトから始め、分析を進めながら必要に応じて追加のサイトを読み込む方法が効果的です。</p>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">読み込み時の注意点とエラー対処法</h2>
+<p>ウェブサイトの読み込み過程で発生する可能性のある問題と、その対処法について説明します。</p>
+<h3 id="rtoc-16">よくあるエラーとその原因</h3>
+<p><strong>403 Forbidden エラー</strong><br>
+このエラーは、対象のウェブサイトがボットやクローラーからのアクセスを制限している場合に発生します。残念ながらこの場合は読み込みができないため、代替のソースを探すか、手動でコンテンツをコピーして追加する必要があります。<br>
+<strong>404 Not Found エラー</strong><br>
+URLが間違っている、またはページが削除されている場合に発生します。URLを再確認し、正しいアドレスを入力し直してください。<br>
+<strong>タイムアウトエラー</strong><br>
+ウェブサイトの応答が遅い場合や、サーバーが過負荷状態の場合に発生します。時間を置いて再試行するか、サイトの軽量なページ（モバイル版など）を試してみてください。</p>
+<h3 id="rtoc-17">読み込み品質の改善方法</h3>
+<p>読み込み結果の品質が低い場合は、以下の方法で改善を図ることができます。<br>
+<strong>特定のページやセクションを指定</strong><br>
+サイト全体ではなく、特定の記事ページや重要なセクションのURLを直接指定することで、より精度の高い読み込みが可能になります。<br>
+<strong>PC版とモバイル版の比較</strong><br>
+モバイル版のページの方が構造がシンプルで、読み込み精度が高い場合があります。両方試してみて、品質の良い方を選択してください。</p>
+<h2 id="rtoc-18" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">2026年の新機能と改善点</h2>
+<p>2026年現在のNotebookLMでは、ウェブサイト読み込み機能に関していくつかの重要な改善が実装されています。</p>
+<h3 id="rtoc-19">リアルタイム更新対応</h3>
+<p>動的に更新されるニュースサイトやブログについて、定期的な再読み込み機能が追加されました。これにより、最新の情報を自動的に取得し続けることが可能になっています。</p>
+<h3 id="rtoc-20">マルチページ読み込み</h3>
+<p>一つのサイトから関連する複数のページを一括で読み込む機能が強化されました。サイトマップを解析し、関連度の高いページを自動的に提案してくれるため、包括的なリサーチがより簡単になっています。</p>
+<h3 id="rtoc-21">改善された解析精度</h3>
+<p>AI技術の進歩により、複雑な構造のウェブサイトからも重要な情報を正確に抽出できるようになりました。特に表組みデータ、引用情報、図表のキャプションなどの構造化情報の読み込み精度が大幅に向上しています。</p>
+<h2 id="rtoc-22" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>NotebookLMのウェブサイト読み込み機能は、オンライン上の豊富な情報をリサーチに活用するための強力なツールです。正しい手順で操作し、対応サイトの特徴を理解することで、効率的な情報収集と分析が可能になります。<br>
+2026年の機能改善により、より多様なウェブサイトに対応し、精度も大幅に向上しています。この機能を活用することで、従来よりもはるかに効率的で包括的なリサーチ作業が実現できるでしょう。<br>
+今後もNotebookLMの機能は継続的に改善されていくと予想されます。最新の機能についての情報は、公式ドキュメントやアップデート情報を定期的に確認することをお勧めします。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">URL追加 · NotebookLM · オンライン情報 · ソース管理 · データ分析 · 情報収集 · ウェブサイト読み込み · リサーチ支援 · Googleツール · AI生成ツール</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%AB%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E6%99%82%E3%81%AE%E8%A7%A3%E6%B1%BA%E6%B3%95%E3%81%A8google%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMにログインできない時の解決法とGoogleアカウント設定</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%BD%A2%E5%BC%8F%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9Apdf%E3%83%BBword%E4%BA%92%E6%8F%9B%E6%80%A7%E3%81%A8%E3%82%A8%E3%83%A9/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMのファイル形式完全ガイド：PDF・Word互換性とエラー回避術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

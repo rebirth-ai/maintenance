@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude CodeのMCP連携でBrave Searchを活用したファイル検索術</title>
+<meta name="description" content="Claude CodeとModel Context Protocol（MCP）を連携させてBrave Search機能を統合し、効率的なファイル検索とリサーチを実現する方法を詳しく解説。開発者向けの実践的な活用術とコツを紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%AEmcp%E9%80%A3%E6%90%BA%E3%81%A7brave-search%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%A4%9C%E7%B4%A2%E8%A1%93/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude CodeのMCP連携でBrave Searchを活用したファイル検索術">
+<meta property="og:description" content="Claude CodeとModel Context Protocol（MCP）を連携させてBrave Search機能を統合し、効率的なファイル検索とリサーチを実現する方法を詳しく解説。開発者向けの実践的な活用術とコツを紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%AEmcp%E9%80%A3%E6%90%BA%E3%81%A7brave-search%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%A4%9C%E7%B4%A2%E8%A1%93/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%AEmcp%E9%80%A3%E6%90%BA%E3%81%A7brave-search%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%A4%9C%E7%B4%A2%E8%A1%93.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude CodeのMCP連携でBrave Searchを活用したファイル検索術", "datePublished": "2026-02-21T19:16:18+09:00", "dateModified": "2026-02-21T19:16:18+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%AEmcp%E9%80%A3%E6%90%BA%E3%81%A7brave-search%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%A4%9C%E7%B4%A2%E8%A1%93/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%AEmcp%E9%80%A3%E6%90%BA%E3%81%A7brave-search%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%A4%9C%E7%B4%A2%E8%A1%93.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-21T19:16:18+09:00">2026年2月21日</time></p><h1>Claude CodeのMCP連携でBrave Searchを活用したファイル検索術</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%AEmcp%E9%80%A3%E6%90%BA%E3%81%A7brave-search%E3%82%92%E6%B4%BB%E7%94%A8%E3%81%97%E3%81%9F%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%A4%9C%E7%B4%A2%E8%A1%93.jpg" alt="Claude CodeのMCP連携でBrave Searchを活用したファイル検索術" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude CodeとModel Context Protocol（MCP）を連携させてBrave Search機能を統合し、効率的なファイル検索とリサーチを実現する方法を詳しく解説。開発者向けの実践的な活用術とコツを紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude CodeとMCP連携の新時代</a></li><li class="rtoc-item"><a href="#rtoc-2">Model Context Protocol（MCP）とは</a></li><li class="rtoc-item"><a href="#rtoc-3">Brave SearchとClaude Codeの統合メリット</a></li><li class="rtoc-item"><a href="#rtoc-4">効果的なファイル検索テクニック</a></li><li class="rtoc-item"><a href="#rtoc-5">実践的なリサーチワークフロー</a></li><li class="rtoc-item"><a href="#rtoc-6">高度な検索クエリの活用法</a></li><li class="rtoc-item"><a href="#rtoc-7">パフォーマンス最適化のポイント</a></li><li class="rtoc-item"><a href="#rtoc-8">セキュリティとプライバシーの考慮事項</a></li><li class="rtoc-item"><a href="#rtoc-9">トラブルシューティングと最適化</a></li><li class="rtoc-item"><a href="#rtoc-10">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude CodeとMCP連携の新時代</h2>
+<p>AI開発の現場において、効率的な情報収集とファイル管理は成功の鍵となります。Claude CodeとModel Context Protocol（MCP）の連携により、これまで以上に強力なリサーチ環境を構築できるようになりました。特にBrave Searchとの統合は、プライバシーを重視しながら高品質な検索結果を得られる革新的なソリューションです。<br>
+従来の開発環境では、コーディング作業と情報収集が分離されており、開発者は複数のツールを行き来する必要がありました。しかし、MCP連携により、これらの作業を統合的に行えるようになり、開発効率の大幅な向上が期待できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/model-context-protocol%EF%BC%88mcp%EF%BC%89%E3%81%A8%E3%81%AF.jpg" alt="Model Context Protocol（MCP）とは" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Model Context Protocol（MCP）とは</h2>
+<p>MCPは、AI アシスタントが外部システムと安全かつ効率的に連携するための標準プロトコルです。このプロトコルの導入により、Claude Codeは様々な外部サービスやツールと seamless に統合できるようになりました。<br>
+MCPの主要な特徴として、以下の点が挙げられます：<br>
+<strong>セキュリティの確保</strong><br>
+MCPは厳格な認証とアクセス制御を提供し、外部システムとの通信を安全に行います。開発者は機密情報を保護しながら、必要なリソースにアクセスできます。<br>
+<strong>拡張性の実現</strong><br>
+プラグイン形式で機能を追加できるため、プロジェクトの要件に応じて柔軟にカスタマイズが可能です。新しいサービスとの連携も容易に実現できます。<br>
+<strong>標準化されたインターフェース</strong><br>
+統一されたAPIにより、異なるサービス間でも一貫した操作感を提供します。学習コストを抑えながら、多様な機能を活用できます。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Brave SearchとClaude Codeの統合メリット</h2>
+<p>Brave SearchをClaude Codeと連携させることで、従来の検索エンジンでは得られない独自の価値を提供します。<br>
+<strong>プライバシー重視の検索</strong><br>
+Brave Searchは利用者の追跡を行わない設計となっており、開発者のプライバシーを保護しながら検索が可能です。企業での利用においても、検索履歴の漏洩リスクを最小限に抑えられます。<br>
+<strong>技術情報への特化</strong><br>
+開発関連のクエリに対して、より精度の高い結果を返します。Stack OverflowやGitHubなどの技術プラットフォームからの情報を効果的に収集できます。<br>
+<strong>リアルタイムでの情報収集</strong><br>
+コーディング中に疑問が生じた際、即座に関連情報を検索して結果を取得できます。開発フローを中断することなく、必要な情報にアクセスできます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%A4%9C%E7%B4%A2%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="効果的なファイル検索テクニック" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-4" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的なファイル検索テクニック</h2>
+<p>MCP連携を活用したファイル検索では、従来の手法を超えた高度な検索が可能になります。<br>
+<strong>コンテキスト理解による検索</strong><br>
+Claude Codeは現在作業しているコードの内容を理解し、関連する情報を自動的に判断して検索できます。単なるキーワードマッチングではなく、意味的な関連性を考慮した結果を提供します。<br>
+<strong>プロジェクト全体の把握</strong><br>
+プロジェクト構造を理解した上で、関連するファイルやドキュメントを横断的に検索できます。依存関係やモジュール間の関連性も考慮した検索結果を得られます。<br>
+<strong>多言語対応</strong><br>
+異なるプログラミング言語やマークアップ言語で記述されたファイルを統合的に検索できます。プロジェクトで複数の技術スタックを使用している場合でも、効率的な情報収集が可能です。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的なリサーチワークフロー</h2>
+<p>効果的なリサーチを行うためには、体系的なアプローチが重要です。Claude CodeとBrave Searchの連携を最大限に活用するワークフローをご紹介します。<br>
+<strong>段階的な情報収集</strong><br>
+最初に広範囲の検索を行い、関連するトピックや技術領域を特定します。その後、具体的な実装方法やベストプラクティスについて詳細な検索を実行します。<br>
+<strong>検索結果の整理と分析</strong><br>
+得られた情報を構造化し、プロジェクトの要件と照らし合わせて評価します。Claude Codeの AI機能により、大量の情報から重要なポイントを抽出できます。<br>
+<strong>継続的な情報更新</strong><br>
+技術は常に進歩するため、定期的に最新情報をチェックし、既存の知識をアップデートします。Brave Searchのリアルタイム検索機能により、最新のトレンドや更新情報を効率的に収集できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E9%AB%98%E5%BA%A6%E3%81%AA%E6%A4%9C%E7%B4%A2%E3%82%AF%E3%82%A8%E3%83%AA%E3%81%AE%E6%B4%BB%E7%94%A8%E6%B3%95.jpg" alt="高度な検索クエリの活用法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度な検索クエリの活用法</h2>
+<p>Brave Searchを最大限に活用するためには、効果的な検索クエリの作成が欠かせません。<br>
+<strong>演算子の活用</strong><br>
+AND、OR、NOTなどの論理演算子を使用して、検索条件を細かく指定できます。例えば「React AND hooks NOT class」のようなクエリで、関数コンポーネントに特化した情報を取得できます。<br>
+<strong>サイト指定検索</strong><br>
+「site:stackoverflow.com Python async」のように特定のサイトに限定した検索により、信頼性の高い情報源から回答を得られます。<br>
+<strong>時期指定検索</strong><br>
+「after:2023 JavaScript frameworks」のように時期を指定することで、最新の情報のみを取得できます。技術分野では情報の鮮度が重要なため、この機能は特に有用です。</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">パフォーマンス最適化のポイント</h2>
+<p>MCP連携を効率的に活用するためには、システムのパフォーマンスにも注意を払う必要があります。<br>
+<strong>キャッシュの活用</strong><br>
+頻繁に参照される検索結果はローカルにキャッシュし、応答速度を向上させます。同じクエリを繰り返し実行する際の待機時間を大幅に短縮できます。<br>
+<strong>並列処理の実装</strong><br>
+複数の検索クエリを並列実行することで、全体の処理時間を短縮できます。関連する複数のトピックについて同時に情報収集する際に有効です。<br>
+<strong>結果のフィルタリング</strong><br>
+検索結果を適切にフィルタリングし、ノイズとなる情報を除去します。Claude CodeのAI機能により、関連性の低い結果を自動的に除外できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%81%A8%E3%83%97%E3%83%A9%E3%82%A4%E3%83%90%E3%82%B7%E3%83%BC%E3%81%AE%E8%80%83%E6%85%AE%E4%BA%8B%E9%A0%85-3.jpg" alt="セキュリティとプライバシーの考慮事項" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティとプライバシーの考慮事項</h2>
+<p>企業環境でMCP連携を使用する際は、セキュリティとプライバシーの要件を満たす必要があります。<br>
+<strong>データの暗号化</strong><br>
+検索クエリや結果の通信は全て暗号化され、第三者による盗聴を防ぎます。機密性の高いプロジェクトでも安心して利用できます。<br>
+<strong>アクセスログの管理</strong><br>
+検索履歴やアクセスパターンを適切に記録し、不正利用の検出や監査に活用できます。企業のコンプライアンス要件にも対応可能です。<br>
+<strong>権限管理</strong><br>
+チームメンバーごとに適切なアクセス権限を設定し、必要な情報のみにアクセスできるよう制御します。機密レベルに応じた情報管理が可能です。</p>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティングと最適化</h2>
+<p>実際の運用において発生する可能性のある問題と、その解決方法について解説します。<br>
+<strong>接続エラーの対処</strong><br>
+ネットワーク環境や設定の問題により接続エラーが発生した場合の診断方法と復旧手順を把握しておくことが重要です。<br>
+<strong>検索精度の向上</strong><br>
+期待する結果が得られない場合は、クエリの見直しや検索設定の調整により改善できます。Claude CodeのAI機能を活用した自動最適化も有効です。<br>
+<strong>リソース使用量の監視</strong><br>
+システムリソースの使用状況を監視し、必要に応じてスケーリングや最適化を行います。大量の検索処理を行う際は特に注意が必要です。</p>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude CodeとMCPを活用したBrave Search連携は、開発者の作業効率を大幅に向上させる革新的なソリューションです。プライバシーを保護しながら高品質な検索結果を得られ、統合された環境でシームレスな開発体験を提供します。<br>
+適切な設定と運用により、従来の開発フローを大きく改善し、より創造的で効率的なソフトウェア開発が可能になります。今後もMCP エコシステムの発展により、さらなる機能拡張が期待されます。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">統合開発環境 · 開発効率 · Brave Search · ファイル検索 · MCP · Claude Code · 情報収集 · AI開発 · リサーチツール · プログラミング</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%A7postgresql-mcp%E9%80%A3%E6%90%BA%EF%BC%9A%E3%82%B9%E3%82%AD%E3%83%BC%E3%83%9E%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%81%BF%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude CodeでPostgreSQL MCP連携：スキーマ読み込みの完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E7%8B%AC%E8%87%AAmcp%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E8%87%AA%E4%BD%9C%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E9%96%8B%E7%99%BA%E3%81%8B%E3%82%89%E5%AE%9F%E8%A3%85%E3%81%BE%E3%81%A7/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Code独自MCPサーバー自作ガイド：開発から実装まで完全解説</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

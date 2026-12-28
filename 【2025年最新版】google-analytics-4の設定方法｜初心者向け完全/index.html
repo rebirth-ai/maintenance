@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Analytics 4の設定方法｜初心者向け完全ガイド - Re-BIRTH株式会社</title>
+<meta name="description" content="Web担当者やサイト運営者にとって欠かせないツールとなったGoogle Analytics 4（以下、GA4）…">
+<link rel="canonical" href="https://re-birth-ai.com/%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91google-analytics-4%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95%EF%BD%9C%E5%88%9D%E5%BF%83%E8%80%85%E5%90%91%E3%81%91%E5%AE%8C%E5%85%A8/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Google Analytics 4の設定方法｜初心者向け完全ガイド - Re-BIRTH株式会社">
+<meta property="og:description" content="Web担当者やサイト運営者にとって欠かせないツールとなったGoogle Analytics 4（以下、GA4）…">
+<meta property="og:url" content="https://re-birth-ai.com/%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91google-analytics-4%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95%EF%BD%9C%E5%88%9D%E5%BF%83%E8%80%85%E5%90%91%E3%81%91%E5%AE%8C%E5%85%A8/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2025/03/%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91google-analytics-4%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95%EF%BD%9C%E5%88%9D%E5%BF%83%E8%80%85%E5%90%91%E3%81%91%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Google Analytics 4の設定方法｜初心者向け完全ガイド", "datePublished": "2025-03-08T18:00:46+09:00", "dateModified": "2026-11-16T14:54:49+09:00", "mainEntityOfPage": "https://re-birth-ai.com/%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91google-analytics-4%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95%EF%BD%9C%E5%88%9D%E5%BF%83%E8%80%85%E5%90%91%E3%81%91%E5%AE%8C%E5%85%A8/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2025/03/%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91google-analytics-4%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95%EF%BD%9C%E5%88%9D%E5%BF%83%E8%80%85%E5%90%91%E3%81%91%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog"><header class="entry-header"><p class="entry-meta"><time datetime="2025-03-08T18:00:46+09:00">2025年3月8日</time></p><h1>Google Analytics 4の設定方法｜初心者向け完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2025/03/%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91google-analytics-4%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95%EF%BD%9C%E5%88%9D%E5%BF%83%E8%80%85%E5%90%91%E3%81%91%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="Google Analytics 4の設定方法｜初心者向け完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Web担当者やサイト運営者にとって欠かせないツールとなったGoogle Analytics 4（以下、GA4）。これからアクセス解析を始める初心者の方から、ユニバーサルアナリティクスからの移行を検討している方まで、誰もが簡単に設定できるように、基本から応用までをわかりやすく解説します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Google Analytics 4（GA4）とは？基本概念と特徴</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">GA4の主な特徴</a></li><li class="rtoc-item"><a href="#rtoc-3">UAとGA4の主な違い</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-4">GA4を設定する前に知っておくべきこと</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">必要な前提知識</a></li><li class="rtoc-item"><a href="#rtoc-6">GA4のアカウント構造を理解する</a></li><li class="rtoc-item"><a href="#rtoc-7">計測目標を設定する</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">GA4のアカウント作成とプロパティ設定（図解付き手順）</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">ステップ1: GA4にアクセスする</a></li><li class="rtoc-item"><a href="#rtoc-10">ステップ2: アカウントを作成する</a></li><li class="rtoc-item"><a href="#rtoc-11">ステップ3: プロパティを設定する</a></li><li class="rtoc-item"><a href="#rtoc-12">ステップ4: ビジネス情報を入力する</a></li><li class="rtoc-item"><a href="#rtoc-13">ステップ5: データ収集の目的を設定する</a></li><li class="rtoc-item"><a href="#rtoc-14">ステップ6: データストリームを設定する</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">Webサイトへのトラッキングコード設置方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">トラッキングコードの取得方法</a></li><li class="rtoc-item"><a href="#rtoc-17">直接HTMLに埋め込む方法</a></li><li class="rtoc-item"><a href="#rtoc-18">Google Tag Managerを使用する方法（推奨）</a></li><li class="rtoc-item"><a href="#rtoc-19">コードの設置確認</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">WordPressサイトでのGA4設定方法（プラグイン活用）</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">おすすめのWordPressプラグイン</a></li><li class="rtoc-item"><a href="#rtoc-22">Google Site Kitの設定手順</a></li><li class="rtoc-item"><a href="#rtoc-23">プラグインでの注意点</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-24">GA4の基本設定項目と推奨設定</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-25">データ保持期間の設定</a></li><li class="rtoc-item"><a href="#rtoc-26">内部トラフィックの除外</a></li><li class="rtoc-item"><a href="#rtoc-27">拡張測定の設定</a></li><li class="rtoc-item"><a href="#rtoc-28">ユーザープロパティの設定</a></li><li class="rtoc-item"><a href="#rtoc-29">Googleシグナルの有効化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-30">重要なイベント設定とカスタマイズ方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-31">GA4の自動収集イベント</a></li><li class="rtoc-item"><a href="#rtoc-32">拡張測定イベント</a></li><li class="rtoc-item"><a href="#rtoc-33">カスタムイベントの設定</a></li><li class="rtoc-item"><a href="#rtoc-34">重要なイベントをコンバージョンに設定</a></li><li class="rtoc-item"><a href="#rtoc-35">eコマースの設定</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-36">GA4での基本的なレポートの見方と活用法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-37">レポートのナビゲーション</a></li><li class="rtoc-item"><a href="#rtoc-38">主要レポートとその活用法</a></li><li class="rtoc-item"><a href="#rtoc-39">レポートのカスタマイズ</a></li><li class="rtoc-item"><a href="#rtoc-40">探索レポートの活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-41">よくある設定ミスと解決方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-42">1. トラッキングコードが正しく動作していない</a></li><li class="rtoc-item"><a href="#rtoc-43">2. 内部トラフィックが混入している</a></li><li class="rtoc-item"><a href="#rtoc-44">3. クロスドメイントラッキングが設定されていない</a></li><li class="rtoc-item"><a href="#rtoc-45">4. イベントがコンバージョンとして認識されていない</a></li><li class="rtoc-item"><a href="#rtoc-46">5. eコマースデータが正しく計測されない</a></li><li class="rtoc-item"><a href="#rtoc-47">6. データサンプリングの問題</a></li><li class="rtoc-item"><a href="#rtoc-48">7. 古いUA（ユニバーサルアナリティクス）とGA4の両方が動作している</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-49">ユニバーサルアナリティクス（UA）からGA4への移行ポイント</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-50">移行の基本ステップ</a></li><li class="rtoc-item"><a href="#rtoc-51">設定の見直しポイント</a></li><li class="rtoc-item"><a href="#rtoc-52">移行後のチェックポイント</a></li><li class="rtoc-item"><a href="#rtoc-53">参考リソース</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-54">まとめ：初心者でも始められるGA4設定のポイント</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-55">GA4導入の主要ステップおさらい</a></li><li class="rtoc-item"><a href="#rtoc-56">効果的なデータ分析のためのヒント</a></li></ul></li></ol></div><h2 id="rtoc-1" class="text-xl font-bold text-text-200 mt-1 -mb-0.5">Google Analytics 4（GA4）とは？基本概念と特徴</h2>
+<p class="whitespace-pre-wrap break-words">GA4は、Googleが提供する無料のウェブ解析ツールの最新バージョンです。従来のユニバーサルアナリティクス（UA）とは大きく異なる設計思想を持ち、より柔軟かつ高度な分析が可能になっています。</p>
+<h3 id="rtoc-2" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">GA4の主な特徴</h3>
+<ul>
+<li class="whitespace-normal break-words"><strong>イベント中心の測定モデル</strong>: ページビューだけでなく、ユーザーの様々な行動（クリック、スクロール、動画視聴など）をイベントとして柔軟に計測できます。</li>
+<li class="whitespace-normal break-words"><strong>機械学習の活用</strong>: 予測分析や自動インサイトの提供など、AIを活用した分析機能が充実しています。</li>
+<li class="whitespace-normal break-words"><strong>プライバシー重視の設計</strong>: Cookieに依存しない測定方法を採用し、プライバシー規制が厳しくなる未来にも対応します。</li>
+<li class="whitespace-normal break-words"><strong>クロスプラットフォーム分析</strong>: Webとアプリのデータを一元管理し、ユーザージャーニー全体を把握できます。</li>
+<li class="whitespace-normal break-words"><strong>より直感的なレポート</strong>: カスタマイズ性の高いレポートと、実用的なデフォルトレポートが用意されています。</li>
+</ul>
+<h3 id="rtoc-3" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">UAとGA4の主な違い</h3>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">項目</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">ユニバーサルアナリティクス</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">Google Analytics 4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">測定モデル</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">セッションベース</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">イベントベース</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">データ構造</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">ビュー＞プロパティ＞アカウント</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">データストリーム＞プロパティ＞アカウント</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">デフォルトの保持期間</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">26ヶ月</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">14ヶ月（ただし拡張可能）</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">カスタマイズ</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">カスタムディメンション、メトリクス</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">イベントパラメータ</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">コンバージョン計測</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">目標設定</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">コンバージョンイベント指定</td>
+</tr>
+</tbody>
+</table>
+<p class="whitespace-pre-wrap break-words">2023年7月にUAのサポート終了が発表されていることから、新規サイトはもちろん、既存サイトもGA4への移行が必須となっています。</p>
+<h2 id="rtoc-4" class="text-xl font-bold text-text-200 mt-1 -mb-0.5">GA4を設定する前に知っておくべきこと</h2>
+<p class="whitespace-pre-wrap break-words">GA4の設定に入る前に、いくつか準備しておくべきことがあります。</p>
+<h3 id="rtoc-5" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">必要な前提知識</h3>
+<ul>
+<li class="whitespace-normal break-words"><strong>Googleアカウント</strong>: GA4を利用するにはGoogleアカウントが必要です。ビジネスでの利用なら、個人用ではなく組織用のアカウントを使用することをお勧めします。</li>
+<li class="whitespace-normal break-words"><strong>計測する目的の明確化</strong>: 何をどのように計測したいのか、事前に目標を明確にしておくと設定がスムーズになります。</li>
+<li class="whitespace-normal break-words"><strong>計測するサイトの情報</strong>: ドメイン名、サイト名、業種などの基本情報を準備しておきましょう。</li>
+<li class="whitespace-normal break-words"><strong>アクセス権限</strong>: 計測するサイトの管理者権限があることを確認しておきましょう。</li>
+</ul>
+<h3 id="rtoc-6" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">GA4のアカウント構造を理解する</h3>
+<p class="whitespace-pre-wrap break-words">GA4では以下の階層構造でデータが管理されています：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>アカウント</strong>: 最上位の管理単位。複数のプロパティをまとめて管理できます。企業単位やクライアント単位で作成するのが一般的です。</li>
+<li class="whitespace-normal break-words"><strong>プロパティ</strong>: 計測する対象（Webサイトやアプリ）を管理する単位。サイト単位で作成します。</li>
+<li class="whitespace-normal break-words"><strong>データストリーム</strong>: データの流入経路を示します。Webサイト用、iOS用、Android用の3種類があります。</li>
+</ol>
+<p class="whitespace-pre-wrap break-words">適切なアカウント構造の設計は、後々のデータ分析や管理のしやすさに大きく影響します。</p>
+<h3 id="rtoc-7" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">計測目標を設定する</h3>
+<p class="whitespace-pre-wrap break-words">GA4で何を計測したいのかを事前に明確にしておくことで、設定の方向性が決まります。例えば：</p>
+<ul>
+<li class="whitespace-normal break-words"><strong>eコマースサイト</strong>: 商品閲覧、カート追加、購入完了などの購買プロセス</li>
+<li class="whitespace-normal break-words"><strong>メディアサイト</strong>: 記事閲覧、滞在時間、リピート率など</li>
+<li class="whitespace-normal break-words"><strong>コーポレートサイト</strong>: お問い合わせ送信、資料ダウンロードなど</li>
+</ul>
+<p class="whitespace-pre-wrap break-words">これらの目標に応じた設定を行うことで、効果的な分析が可能になります。</p>
+<h2 id="rtoc-8" class="text-xl font-bold text-text-200 mt-1 -mb-0.5">GA4のアカウント作成とプロパティ設定（図解付き手順）</h2>
+<p class="whitespace-pre-wrap break-words">それでは実際にGA4のアカウントを作成し、基本的な設定を行っていきましょう。</p>
+<h3 id="rtoc-9" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">ステップ1: GA4にアクセスする</h3>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><a class="underline" href="https://analytics.google.com/">Google Analytics公式サイト</a>にアクセスします。</li>
+<li class="whitespace-normal break-words">右上の「測定を開始」もしくは「管理者」をクリックします。</li>
+</ol>
+<h3 id="rtoc-10" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">ステップ2: アカウントを作成する</h3>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">「アカウントを作成」をクリックします。</li>
+<li class="whitespace-normal break-words">アカウント名を入力します（例: 会社名や組織名）。</li>
+<li class="whitespace-normal break-words">アカウントデータ共有設定を必要に応じて調整します。
+<ul>
+<li class="whitespace-normal break-words">「Googleのプロダクトとサービス」は基本的にオンにしておくことをお勧めします。</li>
+<li class="whitespace-normal break-words">「技術サポート」や「アカウントスペシャリスト」もサポートを受けるためにオンにしておくと便利です。</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words">「次へ」をクリックします。</li>
+</ol>
+<h3 id="rtoc-11" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">ステップ3: プロパティを設定する</h3>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">プロパティ名を入力します（例: サイト名）。</li>
+<li class="whitespace-normal break-words">「詳細オプションを表示」をクリックします。</li>
+<li class="whitespace-normal break-words">「ユニバーサルアナリティクス プロパティの作成」はオフのままにします（特別な理由がない限り）。</li>
+<li class="whitespace-normal break-words">レポートのタイムゾーンを「日本」に設定します。</li>
+<li class="whitespace-normal break-words">通貨を「日本円（JPY）」に設定します。</li>
+<li class="whitespace-normal break-words">「次へ」をクリックします。</li>
+</ol>
+<h3 id="rtoc-12" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">ステップ4: ビジネス情報を入力する</h3>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">業種を選択します（例: 「小売業」「メディアとパブリッシング」など）。</li>
+<li class="whitespace-normal break-words">ビジネスの規模を選択します。</li>
+<li class="whitespace-normal break-words">「作成」をクリックします。</li>
+</ol>
+<h3 id="rtoc-13" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">ステップ5: データ収集の目的を設定する</h3>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">「ウェブサイトの測定」を選択します（アプリを計測する場合は「iOS App」または「Android App」を選択）。</li>
+<li class="whitespace-normal break-words">「次へ」をクリックします。</li>
+</ol>
+<h3 id="rtoc-14" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">ステップ6: データストリームを設定する</h3>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">ウェブサイトのURLを入力します（例: https://example.com）。
+<ul>
+<li class="whitespace-normal break-words">プロトコル（httpまたはhttps）を含めて正確に入力してください。</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words">ストリーム名を入力します（通常はサイト名と同じで構いません）。</li>
+<li class="whitespace-normal break-words">「ストリームを作成」をクリックします。</li>
+</ol>
+<p class="whitespace-pre-wrap break-words">これでGA4のアカウント、プロパティ、データストリームの基本設定が完了しました。次に、作成したデータストリームの詳細画面で、トラッキングコードを取得します。</p>
+<h2 id="rtoc-15" class="text-xl font-bold text-text-200 mt-1 -mb-0.5">Webサイトへのトラッキングコード設置方法</h2>
+<p class="whitespace-pre-wrap break-words">GA4でデータを収集するには、Webサイトにトラッキングコードを設置する必要があります。主な設置方法を紹介します。</p>
+<h3 id="rtoc-16" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">トラッキングコードの取得方法</h3>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">データストリームの詳細画面で「タグの設置手順」または「測定ID」をクリックします。</li>
+<li class="whitespace-normal break-words">「新しい オンページ タグ」を選択します。</li>
+<li class="whitespace-normal break-words">表示されるコードをコピーします。このコードには測定ID（G-XXXXXXXXXX形式）が含まれています。</li>
+</ol>
+<h3 id="rtoc-17" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">直接HTMLに埋め込む方法</h3>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">コピーしたトラッキングコード（Googleタグ）をWebサイトの全ページの<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.3rem] px-1 py-px text-[0.9rem]">&lt;head&gt;</code>タグ内に貼り付けます。</li>
+<li class="whitespace-normal break-words">サイトのテンプレートやヘッダーファイルを編集できる場合は、そこに設置すると効率的です。</li>
+</ol>
+<div class="relative flex flex-col rounded-lg">
+<div>
+<div class="prismjs code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-html"><span class><span class="token comment">&lt;!-- Google tag (gtag.js) --&gt;</span><br>
+</span><span class><span class="token tag punctuation">&lt;</span><span class="token tag">script</span> <span class="token tag attr-name">async</span> <span class="token tag attr-name">src</span><span class="token tag attr-value punctuation attr-equals">=</span><span class="token tag attr-value punctuation">"</span><span class="token tag attr-value">https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX</span><span class="token tag attr-value punctuation">"</span><span class="token tag punctuation">&gt;</span><span class="token tag punctuation">&lt;/</span><span class="token tag">script</span><span class="token tag punctuation">&gt;</span><br>
+</span><span class><span class="token tag punctuation">&lt;</span><span class="token tag">script</span><span class="token tag punctuation">&gt;</span><br>
+</span><span class>  <span class="token script language-javascript dom variable">window</span><span class="token script language-javascript punctuation">.</span><span class="token script language-javascript property-access">dataLayer</span> <span class="token script language-javascript operator">=</span> <span class="token script language-javascript dom variable">window</span><span class="token script language-javascript punctuation">.</span><span class="token script language-javascript property-access">dataLayer</span> <span class="token script language-javascript operator">||</span> <span class="token script language-javascript punctuation">[</span><span class="token script language-javascript punctuation">]</span><span class="token script language-javascript punctuation">;</span><br>
+</span><span class>  <span class="token script language-javascript keyword">function</span> <span class="token script language-javascript function">gtag</span><span class="token script language-javascript punctuation">(</span><span class="token script language-javascript punctuation">)</span><span class="token script language-javascript punctuation">{</span><span class="token script language-javascript">dataLayer</span><span class="token script language-javascript punctuation">.</span><span class="token script language-javascript method function property-access">push</span><span class="token script language-javascript punctuation">(</span><span class="token script language-javascript">arguments</span><span class="token script language-javascript punctuation">)</span><span class="token script language-javascript punctuation">;</span><span class="token script language-javascript punctuation">}</span><br>
+</span><span class>  <span class="token script language-javascript function">gtag</span><span class="token script language-javascript punctuation">(</span><span class="token script language-javascript string">'js'</span><span class="token script language-javascript punctuation">,</span> <span class="token script language-javascript keyword">new</span> <span class="token script language-javascript class-name">Date</span><span class="token script language-javascript punctuation">(</span><span class="token script language-javascript punctuation">)</span><span class="token script language-javascript punctuation">)</span><span class="token script language-javascript punctuation">;</span><br>
+</span><br>
+<span class>  <span class="token script language-javascript function">gtag</span><span class="token script language-javascript punctuation">(</span><span class="token script language-javascript string">'config'</span><span class="token script language-javascript punctuation">,</span> <span class="token script language-javascript string">'G-XXXXXXXXXX'</span><span class="token script language-javascript punctuation">)</span><span class="token script language-javascript punctuation">;</span><br>
+</span><span class><span class="token tag punctuation">&lt;/</span><span class="token tag">script</span><span class="token tag punctuation">&gt;</span></span></code></div>
+</div>
+</div>
+<h3 id="rtoc-18" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">Google Tag Managerを使用する方法（推奨）</h3>
+<p class="whitespace-pre-wrap break-words">より柔軟なタグ管理が必要な場合は、Google Tag Manager（GTM）の使用をお勧めします。</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><a class="underline" href="https://tagmanager.google.com/">Google Tag Manager</a>にアクセスしてアカウントとコンテナを作成します。</li>
+<li class="whitespace-normal break-words">GTMのコンテナタグをサイトに設置します。</li>
+<li class="whitespace-normal break-words">GTM内でGA4設定タグを作成します：
+<ul>
+<li class="whitespace-normal break-words">「タグ」→「新規」→「Googleアナリティクス: GA4設定」を選択</li>
+<li class="whitespace-normal break-words">測定IDを入力</li>
+<li class="whitespace-normal break-words">トリガーを「All Pages」に設定</li>
+<li class="whitespace-normal break-words">保存して公開</li>
+</ul>
+</li>
+</ol>
+<p class="whitespace-pre-wrap break-words">GTMを使用すると、将来的に追加のイベントトラッキングやコンバージョントラッキングの設定が容易になります。</p>
+<h3 id="rtoc-19" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">コードの設置確認</h3>
+<p class="whitespace-pre-wrap break-words">トラッキングコードの設置が完了したら、正しく動作しているか確認します：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">GA4の「リアルタイム」レポートにアクセスします。</li>
+<li class="whitespace-normal break-words">自分でサイトを訪問してみて、リアルタイムレポートにアクセスが表示されるか確認します。</li>
+<li class="whitespace-normal break-words">表示されない場合は、以下を確認してください：
+<ul>
+<li class="whitespace-normal break-words">コードが正しく設置されているか</li>
+<li class="whitespace-normal break-words">サイトのキャッシュをクリアしたか</li>
+<li class="whitespace-normal break-words">アドブロッカーなどの拡張機能を無効にしているか</li>
+</ul>
+</li>
+</ol>
+<h2 id="rtoc-20" class="text-xl font-bold text-text-200 mt-1 -mb-0.5">WordPressサイトでのGA4設定方法（プラグイン活用）</h2>
+<p class="whitespace-pre-wrap break-words">WordPressを使用している場合、プラグインを利用することでコードを直接編集せずにGA4を設定できます。</p>
+<h3 id="rtoc-21" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">おすすめのWordPressプラグイン</h3>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>Google Site Kit</strong>（Googleの公式プラグイン）
+<ul>
+<li class="whitespace-normal break-words">Google製のため信頼性が高い</li>
+<li class="whitespace-normal break-words">Search ConsoleやGoogle AdSenseなど他のGoogleサービスとの連携も簡単</li>
+<li class="whitespace-normal break-words">設定が非常にシンプル</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>MonsterInsights</strong>
+<ul>
+<li class="whitespace-normal break-words">直感的なインターフェースで設定が簡単</li>
+<li class="whitespace-normal break-words">基本的な機能は無料、高度な機能は有料プランで提供</li>
+<li class="whitespace-normal break-words">eコマース機能やフォーム追跡などの拡張機能も充実</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>GA Google Analytics</strong>
+<ul>
+<li class="whitespace-normal break-words">シンプルで軽量なプラグイン</li>
+<li class="whitespace-normal break-words">基本的なGA4設定に特化</li>
+<li class="whitespace-normal break-words">余計な機能がなく、サイト速度への影響が少ない</li>
+</ul>
+</li>
+</ol>
+<h3 id="rtoc-22" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">Google Site Kitの設定手順</h3>
+<p class="whitespace-pre-wrap break-words">最も簡単かつ公式なプラグインであるGoogle Site Kitを使った設定手順を紹介します：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">WordPressの管理画面から「プラグイン」→「新規追加」をクリックします。</li>
+<li class="whitespace-normal break-words">検索欄に「Google Site Kit」と入力して検索します。</li>
+<li class="whitespace-normal break-words">「今すぐインストール」→「有効化」をクリックします。</li>
+<li class="whitespace-normal break-words">画面上部に表示される「Site Kitを設定」をクリックします。</li>
+<li class="whitespace-normal break-words">Google アカウントでログインし、必要な権限を許可します。</li>
+<li class="whitespace-normal break-words">サイトの所有権を確認します（Search Consoleとの連携が必要）。</li>
+<li class="whitespace-normal break-words">「Analyticsの設定」でGA4を選択します。</li>
+<li class="whitespace-normal break-words">既存のGA4プロパティがある場合は選択し、ない場合は新規作成します。</li>
+<li class="whitespace-normal break-words">設定完了後、WordPressのダッシュボードでアナリティクスデータを確認できるようになります。</li>
+</ol>
+<h3 id="rtoc-23" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">プラグインでの注意点</h3>
+<ul>
+<li class="whitespace-normal break-words">プラグインが最新のGA4仕様に対応しているか確認してください。</li>
+<li class="whitespace-normal break-words">複数のアナリティクスプラグインを同時に使用すると、重複してトラッキングコードが挿入される可能性があります。</li>
+<li class="whitespace-normal break-words">プラグインのアップデートを定期的に行い、最新の機能や修正を適用しましょう。</li>
+</ul>
+<h2 id="rtoc-24" class="text-xl font-bold text-text-200 mt-1 -mb-0.5">GA4の基本設定項目と推奨設定</h2>
+<p class="whitespace-pre-wrap break-words">GA4のアカウントとトラッキングコードの設置が完了したら、より効果的な分析のために以下の基本設定を行いましょう。</p>
+<h3 id="rtoc-25" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">データ保持期間の設定</h3>
+<p class="whitespace-pre-wrap break-words">デフォルトでは、ユーザーとイベントデータの保持期間は14ヶ月に設定されています。より長期的な分析をする場合は延長しましょう。</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">管理ページに移動します。</li>
+<li class="whitespace-normal break-words">「データ設定」→「データ保持」をクリックします。</li>
+<li class="whitespace-normal break-words">「イベントデータの保持期間」を「14ヶ月」から「50ヶ月」に変更します。</li>
+<li class="whitespace-normal break-words">「保存」をクリックします。</li>
+</ol>
+<h3 id="rtoc-26" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">内部トラフィックの除外</h3>
+<p class="whitespace-pre-wrap break-words">自社スタッフのアクセスを除外することで、より正確なデータ分析が可能になります。</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">管理ページから「データストリーム」をクリックします。</li>
+<li class="whitespace-normal break-words">設定したデータストリームをクリックします。</li>
+<li class="whitespace-normal break-words">「トラフィックの設定」の「内部トラフィックの定義」をクリックします。</li>
+<li class="whitespace-normal break-words">「作成」をクリックし、名前（例: 「社内トラフィック」）を入力します。</li>
+<li class="whitespace-normal break-words">条件として「IPアドレス」を選択し、社内のIPアドレスを入力します。</li>
+<li class="whitespace-normal break-words">「作成」をクリックして保存します。</li>
+</ol>
+<h3 id="rtoc-27" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">拡張測定の設定</h3>
+<p class="whitespace-pre-wrap break-words">GA4では「拡張測定」機能により、追加のコードなしで様々なユーザーアクションを自動的に計測できます。</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">データストリームの設定画面で「拡張測定」を確認します。</li>
+<li class="whitespace-normal break-words">デフォルトではオンになっていますが、必要に応じて個別の測定項目（スクロール、外部リンクのクリック、サイト内検索など）を調整できます。</li>
+</ol>
+<h3 id="rtoc-28" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">ユーザープロパティの設定</h3>
+<p class="whitespace-pre-wrap break-words">ユーザーの属性情報を定義することで、セグメント分析が可能になります。</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">管理画面から「カスタム定義」→「ユーザープロパティ」に移動します。</li>
+<li class="whitespace-normal break-words">「ユーザープロパティを作成」をクリックします。</li>
+<li class="whitespace-normal break-words">ユーザープロパティ名（例: 「会員タイプ」）とスコープを設定します。</li>
+<li class="whitespace-normal break-words">「保存」をクリックします。</li>
+</ol>
+<h3 id="rtoc-29" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">Googleシグナルの有効化</h3>
+<p class="whitespace-pre-wrap break-words">クロスデバイスでのユーザー行動を把握するには、Googleシグナルを有効にします。</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">管理画面から「データ設定」→「データ収集」をクリックします。</li>
+<li class="whitespace-normal break-words">「Googleシグナル」を有効にします。</li>
+</ol>
+<p class="whitespace-pre-wrap break-words">これにより、Googleアカウントにログインしているユーザーの行動をデバイスを跨いで分析できるようになります。</p>
+<h2 id="rtoc-30" class="text-xl font-bold text-text-200 mt-1 -mb-0.5">重要なイベント設定とカスタマイズ方法</h2>
+<p class="whitespace-pre-wrap break-words">GA4はイベントベースの測定モデルを採用しているため、サイト上の重要なユーザーアクションをイベントとして設定することが重要です。</p>
+<h3 id="rtoc-31" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">GA4の自動収集イベント</h3>
+<p class="whitespace-pre-wrap break-words">GA4では以下のイベントが自動的に収集されます：</p>
+<ul>
+<li class="whitespace-normal break-words"><strong>first_visit</strong>: ユーザーの初回訪問</li>
+<li class="whitespace-normal break-words"><strong>session_start</strong>: セッション開始</li>
+<li class="whitespace-normal break-words"><strong>page_view</strong>: ページ閲覧</li>
+<li class="whitespace-normal break-words"><strong>user_engagement</strong>: ユーザーエンゲージメント（15秒以上のアクティブな滞在）</li>
+</ul>
+<h3 id="rtoc-32" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">拡張測定イベント</h3>
+<p class="whitespace-pre-wrap break-words">拡張測定を有効にすると、以下のイベントも自動的に収集されます：</p>
+<ul>
+<li class="whitespace-normal break-words"><strong>scroll</strong>: ページの90%までスクロール</li>
+<li class="whitespace-normal break-words"><strong>click</strong>: 外部リンクのクリック</li>
+<li class="whitespace-normal break-words"><strong>view_search_results</strong>: サイト内検索結果の表示</li>
+<li class="whitespace-normal break-words"><strong>video_</strong>*: 動画の再生、一時停止など</li>
+<li class="whitespace-normal break-words"><strong>file_download</strong>: ファイルのダウンロード</li>
+</ul>
+<h3 id="rtoc-33" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">カスタムイベントの設定</h3>
+<p class="whitespace-pre-wrap break-words">サイト固有の重要なアクションはカスタムイベントとして設定します：</p>
+<h4 class="text-base font-bold text-text-200 mt-1">Google Tag Managerを使った設定（推奨）</h4>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">GTMでタグを新規作成します。</li>
+<li class="whitespace-normal break-words">タグタイプとして「Googleアナリティクス: GA4イベント」を選択します。</li>
+<li class="whitespace-normal break-words">イベント名とパラメータを設定します。</li>
+<li class="whitespace-normal break-words">適切なトリガーを設定します（例: 特定のボタンクリック）。</li>
+<li class="whitespace-normal break-words">保存して公開します。</li>
+</ol>
+<h4 class="text-base font-bold text-text-200 mt-1">直接コードを使った設定</h4>
+<div class="relative flex flex-col rounded-lg">
+<div class="text-text-300 absolute pl-3 pt-2.5 text-xs"></div>
+<div>
+<div class="prismjs code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-javascript"><span class><span class="token function">gtag</span><span class="token punctuation">(</span><span class="token string">'event'</span><span class="token punctuation">,</span> <span class="token string">'イベント名'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><br>
+</span><span class>  <span class="token string-property property">'パラメータ名'</span><span class="token operator">:</span> <span class="token string">'パラメータ値'</span><br>
+</span><span class><span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></span></code></div>
+</div>
+</div>
+<h3 id="rtoc-34" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">重要なイベントをコンバージョンに設定</h3>
+<p class="whitespace-pre-wrap break-words">ビジネス目標に直結するイベントはコンバージョンとして設定します：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">「イベント」画面で、コンバージョンに設定したいイベントを見つけます。</li>
+<li class="whitespace-normal break-words">イベント名の横にある「マーク」列のスイッチをオンにします。</li>
+</ol>
+<p class="whitespace-pre-wrap break-words">または、カスタムコンバージョンを新規作成する場合：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">管理画面から「イベント」→「コンバージョン」に移動します。</li>
+<li class="whitespace-normal break-words">「新しいコンバージョンイベント」をクリックします。</li>
+<li class="whitespace-normal break-words">イベント名を入力して「保存」をクリックします。</li>
+</ol>
+<h3 id="rtoc-35" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">eコマースの設定</h3>
+<p class="whitespace-pre-wrap break-words">オンラインショップの場合、eコマース機能を活用してより詳細な購買分析が可能になります：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">データストリーム設定で「拡張eコマース測定を有効にする」をオンにします。</li>
+<li class="whitespace-normal break-words">以下のようなコードをチェックアウトプロセスに実装します：</li>
+</ol>
+<div class="relative flex flex-col rounded-lg">
+<div>
+<div class="prismjs code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-javascript"><span class><span class="token function">gtag</span><span class="token punctuation">(</span><span class="token string">'event'</span><span class="token punctuation">,</span> <span class="token string">'purchase'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><br>
+</span><span class>  <span class="token literal-property property">transaction_id</span><span class="token operator">:</span> <span class="token string">'注文ID'</span><span class="token punctuation">,</span><br>
+</span><span class>  <span class="token literal-property property">value</span><span class="token operator">:</span> <span class="token number">10000</span><span class="token punctuation">,</span><br>
+</span><span class>  <span class="token literal-property property">currency</span><span class="token operator">:</span> <span class="token string">'JPY'</span><span class="token punctuation">,</span><br>
+</span><span class>  <span class="token literal-property property">items</span><span class="token operator">:</span> <span class="token punctuation">[</span><br>
+</span><span class>    <span class="token punctuation">{</span><br>
+</span><span class>      <span class="token literal-property property">item_id</span><span class="token operator">:</span> <span class="token string">'商品ID'</span><span class="token punctuation">,</span><br>
+</span><span class>      <span class="token literal-property property">item_name</span><span class="token operator">:</span> <span class="token string">'商品名'</span><span class="token punctuation">,</span><br>
+</span><span class>      <span class="token literal-property property">price</span><span class="token operator">:</span> <span class="token number">5000</span><span class="token punctuation">,</span><br>
+</span><span class>      <span class="token literal-property property">quantity</span><span class="token operator">:</span> <span class="token number">2</span><br>
+</span><span class>    <span class="token punctuation">}</span><br>
+</span><span class>  <span class="token punctuation">]</span><br>
+</span><span class><span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></span></code></div>
+</div>
+</div>
+<h2 id="rtoc-36" class="text-xl font-bold text-text-200 mt-1 -mb-0.5">GA4での基本的なレポートの見方と活用法</h2>
+<p class="whitespace-pre-wrap break-words">GA4では、直感的なインターフェースでデータを簡単に確認できます。基本的なレポートの見方と活用法を解説します。</p>
+<h3 id="rtoc-37" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">レポートのナビゲーション</h3>
+<p class="whitespace-pre-wrap break-words">GA4のレポートは左側のナビゲーションメニューから以下のカテゴリにアクセスできます：</p>
+<ul>
+<li class="whitespace-normal break-words"><strong>リアルタイム</strong>: 現在サイトを訪れているユーザーの情報をリアルタイムで確認できます。トラッキングコードの設置確認にも役立ちます。</li>
+<li class="whitespace-normal break-words"><strong>ライフサイクル</strong>: 集客、エンゲージメント、収益化、定着に関するレポートが含まれています。</li>
+<li class="whitespace-normal break-words"><strong>ユーザー</strong>: ユーザー属性やユーザーパスなど、訪問者に関する詳しい情報を確認できます。</li>
+<li class="whitespace-normal break-words"><strong>イベント</strong>: サイト上で発生したイベントの詳細を確認できます。</li>
+<li class="whitespace-normal break-words"><strong>探索</strong>: カスタマイズ可能な詳細な分析ツールです。複雑なクエリも作成可能です。</li>
+</ul>
+<h3 id="rtoc-38" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">主要レポートとその活用法</h3>
+<h4 class="text-base font-bold text-text-200 mt-1">1. ホームダッシュボード</h4>
+<p class="whitespace-pre-wrap break-words">GA4にログインした最初の画面がホームダッシュボードです。ここでは以下の情報が一目でわかります：</p>
+<ul>
+<li class="whitespace-normal break-words">ユーザー数、新規ユーザー数、平均エンゲージメント時間などの主要指標</li>
+<li class="whitespace-normal break-words">最近のレポートと分析情報</li>
+<li class="whitespace-normal break-words">リアルタイムユーザー数</li>
+</ul>
+<p class="whitespace-pre-wrap break-words">活用法：日々のサイト概況を素早く把握するのに最適です。特に注目すべき変化がないか確認しましょう。</p>
+<h4 class="text-base font-bold text-text-200 mt-1">2. リアルタイムレポート</h4>
+<p class="whitespace-pre-wrap break-words">現在サイトを訪れているユーザーの行動をリアルタイムで把握できます。</p>
+<ul>
+<li class="whitespace-normal break-words">現在のアクティブユーザー数</li>
+<li class="whitespace-normal break-words">過去30分間のページビューとイベント</li>
+<li class="whitespace-normal break-words">ユーザーの地域、参照元など</li>
+</ul>
+<p class="whitespace-pre-wrap break-words">活用法：新規コンテンツ公開直後の反応確認や、キャンペーン開始時の即時効果測定などに役立ちます。</p>
+<h4 class="text-base font-bold text-text-200 mt-1">3. 集客レポート</h4>
+<p class="whitespace-pre-wrap break-words">ユーザーがどこからサイトに訪れたかを詳細に分析できます。</p>
+<ul>
+<li class="whitespace-normal break-words">チャネル別（オーガニック検索、直接、参照、ソーシャルなど）の訪問者数</li>
+<li class="whitespace-normal break-words">キャンペーン効果の測定</li>
+<li class="whitespace-normal break-words">検索キーワード（Googleサーチコンソールと連携した場合）</li>
+</ul>
+<p class="whitespace-pre-wrap break-words">活用法：効果的な流入経路を特定し、マーケティング施策の最適化に役立てましょう。</p>
+<h4 class="text-base font-bold text-text-200 mt-1">4. エンゲージメントレポート</h4>
+<p class="whitespace-pre-wrap break-words">サイト内でのユーザー行動を詳細に分析できます。</p>
+<ul>
+<li class="whitespace-normal break-words">ページとスクリーン：最も人気のあるページ</li>
+<li class="whitespace-normal break-words">イベント：最も頻繁に発生するユーザーアクション</li>
+<li class="whitespace-normal break-words">コンバージョン：設定したコンバージョンの達成状況</li>
+</ul>
+<p class="whitespace-pre-wrap break-words">活用法：人気コンテンツの特定やユーザー行動パターンの分析に活用しましょう。</p>
+<h4 class="text-base font-bold text-text-200 mt-1">5. 収益化レポート（eコマースサイト向け）</h4>
+<p class="whitespace-pre-wrap break-words">eコマース機能を設定している場合、購買活動の詳細を分析できます。</p>
+<ul>
+<li class="whitespace-normal break-words">商品の売上パフォーマンス</li>
+<li class="whitespace-normal break-words">購入数、収益、平均注文額</li>
+<li class="whitespace-normal break-words">購買フローの分析</li>
+</ul>
+<p class="whitespace-pre-wrap break-words">活用法：売れ筋商品の把握や顧客購買パターンの分析に役立てましょう。</p>
+<h3 id="rtoc-39" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">レポートのカスタマイズ</h3>
+<p class="whitespace-pre-wrap break-words">GA4では、自分のニーズに合わせたカスタムレポートを作成できます：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">「レポート」タブから「ライブラリ」をクリックします。</li>
+<li class="whitespace-normal break-words">「カスタムレポートを作成」をクリックします。</li>
+<li class="whitespace-normal break-words">レポート名を入力し、必要な指標とディメンションを選択します。</li>
+<li class="whitespace-normal break-words">フィルタや表示設定を調整します。</li>
+<li class="whitespace-normal break-words">「保存」をクリックして完了です。</li>
+</ol>
+<h3 id="rtoc-40" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">探索レポートの活用</h3>
+<p class="whitespace-pre-wrap break-words">より高度な分析には、「探索」機能を活用しましょう：</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">左側のナビゲーションから「探索」をクリックします。</li>
+<li class="whitespace-normal break-words">テンプレートを選択するか、新規に作成します。</li>
+<li class="whitespace-normal break-words">自由にディメンションと指標をドラッグ＆ドロップで配置します。</li>
+<li class="whitespace-normal break-words">セグメントを作成して特定のユーザーグループを分析します。</li>
+</ol>
+<p class="whitespace-pre-wrap break-words">探索レポートでは、以下のような高度な分析が可能です：</p>
+<ul>
+<li class="whitespace-normal break-words">パスエクスプローラーでユーザーの移動経路を視覚化</li>
+<li class="whitespace-normal break-words">フリーフォーム分析で自由に指標とディメンションを組み合わせ</li>
+<li class="whitespace-normal break-words">ファネル分析でコンバージョンプロセスの離脱ポイントを特定</li>
+<li class="whitespace-normal break-words">セグメント比較で異なるユーザーグループの行動を比較</li>
+</ul>
+<h2 id="rtoc-41" class="text-xl font-bold text-text-200 mt-1 -mb-0.5">よくある設定ミスと解決方法</h2>
+<p class="whitespace-pre-wrap break-words">GA4を設定する際によくある問題とその解決方法を紹介します。</p>
+<h3 id="rtoc-42" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">1. トラッキングコードが正しく動作していない</h3>
+<p class="whitespace-pre-wrap break-words"><strong>症状</strong>: リアルタイムレポートにデータが表示されない</p>
+<p class="whitespace-pre-wrap break-words"><strong>解決方法</strong>:</p>
+<ul>
+<li class="whitespace-normal break-words">ブラウザの開発者ツールでコンソールエラーがないか確認する</li>
+<li class="whitespace-normal break-words">トラッキングコードが<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.3rem] px-1 py-px text-[0.9rem]">&lt;head&gt;</code>タグ内に正しく配置されているか確認する</li>
+<li class="whitespace-normal break-words">サイトのキャッシュをクリアする</li>
+<li class="whitespace-normal break-words">GTMを使用している場合はプレビューモードで動作確認をする</li>
+</ul>
+<h3 id="rtoc-43" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">2. 内部トラフィックが混入している</h3>
+<p class="whitespace-pre-wrap break-words"><strong>症状</strong>: 自社スタッフのアクセスがデータに含まれている</p>
+<p class="whitespace-pre-wrap break-words"><strong>解決方法</strong>:</p>
+<ul>
+<li class="whitespace-normal break-words">内部IPアドレスを除外する設定を行う</li>
+<li class="whitespace-normal break-words">社内からのアクセス時にはデバッグクッキーを使用する</li>
+<li class="whitespace-normal break-words">Google Chrome拡張機能「Google Analytics Opt-out Add-on」を社内で使用する</li>
+</ul>
+<h3 id="rtoc-44" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">3. クロスドメイントラッキングが設定されていない</h3>
+<p class="whitespace-pre-wrap break-words"><strong>症状</strong>: 複数のドメインにまたがるユーザージャーニーが追跡できない</p>
+<p class="whitespace-pre-wrap break-words"><strong>解決方法</strong>:</p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">データストリーム設定で「ドメイン間測定の構成」をクリックする</li>
+<li class="whitespace-normal break-words">関連するすべてのドメインを追加する</li>
+<li class="whitespace-normal break-words">測定IDのコンフィグ設定で<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.3rem] px-1 py-px text-[0.9rem]">allow_google_signals: true</code>を追加する</li>
+</ol>
+<div class="relative flex flex-col rounded-lg">
+<div>
+<div class="prismjs code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-javascript"><span class><span class="token function">gtag</span><span class="token punctuation">(</span><span class="token string">'config'</span><span class="token punctuation">,</span> <span class="token string">'G-XXXXXXXXXX'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><br>
+</span><span class>  <span class="token string-property property">'allow_google_signals'</span><span class="token operator">:</span> <span class="token boolean">true</span><br>
+</span><span class><span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></span></code></div>
+</div>
+</div>
+<h3 id="rtoc-45" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">4. イベントがコンバージョンとして認識されていない</h3>
+<p class="whitespace-pre-wrap break-words"><strong>症状</strong>: 設定したイベントがコンバージョンレポートに表示されない</p>
+<p class="whitespace-pre-wrap break-words"><strong>解決方法</strong>:</p>
+<ul>
+<li class="whitespace-normal break-words">イベント設定が正しく行われているか確認する</li>
+<li class="whitespace-normal break-words">イベントがコンバージョンとしてマークされているか確認する</li>
+<li class="whitespace-normal break-words">データ収集から表示まで最大24時間かかる場合があることを理解する</li>
+<li class="whitespace-normal break-words">テスト用のイベントを発火させて確認する</li>
+</ul>
+<h3 id="rtoc-46" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">5. eコマースデータが正しく計測されない</h3>
+<p class="whitespace-pre-wrap break-words"><strong>症状</strong>: 購入データや商品データが正しく記録されない</p>
+<p class="whitespace-pre-wrap break-words"><strong>解決方法</strong>:</p>
+<ul>
+<li class="whitespace-normal break-words">eコマース設定が有効になっているか確認する</li>
+<li class="whitespace-normal break-words">イベントパラメータが正しい形式で送信されているか確認する</li>
+<li class="whitespace-normal break-words">GTMのデバッグモードで適切なデータが送信されているか検証する</li>
+<li class="whitespace-normal break-words">すべての必須パラメータ（transaction_id, valueなど）が含まれているか確認する</li>
+</ul>
+<h3 id="rtoc-47" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">6. データサンプリングの問題</h3>
+<p class="whitespace-pre-wrap break-words"><strong>症状</strong>: 大量のデータがある場合にレポートが不正確になる</p>
+<p class="whitespace-pre-wrap break-words"><strong>解決方法</strong>:</p>
+<ul>
+<li class="whitespace-normal break-words">日付範囲を短くして分析する</li>
+<li class="whitespace-normal break-words">探索レポートでサンプリングを避けるため、より具体的なフィルタを使用する</li>
+<li class="whitespace-normal break-words">BigQueryエクスポートを設定して生データにアクセスする（有料）</li>
+</ul>
+<h3 id="rtoc-48" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">7. 古いUA（ユニバーサルアナリティクス）とGA4の両方が動作している</h3>
+<p class="whitespace-pre-wrap break-words"><strong>症状</strong>: データが重複して計測される</p>
+<p class="whitespace-pre-wrap break-words"><strong>解決方法</strong>:</p>
+<ul>
+<li class="whitespace-normal break-words">移行が完了したら、古いUAのタグを削除する</li>
+<li class="whitespace-normal break-words">両方のタグを並行して使用する必要がある場合は、それぞれ別のレポートで分析する</li>
+<li class="whitespace-normal break-words">GTMを使用している場合は、タグのトリガー条件を確認する</li>
+</ul>
+<h2 id="rtoc-49" class="text-xl font-bold text-text-200 mt-1 -mb-0.5">ユニバーサルアナリティクス（UA）からGA4への移行ポイント</h2>
+<p class="whitespace-pre-wrap break-words">既存のUAからGA4への移行を検討している場合、以下のポイントに注意して進めましょう。</p>
+<h3 id="rtoc-50" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">移行の基本ステップ</h3>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>並行運用期間を設ける</strong>: すぐにUAを停止せず、まずはGA4と並行して運用することで、データの比較や設定の確認が可能になります。</li>
+<li class="whitespace-normal break-words"><strong>主要指標の違いを理解する</strong>: UAとGA4では以下のような指標の定義が異なります。
+<ul>
+<li class="whitespace-normal break-words">UAの「ユーザー」と「セッション」→GA4の「アクティブユーザー」と「セッション開始」</li>
+<li class="whitespace-normal break-words">UAの「直帰率」→GA4の「エンゲージメント率」</li>
+<li class="whitespace-normal break-words">UAの「目標」→GA4の「コンバージョン」</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>データポータビリティの限界を認識する</strong>: UAからGA4への履歴データの完全な移行はできません。必要なヒストリカルデータは、CSV出力やサードパーティツールでバックアップしておきましょう。</li>
+<li class="whitespace-normal break-words"><strong>GA4の新機能を活用する</strong>: イベントベースの測定モデル、予測分析、探索レポートなど、GA4ならではの新機能を積極的に活用しましょう。</li>
+</ol>
+<h3 id="rtoc-51" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">設定の見直しポイント</h3>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>目標とコンバージョンの再設定</strong>: UAの目標設定はGA4には引き継がれません。コンバージョンとして再設定が必要です。</li>
+<li class="whitespace-normal break-words"><strong>カスタムディメンションとメトリクスの再構築</strong>: GA4ではイベントパラメータとして再設定する必要があります。</li>
+<li class="whitespace-normal break-words"><strong>フィルタの再設定</strong>: UAのビューレベルのフィルタはGA4では違う形で設定します。</li>
+<li class="whitespace-normal break-words"><strong>eコマース設定の見直し</strong>: eコマース機能を使用している場合、GA4用に再設定する必要があります。</li>
+</ol>
+<h3 id="rtoc-52" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">移行後のチェックポイント</h3>
+<ul>
+<li class="whitespace-normal break-words">主要なページビューが正しく計測されているか</li>
+<li class="whitespace-normal break-words">重要なイベントがすべて計測されているか</li>
+<li class="whitespace-normal break-words">コンバージョンが正しく記録されているか</li>
+<li class="whitespace-normal break-words">セグメント分析が期待通りに機能しているか</li>
+<li class="whitespace-normal break-words">レポートが適切にカスタマイズされているか</li>
+</ul>
+<h3 id="rtoc-53" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">参考リソース</h3>
+<ul>
+<li class="whitespace-normal break-words"><a class="underline" href="https://support.google.com/analytics/answer/10759417" target="_blank" rel="noopener noreferrer noopener noreferrer">Google公式ヘルプ: UA から GA4 への移行</a></li>
+<li class="whitespace-normal break-words"><a class="underline" href="https://www.youtube.com/GoogleAnalytics" target="_blank" rel="noopener noreferrer noopener noreferrer">Google Analytics YouTube チャンネル</a></li>
+<li class="whitespace-normal break-words"><a class="underline" href="https://blog.google/products/marketingplatform/analytics/" target="_blank" rel="noopener noreferrer noopener noreferrer">Google アナリティクス公式ブログ</a></li>
+</ul>
+<h2 id="rtoc-54" class="text-xl font-bold text-text-200 mt-1 -mb-0.5">まとめ：初心者でも始められるGA4設定のポイント</h2>
+<p class="whitespace-pre-wrap break-words">Google Analytics 4（GA4）の設定は、正しい手順さえ押さえれば初心者でも十分に行えます。本記事で解説した内容を実践すれば、ウェブサイトの分析基盤を整えることができるでしょう。</p>
+<h3 id="rtoc-55" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">GA4導入の主要ステップおさらい</h3>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>GA4アカウントとプロパティの作成</strong>: Googleアカウントを使って、GA4のアカウントとプロパティを設定します。</li>
+<li class="whitespace-normal break-words"><strong>データストリームの設定</strong>: ウェブサイトのURLを登録し、測定IDを取得します。</li>
+<li class="whitespace-normal break-words"><strong>トラッキングコードの設置</strong>: 直接タグを埋め込むか、Google Tag Managerを使用して設置します。WordPressの場合はプラグインも活用できます。</li>
+<li class="whitespace-normal break-words"><strong>基本設定の最適化</strong>: データ保持期間の延長や内部トラフィックの除外など、基本設定を最適化します。</li>
+<li class="whitespace-normal break-words"><strong>イベントとコンバージョンの設定</strong>: サイト目標に沿ったイベントを設定し、重要なものはコンバージョンとしてマークします。</li>
+<li class="whitespace-normal break-words"><strong>レポートの活用</strong>: 収集したデータを効果的に分析し、サイト改善に役立てます。</li>
+</ol>
+<h3 id="rtoc-56" class="text-lg font-bold text-text-200 mt-1 -mb-1.5">効果的なデータ分析のためのヒント</h3>
+<ul>
+<li class="whitespace-normal break-words"><strong>明確な目標設定</strong>: 何のためにデータを計測するのか、ビジネス目標を明確にしましょう。</li>
+<li class="whitespace-normal break-words"><strong>定期的な分析</strong>: 週次・月次など定期的にデータをチェックし、トレンドを把握しましょう。</li>
+<li class="whitespace-normal break-words"><strong>アクションにつなげる</strong>: データの分析結果を具体的な改善アクションにつなげることが重要です。</li>
+<li class="whitespace-normal break-words"><strong>継続的な学習</strong>: GA4は機能が豊富で常に進化しています。定期的に新機能や活用法をチェックしましょう。</li>
+</ul>
+<p class="whitespace-pre-wrap break-words">Google Analytics 4は、適切に設定して活用することで、ウェブサイトの改善やビジネス成長に大きく貢献するツールです。本記事を参考に、ぜひGA4の設定を進めてみてください。わからないことがあれば、Googleの公式ヘルプや、GA4に関するコミュニティも活用しながら、少しずつ使いこなしていきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a><span class="tags">GA4設定 · ウェブ分析 · アクセス解析 · トラッキングコード · Google Analytics 4</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/seo-beginners-complete-guide/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">SEOの始め方2025年完全ガイド｜基礎から実践まで今すぐできる対策</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/wordpress-initial-setup-guide/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">WordPressサイト制作の第一歩！必須の初期設定完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

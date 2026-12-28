@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>データ前処理技術の完全ガイド【2025年最新版】 - Re-BIRTH株式会社</title>
+<meta name="description" content="データ前処理技術の基礎から最新動向まで専門家が詳しく解説。機械学習成功の8割を占める前処理の手法、Python…">
+<link rel="canonical" href="https://re-birth-ai.com/data-preprocessing-techniques-guide-2025/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="データ前処理技術の完全ガイド【2025年最新版】 - Re-BIRTH株式会社">
+<meta property="og:description" content="データ前処理技術の基礎から最新動向まで専門家が詳しく解説。機械学習成功の8割を占める前処理の手法、Python…">
+<meta property="og:url" content="https://re-birth-ai.com/data-preprocessing-techniques-guide-2025/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2025/07/%E3%83%87%E3%83%BC%E3%82%BF%E5%89%8D%E5%87%A6%E7%90%86%E6%8A%80%E8%A1%93%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "データ前処理技術の完全ガイド【2025年最新版】", "datePublished": "2025-07-27T15:25:42+09:00", "dateModified": "2025-07-27T15:25:42+09:00", "mainEntityOfPage": "https://re-birth-ai.com/data-preprocessing-techniques-guide-2025/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2025/07/%E3%83%87%E3%83%BC%E3%82%BF%E5%89%8D%E5%87%A6%E7%90%86%E6%8A%80%E8%A1%93%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog"><header class="entry-header"><p class="entry-meta"><time datetime="2025-07-27T15:25:42+09:00">2025年7月27日</time></p><h1>データ前処理技術の完全ガイド【2025年最新版】</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2025/07/%E3%83%87%E3%83%BC%E3%82%BF%E5%89%8D%E5%87%A6%E7%90%86%E6%8A%80%E8%A1%93%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91.jpg" alt="データ前処理技術の完全ガイド【2025年最新版】" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>データ前処理技術の基礎から最新動向まで専門家が詳しく解説。機械学習成功の8割を占める前処理の手法、Python/pandasの実践テクニック、AutoML時代の新技術まで網羅した実用的ガイド。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">はじめに：機械学習プロジェクトを救った前処理の力</a></li><li class="rtoc-item"><a href="#rtoc-2">データ前処理技術とは？基本概念を理解する</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">データ前処理の定義</a></li><li class="rtoc-item"><a href="#rtoc-4">データ前処理の位置づけ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">主要なデータ前処理技術の分類</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">1. データクリーニング（Data Cleaning）</a></li><li class="rtoc-item"><a href="#rtoc-7">2. データ変換（Data Transformation）</a></li><li class="rtoc-item"><a href="#rtoc-8">3. 特徴量エンジニアリング（Feature Engineering）</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">実践的なデータ前処理手法の詳細解説</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">欠損値処理：データの穴を埋める技術</a></li><li class="rtoc-item"><a href="#rtoc-11">外れ値検出と処理：データの異常を見抜く</a></li><li class="rtoc-item"><a href="#rtoc-12">エンコーディング：カテゴリデータを数値化する</a></li><li class="rtoc-item"><a href="#rtoc-13">正規化・標準化：データのスケールを揃える</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">Python/pandasによる実践的データ前処理</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">基本的な前処理ワークフロー</a></li><li class="rtoc-item"><a href="#rtoc-16">特徴量エンジニアリングの実践</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">最新のデータ前処理技術動向</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">AutoMLによる前処理自動化</a></li><li class="rtoc-item"><a href="#rtoc-19">生成AI時代の前処理技術</a></li><li class="rtoc-item"><a href="#rtoc-20">エッジAIに向けた軽量化前処理</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-21">業界別前処理ベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-22">金融業界：リスク管理とコンプライアンス重視</a></li><li class="rtoc-item"><a href="#rtoc-23">医療・ヘルスケア：プライバシーと精度の両立</a></li><li class="rtoc-item"><a href="#rtoc-24">小売・EC：顧客行動分析に特化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-25">パフォーマンス最適化とスケーラビリティ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-26">大規模データ処理のための技術</a></li><li class="rtoc-item"><a href="#rtoc-27">メモリ効率化テクニック</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-28">前処理品質保証とテスト</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-29">データ品質テストフレームワーク</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-30">今後の展望と新技術</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-31">1. 量子コンピューティングによる前処理</a></li><li class="rtoc-item"><a href="#rtoc-32">2. 連合学習における分散前処理</a></li><li class="rtoc-item"><a href="#rtoc-33">3. 自動特徴量生成の進化</a></li><li class="rtoc-item"><a href="#rtoc-34">4. リアルタイムストリーミング前処理</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-35">まとめ：データ前処理技術の重要性と未来</a></li></ol></div><h2 id="rtoc-1" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">はじめに：機械学習プロジェクトを救った前処理の力</h2>
+<p class="whitespace-normal break-words">私がデータ前処理の重要性を痛感したのは、2023年の夏、ある小売企業の売上予測プロジェクトでした。最初のモデルは精度がわずか60%という散々な結果。しかし、3週間かけて丁寧にデータ前処理を行った結果、同じアルゴリズムで精度が92%まで向上したのです。</p>
+<p class="whitespace-normal break-words">その時、私は機械学習における「Garbage In, Garbage Out（ゴミを入れればゴミが出る）」という格言の真の意味を理解しました。どんなに最新のアルゴリズムを使っても、データが適切に前処理されていなければ、期待する結果は得られません。</p>
+<p class="whitespace-normal break-words"><strong>「機械学習は前処理が8割」</strong></p>
+<p class="whitespace-normal break-words">これはデータサイエンス業界でよく言われる言葉ですが、私の経験からも間違いありません。2025年現在、AutoMLや生成AIの普及により機械学習のハードルは下がりましたが、だからこそデータ前処理の重要性はより一層高まっています。</p>
+<p class="whitespace-normal break-words">この記事では、データ前処理技術の基礎から最新動向まで、実践的な観点から包括的に解説していきます。初心者の方から経験豊富なデータサイエンティストまで、すべての方にとって価値のある内容をお届けします。</p>
+<h2 id="rtoc-2" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">データ前処理技術とは？基本概念を理解する</h2>
+<h3 id="rtoc-3" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">データ前処理の定義</h3>
+<p class="whitespace-normal break-words">データ前処理とは、機械学習アルゴリズムに入力する前に、収集した生データを「学習しやすい形」に変換・整備する一連の作業です。料理に例えるなら、食材を洗い、皮をむき、適切なサイズにカットして下ごしらえを行うプロセスに相当します。</p>
+<p class="whitespace-normal break-words"><strong>なぜデータ前処理が必要なのか？</strong></p>
+<p class="whitespace-normal break-words">現実世界のデータは、機械学習にそのまま使える状態ではありません。以下のような問題を抱えています：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>欠損値（Missing Values）</strong>：データの一部が抜けている</li>
+<li class="whitespace-normal break-words"><strong>外れ値（Outliers）</strong>：極端に大きい・小さい値が含まれている</li>
+<li class="whitespace-normal break-words"><strong>データ型の不整合</strong>：文字列と数値が混在している</li>
+<li class="whitespace-normal break-words"><strong>スケールの違い</strong>：年収（数百万円）と年齢（数十歳）のような単位の違い</li>
+<li class="whitespace-normal break-words"><strong>ノイズデータ</strong>：入力ミスや測定エラーによる不正確なデータ</li>
+</ul>
+<h3 id="rtoc-4" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">データ前処理の位置づけ</h3>
+<p class="whitespace-normal break-words">機械学習プロジェクトの全体像において、データ前処理は以下の位置に配置されます：</p>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">段階</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">作業内容</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">全体に占める割合</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">1. 要件定義</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">問題設定・仮説立案</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">10%</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>2. データ前処理</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>データクリーニング・変換</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>60-80%</strong></td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">3. モデル構築</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">アルゴリズム選択・学習</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">10-20%</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">4. 評価・調整</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">性能評価・ハイパーパラメータ調整</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">5-10%</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">5. 運用・監視</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">デプロイ・継続的改善</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">5-10%</td>
+</tr>
+</tbody>
+</table>
+<p class="whitespace-normal break-words">この表からも分かるように、データ前処理は機械学習プロジェクトの大部分を占める重要な工程なのです。</p>
+<h2 id="rtoc-5" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">主要なデータ前処理技術の分類</h2>
+<p class="whitespace-normal break-words">データ前処理技術は、その目的と手法により大きく3つのカテゴリに分類されます。</p>
+<h3 id="rtoc-6" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">1. データクリーニング（Data Cleaning）</h3>
+<p class="whitespace-normal break-words"><strong>目的：</strong> データの品質を向上させ、エラーや不整合を除去する</p>
+<p class="whitespace-normal break-words"><strong>主な手法：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">欠損値処理（Missing Value Imputation）</li>
+<li class="whitespace-normal break-words">外れ値検出・除去（Outlier Detection）</li>
+<li class="whitespace-normal break-words">重複データ除去（Duplicate Removal）</li>
+<li class="whitespace-normal break-words">データ型変換（Data Type Conversion）</li>
+</ul>
+<h3 id="rtoc-7" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">2. データ変換（Data Transformation）</h3>
+<p class="whitespace-normal break-words"><strong>目的：</strong> 機械学習アルゴリズムが効率的に学習できる形式にデータを変換する</p>
+<p class="whitespace-normal break-words"><strong>主な手法：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">正規化・標準化（Normalization/Standardization）</li>
+<li class="whitespace-normal break-words">エンコーディング（Encoding）</li>
+<li class="whitespace-normal break-words">特徴量スケーリング（Feature Scaling）</li>
+<li class="whitespace-normal break-words">対数変換・べき乗変換（Log/Power Transformation）</li>
+</ul>
+<h3 id="rtoc-8" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">3. 特徴量エンジニアリング（Feature Engineering）</h3>
+<p class="whitespace-normal break-words"><strong>目的：</strong> 既存データから新しい特徴量を作成し、モデルの予測精度を向上させる</p>
+<p class="whitespace-normal break-words"><strong>主な手法：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">特徴量選択（Feature Selection）</li>
+<li class="whitespace-normal break-words">次元削減（Dimensionality Reduction）</li>
+<li class="whitespace-normal break-words">特徴量生成（Feature Creation）</li>
+<li class="whitespace-normal break-words">特徴量結合（Feature Combination）</li>
+</ul>
+<h2 id="rtoc-9" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">実践的なデータ前処理手法の詳細解説</h2>
+<h3 id="rtoc-10" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">欠損値処理：データの穴を埋める技術</h3>
+<p class="whitespace-normal break-words">欠損値は現実のデータセットに必ずと言っていいほど存在する問題です。適切に処理しないと、モデルの性能に大きな悪影響を与えます。</p>
+<p class="whitespace-normal break-words"><strong>主要な欠損値処理手法：</strong></p>
+<p class="whitespace-normal break-words"><strong>1. 削除法（Deletion Methods）</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 完全削除法（Listwise Deletion）</span>
+df_clean <span class="token">=</span> df<span class="token">.</span>dropna<span class="token">(</span><span class="token">)</span>
+
+<span class="token"># 特定列のみ削除</span>
+df_clean <span class="token">=</span> df<span class="token">.</span>dropna<span class="token">(</span>subset<span class="token">=</span><span class="token">[</span><span class="token">'重要な列名'</span><span class="token">]</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>2. 補完法（Imputation Methods）</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">import</span> pandas <span class="token">as</span> pd
+<span class="token">from</span> sklearn<span class="token">.</span>impute <span class="token">import</span> SimpleImputer
+
+<span class="token"># 平均値補完</span>
+mean_imputer <span class="token">=</span> SimpleImputer<span class="token">(</span>strategy<span class="token">=</span><span class="token">'mean'</span><span class="token">)</span>
+df<span class="token">[</span><span class="token">'数値列'</span><span class="token">]</span> <span class="token">=</span> mean_imputer<span class="token">.</span>fit_transform<span class="token">(</span>df<span class="token">[</span><span class="token">[</span><span class="token">'数値列'</span><span class="token">]</span><span class="token">]</span><span class="token">)</span>
+
+<span class="token"># 最頻値補完</span>
+mode_imputer <span class="token">=</span> SimpleImputer<span class="token">(</span>strategy<span class="token">=</span><span class="token">'most_frequent'</span><span class="token">)</span>
+df<span class="token">[</span><span class="token">'カテゴリ列'</span><span class="token">]</span> <span class="token">=</span> mode_imputer<span class="token">.</span>fit_transform<span class="token">(</span>df<span class="token">[</span><span class="token">[</span><span class="token">'カテゴリ列'</span><span class="token">]</span><span class="token">]</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>3. 高度な補完法</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">from</span> sklearn<span class="token">.</span>experimental <span class="token">import</span> enable_iterative_imputer
+<span class="token">from</span> sklearn<span class="token">.</span>impute <span class="token">import</span> IterativeImputer
+
+<span class="token"># 反復補完法（他の変数を使って予測）</span>
+iterative_imputer <span class="token">=</span> IterativeImputer<span class="token">(</span>random_state<span class="token">=</span><span class="token">42</span><span class="token">)</span>
+df_imputed <span class="token">=</span> pd<span class="token">.</span>DataFrame<span class="token">(</span>
+    iterative_imputer<span class="token">.</span>fit_transform<span class="token">(</span>df_numeric<span class="token">)</span><span class="token">,</span>
+    columns<span class="token">=</span>df_numeric<span class="token">.</span>columns
+<span class="token">)</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-11" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">外れ値検出と処理：データの異常を見抜く</h3>
+<p class="whitespace-normal break-words">外れ値は分析結果を大きく歪める可能性があるため、適切な検出と処理が必要です。</p>
+<p class="whitespace-normal break-words"><strong>統計的手法による外れ値検出：</strong></p>
+<p class="whitespace-normal break-words"><strong>1. IQR法（四分位範囲法）</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">def</span> <span class="token">detect_outliers_iqr</span><span class="token">(</span>data<span class="token">,</span> column<span class="token">)</span><span class="token">:</span>
+    Q1 <span class="token">=</span> data<span class="token">[</span>column<span class="token">]</span><span class="token">.</span>quantile<span class="token">(</span><span class="token">0.25</span><span class="token">)</span>
+    Q3 <span class="token">=</span> data<span class="token">[</span>column<span class="token">]</span><span class="token">.</span>quantile<span class="token">(</span><span class="token">0.75</span><span class="token">)</span>
+    IQR <span class="token">=</span> Q3 <span class="token">-</span> Q1
+    
+    lower_bound <span class="token">=</span> Q1 <span class="token">-</span> <span class="token">1.5</span> <span class="token">*</span> IQR
+    upper_bound <span class="token">=</span> Q3 <span class="token">+</span> <span class="token">1.5</span> <span class="token">*</span> IQR
+    
+    outliers <span class="token">=</span> data<span class="token">[</span><span class="token">(</span>data<span class="token">[</span>column<span class="token">]</span> <span class="token">&lt;</span> lower_bound<span class="token">)</span> <span class="token">|</span> 
+                   <span class="token">(</span>data<span class="token">[</span>column<span class="token">]</span> <span class="token">&gt;</span> upper_bound<span class="token">)</span><span class="token">]</span>
+    <span class="token">return</span> outliers</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>2. Z-Score法</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">import</span> numpy <span class="token">as</span> np
+<span class="token">from</span> scipy <span class="token">import</span> stats
+
+<span class="token">def</span> <span class="token">detect_outliers_zscore</span><span class="token">(</span>data<span class="token">,</span> column<span class="token">,</span> threshold<span class="token">=</span><span class="token">3</span><span class="token">)</span><span class="token">:</span>
+    z_scores <span class="token">=</span> np<span class="token">.</span><span class="token">abs</span><span class="token">(</span>stats<span class="token">.</span>zscore<span class="token">(</span>data<span class="token">[</span>column<span class="token">]</span><span class="token">.</span>dropna<span class="token">(</span><span class="token">)</span><span class="token">)</span><span class="token">)</span>
+    outliers <span class="token">=</span> data<span class="token">[</span>z_scores <span class="token">&gt;</span> threshold<span class="token">]</span>
+    <span class="token">return</span> outliers</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>3. Isolation Forest（機械学習による外れ値検出）</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">from</span> sklearn<span class="token">.</span>ensemble <span class="token">import</span> IsolationForest
+
+<span class="token">def</span> <span class="token">detect_outliers_isolation_forest</span><span class="token">(</span>data<span class="token">,</span> contamination<span class="token">=</span><span class="token">0.1</span><span class="token">)</span><span class="token">:</span>
+    isolation_forest <span class="token">=</span> IsolationForest<span class="token">(</span>
+        contamination<span class="token">=</span>contamination<span class="token">,</span> 
+        random_state<span class="token">=</span><span class="token">42</span>
+    <span class="token">)</span>
+    outlier_labels <span class="token">=</span> isolation_forest<span class="token">.</span>fit_predict<span class="token">(</span>data<span class="token">)</span>
+    outliers <span class="token">=</span> data<span class="token">[</span>outlier_labels <span class="token">==</span> <span class="token">-</span><span class="token">1</span><span class="token">]</span>
+    <span class="token">return</span> outliers</code></pre>
+</div>
+</div>
+<h3 id="rtoc-12" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">エンコーディング：カテゴリデータを数値化する</h3>
+<p class="whitespace-normal break-words">機械学習アルゴリズムは基本的に数値データしか扱えないため、文字列データを数値に変換する必要があります。</p>
+<p class="whitespace-normal break-words"><strong>主要なエンコーディング手法：</strong></p>
+<p class="whitespace-normal break-words"><strong>1. Label Encoding</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">from</span> sklearn<span class="token">.</span>preprocessing <span class="token">import</span> LabelEncoder
+
+<span class="token"># 順序性のあるカテゴリデータに適用</span>
+le <span class="token">=</span> LabelEncoder<span class="token">(</span><span class="token">)</span>
+df<span class="token">[</span><span class="token">'教育レベル_encoded'</span><span class="token">]</span> <span class="token">=</span> le<span class="token">.</span>fit_transform<span class="token">(</span>df<span class="token">[</span><span class="token">'教育レベル'</span><span class="token">]</span><span class="token">)</span>
+<span class="token"># 例：['高校', '大学', '大学院'] → [0, 1, 2]</span></code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>2. One-Hot Encoding</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 順序性のないカテゴリデータに適用</span>
+df_encoded <span class="token">=</span> pd<span class="token">.</span>get_dummies<span class="token">(</span>df<span class="token">,</span> columns<span class="token">=</span><span class="token">[</span><span class="token">'都道府県'</span><span class="token">]</span><span class="token">,</span> prefix<span class="token">=</span><span class="token">'都道府県'</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>3. Target Encoding</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">def</span> <span class="token">target_encoding</span><span class="token">(</span>data<span class="token">,</span> categorical_col<span class="token">,</span> target_col<span class="token">)</span><span class="token">:</span>
+    target_mean <span class="token">=</span> data<span class="token">.</span>groupby<span class="token">(</span>categorical_col<span class="token">)</span><span class="token">[</span>target_col<span class="token">]</span><span class="token">.</span>mean<span class="token">(</span><span class="token">)</span>
+    data<span class="token">[</span><span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">categorical_col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_target_encoded'</span><span class="token">]</span> <span class="token">=</span> data<span class="token">[</span>categorical_col<span class="token">]</span><span class="token">.</span><span class="token">map</span><span class="token">(</span>target_mean<span class="token">)</span>
+    <span class="token">return</span> data</code></pre>
+</div>
+</div>
+<h3 id="rtoc-13" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">正規化・標準化：データのスケールを揃える</h3>
+<p class="whitespace-normal break-words">異なるスケールの特徴量を持つデータでは、大きな値を持つ特徴量がモデルに過度な影響を与える可能性があります。</p>
+<p class="whitespace-normal break-words"><strong>主要な手法：</strong></p>
+<p class="whitespace-normal break-words"><strong>1. Min-Max正規化（0-1スケーリング）</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">from</span> sklearn<span class="token">.</span>preprocessing <span class="token">import</span> MinMaxScaler
+
+scaler <span class="token">=</span> MinMaxScaler<span class="token">(</span><span class="token">)</span>
+df_normalized <span class="token">=</span> pd<span class="token">.</span>DataFrame<span class="token">(</span>
+    scaler<span class="token">.</span>fit_transform<span class="token">(</span>df_numeric<span class="token">)</span><span class="token">,</span>
+    columns<span class="token">=</span>df_numeric<span class="token">.</span>columns
+<span class="token">)</span></code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>2. 標準化（Z-Score正規化）</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">from</span> sklearn<span class="token">.</span>preprocessing <span class="token">import</span> StandardScaler
+
+scaler <span class="token">=</span> StandardScaler<span class="token">(</span><span class="token">)</span>
+df_standardized <span class="token">=</span> pd<span class="token">.</span>DataFrame<span class="token">(</span>
+    scaler<span class="token">.</span>fit_transform<span class="token">(</span>df_numeric<span class="token">)</span><span class="token">,</span>
+    columns<span class="token">=</span>df_numeric<span class="token">.</span>columns
+<span class="token">)</span></code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>3. Robust Scaler（外れ値に頑健なスケーリング）</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">from</span> sklearn<span class="token">.</span>preprocessing <span class="token">import</span> RobustScaler
+
+scaler <span class="token">=</span> RobustScaler<span class="token">(</span><span class="token">)</span>
+df_robust_scaled <span class="token">=</span> pd<span class="token">.</span>DataFrame<span class="token">(</span>
+    scaler<span class="token">.</span>fit_transform<span class="token">(</span>df_numeric<span class="token">)</span><span class="token">,</span>
+    columns<span class="token">=</span>df_numeric<span class="token">.</span>columns
+<span class="token">)</span></code></pre>
+</div>
+</div>
+<h2 id="rtoc-14" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">Python/pandasによる実践的データ前処理</h2>
+<h3 id="rtoc-15" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">基本的な前処理ワークフロー</h3>
+<p class="whitespace-normal break-words">実際のプロジェクトで使用している標準的なワークフローを紹介します：</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">import</span> pandas <span class="token">as</span> pd
+<span class="token">import</span> numpy <span class="token">as</span> np
+<span class="token">from</span> sklearn<span class="token">.</span>preprocessing <span class="token">import</span> StandardScaler<span class="token">,</span> LabelEncoder
+<span class="token">import</span> matplotlib<span class="token">.</span>pyplot <span class="token">as</span> plt
+<span class="token">import</span> seaborn <span class="token">as</span> sns
+
+<span class="token">class</span> <span class="token">DataPreprocessor</span><span class="token">:</span>
+    <span class="token">def</span> <span class="token">__init__</span><span class="token">(</span>self<span class="token">,</span> df<span class="token">)</span><span class="token">:</span>
+        self<span class="token">.</span>df <span class="token">=</span> df<span class="token">.</span>copy<span class="token">(</span><span class="token">)</span>
+        self<span class="token">.</span>numeric_columns <span class="token">=</span> <span class="token">[</span><span class="token">]</span>
+        self<span class="token">.</span>categorical_columns <span class="token">=</span> <span class="token">[</span><span class="token">]</span>
+        self<span class="token">.</span>preprocessing_steps <span class="token">=</span> <span class="token">[</span><span class="token">]</span>
+    
+    <span class="token">def</span> <span class="token">analyze_data</span><span class="token">(</span>self<span class="token">)</span><span class="token">:</span>
+        <span class="token triple-quoted-string">"""データの基本情報を分析"""</span>
+        <span class="token">print</span><span class="token">(</span><span class="token">"=== データ基本情報 ==="</span><span class="token">)</span>
+        <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"データ形状: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">self</span><span class="token string-interpolation interpolation">.</span><span class="token string-interpolation interpolation">df</span><span class="token string-interpolation interpolation">.</span><span class="token string-interpolation interpolation">shape</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span>
+        <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"欠損値の数:\n</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">self</span><span class="token string-interpolation interpolation">.</span><span class="token string-interpolation interpolation">df</span><span class="token string-interpolation interpolation">.</span><span class="token string-interpolation interpolation">isnull</span><span class="token string-interpolation interpolation">(</span><span class="token string-interpolation interpolation">)</span><span class="token string-interpolation interpolation">.</span><span class="token string-interpolation interpolation">sum</span><span class="token string-interpolation interpolation">(</span><span class="token string-interpolation interpolation">)</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span>
+        <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"データ型:\n</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">self</span><span class="token string-interpolation interpolation">.</span><span class="token string-interpolation interpolation">df</span><span class="token string-interpolation interpolation">.</span><span class="token string-interpolation interpolation">dtypes</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span>
+        
+        <span class="token"># 数値列とカテゴリ列を自動識別</span>
+        self<span class="token">.</span>numeric_columns <span class="token">=</span> self<span class="token">.</span>df<span class="token">.</span>select_dtypes<span class="token">(</span>
+            include<span class="token">=</span><span class="token">[</span>np<span class="token">.</span>number<span class="token">]</span><span class="token">)</span><span class="token">.</span>columns<span class="token">.</span>tolist<span class="token">(</span><span class="token">)</span>
+        self<span class="token">.</span>categorical_columns <span class="token">=</span> self<span class="token">.</span>df<span class="token">.</span>select_dtypes<span class="token">(</span>
+            include<span class="token">=</span><span class="token">[</span><span class="token">'object'</span><span class="token">,</span> <span class="token">'category'</span><span class="token">]</span><span class="token">)</span><span class="token">.</span>columns<span class="token">.</span>tolist<span class="token">(</span><span class="token">)</span>
+        
+        <span class="token">return</span> self
+    
+    <span class="token">def</span> <span class="token">handle_missing_values</span><span class="token">(</span>self<span class="token">,</span> strategy<span class="token">=</span><span class="token">'auto'</span><span class="token">)</span><span class="token">:</span>
+        <span class="token triple-quoted-string">"""欠損値処理"""</span>
+        <span class="token">for</span> col <span class="token">in</span> self<span class="token">.</span>df<span class="token">.</span>columns<span class="token">:</span>
+            missing_ratio <span class="token">=</span> self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>isnull<span class="token">(</span><span class="token">)</span><span class="token">.</span><span class="token">sum</span><span class="token">(</span><span class="token">)</span> <span class="token">/</span> <span class="token">len</span><span class="token">(</span>self<span class="token">.</span>df<span class="token">)</span>
+            
+            <span class="token">if</span> missing_ratio <span class="token">&gt;</span> <span class="token">0.5</span><span class="token">:</span>
+                <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"警告: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">列の欠損率が50%を超えています"</span><span class="token">)</span>
+                <span class="token">continue</span>
+            
+            <span class="token">if</span> col <span class="token">in</span> self<span class="token">.</span>numeric_columns<span class="token">:</span>
+                <span class="token">if</span> strategy <span class="token">==</span> <span class="token">'auto'</span><span class="token">:</span>
+                    <span class="token"># 外れ値の影響を考慮して中央値を使用</span>
+                    self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>fillna<span class="token">(</span>self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>median<span class="token">(</span><span class="token">)</span><span class="token">,</span> inplace<span class="token">=</span><span class="token">True</span><span class="token">)</span>
+                <span class="token">elif</span> strategy <span class="token">==</span> <span class="token">'mean'</span><span class="token">:</span>
+                    self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>fillna<span class="token">(</span>self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>mean<span class="token">(</span><span class="token">)</span><span class="token">,</span> inplace<span class="token">=</span><span class="token">True</span><span class="token">)</span>
+            
+            <span class="token">elif</span> col <span class="token">in</span> self<span class="token">.</span>categorical_columns<span class="token">:</span>
+                <span class="token"># 最頻値で補完</span>
+                self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>fillna<span class="token">(</span>self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>mode<span class="token">(</span><span class="token">)</span><span class="token">[</span><span class="token">0</span><span class="token">]</span><span class="token">,</span> inplace<span class="token">=</span><span class="token">True</span><span class="token">)</span>
+        
+        self<span class="token">.</span>preprocessing_steps<span class="token">.</span>append<span class="token">(</span><span class="token">"欠損値処理完了"</span><span class="token">)</span>
+        <span class="token">return</span> self
+    
+    <span class="token">def</span> <span class="token">detect_and_handle_outliers</span><span class="token">(</span>self<span class="token">,</span> method<span class="token">=</span><span class="token">'iqr'</span><span class="token">)</span><span class="token">:</span>
+        <span class="token triple-quoted-string">"""外れ値処理"""</span>
+        outliers_info <span class="token">=</span> <span class="token">{</span><span class="token">}</span>
+        
+        <span class="token">for</span> col <span class="token">in</span> self<span class="token">.</span>numeric_columns<span class="token">:</span>
+            <span class="token">if</span> method <span class="token">==</span> <span class="token">'iqr'</span><span class="token">:</span>
+                Q1 <span class="token">=</span> self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>quantile<span class="token">(</span><span class="token">0.25</span><span class="token">)</span>
+                Q3 <span class="token">=</span> self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>quantile<span class="token">(</span><span class="token">0.75</span><span class="token">)</span>
+                IQR <span class="token">=</span> Q3 <span class="token">-</span> Q1
+                lower_bound <span class="token">=</span> Q1 <span class="token">-</span> <span class="token">1.5</span> <span class="token">*</span> IQR
+                upper_bound <span class="token">=</span> Q3 <span class="token">+</span> <span class="token">1.5</span> <span class="token">*</span> IQR
+                
+                outliers <span class="token">=</span> self<span class="token">.</span>df<span class="token">[</span>
+                    <span class="token">(</span>self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span> <span class="token">&lt;</span> lower_bound<span class="token">)</span> <span class="token">|</span> 
+                    <span class="token">(</span>self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span> <span class="token">&gt;</span> upper_bound<span class="token">)</span>
+                <span class="token">]</span>
+                outliers_info<span class="token">[</span>col<span class="token">]</span> <span class="token">=</span> <span class="token">len</span><span class="token">(</span>outliers<span class="token">)</span>
+                
+                <span class="token"># 外れ値をキャップ処理</span>
+                self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span> <span class="token">=</span> np<span class="token">.</span>clip<span class="token">(</span>self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">,</span> lower_bound<span class="token">,</span> upper_bound<span class="token">)</span>
+        
+        <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"外れ値処理結果: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">outliers_info</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span>
+        self<span class="token">.</span>preprocessing_steps<span class="token">.</span>append<span class="token">(</span><span class="token">"外れ値処理完了"</span><span class="token">)</span>
+        <span class="token">return</span> self
+    
+    <span class="token">def</span> <span class="token">encode_categorical_variables</span><span class="token">(</span>self<span class="token">)</span><span class="token">:</span>
+        <span class="token triple-quoted-string">"""カテゴリ変数のエンコーディング"""</span>
+        <span class="token">for</span> col <span class="token">in</span> self<span class="token">.</span>categorical_columns<span class="token">:</span>
+            unique_values <span class="token">=</span> self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>nunique<span class="token">(</span><span class="token">)</span>
+            
+            <span class="token">if</span> unique_values <span class="token">==</span> <span class="token">2</span><span class="token">:</span>
+                <span class="token"># 二値変数：Label Encoding</span>
+                le <span class="token">=</span> LabelEncoder<span class="token">(</span><span class="token">)</span>
+                self<span class="token">.</span>df<span class="token">[</span>col <span class="token">+</span> <span class="token">'_encoded'</span><span class="token">]</span> <span class="token">=</span> le<span class="token">.</span>fit_transform<span class="token">(</span>self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">)</span>
+            <span class="token">elif</span> unique_values <span class="token">&lt;</span> <span class="token">10</span><span class="token">:</span>
+                <span class="token"># 少数カテゴリ：One-Hot Encoding</span>
+                dummies <span class="token">=</span> pd<span class="token">.</span>get_dummies<span class="token">(</span>self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">,</span> prefix<span class="token">=</span>col<span class="token">)</span>
+                self<span class="token">.</span>df <span class="token">=</span> pd<span class="token">.</span>concat<span class="token">(</span><span class="token">[</span>self<span class="token">.</span>df<span class="token">,</span> dummies<span class="token">]</span><span class="token">,</span> axis<span class="token">=</span><span class="token">1</span><span class="token">)</span>
+            <span class="token">else</span><span class="token">:</span>
+                <span class="token"># 多数カテゴリ：頻度エンコーディング</span>
+                freq_encoding <span class="token">=</span> self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>value_counts<span class="token">(</span><span class="token">)</span><span class="token">.</span>to_dict<span class="token">(</span><span class="token">)</span>
+                self<span class="token">.</span>df<span class="token">[</span>col <span class="token">+</span> <span class="token">'_freq'</span><span class="token">]</span> <span class="token">=</span> self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span><span class="token">map</span><span class="token">(</span>freq_encoding<span class="token">)</span>
+        
+        self<span class="token">.</span>preprocessing_steps<span class="token">.</span>append<span class="token">(</span><span class="token">"エンコーディング完了"</span><span class="token">)</span>
+        <span class="token">return</span> self
+    
+    <span class="token">def</span> <span class="token">scale_features</span><span class="token">(</span>self<span class="token">,</span> method<span class="token">=</span><span class="token">'standard'</span><span class="token">)</span><span class="token">:</span>
+        <span class="token triple-quoted-string">"""特徴量スケーリング"""</span>
+        numeric_cols <span class="token">=</span> self<span class="token">.</span>df<span class="token">.</span>select_dtypes<span class="token">(</span>include<span class="token">=</span><span class="token">[</span>np<span class="token">.</span>number<span class="token">]</span><span class="token">)</span><span class="token">.</span>columns
+        
+        <span class="token">if</span> method <span class="token">==</span> <span class="token">'standard'</span><span class="token">:</span>
+            scaler <span class="token">=</span> StandardScaler<span class="token">(</span><span class="token">)</span>
+        <span class="token">elif</span> method <span class="token">==</span> <span class="token">'minmax'</span><span class="token">:</span>
+            <span class="token">from</span> sklearn<span class="token">.</span>preprocessing <span class="token">import</span> MinMaxScaler
+            scaler <span class="token">=</span> MinMaxScaler<span class="token">(</span><span class="token">)</span>
+        
+        self<span class="token">.</span>df<span class="token">[</span>numeric_cols<span class="token">]</span> <span class="token">=</span> scaler<span class="token">.</span>fit_transform<span class="token">(</span>self<span class="token">.</span>df<span class="token">[</span>numeric_cols<span class="token">]</span><span class="token">)</span>
+        self<span class="token">.</span>preprocessing_steps<span class="token">.</span>append<span class="token">(</span><span class="token string-interpolation">f"</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">method</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">スケーリング完了"</span><span class="token">)</span>
+        <span class="token">return</span> self
+    
+    <span class="token">def</span> <span class="token">get_processed_data</span><span class="token">(</span>self<span class="token">)</span><span class="token">:</span>
+        <span class="token triple-quoted-string">"""処理済みデータを返す"""</span>
+        <span class="token">print</span><span class="token">(</span><span class="token">"=== 前処理完了 ==="</span><span class="token">)</span>
+        <span class="token">for</span> step <span class="token">in</span> self<span class="token">.</span>preprocessing_steps<span class="token">:</span>
+            <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"✓ </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">step</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span>
+        
+        <span class="token">return</span> self<span class="token">.</span>df
+
+<span class="token"># 使用例</span>
+<span class="token"># preprocessor = DataPreprocessor(raw_data)</span>
+<span class="token"># processed_data = (preprocessor</span>
+<span class="token">#                   .analyze_data()</span>
+<span class="token">#                   .handle_missing_values()</span>
+<span class="token">#                   .detect_and_handle_outliers()</span>
+<span class="token">#                   .encode_categorical_variables()</span>
+<span class="token">#                   .scale_features()</span>
+<span class="token">#                   .get_processed_data())</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-16" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">特徴量エンジニアリングの実践</h3>
+<p class="whitespace-normal break-words">機械学習の性能を大きく左右する特徴量エンジニアリングの実践例を紹介します：</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">class</span> <span class="token">FeatureEngineer</span><span class="token">:</span>
+    <span class="token">def</span> <span class="token">__init__</span><span class="token">(</span>self<span class="token">,</span> df<span class="token">)</span><span class="token">:</span>
+        self<span class="token">.</span>df <span class="token">=</span> df<span class="token">.</span>copy<span class="token">(</span><span class="token">)</span>
+    
+    <span class="token">def</span> <span class="token">create_datetime_features</span><span class="token">(</span>self<span class="token">,</span> datetime_col<span class="token">)</span><span class="token">:</span>
+        <span class="token triple-quoted-string">"""日時データから特徴量を生成"""</span>
+        self<span class="token">.</span>df<span class="token">[</span>datetime_col<span class="token">]</span> <span class="token">=</span> pd<span class="token">.</span>to_datetime<span class="token">(</span>self<span class="token">.</span>df<span class="token">[</span>datetime_col<span class="token">]</span><span class="token">)</span>
+        
+        <span class="token"># 基本的な時間特徴量</span>
+        self<span class="token">.</span>df<span class="token">[</span><span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">datetime_col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_year'</span><span class="token">]</span> <span class="token">=</span> self<span class="token">.</span>df<span class="token">[</span>datetime_col<span class="token">]</span><span class="token">.</span>dt<span class="token">.</span>year
+        self<span class="token">.</span>df<span class="token">[</span><span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">datetime_col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_month'</span><span class="token">]</span> <span class="token">=</span> self<span class="token">.</span>df<span class="token">[</span>datetime_col<span class="token">]</span><span class="token">.</span>dt<span class="token">.</span>month
+        self<span class="token">.</span>df<span class="token">[</span><span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">datetime_col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_day'</span><span class="token">]</span> <span class="token">=</span> self<span class="token">.</span>df<span class="token">[</span>datetime_col<span class="token">]</span><span class="token">.</span>dt<span class="token">.</span>day
+        self<span class="token">.</span>df<span class="token">[</span><span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">datetime_col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_weekday'</span><span class="token">]</span> <span class="token">=</span> self<span class="token">.</span>df<span class="token">[</span>datetime_col<span class="token">]</span><span class="token">.</span>dt<span class="token">.</span>weekday
+        self<span class="token">.</span>df<span class="token">[</span><span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">datetime_col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_hour'</span><span class="token">]</span> <span class="token">=</span> self<span class="token">.</span>df<span class="token">[</span>datetime_col<span class="token">]</span><span class="token">.</span>dt<span class="token">.</span>hour
+        
+        <span class="token"># 周期性を考慮した特徴量</span>
+        self<span class="token">.</span>df<span class="token">[</span><span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">datetime_col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_month_sin'</span><span class="token">]</span> <span class="token">=</span> np<span class="token">.</span>sin<span class="token">(</span>
+            <span class="token">2</span> <span class="token">*</span> np<span class="token">.</span>pi <span class="token">*</span> self<span class="token">.</span>df<span class="token">[</span><span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">datetime_col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_month'</span><span class="token">]</span> <span class="token">/</span> <span class="token">12</span><span class="token">)</span>
+        self<span class="token">.</span>df<span class="token">[</span><span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">datetime_col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_month_cos'</span><span class="token">]</span> <span class="token">=</span> np<span class="token">.</span>cos<span class="token">(</span>
+            <span class="token">2</span> <span class="token">*</span> np<span class="token">.</span>pi <span class="token">*</span> self<span class="token">.</span>df<span class="token">[</span><span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">datetime_col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_month'</span><span class="token">]</span> <span class="token">/</span> <span class="token">12</span><span class="token">)</span>
+        
+        <span class="token">return</span> self
+    
+    <span class="token">def</span> <span class="token">create_interaction_features</span><span class="token">(</span>self<span class="token">,</span> col1<span class="token">,</span> col2<span class="token">)</span><span class="token">:</span>
+        <span class="token triple-quoted-string">"""交互作用特徴量の生成"""</span>
+        self<span class="token">.</span>df<span class="token">[</span><span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">col1</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_x_</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">col2</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">'</span><span class="token">]</span> <span class="token">=</span> self<span class="token">.</span>df<span class="token">[</span>col1<span class="token">]</span> <span class="token">*</span> self<span class="token">.</span>df<span class="token">[</span>col2<span class="token">]</span>
+        self<span class="token">.</span>df<span class="token">[</span><span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">col1</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_div_</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">col2</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">'</span><span class="token">]</span> <span class="token">=</span> self<span class="token">.</span>df<span class="token">[</span>col1<span class="token">]</span> <span class="token">/</span> <span class="token">(</span>self<span class="token">.</span>df<span class="token">[</span>col2<span class="token">]</span> <span class="token">+</span> <span class="token">1e-8</span><span class="token">)</span>
+        <span class="token">return</span> self
+    
+    <span class="token">def</span> <span class="token">create_aggregation_features</span><span class="token">(</span>self<span class="token">,</span> group_col<span class="token">,</span> agg_col<span class="token">,</span> agg_funcs<span class="token">)</span><span class="token">:</span>
+        <span class="token triple-quoted-string">"""グループ集約特徴量の生成"""</span>
+        <span class="token">for</span> func <span class="token">in</span> agg_funcs<span class="token">:</span>
+            feature_name <span class="token">=</span> <span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">group_col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">agg_col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">func</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">'</span>
+            grouped <span class="token">=</span> self<span class="token">.</span>df<span class="token">.</span>groupby<span class="token">(</span>group_col<span class="token">)</span><span class="token">[</span>agg_col<span class="token">]</span><span class="token">.</span>transform<span class="token">(</span>func<span class="token">)</span>
+            self<span class="token">.</span>df<span class="token">[</span>feature_name<span class="token">]</span> <span class="token">=</span> grouped
+        <span class="token">return</span> self
+    
+    <span class="token">def</span> <span class="token">create_polynomial_features</span><span class="token">(</span>self<span class="token">,</span> columns<span class="token">,</span> degree<span class="token">=</span><span class="token">2</span><span class="token">)</span><span class="token">:</span>
+        <span class="token triple-quoted-string">"""多項式特徴量の生成"""</span>
+        <span class="token">from</span> sklearn<span class="token">.</span>preprocessing <span class="token">import</span> PolynomialFeatures
+        
+        poly <span class="token">=</span> PolynomialFeatures<span class="token">(</span>degree<span class="token">=</span>degree<span class="token">,</span> include_bias<span class="token">=</span><span class="token">False</span><span class="token">)</span>
+        poly_features <span class="token">=</span> poly<span class="token">.</span>fit_transform<span class="token">(</span>self<span class="token">.</span>df<span class="token">[</span>columns<span class="token">]</span><span class="token">)</span>
+        
+        feature_names <span class="token">=</span> poly<span class="token">.</span>get_feature_names_out<span class="token">(</span>columns<span class="token">)</span>
+        poly_df <span class="token">=</span> pd<span class="token">.</span>DataFrame<span class="token">(</span>poly_features<span class="token">,</span> columns<span class="token">=</span>feature_names<span class="token">)</span>
+        
+        <span class="token"># 元の特徴量を除いた新しい特徴量のみ追加</span>
+        new_features <span class="token">=</span> <span class="token">[</span>col <span class="token">for</span> col <span class="token">in</span> feature_names <span class="token">if</span> col <span class="token">not</span> <span class="token">in</span> columns<span class="token">]</span>
+        self<span class="token">.</span>df <span class="token">=</span> pd<span class="token">.</span>concat<span class="token">(</span><span class="token">[</span>self<span class="token">.</span>df<span class="token">,</span> poly_df<span class="token">[</span>new_features<span class="token">]</span><span class="token">]</span><span class="token">,</span> axis<span class="token">=</span><span class="token">1</span><span class="token">)</span>
+        
+        <span class="token">return</span> self</code></pre>
+</div>
+</div>
+<h2 id="rtoc-17" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">最新のデータ前処理技術動向</h2>
+<h3 id="rtoc-18" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">AutoMLによる前処理自動化</h3>
+<p class="whitespace-normal break-words">2025年現在、AutoML（自動機械学習）技術の進歩により、データ前処理の多くの部分が自動化されています。</p>
+<p class="whitespace-normal break-words"><strong>主要なAutoMLプラットフォームと前処理機能：</strong></p>
+<p class="whitespace-normal break-words"><strong>1. Google AutoML Tables</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">自動データ型検出</li>
+<li class="whitespace-normal break-words">欠損値の自動補完</li>
+<li class="whitespace-normal break-words">カテゴリ変数の自動エンコーディング</li>
+<li class="whitespace-normal break-words">特徴量の自動選択</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>2. Microsoft Azure AutoML</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">from</span> azureml<span class="token">.</span>train<span class="token">.</span>automl <span class="token">import</span> AutoMLConfig
+
+automl_config <span class="token">=</span> AutoMLConfig<span class="token">(</span>
+    task<span class="token">=</span><span class="token">'regression'</span><span class="token">,</span>
+    primary_metric<span class="token">=</span><span class="token">'r2_score'</span><span class="token">,</span>
+    training_data<span class="token">=</span>train_dataset<span class="token">,</span>
+    label_column_name<span class="token">=</span><span class="token">'target'</span><span class="token">,</span>
+    n_cross_validations<span class="token">=</span><span class="token">5</span><span class="token">,</span>
+    <span class="token"># 自動前処理の設定</span>
+    enable_early_stopping<span class="token">=</span><span class="token">True</span><span class="token">,</span>
+    featurization<span class="token">=</span><span class="token">'auto'</span><span class="token">,</span>  <span class="token"># 自動特徴量化</span>
+    max_concurrent_iterations<span class="token">=</span><span class="token">4</span>
+<span class="token">)</span></code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>3. IBM Watson Studio AutoAI</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">ドメイン知識を活用した特徴量エンジニアリング</li>
+<li class="whitespace-normal break-words">自動的なデータ品質評価</li>
+<li class="whitespace-normal break-words">説明可能な前処理パイプライン</li>
+</ul>
+<h3 id="rtoc-19" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">生成AI時代の前処理技術</h3>
+<p class="whitespace-normal break-words"><strong>1. LLMを活用したデータクリーニング</strong> 大規模言語モデルを使用して、テキストデータの標準化や分類を自動化する技術が登場しています。</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 例：OpenAI APIを使ったデータクリーニング</span>
+<span class="token">import</span> openai
+
+<span class="token">def</span> <span class="token">clean_text_with_llm</span><span class="token">(</span>text_data<span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""LLMを使ったテキストデータのクリーニング"""</span>
+    prompt <span class="token">=</span> <span class="token string-interpolation">f"""
+</span>    以下のテキストデータをクリーニングしてください：
+    - 不要な記号を除去
+    - 表記の統一
+    - カテゴリの標準化
+    
+<span class="token string-interpolation">    データ: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">text_data</span><span class="token string-interpolation interpolation">}</span>
+<span class="token string-interpolation">    """</span>
+    
+    response <span class="token">=</span> openai<span class="token">.</span>ChatCompletion<span class="token">.</span>create<span class="token">(</span>
+        model<span class="token">=</span><span class="token">"gpt-4"</span><span class="token">,</span>
+        messages<span class="token">=</span><span class="token">[</span><span class="token">{</span><span class="token">"role"</span><span class="token">:</span> <span class="token">"user"</span><span class="token">,</span> <span class="token">"content"</span><span class="token">:</span> prompt<span class="token">}</span><span class="token">]</span>
+    <span class="token">)</span>
+    
+    <span class="token">return</span> response<span class="token">.</span>choices<span class="token">[</span><span class="token">0</span><span class="token">]</span><span class="token">.</span>message<span class="token">.</span>content</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>2. 合成データ生成技術</strong> GANs（敵対的生成ネットワーク）やVAE（変分オートエンコーダ）を使用して、不足しているデータカテゴリを人工的に生成する技術が実用化されています。</p>
+<h3 id="rtoc-20" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">エッジAIに向けた軽量化前処理</h3>
+<p class="whitespace-normal break-words">IoTデバイスやエッジ環境での機械学習普及に伴い、計算資源を抑えた効率的な前処理技術が重要になっています。</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 量子化を活用した軽量前処理</span>
+<span class="token">def</span> <span class="token">lightweight_preprocessing</span><span class="token">(</span>data<span class="token">,</span> precision<span class="token">=</span><span class="token">'int8'</span><span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""エッジデバイス向け軽量前処理"""</span>
+    <span class="token">if</span> precision <span class="token">==</span> <span class="token">'int8'</span><span class="token">:</span>
+        <span class="token"># 8bit整数への量子化</span>
+        data_normalized <span class="token">=</span> <span class="token">(</span>data <span class="token">-</span> data<span class="token">.</span><span class="token">min</span><span class="token">(</span><span class="token">)</span><span class="token">)</span> <span class="token">/</span> <span class="token">(</span>data<span class="token">.</span><span class="token">max</span><span class="token">(</span><span class="token">)</span> <span class="token">-</span> data<span class="token">.</span><span class="token">min</span><span class="token">(</span><span class="token">)</span><span class="token">)</span>
+        data_quantized <span class="token">=</span> <span class="token">(</span>data_normalized <span class="token">*</span> <span class="token">255</span><span class="token">)</span><span class="token">.</span>astype<span class="token">(</span><span class="token">'uint8'</span><span class="token">)</span>
+        <span class="token">return</span> data_quantized
+    <span class="token">return</span> data</code></pre>
+</div>
+</div>
+<h2 id="rtoc-21" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">業界別前処理ベストプラクティス</h2>
+<h3 id="rtoc-22" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">金融業界：リスク管理とコンプライアンス重視</h3>
+<p class="whitespace-normal break-words"><strong>特有の課題：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">高い精度要求</li>
+<li class="whitespace-normal break-words">規制対応の必要性</li>
+<li class="whitespace-normal break-words">リアルタイム処理の需要</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>推奨前処理手法：</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">def</span> <span class="token">financial_preprocessing</span><span class="token">(</span>df<span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""金融データ向け前処理"""</span>
+    <span class="token"># 1. 外れ値の厳格な処理（Winsorization）</span>
+    <span class="token">def</span> <span class="token">winsorize_columns</span><span class="token">(</span>data<span class="token">,</span> columns<span class="token">,</span> limits<span class="token">=</span><span class="token">[</span><span class="token">0.01</span><span class="token">,</span> <span class="token">0.99</span><span class="token">]</span><span class="token">)</span><span class="token">:</span>
+        <span class="token">from</span> scipy<span class="token">.</span>stats<span class="token">.</span>mstats <span class="token">import</span> winsorize
+        <span class="token">for</span> col <span class="token">in</span> columns<span class="token">:</span>
+            data<span class="token">[</span>col<span class="token">]</span> <span class="token">=</span> winsorize<span class="token">(</span>data<span class="token">[</span>col<span class="token">]</span><span class="token">,</span> limits<span class="token">=</span>limits<span class="token">)</span>
+        <span class="token">return</span> data
+    
+    <span class="token"># 2. ログ変換による正規分布化</span>
+    financial_columns <span class="token">=</span> <span class="token">[</span><span class="token">'年収'</span><span class="token">,</span> <span class="token">'資産額'</span><span class="token">,</span> <span class="token">'負債額'</span><span class="token">]</span>
+    <span class="token">for</span> col <span class="token">in</span> financial_columns<span class="token">:</span>
+        df<span class="token">[</span><span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_log'</span><span class="token">]</span> <span class="token">=</span> np<span class="token">.</span>log1p<span class="token">(</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">)</span>
+    
+    <span class="token"># 3. リスク指標の計算</span>
+    df<span class="token">[</span><span class="token">'debt_to_income_ratio'</span><span class="token">]</span> <span class="token">=</span> df<span class="token">[</span><span class="token">'負債額'</span><span class="token">]</span> <span class="token">/</span> <span class="token">(</span>df<span class="token">[</span><span class="token">'年収'</span><span class="token">]</span> <span class="token">+</span> <span class="token">1e-8</span><span class="token">)</span>
+    
+    <span class="token">return</span> df</code></pre>
+</div>
+</div>
+<h3 id="rtoc-23" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">医療・ヘルスケア：プライバシーと精度の両立</h3>
+<p class="whitespace-normal break-words"><strong>特有の課題：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">患者プライバシーの保護</li>
+<li class="whitespace-normal break-words">生命に関わる高い精度要求</li>
+<li class="whitespace-normal break-words">不均衡データの処理</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>推奨前処理手法：</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">def</span> <span class="token">healthcare_preprocessing</span><span class="token">(</span>df<span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""医療データ向け前処理"""</span>
+    <span class="token"># 1. 個人識別情報の匿名化</span>
+    <span class="token">def</span> <span class="token">anonymize_data</span><span class="token">(</span>data<span class="token">,</span> sensitive_cols<span class="token">)</span><span class="token">:</span>
+        <span class="token">import</span> hashlib
+        <span class="token">for</span> col <span class="token">in</span> sensitive_cols<span class="token">:</span>
+            data<span class="token">[</span><span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_hash'</span><span class="token">]</span> <span class="token">=</span> data<span class="token">[</span>col<span class="token">]</span><span class="token">.</span><span class="token">apply</span><span class="token">(</span>
+                <span class="token">lambda</span> x<span class="token">:</span> hashlib<span class="token">.</span>sha256<span class="token">(</span><span class="token">str</span><span class="token">(</span>x<span class="token">)</span><span class="token">.</span>encode<span class="token">(</span><span class="token">)</span><span class="token">)</span><span class="token">.</span>hexdigest<span class="token">(</span><span class="token">)</span><span class="token">[</span><span class="token">:</span><span class="token">8</span><span class="token">]</span>
+            <span class="token">)</span>
+            data<span class="token">.</span>drop<span class="token">(</span>col<span class="token">,</span> axis<span class="token">=</span><span class="token">1</span><span class="token">,</span> inplace<span class="token">=</span><span class="token">True</span><span class="token">)</span>
+        <span class="token">return</span> data
+    
+    <span class="token"># 2. 年齢のグループ化（k-匿名性の確保）</span>
+    df<span class="token">[</span><span class="token">'age_group'</span><span class="token">]</span> <span class="token">=</span> pd<span class="token">.</span>cut<span class="token">(</span>df<span class="token">[</span><span class="token">'age'</span><span class="token">]</span><span class="token">,</span> 
+                            bins<span class="token">=</span><span class="token">[</span><span class="token">0</span><span class="token">,</span> <span class="token">18</span><span class="token">,</span> <span class="token">30</span><span class="token">,</span> <span class="token">45</span><span class="token">,</span> <span class="token">60</span><span class="token">,</span> <span class="token">75</span><span class="token">,</span> <span class="token">100</span><span class="token">]</span><span class="token">,</span> 
+                            labels<span class="token">=</span><span class="token">[</span><span class="token">'0-18'</span><span class="token">,</span> <span class="token">'19-30'</span><span class="token">,</span> <span class="token">'31-45'</span><span class="token">,</span> 
+                                   <span class="token">'46-60'</span><span class="token">,</span> <span class="token">'61-75'</span><span class="token">,</span> <span class="token">'75+'</span><span class="token">]</span><span class="token">)</span>
+    
+    <span class="token"># 3. 不均衡データの処理（SMOTE）</span>
+    <span class="token">from</span> imblearn<span class="token">.</span>over_sampling <span class="token">import</span> SMOTE
+    smote <span class="token">=</span> SMOTE<span class="token">(</span>random_state<span class="token">=</span><span class="token">42</span><span class="token">)</span>
+    X_resampled<span class="token">,</span> y_resampled <span class="token">=</span> smote<span class="token">.</span>fit_resample<span class="token">(</span>X<span class="token">,</span> y<span class="token">)</span>
+    
+    <span class="token">return</span> X_resampled<span class="token">,</span> y_resampled</code></pre>
+</div>
+</div>
+<h3 id="rtoc-24" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">小売・EC：顧客行動分析に特化</h3>
+<p class="whitespace-normal break-words"><strong>特有の課題：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">季節性・トレンドの考慮</li>
+<li class="whitespace-normal break-words">大量のカテゴリデータ処理</li>
+<li class="whitespace-normal break-words">リアルタイム推薦の需要</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>推奨前処理手法：</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">def</span> <span class="token">retail_preprocessing</span><span class="token">(</span>df<span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""小売データ向け前処理"""</span>
+    <span class="token"># 1. RFM分析のための特徴量生成</span>
+    current_date <span class="token">=</span> df<span class="token">[</span><span class="token">'purchase_date'</span><span class="token">]</span><span class="token">.</span><span class="token">max</span><span class="token">(</span><span class="token">)</span>
+    customer_rfm <span class="token">=</span> df<span class="token">.</span>groupby<span class="token">(</span><span class="token">'customer_id'</span><span class="token">)</span><span class="token">.</span>agg<span class="token">(</span><span class="token">{</span>
+        <span class="token">'purchase_date'</span><span class="token">:</span> <span class="token">lambda</span> x<span class="token">:</span> <span class="token">(</span>current_date <span class="token">-</span> x<span class="token">.</span><span class="token">max</span><span class="token">(</span><span class="token">)</span><span class="token">)</span><span class="token">.</span>days<span class="token">,</span>
+        <span class="token">'order_id'</span><span class="token">:</span> <span class="token">'count'</span><span class="token">,</span>
+        <span class="token">'amount'</span><span class="token">:</span> <span class="token">'sum'</span>
+    <span class="token">}</span><span class="token">)</span><span class="token">.</span>rename<span class="token">(</span>columns<span class="token">=</span><span class="token">{</span>
+        <span class="token">'purchase_date'</span><span class="token">:</span> <span class="token">'recency'</span><span class="token">,</span>
+        <span class="token">'order_id'</span><span class="token">:</span> <span class="token">'frequency'</span><span class="token">,</span> 
+        <span class="token">'amount'</span><span class="token">:</span> <span class="token">'monetary'</span>
+    <span class="token">}</span><span class="token">)</span>
+    
+    <span class="token"># 2. 季節性特徴量の生成</span>
+    df<span class="token">[</span><span class="token">'purchase_date'</span><span class="token">]</span> <span class="token">=</span> pd<span class="token">.</span>to_datetime<span class="token">(</span>df<span class="token">[</span><span class="token">'purchase_date'</span><span class="token">]</span><span class="token">)</span>
+    df<span class="token">[</span><span class="token">'season'</span><span class="token">]</span> <span class="token">=</span> df<span class="token">[</span><span class="token">'purchase_date'</span><span class="token">]</span><span class="token">.</span>dt<span class="token">.</span>month <span class="token">%</span> <span class="token">12</span> <span class="token">//</span> <span class="token">3</span> <span class="token">+</span> <span class="token">1</span>
+    df<span class="token">[</span><span class="token">'is_holiday_season'</span><span class="token">]</span> <span class="token">=</span> df<span class="token">[</span><span class="token">'purchase_date'</span><span class="token">]</span><span class="token">.</span>dt<span class="token">.</span>month<span class="token">.</span>isin<span class="token">(</span><span class="token">[</span><span class="token">11</span><span class="token">,</span> <span class="token">12</span><span class="token">]</span><span class="token">)</span>
+    
+    <span class="token"># 3. カテゴリ変数の階層エンコーディング</span>
+    <span class="token">def</span> <span class="token">hierarchical_encoding</span><span class="token">(</span>data<span class="token">,</span> hierarchy_cols<span class="token">)</span><span class="token">:</span>
+        <span class="token">for</span> i<span class="token">,</span> col <span class="token">in</span> <span class="token">enumerate</span><span class="token">(</span>hierarchy_cols<span class="token">)</span><span class="token">:</span>
+            <span class="token"># 上位階層での出現頻度をエンコード</span>
+            freq_map <span class="token">=</span> data<span class="token">.</span>groupby<span class="token">(</span>hierarchy_cols<span class="token">[</span><span class="token">:</span>i<span class="token">+</span><span class="token">1</span><span class="token">]</span><span class="token">)</span><span class="token">.</span>size<span class="token">(</span><span class="token">)</span><span class="token">.</span>to_dict<span class="token">(</span><span class="token">)</span>
+            data<span class="token">[</span><span class="token string-interpolation">f'</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">_hierarchy_freq'</span><span class="token">]</span> <span class="token">=</span> data<span class="token">[</span>hierarchy_cols<span class="token">[</span><span class="token">:</span>i<span class="token">+</span><span class="token">1</span><span class="token">]</span><span class="token">]</span><span class="token">.</span><span class="token">apply</span><span class="token">(</span>
+                <span class="token">lambda</span> x<span class="token">:</span> freq_map<span class="token">.</span>get<span class="token">(</span><span class="token">tuple</span><span class="token">(</span>x<span class="token">)</span><span class="token">,</span> <span class="token">0</span><span class="token">)</span><span class="token">,</span> axis<span class="token">=</span><span class="token">1</span>
+            <span class="token">)</span>
+        <span class="token">return</span> data
+    
+    <span class="token">return</span> df</code></pre>
+</div>
+</div>
+<h2 id="rtoc-25" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">パフォーマンス最適化とスケーラビリティ</h2>
+<h3 id="rtoc-26" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">大規模データ処理のための技術</h3>
+<p class="whitespace-normal break-words"><strong>1. Daskを使った並列処理</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">import</span> dask<span class="token">.</span>dataframe <span class="token">as</span> dd
+
+<span class="token">def</span> <span class="token">parallel_preprocessing</span><span class="token">(</span>file_path<span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""大規模データの並列前処理"""</span>
+    <span class="token"># ファイルをDask DataFrameとして読み込み</span>
+    df <span class="token">=</span> dd<span class="token">.</span>read_csv<span class="token">(</span>file_path<span class="token">)</span>
+    
+    <span class="token"># 並列で前処理実行</span>
+    df_processed <span class="token">=</span> df<span class="token">.</span>map_partitions<span class="token">(</span>
+        <span class="token">lambda</span> partition<span class="token">:</span> preprocessing_function<span class="token">(</span>partition<span class="token">)</span>
+    <span class="token">)</span>
+    
+    <span class="token"># 結果を計算</span>
+    result <span class="token">=</span> df_processed<span class="token">.</span>compute<span class="token">(</span><span class="token">)</span>
+    <span class="token">return</span> result</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>2. Apache Sparkを使った分散処理</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">from</span> pyspark<span class="token">.</span>sql <span class="token">import</span> SparkSession
+<span class="token">from</span> pyspark<span class="token">.</span>ml<span class="token">.</span>feature <span class="token">import</span> VectorAssembler<span class="token">,</span> StandardScaler
+
+<span class="token">def</span> <span class="token">spark_preprocessing</span><span class="token">(</span>spark_df<span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""Sparkを使った分散前処理"""</span>
+    <span class="token"># 特徴量ベクトルの作成</span>
+    assembler <span class="token">=</span> VectorAssembler<span class="token">(</span>
+        inputCols<span class="token">=</span><span class="token">[</span><span class="token">'feature1'</span><span class="token">,</span> <span class="token">'feature2'</span><span class="token">,</span> <span class="token">'feature3'</span><span class="token">]</span><span class="token">,</span>
+        outputCol<span class="token">=</span><span class="token">'features'</span>
+    <span class="token">)</span>
+    
+    <span class="token"># 標準化</span>
+    scaler <span class="token">=</span> StandardScaler<span class="token">(</span>
+        inputCol<span class="token">=</span><span class="token">'features'</span><span class="token">,</span>
+        outputCol<span class="token">=</span><span class="token">'scaled_features'</span>
+    <span class="token">)</span>
+    
+    <span class="token"># パイプライン実行</span>
+    pipeline <span class="token">=</span> Pipeline<span class="token">(</span>stages<span class="token">=</span><span class="token">[</span>assembler<span class="token">,</span> scaler<span class="token">]</span><span class="token">)</span>
+    model <span class="token">=</span> pipeline<span class="token">.</span>fit<span class="token">(</span>spark_df<span class="token">)</span>
+    result <span class="token">=</span> model<span class="token">.</span>transform<span class="token">(</span>spark_df<span class="token">)</span>
+    
+    <span class="token">return</span> result</code></pre>
+</div>
+</div>
+<h3 id="rtoc-27" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">メモリ効率化テクニック</h3>
+<p class="whitespace-normal break-words"><strong>1. チャンク処理</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">def</span> <span class="token">memory_efficient_preprocessing</span><span class="token">(</span>file_path<span class="token">,</span> chunk_size<span class="token">=</span><span class="token">10000</span><span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""メモリ効率的な前処理"""</span>
+    processed_chunks <span class="token">=</span> <span class="token">[</span><span class="token">]</span>
+    
+    <span class="token">for</span> chunk <span class="token">in</span> pd<span class="token">.</span>read_csv<span class="token">(</span>file_path<span class="token">,</span> chunksize<span class="token">=</span>chunk_size<span class="token">)</span><span class="token">:</span>
+        <span class="token"># チャンクごとに前処理</span>
+        processed_chunk <span class="token">=</span> preprocessing_function<span class="token">(</span>chunk<span class="token">)</span>
+        processed_chunks<span class="token">.</span>append<span class="token">(</span>processed_chunk<span class="token">)</span>
+    
+    <span class="token"># 結果を結合</span>
+    result <span class="token">=</span> pd<span class="token">.</span>concat<span class="token">(</span>processed_chunks<span class="token">,</span> ignore_index<span class="token">=</span><span class="token">True</span><span class="token">)</span>
+    <span class="token">return</span> result</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>2. データ型最適化</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">def</span> <span class="token">optimize_dtypes</span><span class="token">(</span>df<span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""データ型の最適化によるメモリ削減"""</span>
+    <span class="token">for</span> col <span class="token">in</span> df<span class="token">.</span>columns<span class="token">:</span>
+        <span class="token">if</span> df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>dtype <span class="token">==</span> <span class="token">'int64'</span><span class="token">:</span>
+            <span class="token">if</span> df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span><span class="token">min</span><span class="token">(</span><span class="token">)</span> <span class="token">&gt;=</span> <span class="token">-</span><span class="token">128</span> <span class="token">and</span> df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span><span class="token">max</span><span class="token">(</span><span class="token">)</span> <span class="token">&lt;=</span> <span class="token">127</span><span class="token">:</span>
+                df<span class="token">[</span>col<span class="token">]</span> <span class="token">=</span> df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>astype<span class="token">(</span><span class="token">'int8'</span><span class="token">)</span>
+            <span class="token">elif</span> df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span><span class="token">min</span><span class="token">(</span><span class="token">)</span> <span class="token">&gt;=</span> <span class="token">-</span><span class="token">32768</span> <span class="token">and</span> df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span><span class="token">max</span><span class="token">(</span><span class="token">)</span> <span class="token">&lt;=</span> <span class="token">32767</span><span class="token">:</span>
+                df<span class="token">[</span>col<span class="token">]</span> <span class="token">=</span> df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>astype<span class="token">(</span><span class="token">'int16'</span><span class="token">)</span>
+            <span class="token">elif</span> df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span><span class="token">min</span><span class="token">(</span><span class="token">)</span> <span class="token">&gt;=</span> <span class="token">-</span><span class="token">2147483648</span> <span class="token">and</span> df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span><span class="token">max</span><span class="token">(</span><span class="token">)</span> <span class="token">&lt;=</span> <span class="token">2147483647</span><span class="token">:</span>
+                df<span class="token">[</span>col<span class="token">]</span> <span class="token">=</span> df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>astype<span class="token">(</span><span class="token">'int32'</span><span class="token">)</span>
+        
+        <span class="token">elif</span> df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>dtype <span class="token">==</span> <span class="token">'float64'</span><span class="token">:</span>
+            df<span class="token">[</span>col<span class="token">]</span> <span class="token">=</span> pd<span class="token">.</span>to_numeric<span class="token">(</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">,</span> downcast<span class="token">=</span><span class="token">'float'</span><span class="token">)</span>
+    
+    <span class="token">return</span> df</code></pre>
+</div>
+</div>
+<h2 id="rtoc-28" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">前処理品質保証とテスト</h2>
+<h3 id="rtoc-29" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">データ品質テストフレームワーク</h3>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">class</span> <span class="token">DataQualityTester</span><span class="token">:</span>
+    <span class="token">def</span> <span class="token">__init__</span><span class="token">(</span>self<span class="token">,</span> df<span class="token">)</span><span class="token">:</span>
+        self<span class="token">.</span>df <span class="token">=</span> df
+        self<span class="token">.</span>test_results <span class="token">=</span> <span class="token">[</span><span class="token">]</span>
+    
+    <span class="token">def</span> <span class="token">test_no_missing_values</span><span class="token">(</span>self<span class="token">,</span> critical_columns<span class="token">)</span><span class="token">:</span>
+        <span class="token triple-quoted-string">"""重要列の欠損値チェック"""</span>
+        <span class="token">for</span> col <span class="token">in</span> critical_columns<span class="token">:</span>
+            missing_count <span class="token">=</span> self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>isnull<span class="token">(</span><span class="token">)</span><span class="token">.</span><span class="token">sum</span><span class="token">(</span><span class="token">)</span>
+            test_result <span class="token">=</span> <span class="token">{</span>
+                <span class="token">'test'</span><span class="token">:</span> <span class="token string-interpolation">f'no_missing_values_</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">'</span><span class="token">,</span>
+                <span class="token">'passed'</span><span class="token">:</span> missing_count <span class="token">==</span> <span class="token">0</span><span class="token">,</span>
+                <span class="token">'details'</span><span class="token">:</span> <span class="token string-interpolation">f'Missing values: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">missing_count</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">'</span>
+            <span class="token">}</span>
+            self<span class="token">.</span>test_results<span class="token">.</span>append<span class="token">(</span>test_result<span class="token">)</span>
+    
+    <span class="token">def</span> <span class="token">test_data_ranges</span><span class="token">(</span>self<span class="token">,</span> range_constraints<span class="token">)</span><span class="token">:</span>
+        <span class="token triple-quoted-string">"""データ範囲チェック"""</span>
+        <span class="token">for</span> col<span class="token">,</span> <span class="token">(</span>min_val<span class="token">,</span> max_val<span class="token">)</span> <span class="token">in</span> range_constraints<span class="token">.</span>items<span class="token">(</span><span class="token">)</span><span class="token">:</span>
+            out_of_range <span class="token">=</span> <span class="token">(</span><span class="token">(</span>self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span> <span class="token">&lt;</span> min_val<span class="token">)</span> <span class="token">|</span> 
+                           <span class="token">(</span>self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span> <span class="token">&gt;</span> max_val<span class="token">)</span><span class="token">)</span><span class="token">.</span><span class="token">sum</span><span class="token">(</span><span class="token">)</span>
+            test_result <span class="token">=</span> <span class="token">{</span>
+                <span class="token">'test'</span><span class="token">:</span> <span class="token string-interpolation">f'data_range_</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">'</span><span class="token">,</span>
+                <span class="token">'passed'</span><span class="token">:</span> out_of_range <span class="token">==</span> <span class="token">0</span><span class="token">,</span>
+                <span class="token">'details'</span><span class="token">:</span> <span class="token string-interpolation">f'Out of range values: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">out_of_range</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">'</span>
+            <span class="token">}</span>
+            self<span class="token">.</span>test_results<span class="token">.</span>append<span class="token">(</span>test_result<span class="token">)</span>
+    
+    <span class="token">def</span> <span class="token">test_categorical_values</span><span class="token">(</span>self<span class="token">,</span> categorical_constraints<span class="token">)</span><span class="token">:</span>
+        <span class="token triple-quoted-string">"""カテゴリ値チェック"""</span>
+        <span class="token">for</span> col<span class="token">,</span> allowed_values <span class="token">in</span> categorical_constraints<span class="token">.</span>items<span class="token">(</span><span class="token">)</span><span class="token">:</span>
+            invalid_values <span class="token">=</span> <span class="token">~</span>self<span class="token">.</span>df<span class="token">[</span>col<span class="token">]</span><span class="token">.</span>isin<span class="token">(</span>allowed_values<span class="token">)</span>
+            invalid_count <span class="token">=</span> invalid_values<span class="token">.</span><span class="token">sum</span><span class="token">(</span><span class="token">)</span>
+            test_result <span class="token">=</span> <span class="token">{</span>
+                <span class="token">'test'</span><span class="token">:</span> <span class="token string-interpolation">f'categorical_values_</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">col</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">'</span><span class="token">,</span>
+                <span class="token">'passed'</span><span class="token">:</span> invalid_count <span class="token">==</span> <span class="token">0</span><span class="token">,</span>
+                <span class="token">'details'</span><span class="token">:</span> <span class="token string-interpolation">f'Invalid categorical values: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">invalid_count</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">'</span>
+            <span class="token">}</span>
+            self<span class="token">.</span>test_results<span class="token">.</span>append<span class="token">(</span>test_result<span class="token">)</span>
+    
+    <span class="token">def</span> <span class="token">generate_report</span><span class="token">(</span>self<span class="token">)</span><span class="token">:</span>
+        <span class="token triple-quoted-string">"""品質テストレポート生成"""</span>
+        passed_tests <span class="token">=</span> <span class="token">sum</span><span class="token">(</span><span class="token">1</span> <span class="token">for</span> result <span class="token">in</span> self<span class="token">.</span>test_results <span class="token">if</span> result<span class="token">[</span><span class="token">'passed'</span><span class="token">]</span><span class="token">)</span>
+        total_tests <span class="token">=</span> <span class="token">len</span><span class="token">(</span>self<span class="token">.</span>test_results<span class="token">)</span>
+        
+        <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"データ品質テスト結果: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">passed_tests</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">/</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">total_tests</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation"> 合格"</span><span class="token">)</span>
+        
+        <span class="token">for</span> result <span class="token">in</span> self<span class="token">.</span>test_results<span class="token">:</span>
+            status <span class="token">=</span> <span class="token">"✓"</span> <span class="token">if</span> result<span class="token">[</span><span class="token">'passed'</span><span class="token">]</span> <span class="token">else</span> <span class="token">"✗"</span>
+            <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">status</span><span class="token string-interpolation interpolation">}</span> <span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">result</span><span class="token string-interpolation interpolation">[</span><span class="token string-interpolation interpolation">'test'</span><span class="token string-interpolation interpolation">]</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">result</span><span class="token string-interpolation interpolation">[</span><span class="token string-interpolation interpolation">'details'</span><span class="token string-interpolation interpolation">]</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span>
+        
+        <span class="token">return</span> self<span class="token">.</span>test_results
+
+<span class="token"># 使用例</span>
+tester <span class="token">=</span> DataQualityTester<span class="token">(</span>processed_df<span class="token">)</span>
+tester<span class="token">.</span>test_no_missing_values<span class="token">(</span><span class="token">[</span><span class="token">'customer_id'</span><span class="token">,</span> <span class="token">'amount'</span><span class="token">]</span><span class="token">)</span>
+tester<span class="token">.</span>test_data_ranges<span class="token">(</span><span class="token">{</span><span class="token">'age'</span><span class="token">:</span> <span class="token">(</span><span class="token">0</span><span class="token">,</span> <span class="token">120</span><span class="token">)</span><span class="token">,</span> <span class="token">'income'</span><span class="token">:</span> <span class="token">(</span><span class="token">0</span><span class="token">,</span> <span class="token">10000000</span><span class="token">)</span><span class="token">}</span><span class="token">)</span>
+tester<span class="token">.</span>test_categorical_values<span class="token">(</span><span class="token">{</span><span class="token">'gender'</span><span class="token">:</span> <span class="token">[</span><span class="token">'M'</span><span class="token">,</span> <span class="token">'F'</span><span class="token">,</span> <span class="token">'Other'</span><span class="token">]</span><span class="token">}</span><span class="token">)</span>
+tester<span class="token">.</span>generate_report<span class="token">(</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<h2 id="rtoc-30" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">今後の展望と新技術</h2>
+<h3 id="rtoc-31" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">1. 量子コンピューティングによる前処理</h3>
+<p class="whitespace-normal break-words">量子コンピューティング技術の進歩により、従来では不可能だった大規模最適化問題を高速に解決し、前処理の効率を飛躍的に向上させる可能性があります。</p>
+<h3 id="rtoc-32" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">2. 連合学習における分散前処理</h3>
+<p class="whitespace-normal break-words">複数の組織がデータを共有せずに協力して機械学習を行う連合学習において、プライバシーを保護しながら効果的な前処理を行う技術が注目されています。</p>
+<h3 id="rtoc-33" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">3. 自動特徴量生成の進化</h3>
+<p class="whitespace-normal break-words">AutoMLの発展により、ドメイン知識を必要としない自動特徴量生成技術がさらに高度化し、人間のデータサイエンティストの役割が変化していくと予想されます。</p>
+<h3 id="rtoc-34" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">4. リアルタイムストリーミング前処理</h3>
+<p class="whitespace-normal break-words">IoTデバイスからの連続的なデータストリームに対して、リアルタイムで前処理を行う技術の重要性が高まっています。</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative flex">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 例：Apache Kafkaを使ったストリーミング前処理</span>
+<span class="token">from</span> kafka <span class="token">import</span> KafkaConsumer<span class="token">,</span> KafkaProducer
+<span class="token">import</span> json
+
+<span class="token">def</span> <span class="token">stream_preprocessing</span><span class="token">(</span><span class="token">)</span><span class="token">:</span>
+    consumer <span class="token">=</span> KafkaConsumer<span class="token">(</span><span class="token">'raw_data_topic'</span><span class="token">)</span>
+    producer <span class="token">=</span> KafkaProducer<span class="token">(</span><span class="token">'processed_data_topic'</span><span class="token">)</span>
+    
+    <span class="token">for</span> message <span class="token">in</span> consumer<span class="token">:</span>
+        raw_data <span class="token">=</span> json<span class="token">.</span>loads<span class="token">(</span>message<span class="token">.</span>value<span class="token">)</span>
+        processed_data <span class="token">=</span> real_time_preprocessing<span class="token">(</span>raw_data<span class="token">)</span>
+        producer<span class="token">.</span>send<span class="token">(</span><span class="token">'processed_data_topic'</span><span class="token">,</span> 
+                     json<span class="token">.</span>dumps<span class="token">(</span>processed_data<span class="token">)</span><span class="token">.</span>encode<span class="token">(</span><span class="token">'utf-8'</span><span class="token">)</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<h2 id="rtoc-35" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">まとめ：データ前処理技術の重要性と未来</h2>
+<p class="whitespace-normal break-words">データ前処理技術は、機械学習プロジェクトの成功を左右する最も重要な技術の一つです。2025年現在、AutoMLや生成AIの普及により、一部の前処理作業は自動化されつつありますが、データの特性を理解し、適切な前処理戦略を立案するためには、依然として深い専門知識と経験が必要です。</p>
+<p class="whitespace-normal break-words"><strong>今後重要になるスキル：</strong></p>
+<p class="whitespace-normal break-words"><strong>1. ドメイン知識の活用</strong> 各業界・分野の特性を理解し、それに適した前処理手法を選択できる能力</p>
+<p class="whitespace-normal break-words"><strong>2. AutoMLとの協働</strong> 自動化ツールを効果的に活用しながら、必要に応じて手動調整を行える技術</p>
+<p class="whitespace-normal break-words"><strong>3. 大規模データ処理</strong> クラウドコンピューティングや分散処理技術を活用した効率的な前処理の実装</p>
+<p class="whitespace-normal break-words"><strong>4. データ品質保証</strong> 前処理結果の品質を客観的に評価し、継続的改善を図る仕組みの構築</p>
+<p class="whitespace-normal break-words">私の経験から言えることは、どんなに最新の技術が登場しても、データ前処理の基本原則は変わらないということです。「データを理解し、目的に応じて適切に変換する」この基本を押さえ、新しい技術を積極的に取り入れながら実践を重ねることが、データサイエンティストとして成長し続ける鍵となります。</p>
+<p class="whitespace-normal break-words">この記事で紹介した技術や手法を参考に、皆さんの機械学習プロジェクトがより良い成果を上げることを願っています。データ前処理は地味で時間のかかる作業ですが、その投資は必ず大きなリターンとなって返ってくるはずです。</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a><span class="tags">外れ値検出 · データクリーニング · エンコーディング · 特徴量エンジニアリング · データ分析 · AutoML · データ前処理 · Python · sklearn · 正規化 · 機械学習 · 欠損値処理 · データサイエンス · pandas · 標準化</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/dataset-bias-fairness-guide-2025/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">データセットバイアス対策の完全ガイド【2025年最新版】</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/fake-content-detection-technology-guide/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">フェイクコンテンツ検出技術とは？AI時代の真偽判定術を徹底解説</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

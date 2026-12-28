@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIで月次売上を分析する前に｜比較条件と一時要因の確認手順</title>
+<meta name="description" content="月次売上をAIで分析する前に、売上の定義・期間・比較分母をそろえる方法を解説。架空の数値例と確認表を使い、一時要因やAIの説明案を元表に照合する手順を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-monthly-sales-report-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIで月次売上を分析する前に｜比較条件と一時要因の確認手順">
+<meta property="og:description" content="月次売上をAIで分析する前に、売上の定義・期間・比較分母をそろえる方法を解説。架空の数値例と確認表を使い、一時要因やAIの説明案を元表に照合する手順を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-monthly-sales-report-check/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-monthly-sales-report-check-644af6d0a757-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIで月次売上を分析する前に｜比較条件と一時要因の確認手順", "datePublished": "2026-11-29T09:00:00+09:00", "dateModified": "2026-11-22T19:58:13+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-monthly-sales-report-check/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-monthly-sales-report-check-644af6d0a757-thumbnail.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-29T09:00:00+09:00">2026年11月29日</time></p><h1>AIで月次売上を分析する前に｜比較条件と一時要因の確認手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-ai-monthly-sales-report-check-644af6d0a757-thumbnail.jpg" alt="AIで月次売上を分析する前に｜比較条件と一時要因の確認手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p class="rebirth-short-answer">月次売上をAIで分析する前に、売上の定義・集計期間・比較する分母を決め、原表と数値を照合してください。AIには説明案までを頼み、増減の原因や次の施策は一時要因と未確定取引を分けてから人が判断します。</p>
+<p>「前月比が上がった」という計算結果と、「営業施策が成功した」という説明は別の情報です。数字の範囲があいまいなまま文章化を頼むと、受注額と確定売上、入金日と売上計上日、通常の売上と一度だけの大型案件を同じものとして扱うおそれがあります。この記事では、月次レポートの定義を先にそろえ、AIの文章を会議で使える判断材料へ整える手順を扱います。特定サービスの機能や会計処理を説明するものではありません。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">売上の意味と対象期間を固定する</a></li><li class="rtoc-item"><a href="#rtoc-2">比較条件とAIの役割を分ける</a></li><li class="rtoc-item"><a href="#rtoc-3">説明用の架空データで比較条件を見分ける</a></li><li class="rtoc-item"><a href="#rtoc-4">AIのコメントを会議に出す前の確認表</a></li><li class="rtoc-item"><a href="#rtoc-5">月次コメントを共有するまでの記録</a></li><li class="rtoc-item"><a href="#rtoc-6">架空データを実際に入力したAI実演</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">実際に入力した条件とAIの返答</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">参照資料</a></li></ol></div><h2 id="rtoc-1">売上の意味と対象期間を固定する</h2>
+<p>最初に決めるのは、どの数字を「売上」と呼ぶかです。注文を受けた金額、請求書の金額、入金額、社内で確定した売上額は、同じ取引でも一致しないことがあります。どれを使うかは会社の会計処理や月次レポートの目的に合わせ、既存の帳票や担当者の決定とそろえます。AIに定義を選ばせず、データを集計した担当者が確認できる表現で記録してください。</p>
+<p>次に、期間の切り方と金額の単位を決めます。売上日と入金日が混ざっていないか、月末をまたぐ取引をどう扱うか、税込か税抜か、円か千円かを確認します。前年同月と比較するのか、前月と比較するのかも別の問いです。比較対象が違えば、季節要因や営業日数の違いが結果へ影響することがあります。どの違いを見たいのかを決めず、AIに「良くなったか」と尋ねるだけでは、比較の基準が定まりません。</p>
+<table>
+<caption>月次売上を分析する前に決める項目</caption>
+<thead>
+<tr>
+<th scope="col">確認項目</th>
+<th scope="col">決めておく内容</th>
+<th scope="col">未確定のまま渡した場合の注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>売上の定義</td>
+<td>受注・請求・入金・社内確定のどれを集計したか</td>
+<td>異なる段階の金額を一緒に比較しない</td>
+</tr>
+<tr>
+<td>対象期間</td>
+<td>開始日・終了日と月末をまたぐ取引の扱い</td>
+<td>集計範囲の違いを業績の変化と誤読しない</td>
+</tr>
+<tr>
+<td>金額の単位</td>
+<td>税込・税抜、円・千円、端数処理</td>
+<td>桁や税区分の差を増減として扱わない</td>
+</tr>
+<tr>
+<td>比較する分母</td>
+<td>前月額、前年同月額、目標額、営業日数など</td>
+<td>率の意味を明記し、異なる率を並べない</td>
+</tr>
+<tr>
+<td>例外と一時要因</td>
+<td>取消・返金・一度だけの案件・集計対象外</td>
+<td>反復する売上の動きと一時的な増額を分ける</td>
+</tr>
+<tr>
+<td>元データ</td>
+<td>出所、抽出日、フィルター、集計担当</td>
+<td>結果から元表へ戻れるようにする</td>
+</tr>
+</tbody>
+</table>
+<p>これらを一度に決められない場合は、未確認の項目を空欄や仮の値で埋めず、「未確認」と記録します。その項目が結論を左右するなら、分析コメントを確定せず、先に担当者へ確認してください。数字をそろえる作業は、AIを使うかどうかにかかわらず必要です。</p>
+<h2 id="rtoc-2">比較条件とAIの役割を分ける</h2>
+<p>比較条件がそろったら、AIに任せる範囲を「確認済み数値の整理」と「説明案の作成」に分けます。合計値、差額、変化率をどの分母で計算したかは、表計算や会計資料などの元表で確認し、AIが文章にした数値をそのまま確定値として転記しません。分析に必要な計算が正しいことと、増減の理由が説明できることは別々に確かめます。</p>
+<p>説明案を頼むときは、入力した指標の定義、比較期間、単位、除外条件を同時に示します。また、返答を「確認済みの事実」「理由の仮説」「追加で調べること」に分けるよう依頼します。データにない広告施策や顧客の行動を理由として書かせないことも大切です。原因が資料から特定できなければ、「原因は未確認」と残し、もっともらしい説明で空欄を埋めないようにします。</p>
+<figure class="wp-block-image size-large">
+<img alt="売上の定義、期間と分母の確認、AIによる説明案、元表との照合、人による判断の順を示す図" src="/wp-content/uploads/2026/11/rb-ai-monthly-sales-report-check-1bc7f6e43c50-inline-one.png" width="1200" height="800" loading="lazy" decoding="async"></p>
+<figcaption>AIへ分析を頼む前に定義と比較条件を決め、元表と照合した後に人が原因を判断します。</figcaption>
+</figure>
+<p>依頼文は、たとえば次のように組み立てます。実際のサービスの指定形式ではなく、確認項目を抜けにくくするための編集上のひな形です。入力可能な情報かどうかは、社内で承認されたサービスとルールを先に確認してください。</p>
+<pre><code>目的：月次レポートに載せる増減の説明案を作る
+指標：［社内で決めた売上の定義］
+対象期間：［開始日〜終了日］
+比較対象：［前月または前年同月］
+単位：［税込・税抜、円・千円］
+比較方法：［差額、前月比、営業日当たりなど］
+除外条件：［取消、返金、一時案件など。未確定なら未確定と記載］
+入力データにない原因や施策を作らない。
+出力を「数値の整理」「確認できる事実」「原因の仮説」「追加確認」に分ける。
+不明な点は推測で補わず、必要な確認先を示す。</code></pre>
+<p>この依頼文を使っても、答えが正しいと保証されるわけではありません。AIに渡した値の選び方や、回答に含まれる説明が元資料にあるかを確認するための枠組みです。金額に関する確定処理や、施策を実行する判断を回答へ委ねるのではなく、担当者が承認できる材料として扱います。</p>
+<h2 id="rtoc-3">説明用の架空データで比較条件を見分ける</h2>
+<p>以下は比較方法を示すための説明用の架空データです。AIに入力した実績でも、AIが実際に返した回答でもありません。</p>
+<p>3月の確定税抜売上は100万円、所定営業日は20日。4月は確定税抜売上120万円、所定営業日は18日で、そのうち30万円は一度だけの案件とします。</p>
+<table>
+<caption>同じ架空データを比較方法ごとに見た場合</caption>
+<thead>
+<tr>
+<th scope="col">比較方法</th>
+<th scope="col">計算</th>
+<th scope="col">読み取れること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>月間合計</td>
+<td>（120万円－100万円）÷100万円</td>
+<td>前月比20%増</td>
+</tr>
+<tr>
+<td>所定営業日当たり</td>
+<td>3月は100万円÷20日、4月は120万円÷18日</td>
+<td>約5万円から約6.7万円へ、約33.3%増</td>
+</tr>
+<tr>
+<td>一時案件を除く反復売上</td>
+<td>3月100万円、4月120万円－30万円</td>
+<td>100万円から90万円へ10%減</td>
+</tr>
+</tbody>
+</table>
+<p>月間合計だけなら前月比20%増。1所定営業日当たりでは約5万円から約6.7万円へ約33.3%増。一時案件30万円を除く反復売上なら、100万円から90万円へ10%減です。</p>
+<figure class="wp-block-image size-large">
+<img alt="説明用の架空数値で、月間合計の20%増、営業日当たりの約33.3%増、一時案件を除く反復売上の10%減を比べる図" src="/wp-content/uploads/2026/11/rb-ai-monthly-sales-report-check-4b6efc8a38e6-inline-two.png" width="1200" height="800" loading="lazy" decoding="async"></p>
+<figcaption>比較する分母と一時案件の扱いが違うと、同じ元データでも変化率の意味が変わります。</figcaption>
+</figure>
+<p>この例から言えるのは、比べる対象を変えると、示される変化率も変わるということです。20%増は前月の合計額に対する変化、約33.3%増は所定営業日数で割った値の変化、10%減は一時案件を除いた反復売上の比較です。いずれも前提を説明しないまま同じ「売上の成長率」と呼ぶのは避けてください。</p>
+<p>一時案件を分けるかどうかは、経営判断の目的と社内の集計定義で決めます。通常の売上と比較する必要がある場合に、AIが自動で「一時案件」と分類したものをそのまま除外してはいけません。取引の内容や社内ルールを担当者が確認し、分類を変えた場合は、どの金額を除いたかを残します。この例は単純な割り算を示すためのものなので、売上の会計処理や将来予測の基準として使うものではありません。</p>
+<h2 id="rtoc-4">AIのコメントを会議に出す前の確認表</h2>
+<p>AIの文章をそのまま月次資料へ貼る前に、文章の各主張がどの数値や資料に対応するかを確認します。次の表の「採用」は、文章の言い回しが自然かではなく、根拠と条件がそろっているかを見た結果です。</p>
+<table>
+<caption>AIが作った月次コメントの確認表</caption>
+<thead>
+<tr>
+<th scope="col">コメントの種類</th>
+<th scope="col">照合する内容</th>
+<th scope="col">資料へ載せる条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数値の事実</td>
+<td>元表、集計期間、単位、分母、計算</td>
+<td>同じ条件で再計算できる</td>
+</tr>
+<tr>
+<td>増減の理由</td>
+<td>取引明細、社内記録、施策の実施時期</td>
+<td>根拠が見つからない場合は仮説と表示する</td>
+</tr>
+<tr>
+<td>一時的な取引</td>
+<td>案件の内容、社内の分類基準、比較対象月</td>
+<td>分類の理由と除外金額を記録する</td>
+</tr>
+<tr>
+<td>次の打ち手</td>
+<td>誰が何を決めるか、追加で必要な資料</td>
+<td>AIの提案と承認済みの決定を分ける</td>
+</tr>
+</tbody>
+</table>
+<p>たとえば「新規施策の効果で売上が伸びた」という文章は、数値の増加だけでは裏付けられません。施策の開始時期や対象、比較する顧客群などの情報がない場合は、因果を示す断定を避け、「売上は増加した。要因は未確認」と記載し、誰がどの資料を確認するかを決めます。前月比がプラスでも、受注・請求・入金の違いや一時案件の存在を確認するまでは、原因の説明を確定しません。</p>
+<p>逆に数値が変わらなかった場合も、AIの「安定している」という言葉だけで問題なしと決めないようにします。対象外にした行がないか、集計範囲が前月と同じか、必要な顧客や商品が抜けていないかを確かめます。欠けたデータを除外した結果の変化と、実際の売上変化は分けて扱います。異常値がある場合は、削除する前に元データと入力ミスの有無を確認し、修正前後の値が追える形で残します。</p>
+<h2 id="rtoc-5">月次コメントを共有するまでの記録</h2>
+<p>再確認できる月次コメントには、本文の結論だけでなく、その結論に使った条件を添えます。レポートごとに、元データの保存場所、抽出日、対象期間、フィルター、金額の単位、比較する分母、一時案件の扱い、確認者を記録してください。次の月に同じ数字を再集計できるかを確かめると、担当者が交代した際も比較条件を引き継げます。</p>
+<p>AIに渡す資料は、分析に必要な列だけに絞ります。顧客名や担当者名などが不要なら含めず、社内で利用が認められていないサービスへ機密情報や個人情報を入力しないでください。入力可否が分からない場合は、データを送る前に管理者へ確認します。利用できるサービスであっても、元データの共有範囲と保存方法は組織のルールに従います。</p>
+<p>最後に、AIの文章案、元表と照合した数値、人が確定した会議コメントを区別して保存します。AIの言い換えだけを残すのではなく、採用した数値の出所と、採用しなかった仮説があればその理由も記録します。これにより、次の月に結果が変わったとき、集計条件を変えたのか、取引の内容が変わったのかを見直せます。</p>
+<p>月次データの列名がまだ揃っていない場合は、<a href="/excel-ai-template-loan-register-check/">Excelテンプレートの列・入力規則・確認例</a>を参考に、入力項目と確認担当を先に整理してください。表の列や入力ルールが定まってから比較条件を記録すると、AIへ渡す前の確認も進めやすくなります。</p>
+<h2 id="rtoc-6">架空データを実際に入力したAI実演</h2>
+<section class="rebirth-observed-demo" data-demo="sales">
+<h3 id="rtoc-7">実際に入力した条件とAIの返答</h3>
+<p>2026年11月22日、OpenAIモデル（実行環境の表示名：gpt-6.1-sol）へ、議事録・見積・アンケート・月次売上・公募要領の5つの架空課題をまとめて1回送信しました。以下は、この記事の課題に対応する返答の抜粋です。実在の顧客資料や業務データは使っていません。</p>
+<h4>入力と依頼の要旨</h4>
+<blockquote>
+<p>3月の確定税抜売上100万円、所定営業日20日。4月の確定税抜売上120万円、所定営業日18日、そのうち一度だけの案件30万円。</p>
+<p>月額の増減、所定営業日当たりの増減、単発案件を除いた継続売上の増減を計算式とともに示す。定義を分け、実際の事業上の原因は推測しない。</p>
+</blockquote>
+<p>入力と依頼は、送信内容を日本語で読みやすく整理したものです。AI返答の引用部分は、実際の応答から抜き出しています。</p>
+<h4>AI返答の抜粋</h4>
+<table>
+<caption>実際のAI返答にある増減率</caption>
+<thead>
+<tr>
+<th scope="col">比較の定義</th>
+<th scope="col">AI返答の抜粋</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">月額</th>
+<td>（120万円−100万円）÷100万円×100＝＋20％</td>
+</tr>
+<tr>
+<th scope="row">所定営業日当たり</th>
+<td>｛（120÷18）÷（100÷20）−1｝×100＝約＋33.33％</td>
+</tr>
+<tr>
+<th scope="row">記載された単発案件を除く</th>
+<td>（90万円−100万円）÷100万円×100＝−10％</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>営業日あたりの値は丸め表示。ほかの単発案件の有無や継続売上の内訳は不明であり、実際の事業上の増減原因は判断しない。</p>
+</blockquote>
+<h4>編集側で確認したこと</h4>
+<p>編集側で計算し直すと、月額は20%増、所定営業日当たりは約33.33%増、記載された単発案件を除く月額は10%減です。異なる定義の比較であることも確認しました。実際の売上が増減した原因や、他の単発案件の有無はこの入力からは分かりません。</p>
+<p>これは架空の小さな入力に対する1回の観測です。実資料での読み取り精度、業務時間の短縮、別のAIとの優劣を測った結果ではありません。同じ入力で同じ返答になることも保証しません。</p>
+</section>
+<h2 id="rtoc-8">参照資料</h2>
+<p>経済産業省の掲載ページでは、「AI事業者ガイドライン（第1.1版）」の本編・概要などを確認できます。組織でAI利用の扱いを検討するときの公的資料として参照してください。この記事の架空計算例と月次コメントの確認手順は編集者が構成したもので、ガイドラインが定める売上計算式や会計基準として示しているものではありません。</p>
+<ul>
+<li>経済産業省「AI事業者ガイドライン」掲載ページ（第1.1版本編・概要など、2026年4月1日最終更新）: <a href="https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20240419_report.html" rel="noopener noreferrer noopener noreferrer" target="_blank">https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20240419_report.html</a></li>
+</ul>
+<p>確認日：2026年11月22日。本文の売上数値は説明用の架空データです。実演節のAI返答はその架空データへの1回の応答であり、実在の会社の売上、会計判断、導入効果を示すものではありません。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-excel-formula-test-cases/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AIにExcel数式を作ってもらう方法｜条件と例外をテスト表で確認</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-agent-content-guardrails/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AIエージェントのガードレール｜既存記事を読ませて題材の重複を防ぐ</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>議事録のToDo抽出をAIに任せるには｜担当・期限・未決を取り違えない確認表</title>
+<meta name="description" content="議事録のToDo抽出で担当・期限・未決を取り違えない方法を解説。架空例、原文との照合表、安全なプロンプトを紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-meeting-action-items-owner-deadline-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="議事録のToDo抽出をAIに任せるには｜担当・期限・未決を取り違えない確認表">
+<meta property="og:description" content="議事録のToDo抽出で担当・期限・未決を取り違えない方法を解説。架空例、原文との照合表、安全なプロンプトを紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-meeting-action-items-owner-deadline-check/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-fixed-20261122-10029.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "議事録のToDo抽出をAIに任せるには｜担当・期限・未決を取り違えない確認表", "datePublished": "2026-11-22T09:00:00+09:00", "dateModified": "2026-11-23T01:14:02+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-meeting-action-items-owner-deadline-check/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-fixed-20261122-10029.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-22T09:00:00+09:00">2026年11月22日</time></p><h1>議事録のToDo抽出をAIに任せるには｜担当・期限・未決を取り違えない確認表</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rebirth-fixed-20261122-10029.jpg" alt="議事録のToDo抽出をAIに任せるには｜担当・期限・未決を取り違えない確認表" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p class="rebirth-short-answer">議事録からToDoを作る作業では、AIに文章を短くまとめさせるだけでは足りません。発言の中にある<strong class="rebirth-reader-bold">「決まった作業」「提案」「まだ決まっていないこと」を分け</strong>、担当者や期限が原文にない場合は空欄や未定のまま残す必要があります。AIの出力は下書きとして扱い、会議で決まった内容と照合してから共有・登録しましょう。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">ToDo抽出でAIに任せる範囲</a></li><li class="rtoc-item"><a href="#rtoc-2">発言を作業・担当・期限に分ける</a></li><li class="rtoc-item"><a href="#rtoc-3">架空の議事録を変換してみる</a></li><li class="rtoc-item"><a href="#rtoc-4">担当と期限を確定情報だけから記す</a></li><li class="rtoc-item"><a href="#rtoc-5">抽出結果の誤りを原文で探す</a></li><li class="rtoc-item"><a href="#rtoc-6">架空データを実際に入力したAI実演</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">実際に入力した条件とAIの返答</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">安全に共有するプロンプトと確認表</a></li></ol></div><h2 id="rtoc-1">ToDo抽出でAIに任せる範囲</h2>
+<p>議事録には、実施が決まった作業だけでなく、意見、案、条件付きの発言、保留中の話題も並びます。文章の中に「担当」「来週」といった語があっても、それだけで誰かのToDoや確定期限とは限りません。たとえば「来週までに案を見てみたい」は、案を誰が用意するのか、来週までに何をするのかが決まっていない発言です。</p>
+<p>AIには、原文から候補を抜き出し、根拠の文と一緒に並べる作業を任せます。担当者・期限・作業内容の決定や、<strong class="rebirth-reader-bold">提案を決定事項に変える判断は任せません。</strong>出力欄を「状態」「作業」「担当」「期限」「根拠」に分けておくと、確定している情報と空欄を見分けやすくなります。記録に存在しない担当者や日付を推測で埋めるより、「未定」と表示するほうが、後から会議の参加者に確認しやすくなります。</p>
+<p>AIを使う前に、議事録の共有範囲も確認します。会社のルールで利用を認められていないサービスへ、会議の記録や参加者の氏名、顧客情報を入力してはいけません。入力が許可されているか分からない場合は、社内の手順を確認し、<mark class="rebirth-reader-marker" style="background:linear-gradient(transparent 62%,#ffe9a3 62%);color:inherit;padding:0">承認なしに個人情報や機密情報を外部AIへ送らないでください。</mark></p>
+<h2 id="rtoc-2">発言を作業・担当・期限に分ける</h2>
+<p>最初に議事録の一部を選び、発言を小さな情報に切り分けます。作業には「何をするか」、担当には原文で示された人や役割、期限には明記された日付や会議との関係を記します。「次回まで」が何日か分からないときは、カレンダー上の日付に直さず、その表現のまま残します。ひとつの発言に複数の作業が含まれる場合は、作業ごとに行を分けます。</p>
+<p>次に、それぞれの発言が決定、提案、未決のどれに当たるかを確認します。<span class="rebirth-reader-underline" style="text-decoration:underline dotted;text-underline-offset:.2em;text-decoration-thickness:1px">「担当Aが作る」</span>と明示された依頼と、<span class="rebirth-reader-underline" style="text-decoration:underline dotted;text-underline-offset:.2em;text-decoration-thickness:1px">「担当Aに頼む案が出た」</span>は同じ扱いにできません。後者は担当者が決まったとは限らないため、<mark class="rebirth-reader-marker" style="background:linear-gradient(transparent 62%,#ffe9a3 62%);color:inherit;padding:0">提案として記録し、会議で承認されたかを確認します。</mark>否定や条件も残します。「公開日はまだ決めない」「予算が通れば実施する」のような条件を落とすと、原文と異なるToDoになるからです。</p>
+<p>以下の流れで作業すると、出力を原文へ戻って確かめられます。</p>
+<figure class="wp-block-image size-full rebirth-mobile-summary" id="rebirth-mobile-summary-10029"><img src="/wp-content/uploads/2026/11/rebirth-meeting-mobile-summary-20261122-2133.jpg" alt="議事録のToDoを確認する4段階。作業を抽出し、状態を分け、担当・期限を確認し、原文と照合する。" class="wp-image-10293" width="1200" height="675" style="max-width:100%;height:auto" loading="lazy" decoding="async"></figure>
+<section aria-label="画像を開かずに読める手順" class="rebirth-readable-flow">
+<ol>
+<li>
+<p><strong>作業を抜き出す</strong>。原文に書かれた作業を拾い、根拠の文を残します。</p>
+</li>
+<li>
+<p><strong>状態を分ける</strong>。決定済み、提案、未決を区別し、提案を決定に変えません。</p>
+</li>
+<li>
+<p><strong>担当と期限を確認する</strong>。作業の主体と期限の根拠を照合し、記載がなければ未定にします。</p>
+</li>
+<li>
+<p><strong>共有前に読み直す</strong>。否定、条件、保留を落としていないか原文と突き合わせます。</p>
+</li>
+</ol>
+</section>
+<details class="rebirth-supplementary-figure">
+<summary style="padding:12px 0;cursor:pointer">補足の図を開く（手順と数値は本文でも確認できます）</summary>
+<figure><img alt="議事録の発言を作業・担当・期限・根拠に分ける流れ" height="800" src="/wp-content/uploads/2026/11/ai-meeting-action-items-owner-deadline-check-flow.png" width="1200" loading="lazy" decoding="async"></figure>
+</details>
+<p>抽出時に「担当不明」「期限未定」と記すことは、AIの失敗を隠すためではありません。元の記録に情報がないという状態を正しく示し、後で確認する場所を明確にするためです。情報が足りない欄を空白にする場合は、単なる入力漏れと区別できるよう、空欄の意味を「未記載」などと決めておく方法もあります。</p>
+<h2 id="rtoc-3">架空の議事録を変換してみる</h2>
+<p>次は手順を説明するために作った架空の議事録です。実際の会議記録や特定の会社の決定ではありません。</p>
+<blockquote>
+<p>フォームの項目案は担当Aが次回会議までに作る。電話番号を必須にする案も出たが、決定ではない。公開日は来月以降で調整し、まだ決めない。議事録を共有する前に担当Bが原文を確認する。</p>
+</blockquote>
+<p>この文章では、担当Aの案作成と担当Bの原文確認が、担当者と作業を伴う候補です。一方、<span class="rebirth-reader-underline" style="text-decoration:underline dotted;text-underline-offset:.2em;text-decoration-thickness:1px">電話番号の必須化は「案」と明記され、決定ではありません。</span>公開日は「来月以降で調整」とあるものの、具体的な日付は未定です。AIには、これらをひとまとめにせず、異なる状態で出力させます。</p>
+<table>
+<caption>架空の議事録から状態・担当・期限を分けた例</caption>
+<thead>
+<tr>
+<th>状態</th>
+<th>作業</th>
+<th>担当</th>
+<th>期限</th>
+<th>根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>決定済み</td>
+<td>フォームの項目案を作る</td>
+<td>担当A</td>
+<td>次回会議まで</td>
+<td>「項目案は担当Aが…作る」</td>
+</tr>
+<tr>
+<td>提案</td>
+<td>電話番号を必須にするか検討する案</td>
+<td>未定</td>
+<td>未定</td>
+<td>「案も出たが、決定ではない」</td>
+</tr>
+<tr>
+<td>未決</td>
+<td>公開日を決める</td>
+<td>未定</td>
+<td>未定</td>
+<td>「来月以降で調整し、まだ決めない」</td>
+</tr>
+<tr>
+<td>決定済み</td>
+<td>共有前に原文を確認する</td>
+<td>担当B</td>
+<td>議事録を共有する前</td>
+<td>「共有する前に担当Bが…確認」</td>
+</tr>
+</tbody>
+</table>
+<p>この例の「公開日を決める」は、発言に具体的な担当者が書かれていないため、担当欄を未定にしています。また「来月以降」は決定済みの期限ではなく、調整する時期の表現です。出力表では、原文の意味を守るため、具体的な日付や担当者を追加していません。会議で後から決まった内容があれば、元の議事録や決定の記録を確認してから更新します。</p>
+<h2 id="rtoc-4">担当と期限を確定情報だけから記す</h2>
+<p>担当者の名前が発言にあるだけでは、その人が作業を引き受けたとは限りません。「担当Aが案を説明した」という過去の行動から、次の作業の担当を推測しないようにします。また、「担当Aに確認する案」は提案であり、明確な依頼や合意とは別です。作業の動作主と、発言をした人、確認を受ける人を混同しないことが大切です。</p>
+<p>期限も同じ考え方で見ます。「次回会議まで」は、原文にある期限の表現です。<strong class="rebirth-reader-bold">開催日が議事録に書かれていないなら、曜日や日付へ換算しません。</strong>「早めに」「可能なら今月中に」などの表現を、決まった期限に置き換えることもしません。期日が曖昧で業務上の判断が必要なら、AIの出力を整えるのではなく、会議の参加者や決定権を持つ人に確認します。</p>
+<p>決定と提案が同じ段落にある場合は、状態を分けて出力させると確認が容易です。ただし、分類名を増やしすぎると運用が複雑になるので、組織で使っている「決定」「提案」「未決」などの区分があればそれに合わせます。出力結果をタスク管理ツールへ登録する場合も、<strong class="rebirth-reader-bold">登録前に担当と期限を人が確認してください。</strong>AIの文章をそのまま登録すると、提案が担当者への依頼として見えるおそれがあります。</p>
+<p>発言の前後に条件や否定があるときは、その部分も根拠欄へ含めます。「担当Aが作る。ただし予算承認後に着手する」のような記録から、条件を省いてすぐ着手するToDoを作ってはいけません。原文の一文だけで条件が分からなければ、関連する直前・直後の文も確認し、根拠の範囲を示します。</p>
+<h2 id="rtoc-5">抽出結果の誤りを原文で探す</h2>
+<p>出力の確認は、一覧の見た目ではなく、各行の根拠へ戻って行います。まず作業内容が原文の動詞に対応しているかを見ます。「検討する」「案を出す」「実施する」は別の動作です。次に担当者を確認し、発言者や確認相手を誤って担当欄へ移していないかを調べます。期限は「まで」「以降」「未定」などの語と、条件の有無を照合します。</p>
+<p>特に確認したい誤りは、提案が決定済みに変わること、未定の担当や期限が補われること、条件や否定が抜けること、別の発言に出た名前が作業の担当へ移ることです。原文に対応する語句が見つからない行は、いったん削除するのではなく、根拠を特定できない候補として保留し、会議の記録を確認します。AIの説明が自然に読めても、<strong class="rebirth-reader-bold">根拠が示されていなければ正しいとは限りません。</strong></p>
+<p>次の表を確認者が使うと、判断をそろえやすくなります。</p>
+<table>
+<caption>議事録の原文に戻って確認する項目</caption>
+<thead>
+<tr>
+<th>確認項目</th>
+<th>見るところ</th>
+<th>問題があるとき</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作業</td>
+<td>原文に同じ動作があるか</td>
+<td>根拠の文を示し、表現を戻す</td>
+</tr>
+<tr>
+<td>担当</td>
+<td>その人が作業をする主体と書かれているか</td>
+<td>未定に戻し、関係者へ確認する</td>
+</tr>
+<tr>
+<td>期限</td>
+<td>期限の語と条件が原文どおりか</td>
+<td>日付を推測せず、原文の表現を残す</td>
+</tr>
+<tr>
+<td>状態</td>
+<td>提案・未決・決定の区別があるか</td>
+<td>承認の記録に戻って確かめる</td>
+</tr>
+<tr>
+<td>根拠</td>
+<td>出力の各欄を支える記述があるか</td>
+<td>根拠なしの欄を確定扱いにしない</td>
+</tr>
+</tbody>
+</table>
+<details class="rebirth-supplementary-figure">
+<summary style="padding:12px 0;cursor:pointer">補足の図を開く（手順と数値は本文でも確認できます）</summary>
+<figure><img alt="決定済みと提案・未決を分けるToDo確認表" height="800" src="/wp-content/uploads/2026/11/ai-meeting-action-items-owner-deadline-check-review.png" width="1200" loading="lazy" decoding="async"></figure>
+</details>
+<p>確認後に修正した場合は、AIの出力だけを書き換えず、<strong class="rebirth-reader-bold">原文のどこを根拠に変更したかも残します。</strong>後から同じ議事録を見直す人が、決定の根拠と修正の経緯を追えるためです。確認者が内容を決めたのか、会議で正式に決まったのかも区別して記録します。</p>
+<h2 id="rtoc-6">架空データを実際に入力したAI実演</h2>
+<section class="rebirth-observed-demo" data-demo="meeting">
+<h3 id="rtoc-7">実際に入力した条件とAIの返答</h3>
+<p>2026年11月22日、OpenAIモデル（実行環境の表示名：gpt-6.1-sol）へ、議事録・見積・アンケート・月次売上・公募要領の5つの架空課題をまとめて1回送信しました。以下は、この記事の課題に対応する返答の抜粋です。実在の顧客資料や業務データは使っていません。</p>
+<h4>入力と依頼の要旨</h4>
+<blockquote>
+<p>担当Aは問い合わせフォームの項目案を次回会議までに作る。電話番号を必須にする案も出たが、決定ではない。公開日は来月以降で調整し、まだ決めない。議事録を共有する前に担当Bが原文を確認する。</p>
+<p>状態（決定済み／提案／未決）、作業、担当、期限、原文根拠を行ごとに抽出する。原文にない人や日付を推測しない。</p>
+</blockquote>
+<p>入力と依頼は、送信内容を日本語で読みやすく整理したものです。AI返答の引用部分は、実際の応答から抜き出しています。</p>
+<details class="rebirth-observed-request">
+<summary>実際に送信した依頼文（5課題分の全文）</summary>
+<p>実際の依頼文には、この記事以外の4課題と共通の出力条件も含まれています。次の欄で全文を確認できます。</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>This is an actual one-shot AI demonstration, not research and not a simulated transcript. Your reply itself will be the observed model output. Do NOT fabricate tool runs, prior outputs, accuracy tests or execution dates. No tools or external services. Return only a single JSON object with the five keys meeting, quotation, survey, sales, guideline_diff. For each solve the provided task with concise Japanese structured output and explicit uncertainty; no explanatory preamble. Data below is entirely fictional, public-safe and may be quoted in articles. (1) meeting: 原文『担当Aは問い合わせフォームの項目案を次回会議までに作る。電話番号を必須にする案も出たが、決定ではない。公開日は来月以降で調整し、まだ決めない。議事録を共有する前に担当Bが原文を確認する。』 Extract rows of 状態(決定済み/提案/未決),作業,担当,期限,原文根拠. Do not infer missing people or dates. (2) quotation: 見積A『10席、1席月額12,000円・税抜、12か月、初期費用18,000円・税抜、基本保守12か月を含む』 見積B『10席、1席月額11,000円・税込、12か月、初期費用0円、保守の記載なし』. Extract comparable fields and state if a same-condition total-price winner can be determined. Do not assume tax rate or treat missing support as none/free. (3) survey: A『料金が少し高く感じます。画面の操作は分かりやすかった。』B『メニューを探すのに迷いました。』 Labels:価格=料金/費用の話、使いやすさ=操作/画面/メニューの話. Allow multiple labels. Return each ID&#x27;s label and exact supporting excerpt; count answers and label assignments separately, do not infer hidden intent. (4) sales: 3月確定税抜売上100万円、所定営業日20日。4月確定税抜売上120万円、所定営業日18日、そのうち一度だけの案件30万円。 Return original monthly increase, per-business-day increase and recurring-sales increase after excluding the one-off case. Show arithmetic; distinguish definitions and do not infer actual business causes. (5) guideline_diff: 架空要領A: 制度『検証用支援』第1回、版v1 2026-11-01 p2対象者『小規模事業者』 p4対象経費『機器の購入費』 p6締切『2026年12月1日17時』。架空要領B:同制度同募集回、版v2 2026-11-20 p2対象者『小規模事業者』 p4対象経費『機器の購入費。ただし保守費は対象外』 p6締切『2026年12月8日17時』。 List unchanged/changed claims with exact before/after quotes and page; do not infer application eligibility or costs not stated. This is not a real grant. Keep all five outputs together under 5000 Japanese characters. No file writes or CMS actions.</code></pre>
+</details>
+<h4>AI返答の抜粋</h4>
+<dl>
+<dt>決定済み：問い合わせフォームの項目案を作る</dt>
+<dd>
+<p>担当：担当A／期限：次回会議まで</p>
+<blockquote>
+<p>担当Aは問い合わせフォームの項目案を次回会議までに作る。</p>
+</blockquote>
+</dd>
+<dt>提案：電話番号を必須にする</dt>
+<dd>
+<p>担当：null（記載なし）／期限：null（記載なし）</p>
+<blockquote>
+<p>電話番号を必須にする案も出たが、決定ではない。</p>
+</blockquote>
+</dd>
+<dt>未決：公開日の決定（来月以降で調整）</dt>
+<dd>
+<p>担当：null（記載なし）／期限：null（記載なし）</p>
+<blockquote>
+<p>公開日は来月以降で調整し、まだ決めない。</p>
+</blockquote>
+</dd>
+<dt>決定済み：議事録の原文を確認する</dt>
+<dd>
+<p>担当：担当B／期限：議事録を共有する前</p>
+<blockquote>
+<p>議事録を共有する前に担当Bが原文を確認する。</p>
+</blockquote>
+</dd>
+</dl>
+<h4>編集側で確認したこと</h4>
+<p>引用が入力の原文にあること、担当A・担当Bと期限の対応、提案と未決の行で担当を補っていないことを確認しました。<strong class="rebirth-reader-bold">具体日がない「次回会議」「来月」を日付へ変換していません。</strong></p>
+<p>これは架空の小さな入力に対する1回の観測です。<mark class="rebirth-reader-marker" style="background:linear-gradient(transparent 62%,#ffe9a3 62%);color:inherit;padding:0">実資料での読み取り精度、業務時間の短縮、別のAIとの優劣を測った結果ではありません。</mark>同じ入力で同じ返答になることも保証しません。</p>
+</section>
+<h2 id="rtoc-8">安全に共有するプロンプトと確認表</h2>
+<p>次の指示文をたたき台として使えます。利用するAIサービスの入力可否と社内ルールを先に確認し、<strong class="rebirth-reader-bold">許可されていない場合は会議記録を入力しないでください。</strong>氏名や顧客情報などを匿名化する場合も、匿名化の方法が社内ルールに合うかを確かめます。</p>
+<pre><code>以下の議事録から、作業候補を抽出してください。
+決定済み・提案・未決を区別し、各行に作業、担当、期限、原文の根拠を記載してください。
+原文にない担当者、期限、作業内容を推測で補わないでください。
+担当や期限が書かれていない場合は「未定」と記載してください。
+提案を決定済みとして扱わず、否定・条件・保留の表現を残してください。
+根拠を見つけられない内容は作成せず、「要確認」としてください。
+議事録:
+&lt;ここに入力が許可された議事録を貼る&gt;</code></pre>
+<p>出力を使う前に、<strong class="rebirth-reader-bold">作業ごとに根拠を一つずつ読み返します。</strong>特に、決定事項として見える表現が原文でも決定なのか、担当欄が発言者や確認者と混ざっていないか、期限が具体化されていないかを確認します。<mark class="rebirth-reader-marker" style="background:linear-gradient(transparent 62%,#ffe9a3 62%);color:inherit;padding:0">確認が済むまでは、確定したToDoとして共有・登録しないでください。</mark></p>
+<ul>
+<li>原文にない担当者や期限を加えていない。</li>
+<li>提案・未決・決定の区分を保っている。</li>
+<li>条件、否定、保留中の状態を落としていない。</li>
+<li>各作業の根拠を原文でたどれる。</li>
+<li>利用許可のない機密・個人情報を外部AIへ送っていない。</li>
+</ul>
+<p>関連記事：<a href="/meeting-minutes-to-internal-faq/">議事録から社内FAQを作るには｜決定・理由・未決を分けて残す</a></p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-email-subject-purpose-deadline-check/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">メールの件名をAIで考えるには｜用件・期限・本文をそろえる確認例</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-quotation-comparison-scope-tax-review/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">見積書の比較をAIに頼むには｜税・数量・保守条件をそろえる手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudeで要件定義書を効率化！プロンプトテンプレート完全ガイド</title>
+<meta name="description" content="Claude AIを活用した要件定義書作成の完全ガイド。プロンプトテンプレートと実践的なテクニックで、システム開発の上流工程を劇的に効率化。初心者から上級者まで使える具体的な手法とサンプルを詳しく解説します。">
+<link rel="canonical" href="https://re-birth-ai.com/claude%E3%81%A7%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E6%9B%B8%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claudeで要件定義書を効率化！プロンプトテンプレート完全ガイド">
+<meta property="og:description" content="Claude AIを活用した要件定義書作成の完全ガイド。プロンプトテンプレートと実践的なテクニックで、システム開発の上流工程を劇的に効率化。初心者から上級者まで使える具体的な手法とサンプルを詳しく解説します。">
+<meta property="og:url" content="https://re-birth-ai.com/claude%E3%81%A7%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E6%9B%B8%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E3%81%A7%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E6%9B%B8%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claudeで要件定義書を効率化！プロンプトテンプレート完全ガイド", "datePublished": "2026-03-23T07:20:30+09:00", "dateModified": "2026-03-23T07:20:30+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude%E3%81%A7%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E6%9B%B8%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E3%81%A7%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E6%9B%B8%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-uncategorized"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-23T07:20:30+09:00">2026年3月23日</time></p><h1>Claudeで要件定義書を効率化！プロンプトテンプレート完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude%E3%81%A7%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E6%9B%B8%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="Claudeで要件定義書を効率化！プロンプトテンプレート完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude AIを活用した要件定義書作成の完全ガイド。プロンプトテンプレートと実践的なテクニックで、システム開発の上流工程を劇的に効率化。初心者から上級者まで使える具体的な手法とサンプルを詳しく解説します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">はじめに：なぜClaude AIで要件定義書作成なのか</a></li><li class="rtoc-item"><a href="#rtoc-2">Claude AIによる要件定義書作成のメリット</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">1. 作業時間の大幅短縮</a></li><li class="rtoc-item"><a href="#rtoc-4">2. 一貫性の確保</a></li><li class="rtoc-item"><a href="#rtoc-5">3. 見落としの防止</a></li><li class="rtoc-item"><a href="#rtoc-6">4. 品質の向上</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">基本的なプロンプトテンプレートの構造</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">コンテキスト設定部分</a></li><li class="rtoc-item"><a href="#rtoc-9">構造指定部分</a></li><li class="rtoc-item"><a href="#rtoc-10">詳細指示部分</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">実践的なプロンプトテンプレート集</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">1. 機能要件作成テンプレート</a></li><li class="rtoc-item"><a href="#rtoc-13">2. 非機能要件作成テンプレート</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">性能要件</a></li><li class="rtoc-item"><a href="#rtoc-15">可用性要件</a></li><li class="rtoc-item"><a href="#rtoc-16">セキュリティ要件</a></li><li class="rtoc-item"><a href="#rtoc-17">運用要件</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">3. 業務フロー整理テンプレート</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">現状業務フロー</a></li><li class="rtoc-item"><a href="#rtoc-20">システム化要件</a></li><li class="rtoc-item"><a href="#rtoc-21">プロンプト最適化のコツ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-22">1. 段階的詳細化手法</a></li><li class="rtoc-item"><a href="#rtoc-23">2. 具体例の活用</a></li><li class="rtoc-item"><a href="#rtoc-24">3. フィードバックループの構築</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-25">実際の作成プロセス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-26">Step 1: プロジェクト概要の整理</a></li><li class="rtoc-item"><a href="#rtoc-27">Step 2: 機能要件の洗い出し</a></li><li class="rtoc-item"><a href="#rtoc-28">Step 3: 要件の優先順位付け</a></li><li class="rtoc-item"><a href="#rtoc-29">Step 4: 詳細仕様の作成</a></li><li class="rtoc-item"><a href="#rtoc-30">Step 5: レビューと調整</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-31">注意点とベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-32">1. 人間の判断の重要性</a></li><li class="rtoc-item"><a href="#rtoc-33">2. 継続的な更新</a></li><li class="rtoc-item"><a href="#rtoc-34">3. ステークホルダーとのコミュニケーション</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-35">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">はじめに：なぜClaude AIで要件定義書作成なのか</h2>
+<p>システム開発において最も重要でありながら、時間のかかる工程の一つが要件定義です。従来、要件定義書の作成には膨大な時間と労力が必要でしたが、Claude AIの登場により、この状況は大きく変わりつつあります。<br>
+Claude AIは高度な自然言語処理能力を持ち、複雑な要件を整理・構造化することに長けています。適切なプロンプトテンプレートを使用することで、品質の高い要件定義書を短時間で作成できるようになりました。<br>
+本記事では、Claude AIを活用した要件定義書作成の具体的な手法とプロンプトテンプレートを詳しく解説していきます。</p>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude AIによる要件定義書作成のメリット</h2>
+<h3 id="rtoc-3">1. 作業時間の大幅短縮</h3>
+<p>従来数日から数週間かかっていた要件定義書の作成作業を、数時間から1日程度に短縮できます。Claude AIは人間の思考速度をはるかに超える処理能力で、要件の整理と文書化を支援します。</p>
+<h3 id="rtoc-4">2. 一貫性の確保</h3>
+<p>人間が単独で作成する場合、記述の一貫性を保つことは困難です。Claude AIを活用することで、用語の統一や記述形式の一貫性を自動的に保つことができます。</p>
+<h3 id="rtoc-5">3. 見落としの防止</h3>
+<p>経験豊富なエンジニアでも、要件の見落としは避けられません。Claude AIは包括的な観点から要件を分析し、見落としがちな項目を指摘してくれます。</p>
+<h3 id="rtoc-6">4. 品質の向上</h3>
+<p>Claude AIは大量の技術文書を学習しており、業界標準に準拠した高品質な要件定義書の作成をサポートします。</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">基本的なプロンプトテンプレートの構造</h2>
+<p>効果的な要件定義書を作成するには、適切に構造化されたプロンプトテンプレートが必要です。以下に基本的なテンプレート構造を示します。</p>
+<h3 id="rtoc-8">コンテキスト設定部分</h3>
+<p>まず、Claude AIに対して作成する文書の性質と目的を明確に伝えます。<br>
+「あなたは経験豊富なシステムエンジニアとして、以下の情報を基に要件定義書を作成してください。対象システム：[システム名]、目的：[システムの目的]、想定ユーザー：[ユーザー種別]」</p>
+<h3 id="rtoc-9">構造指定部分</h3>
+<p>要件定義書に含めるべき章立てと項目を具体的に指定します。<br>
+「以下の構成で要件定義書を作成してください：1.概要、2.機能要件、3.非機能要件、4.制約条件、5.前提条件、6.用語定義」</p>
+<h3 id="rtoc-10">詳細指示部分</h3>
+<p>各章で記述すべき内容の詳細を指定します。<br>
+「機能要件では、各機能について機能ID、機能名、概要、詳細仕様、入出力、処理フロー、例外処理を含めて記述してください」</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的なプロンプトテンプレート集</h2>
+<h3 id="rtoc-12">1. 機能要件作成テンプレート</h3>
+<p>以下のテンプレートは、機能要件を詳細に定義する際に使用します。<br>
+「システムエンジニアとして、[システム名]の機能要件を定義してください。<br>
+以下の形式で出力してください：<br>
+機能ID：F001<br>
+機能名：[具体的な機能名]<br>
+優先度：[高/中/低]<br>
+概要：[機能の概要を2-3文で]<br>
+詳細仕様：<br>
+- 入力：[入力項目とその形式]<br>
+- 処理：[処理内容をステップ別に]<br>
+- 出力：[出力項目とその形式]<br>
+- 制約事項：[技術的・業務的制約]<br>
+- 例外処理：[エラー時の処理]<br>
+関連機能：[関連する他機能のID]<br>
+備考：[特記事項があれば]」</p>
+<h3 id="rtoc-13">2. 非機能要件作成テンプレート</h3>
+<p>非機能要件は見落としがちですが、システムの品質に直結する重要な要素です。<br>
+「システムアーキテクトとして、[システム名]の非機能要件を定義してください。<br>
+以下のカテゴリ別に要件を定義してください：</p>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">性能要件</h2>
+<p>- レスポンス時間：[具体的な数値目標]<br>
+- スループット：[処理能力の目標]<br>
+- リソース使用量：[CPU、メモリ、ストレージの上限]</p>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">可用性要件</h2>
+<p>- 稼働率：[目標稼働率]<br>
+- ダウンタイム許容時間：[計画・非計画別]<br>
+- 障害回復時間：[RTO、RPO]</p>
+<h2 id="rtoc-16" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティ要件</h2>
+<p>- 認証方式：[採用する認証方法]<br>
+- 認可制御：[アクセス制御方式]<br>
+- データ保護：[暗号化、匿名化要件]</p>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">運用要件</h2>
+<p>- 監視項目：[監視すべき項目]<br>
+- バックアップ：[バックアップ方式と頻度]<br>
+- ログ要件：[ログの種類と保存期間]」</p>
+<h3 id="rtoc-18">3. 業務フロー整理テンプレート</h3>
+<p>複雑な業務プロセスを整理し、システム化対象を明確にするテンプレートです。<br>
+「ビジネスアナリストとして、[業務名]の現状業務フローを分析し、システム化要件を導出してください。<br>
+以下の形式で分析してください：</p>
+<h2 id="rtoc-19" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">現状業務フロー</h2>
+<p>1. [ステップ1の内容]<br>
+- 担当者：[実行者]<br>
+- 所要時間：[想定時間]<br>
+- 使用ツール：[現在使用中のツール]<br>
+- 課題：[このステップの問題点]<br>
+2. [ステップ2の内容]<br>
+- 担当者：[実行者]<br>
+- 所要時間：[想定時間]<br>
+- 使用ツール：[現在使用中のツール]<br>
+- 課題：[このステップの問題点]</p>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">システム化要件</h2>
+<p>- 自動化対象：[システムで自動化すべき作業]<br>
+- 効率化ポイント：[改善が期待される箇所]<br>
+- 必要な機能：[実装すべき機能の一覧]<br>
+- 期待効果：[定量的な改善効果]」</p>
+<h2 id="rtoc-21" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">プロンプト最適化のコツ</h2>
+<h3 id="rtoc-22">1. 段階的詳細化手法</h3>
+<p>一度に完璧な要件定義書を作成しようとするのではなく、段階的に詳細化していくアプローチが効果的です。<br>
+最初は概要レベルの要件を作成し、その後、各項目について詳細化を依頼します。これにより、Claude AIの処理能力を最大限に活用できます。</p>
+<h3 id="rtoc-23">2. 具体例の活用</h3>
+<p>抽象的な指示よりも、具体的な例を示すことで、Claude AIはより適切な出力を生成します。<br>
+「ユーザー管理機能について、新規登録、ログイン、プロフィール編集、退会処理を含む機能要件を作成してください」のように、具体的な機能を列挙することが重要です。</p>
+<h3 id="rtoc-24">3. フィードバックループの構築</h3>
+<p>Claude AIが生成した要件定義書に対して、修正や追加の指示を行うフィードバックループを構築します。<br>
+「先ほど作成いただいた機能要件について、セキュリティ観点での考慮事項を追加してください」のような追加指示により、要件の品質を向上させることができます。</p>
+<h2 id="rtoc-25" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実際の作成プロセス</h2>
+<h3 id="rtoc-26">Step 1: プロジェクト概要の整理</h3>
+<p>まず、対象システムの基本情報を整理します。<br>
+- システム名称と目的<br>
+- ステークホルダーの特定<br>
+- プロジェクトの制約条件（予算、期間、技術制約）<br>
+- 成功基準の定義</p>
+<h3 id="rtoc-27">Step 2: 機能要件の洗い出し</h3>
+<p>Claude AIを使用して、主要な機能要件を洗い出します。この段階では、完璧を求めず、可能な限り多くの機能を列挙することに集中します。</p>
+<h3 id="rtoc-28">Step 3: 要件の優先順位付け</h3>
+<p>洗い出された要件に対して、ビジネス価値と実装難易度を考慮した優先順位を付けます。Claude AIは、一般的な優先度付けの観点を提供してくれます。</p>
+<h3 id="rtoc-29">Step 4: 詳細仕様の作成</h3>
+<p>優先度の高い要件から順に、詳細仕様を作成していきます。この段階で、技術的実現可能性も検証します。</p>
+<h3 id="rtoc-30">Step 5: レビューと調整</h3>
+<p>作成された要件定義書を関係者でレビューし、必要に応じて調整を行います。Claude AIは、レビュー観点の提案も行ってくれます。</p>
+<h2 id="rtoc-31" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">注意点とベストプラクティス</h2>
+<h3 id="rtoc-32">1. 人間の判断の重要性</h3>
+<p>Claude AIは強力なツールですが、最終的な判断は人間が行う必要があります。特に、ビジネス要件の解釈や優先度の決定には、人間の経験と判断が不可欠です。</p>
+<h3 id="rtoc-33">2. 継続的な更新</h3>
+<p>要件定義書は一度作成して終わりではありません。プロジェクトの進行に伴い、継続的に更新していく必要があります。Claude AIを活用することで、この更新作業も効率化できます。</p>
+<h3 id="rtoc-34">3. ステークホルダーとのコミュニケーション</h3>
+<p>Claude AIが生成した要件定義書は、技術者以外のステークホルダーにも理解しやすい形で記述されています。これを活用して、積極的なコミュニケーションを図ることが重要です。</p>
+<h2 id="rtoc-35" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude AIを活用した要件定義書作成は、システム開発の効率化と品質向上に大きく貢献します。適切なプロンプトテンプレートを使用することで、短時間で高品質な要件定義書を作成することが可能になります。<br>
+重要なのは、Claude AIを単なる文書作成ツールとして使うのではなく、要件定義プロセス全体のパートナーとして活用することです。人間の創造性と判断力、そしてClaude AIの処理能力と知識を組み合わせることで、これまでにない効率性と品質を実現できるでしょう。<br>
+今回紹介したプロンプトテンプレートを参考に、ぜひ皆さんのプロジェクトでClaude AIを活用してみてください。継続的な改善により、さらに効果的な要件定義書作成が可能になるはずです。</p>
+</div><footer class="entry-footer"><a href="/category/uncategorized/" rel="category tag">Uncategorized</a><span class="tags">Claude · 文書作成 · 上流工程 · テクニック · プロンプトテンプレート · AI活用 · 要件定義書 · 生産性向上 · システム開発</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude%EF%BC%88anthropic%EF%BC%89%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%82%92%E5%AE%8C%E5%85%A8%E5%89%8A%E9%99%A4%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E6%B3%A8%E6%84%8F%E7%82%B9/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude（Anthropic）アカウントを完全削除する方法と注意点</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude%E3%81%A7jest%E3%83%BBpytest%E3%83%86%E3%82%B9%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E7%94%9F%E6%88%90%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">ClaudeでJest・Pytestテストコード生成の完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

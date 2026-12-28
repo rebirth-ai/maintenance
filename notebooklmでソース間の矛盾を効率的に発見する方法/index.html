@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMでソース間の矛盾を効率的に発見する方法</title>
+<meta name="description" content="NotebookLMを使ってソース間の食い違いや矛盾を効率的に検出する方法を詳しく解説。複数の文書から異なる情報を見つけ出し、信頼性の高い情報整理を実現するための実践的なテクニックとコツを紹介します。検証作業の精度向上に役立つ具体的な手順も含めて説明。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%A7%E3%82%BD%E3%83%BC%E3%82%B9%E9%96%93%E3%81%AE%E7%9F%9B%E7%9B%BE%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E7%99%BA%E8%A6%8B%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMでソース間の矛盾を効率的に発見する方法">
+<meta property="og:description" content="NotebookLMを使ってソース間の食い違いや矛盾を効率的に検出する方法を詳しく解説。複数の文書から異なる情報を見つけ出し、信頼性の高い情報整理を実現するための実践的なテクニックとコツを紹介します。検証作業の精度向上に役立つ具体的な手順も含めて説明。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%A7%E3%82%BD%E3%83%BC%E3%82%B9%E9%96%93%E3%81%AE%E7%9F%9B%E7%9B%BE%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E7%99%BA%E8%A6%8B%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E3%82%BD%E3%83%BC%E3%82%B9%E9%96%93%E3%81%AE%E7%9F%9B%E7%9B%BE%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E7%99%BA%E8%A6%8B%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMでソース間の矛盾を効率的に発見する方法", "datePublished": "2026-01-27T07:20:31+09:00", "dateModified": "2026-01-27T07:20:31+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%A7%E3%82%BD%E3%83%BC%E3%82%B9%E9%96%93%E3%81%AE%E7%9F%9B%E7%9B%BE%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E7%99%BA%E8%A6%8B%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E3%82%BD%E3%83%BC%E3%82%B9%E9%96%93%E3%81%AE%E7%9F%9B%E7%9B%BE%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E7%99%BA%E8%A6%8B%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-27T07:20:31+09:00">2026年1月27日</time></p><h1>NotebookLMでソース間の矛盾を効率的に発見する方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E3%82%BD%E3%83%BC%E3%82%B9%E9%96%93%E3%81%AE%E7%9F%9B%E7%9B%BE%E3%82%92%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AB%E7%99%BA%E8%A6%8B%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg" alt="NotebookLMでソース間の矛盾を効率的に発見する方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMを使ってソース間の食い違いや矛盾を効率的に検出する方法を詳しく解説。複数の文書から異なる情報を見つけ出し、信頼性の高い情報整理を実現するための実践的なテクニックとコツを紹介します。検証作業の精度向上に役立つ具体的な手順も含めて説明。</p>
+</div>
+<p>情報過多の現代社会において、複数のソースから得られる情報の信頼性を確認することは、研究者、ビジネスパーソン、学生にとって重要なスキルです。特に、異なる文書間で矛盾する情報が含まれている場合、それらを見逃すことで判断を誤るリスクが生じます。<br>
+GoogleのNotebookLMは、複数のソースを統合的に分析し、情報間の食い違いや矛盾を効率的に検出できる強力なツールです。本記事では、NotebookLMを活用してソース間の矛盾を発見する実践的な方法について詳しく解説します。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMでの矛盾検知の基本概念</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">矛盾検知が重要な理由</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">効果的な質問設計によるアプローチ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">直接的な比較質問</a></li><li class="rtoc-item"><a href="#rtoc-5">数値データの検証質問</a></li><li class="rtoc-item"><a href="#rtoc-6">時系列での変化確認質問</a></li><li class="rtoc-item"><a href="#rtoc-7">因果関係の検証質問</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">実践的な矛盾検知手順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">ステップ1: ソースの準備と整理</a></li><li class="rtoc-item"><a href="#rtoc-10">ステップ2: 段階的な質問による検証</a></li><li class="rtoc-item"><a href="#rtoc-11">ステップ3: 発見された矛盾の分析</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">高度な矛盾検知テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">複合的な質問による深堀り</a></li><li class="rtoc-item"><a href="#rtoc-14">仮説検証型アプローチ</a></li><li class="rtoc-item"><a href="#rtoc-15">間接的矛盾の検出</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-16">実用的な応用例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-17">ビジネスレポート作成での活用</a></li><li class="rtoc-item"><a href="#rtoc-18">学術研究での文献レビュー</a></li><li class="rtoc-item"><a href="#rtoc-19">プロジェクト管理での情報統合</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">注意すべきポイントと限界</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">文脈理解の重要性</a></li><li class="rtoc-item"><a href="#rtoc-22">矛盾の解釈</a></li><li class="rtoc-item"><a href="#rtoc-23">最新性の考慮</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-24">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMでの矛盾検知の基本概念</h2>
+<p>NotebookLMにおける矛盾検知とは、アップロードされた複数のソース文書の中から、相反する情報や一貫性のない記述を特定することを指します。これは単純な文字列比較ではなく、文脈を理解した上での意味的な相違点の検出を含みます。</p>
+<h3 id="rtoc-2">矛盾検知が重要な理由</h3>
+<p>複数のソースから情報を収集する際、以下のような問題が頻繁に発生します：<br>
+<strong>データの更新時期の違い</strong><br>
+異なる時期に作成された文書では、同じ事項について異なる数値や状況が記載されることがあります。例えば、売上データや市場シェアの情報などは、作成時期によって大きく異なる可能性があります。<br>
+<strong>情報源の信頼性の差</strong><br>
+同じテーマを扱った文書でも、執筆者や組織の違いにより、事実認識や解釈に相違が生じることがあります。<br>
+<strong>記載方法の違い</strong><br>
+同じ事実を表現する際に、異なる単位や基準を使用することで、一見矛盾しているように見える情報が存在することがあります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E8%B3%AA%E5%95%8F%E8%A8%AD%E8%A8%88%E3%81%AB%E3%82%88%E3%82%8B%E3%82%A2%E3%83%97%E3%83%AD%E3%83%BC%E3%83%81.jpg" alt="効果的な質問設計によるアプローチ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的な質問設計によるアプローチ</h2>
+<p>NotebookLMでソース間の矛盾を発見するためには、適切な質問を設計することが重要です。以下に、効果的な質問パターンを紹介します。</p>
+<h3 id="rtoc-4">直接的な比較質問</h3>
+<p>「各ソースで〇〇について述べられている内容に相違点はありますか？」<br>
+この質問形式は、特定の項目について複数のソース間で異なる記述がないかを直接的に確認できます。NotebookLMは各ソースの該当部分を参照し、相違点を明確に指摘してくれます。</p>
+<h3 id="rtoc-5">数値データの検証質問</h3>
+<p>「売上高/利用者数/成長率について、各文書で示されている数値を比較してください」<br>
+数値データは矛盾が発見しやすい分野です。同じ指標について異なる数値が記載されている場合、NotebookLMは明確にその差異を示してくれます。</p>
+<h3 id="rtoc-6">時系列での変化確認質問</h3>
+<p>「この事象の発生時期について、各ソースではいつと記載されていますか？」<br>
+同じ出来事について、異なる文書で異なる日付や時期が記載されている場合の検証に有効です。</p>
+<h3 id="rtoc-7">因果関係の検証質問</h3>
+<p>「〇〇の原因について、各文書ではどのように説明されていますか？違いがあれば指摘してください」<br>
+同じ現象の原因について、異なる見解が示されている場合の検出に適用できます。</p>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的な矛盾検知手順</h2>
+<h3 id="rtoc-9">ステップ1: ソースの準備と整理</h3>
+<p>まず、検証対象となる文書をNotebookLMにアップロードします。この際、以下の点に注意が必要です：<br>
+<strong>文書の作成日時を確認</strong><br>
+可能であれば、各文書の作成日や更新日を事前に確認し、時系列を把握しておきます。<br>
+<strong>文書の性質を理解</strong><br>
+レポート、論文、ニュース記事、内部資料など、文書の種類によって情報の確実性や詳細度が異なることを認識します。<br>
+<strong>関連性のあるソースを選択</strong><br>
+矛盾検知を効率的に行うため、同じテーマや分野を扱った文書を選択します。</p>
+<h3 id="rtoc-10">ステップ2: 段階的な質問による検証</h3>
+<p><strong>概要レベルでの確認</strong><br>
+「各ソースの主張や結論に相違点はありますか？」<br>
+まず大局的な視点で矛盾がないかを確認します。<br>
+<strong>詳細レベルでの確認</strong><br>
+「〇〇の具体的な数値/手順/定義について、各文書間で違いがあるか教えてください」<br>
+次に、具体的な詳細情報について矛盾がないかを検証します。<br>
+<strong>引用元の確認</strong><br>
+「各ソースが引用している情報源や参考文献に違いはありますか？」<br>
+同じ事実について異なる情報源を引用している場合、その違いを確認します。</p>
+<h3 id="rtoc-11">ステップ3: 発見された矛盾の分析</h3>
+<p>NotebookLMが矛盾を指摘した場合、以下の観点から分析を行います：<br>
+<strong>矛盾の性質の分類</strong><br>
+- 事実的な矛盾（数値、日付、事象の有無など）<br>
+- 解釈的な相違（同じ事実に対する異なる見解）<br>
+- 表現的な違い（同じ内容の異なる表現方法）<br>
+<strong>重要度の評価</strong><br>
+発見された矛盾が、全体的な理解や判断に与える影響の程度を評価します。<br>
+<strong>追加検証の必要性判断</strong><br>
+矛盾の内容によっては、第三の情報源による検証が必要な場合があります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E9%AB%98%E5%BA%A6%E3%81%AA%E7%9F%9B%E7%9B%BE%E6%A4%9C%E7%9F%A5%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF.jpg" alt="高度な矛盾検知テクニック" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度な矛盾検知テクニック</h2>
+<h3 id="rtoc-13">複合的な質問による深堀り</h3>
+<p>単発の質問だけでなく、複数の質問を組み合わせることで、より深い矛盾検知が可能になります。<br>
+「文書Aでは〇〇と述べられていますが、他の文書では異なる記述がありますか？もしあれば、具体的にどのような違いがあるか説明してください」<br>
+このような質問により、NotebookLMは特定のソースの記述を基準として、他のソースとの比較を詳細に行ってくれます。</p>
+<h3 id="rtoc-14">仮説検証型アプローチ</h3>
+<p>「もし〇〇が事実だとすると、各文書の記述に論理的な矛盾は生じませんか？」<br>
+このアプローチでは、特定の仮説を設定し、その仮説に基づいて各ソースの整合性を検証します。</p>
+<h3 id="rtoc-15">間接的矛盾の検出</h3>
+<p>「各文書で述べられている内容を総合すると、論理的に成り立たない部分はありますか？」<br>
+直接的に相反する記述がなくても、複数の情報を組み合わせると論理的な矛盾が生じる場合があります。このような間接的な矛盾の検出にも対応できます。</p>
+<h2 id="rtoc-16" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実用的な応用例</h2>
+<h3 id="rtoc-17">ビジネスレポート作成での活用</h3>
+<p>複数の市場調査レポートを参考にして総合的な分析を行う際、各レポートの市場規模予測や成長率予測に矛盾がないかを確認できます。<br>
+「市場規模の予測について、各レポートの数値を比較し、大きな差異がある場合は指摘してください」</p>
+<h3 id="rtoc-18">学術研究での文献レビュー</h3>
+<p>複数の先行研究を参考にする際、研究結果や結論に相違がないかを系統的に確認できます。<br>
+「〇〇効果について、各論文の実験結果や結論に相違点があれば詳しく教えてください」</p>
+<h3 id="rtoc-19">プロジェクト管理での情報統合</h3>
+<p>複数の部門から提出された報告書や資料について、プロジェクトの進捗状況や課題認識に齟齬がないかを確認できます。<br>
+「プロジェクトの現在の進捗状況について、各部門の報告に食い違いがある項目を教えてください」</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E6%B3%A8%E6%84%8F%E3%81%99%E3%81%B9%E3%81%8D%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%81%A8%E9%99%90%E7%95%8C.jpg" alt="注意すべきポイントと限界" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">注意すべきポイントと限界</h2>
+<h3 id="rtoc-21">文脈理解の重要性</h3>
+<p>NotebookLMは高度な言語理解能力を持ちますが、業界特有の専門用語や文脈については、適切な背景情報を提供することが重要です。</p>
+<h3 id="rtoc-22">矛盾の解釈</h3>
+<p>発見された矛盾が必ずしも「誤り」を意味するわけではありません。異なる視点や立場からの正当な見解の相違である可能性も考慮する必要があります。</p>
+<h3 id="rtoc-23">最新性の考慮</h3>
+<p>時系列の異なる文書間での相違は、情報の更新によるものである可能性があります。矛盾として扱う前に、作成時期の確認が重要です。</p>
+<h2 id="rtoc-24" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>NotebookLMを活用したソース間の矛盾検知は、情報の信頼性向上と意思決定の精度向上に大きく貢献します。適切な質問設計と段階的な検証プロセスにより、効率的に矛盾を発見し、情報の整合性を確保できます。<br>
+重要なのは、発見された矛盾を単純に「間違い」として処理するのではなく、その背景や文脈を理解し、適切な判断材料として活用することです。NotebookLMの高度な分析能力を最大限に活用し、より信頼性の高い情報処理を実現しましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">ソース比較 · 文献レビュー · AI分析 · 文書比較 · NotebookLM · データ検証 · 品質管理 · 情報整理 · 情報検証 · 矛盾検知</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7%E5%BC%95%E7%94%A8%E5%85%83%E3%82%92%E7%89%B9%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%EF%BD%9C%E3%83%9A%E3%83%BC%E3%82%B8%E7%95%AA%E5%8F%B7%E8%A1%A8%E7%A4%BA%E3%81%AE%E5%AE%8C/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMで引用元を特定する方法｜ページ番号表示の完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%A7%E5%B0%8F%E8%AA%AC%E5%89%B5%E4%BD%9C%E3%81%8C%E6%BF%80%E5%A4%89%EF%BC%81%E8%A8%AD%E5%AE%9A%E8%B3%87%E6%96%99%E9%9B%86%E7%B4%84%E8%A1%93%E3%81%A8%E3%82%AD%E3%83%A3%E3%83%A9%E8%A8%AD/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMで小説創作が激変！設定資料集約術とキャラ設定の応用テクニック</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

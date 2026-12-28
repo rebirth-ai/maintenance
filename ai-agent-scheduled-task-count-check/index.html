@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「終わった」と表示されても、定期の仕事では予約が増えていなかった</title>
+<meta name="description" content="定期の仕事が「ok」で終わっても、予約の数が変わっていないことがある。終わったかではなく増えた本数で見る方法と、数えてから1本ずつ頼む直し方を、ひとり社長の目線で振り返ります。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-agent-scheduled-task-count-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="「終わった」と表示されても、定期の仕事では予約が増えていなかった">
+<meta property="og:description" content="定期の仕事が「ok」で終わっても、予約の数が変わっていないことがある。終わったかではなく増えた本数で見る方法と、数えてから1本ずつ頼む直し方を、ひとり社長の目線で振り返ります。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-agent-scheduled-task-count-check/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/12/rb-agent-practice-20261216-ai-agent-scheduled-task-count-check-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "「終わった」と表示されても、定期の仕事では予約が増えていなかった", "datePublished": "2026-12-16T10:00:00+09:00", "dateModified": "2026-12-16T10:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-agent-scheduled-task-count-check/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/12/rb-agent-practice-20261216-ai-agent-scheduled-task-count-check-cover.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog category-ai-agent-practice"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-16T10:00:00+09:00">2026年12月16日</time></p><h1>「終わった」と表示されても、定期の仕事では予約が増えていなかった</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/12/rb-agent-practice-20261216-ai-agent-scheduled-task-count-check-cover.jpg" alt="「終わった」と表示されても、定期の仕事では予約が増えていなかった" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>定期の仕事は毎日決まった時刻に動き、記事の予約を増やす役目を持たせていました。ある日、その仕事の終了の表示を見ると、どれも「ok」でした。ところが予約の数は変わっていない。動いたのに増えていない。そのずれに気づいたのは、予約を自分の目で数えたときです。この記事では、何が起きたか、何を見れば分かったか、仕組みをどう直したかを書きます。同じ仕組みを使っている方の参考になれば、と思っています。</p>
+<nav aria-label="目次" class="rb-feature-toc">
+<details open>
+<summary>目次</summary>
+<ul>
+<li><a href="#_1">何が起きたか</a></li>
+<li><a href="#ok">なぜ「ok」では分からなかったか</a></li>
+<li><a href="#3">会話で3本を足して、数を確かめた</a></li>
+<li><a href="#1">直し方:数えてから1本ずつ頼む</a></li>
+<li><a href="#_2">直したあとも、まだ確かめていないこと</a></li>
+<li><a href="#_3">今日からできる、三つの確かめ方</a></li>
+</ul>
+</details>
+</nav>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">何が起きたか</a></li><li class="rtoc-item"><a href="#rtoc-2">なぜ「ok」では分からなかったか</a></li><li class="rtoc-item"><a href="#rtoc-3">会話で3本を足して、数を確かめた</a></li><li class="rtoc-item"><a href="#rtoc-4">直し方:数えてから1本ずつ頼む</a></li><li class="rtoc-item"><a href="#rtoc-5">直したあとも、まだ確かめていないこと</a></li><li class="rtoc-item"><a href="#rtoc-6">今日からできる、三つの確かめ方</a></li></ol></div><h2 id="rtoc-1">何が起きたか</h2>
+<p>11月18日、当社の予約を増やす定期の仕事は、12時25分、15時20分、21時20分の3回動きました。どの回も1分ほどで終わり、記事を作る前に終わっていました。そのうち15時20分の回は、終了の表示が ok でした。中身を見ると、未来の予約は21本の枠のうち20本で、追加できる余地が1本あると数えたところまでは進んでいました。それでも記事は作られず、記録に残った理由は「制作を始める前に止まった」だけでした。</p>
+<p>同じ日の未明には別のサイトの補充も4回動いていました。どれも ok のまま終わり、増えた予約は0本でした。表示だけを見ていると、この違いは見えません。</p>
+<p>動いたという記録と、増えたという結果が、別々のところにあった。これが今回の一番大きな問題でした。記録は「どこまで進んだか」を一行で示すだけで、止まった理由までは一行にまとまっていませんでした。表示と記録の両方を見ても、何が起きたのかはすぐには分からなかったのです。</p>
+<h2 id="rtoc-2">なぜ「ok」では分からなかったか</h2>
+<p>終了の表示が意味するのは「最後まで動いた」ことだけです。予約が増えたかどうかは、その表示の中に含まれていませんでした。仕組みの側から見れば、途中で止まっても、途中の判断で終わっても、表示が ok になる場合がある。それを私は見落としていました。</p>
+<p>補充の仕事は、数える、1本書く、予約する、読み直す、もう一度数える、という手順を何回も繰り返します。これを一回の依頼の中で全部任せると、途中で「始める前に終わる」ことや、別の担当の結果を待てずに流れてしまうことが起きます。終わり方は回によって違うのに、表示だけが同じ ok になっていました。</p>
+<p>表示は、結果を確かめるための入口にすぎません。その入口に出た「ok」を、結果そのものとして読んでしまうと、ずれには気づけません。通知に出た「完了」を見て安心してしまうことは、読者の方にも起きうると思います。その安心が、いちばん大きなずれになります。</p>
+<p>ですから、定期の仕事の結果を判断する物差しを変える必要がありました。終わったかではなく、増えたかで見る。それが一番手前にある教訓です。当社のガイドのページも、あわせてご覧ください。<br>
+<a href="/guides/">当社のガイドのページ</a></p>
+<figure class="wp-block-image size-full"><img alt="終了は ok でも、予約の数が増えていないことを示す図" src="/wp-content/uploads/2026/12/rb-agent-practice-20261216-ai-agent-scheduled-task-count-check-inline1.jpg" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-3">会話で3本を足して、数を確かめた</h2>
+<p>定期の仕事が増やせなかった同じ日、会話の中で、AIの担当が3本を1本ずつ予約しました。定期の仕事ではなく、会話での追加作業です。</p>
+<p>大事なのは、ここで「増えた」と書く前に読み直したことです。予約の日時、本文、画像が、作ろうとした内容と一致しているかを一本ずつ確かめました。一致して初めて、増えた数字を使いました。数字は、見ただけでは確かになりません。読み直して合ったときに、やっと確かになります。予約の一覧で数が増えていても、日付や本文が別のものだったら、増えたとは言えません。数と中身の両方を見る。それが私がこのとき決めたことです。この記事で使う数字も、記録に残っているものだけにしています。</p>
+<p>ただし、この3本は定期の仕事が作ったものではありません。ですから、仕組みが直ったという証拠にはなりません。会話で足したのは、仕組みが直るまでの間に在庫を切らさないための一時の対応でした。その違いを、記録の中で分けて書いておくことも大事だと考えています。それでも、数で見れば状態がはっきり分かる、ということはこのとき確かになりました。数が増えたかどうかを見れば、止まっている仕事にすぐ気づけます。</p>
+<h2 id="rtoc-4">直し方:数えてから1本ずつ頼む</h2>
+<p>直し方は三つです。</p>
+<p>一つめは、数を仕組みが数えることです。未来の予約を、モデルを使わずに数え、追加できる本数を先に出します。何本足りないかが分かれば、頼む数も決まります。</p>
+<p>二つめは、一回の依頼に一本だけを頼むことです。何本やるか、次へ進むかは仕組みが決めます。モデルには「この1本を書いて」とだけ伝えます。一回の依頼を小さくするほど、途中で止まったときにどこで止まったかが分かります。</p>
+<p>三つめは、作ったあとに予約して読み直し、数え直すことです。数が増えていなければ、終わりとはしません。</p>
+<p>この三つは、どれか一つでも欠けると、表示と結果のずれが戻ってきます。どの定期の仕事にも同じように使えるのは、見るべきものが仕組みの名前ではなく、増えた本数だからです。たとえば数える仕組みがなければ、モデルに数えさせることになり、その数が合っているかを誰も確かめられません。</p>
+<p>記事をつくる仕組み、数を調べる仕組み、回す仕組みを分けて考えると、どこで止まったかを追いやすくなります。画像も同じ考え方で、会話の中の画像の道具では作らず、定期の仕事の中では共通の画像を作る仕組みを使います。道具によっては、その場で待たずに「受け付けた」で番が終わり、画像があとから届くからです。</p>
+<figure class="wp-block-image size-full"><img alt="数えてから1本ずつ予約し、読み直す流れを示す図" src="/wp-content/uploads/2026/12/rb-agent-practice-20261216-ai-agent-scheduled-task-count-check-inline2.jpg" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-5">直したあとも、まだ確かめていないこと</h2>
+<p>ここは正直に書いておきます。直したあとの定期の仕事が、読み直しまで含めて予約を増やせたところまでは、今の記録では確かめていません。</p>
+<p>11月18日の時点で、増えたのは会話で足した3本だけです。定期の仕事が1本でも増やせたかどうかは、その後の記録を見る必要があります。15時20分の回が途中で終わった理由も、確定していません。モデルの故障か、権限か、競合か。どれかと断定することは、今の記録ではできません。</p>
+<p>ですから私は、判断の物差しを先に変えることにしました。終わった表示では判断しない。増えた本数で判断する。読み直して数が合わなければ、成功とは書かない。その決まりを守るための仕組みを先に作り、そのあとで結果を見る順番にしました。</p>
+<p>読み直しや数え直しは、毎回の作業を少し重くします。それでも、後で予約が飛んでいたことに気づくより、ずっと短い手間です。だから今回は、この手間を省かない形を先に選びました。</p>
+<p>次に見るべきものは、次の定期の仕事のあとの予約の数です。前の数より増えていれば、そこで初めて直ったと書きます。増えていなければ、止まった回の記録をたどって原因を探します。</p>
+<p>その意味で、この記事は途中の報告です。結果が分かったときに書き足すべきことがあれば、本文は新しい版で直します。数字を先に決めず、数えた結果を見てから書く。それが、このやり方の一番の約束だと私は考えています。</p>
+<h2 id="rtoc-6">今日からできる、三つの確かめ方</h2>
+<p>定期の仕事を持っているなら、次の三つを今日から試してみてください。</p>
+<p>一つめは、動いたあとに増えた本数を数えることです。前の数と比べ、増えていなければ「終わった」と書かないでください。</p>
+<p>二つめは、一回に何本も頼まないことです。依頼を小さくすると、止まったときの原因を追いやすくなります。</p>
+<p>三つめは、作ったものを読み直すことです。予約の日時、本文、画像が合っているかを見ます。</p>
+<p>もし今、定期の仕事で同じ「ok」の表示を見ているなら、まず今週の数を前の週と比べてみてください。数字が変わっていなければ、表示の意味を疑う理由になります。この三つを続けると、表示と結果がずれたときに、すぐ気づけるようになります。</p>
+<p>仕事の回し方を見直すときは、当社のガイドも参考にしてください。</p>
+<p><a href="/guides/">当社のガイドのページ</a></p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a> <a href="/category/blog/ai-agent-practice/" rel="category tag">AIエージェント実践コラム</a></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-article-thumbnail-reference-image-consistency/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AIで表紙を作り直すときの確認手順：承認画像を参照入力にして文字と構図を崩さない</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-image-japanese-text-check/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AI画像に日本語を入れるには｜文字を一字ずつ照合して崩れを防ぐ手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code自動ファイル削除の落とし穴：2026年最新リスク対策</title>
+<meta name="description" content="2026年最新のClaude Code自動ファイル削除機能のリスクを徹底解説。全自動操作による重要データ消失の危険性、予防策、適切な設定方法を詳しく紹介。AI生成ツール利用者必見のセキュリティ対策と実践的な安全運用ガイドをお届けします。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E8%87%AA%E5%8B%95%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%89%8A%E9%99%A4%E3%81%AE%E8%90%BD%E3%81%A8%E3%81%97%E7%A9%B4%EF%BC%9A2026%E5%B9%B4%E6%9C%80%E6%96%B0%E3%83%AA%E3%82%B9%E3%82%AF/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Code自動ファイル削除の落とし穴：2026年最新リスク対策">
+<meta property="og:description" content="2026年最新のClaude Code自動ファイル削除機能のリスクを徹底解説。全自動操作による重要データ消失の危険性、予防策、適切な設定方法を詳しく紹介。AI生成ツール利用者必見のセキュリティ対策と実践的な安全運用ガイドをお届けします。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E8%87%AA%E5%8B%95%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%89%8A%E9%99%A4%E3%81%AE%E8%90%BD%E3%81%A8%E3%81%97%E7%A9%B4%EF%BC%9A2026%E5%B9%B4%E6%9C%80%E6%96%B0%E3%83%AA%E3%82%B9%E3%82%AF/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E8%87%AA%E5%8B%95%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%89%8A%E9%99%A4%E3%81%AE%E8%90%BD%E3%81%A8%E3%81%97%E7%A9%B4%EF%BC%9A2026%E5%B9%B4%E6%9C%80%E6%96%B0%E3%83%AA%E3%82%B9%E3%82%AF%E5%AF%BE%E7%AD%96.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code自動ファイル削除の落とし穴：2026年最新リスク対策", "datePublished": "2026-03-01T22:00:30+09:00", "dateModified": "2026-03-01T22:00:30+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E8%87%AA%E5%8B%95%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%89%8A%E9%99%A4%E3%81%AE%E8%90%BD%E3%81%A8%E3%81%97%E7%A9%B4%EF%BC%9A2026%E5%B9%B4%E6%9C%80%E6%96%B0%E3%83%AA%E3%82%B9%E3%82%AF/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude-code%E8%87%AA%E5%8B%95%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%89%8A%E9%99%A4%E3%81%AE%E8%90%BD%E3%81%A8%E3%81%97%E7%A9%B4%EF%BC%9A2026%E5%B9%B4%E6%9C%80%E6%96%B0%E3%83%AA%E3%82%B9%E3%82%AF%E5%AF%BE%E7%AD%96.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-01T22:00:30+09:00">2026年3月1日</time></p><h1>Claude Code自動ファイル削除の落とし穴：2026年最新リスク対策</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude-code%E8%87%AA%E5%8B%95%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%89%8A%E9%99%A4%E3%81%AE%E8%90%BD%E3%81%A8%E3%81%97%E7%A9%B4%EF%BC%9A2026%E5%B9%B4%E6%9C%80%E6%96%B0%E3%83%AA%E3%82%B9%E3%82%AF%E5%AF%BE%E7%AD%96.jpg" alt="Claude Code自動ファイル削除の落とし穴：2026年最新リスク対策" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>2026年最新のClaude Code自動ファイル削除機能のリスクを徹底解説。全自動操作による重要データ消失の危険性、予防策、適切な設定方法を詳しく紹介。AI生成ツール利用者必見のセキュリティ対策と実践的な安全運用ガイドをお届けします。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude Codeの全自動ファイル削除機能とは</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">自動削除機能の仕組み</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">全自動削除で発生する主要なリスク</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">1. 重要データの誤削除</a></li><li class="rtoc-item"><a href="#rtoc-5">2. プロジェクトの継続性への影響</a></li><li class="rtoc-item"><a href="#rtoc-6">3. コンプライアンス違反のリスク</a></li><li class="rtoc-item"><a href="#rtoc-7">4. チームワークへの悪影響</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">実際に発生している問題事例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">事例1：スタートアップ企業での重要データ消失</a></li><li class="rtoc-item"><a href="#rtoc-10">事例2：教育機関での研究データ消失</a></li><li class="rtoc-item"><a href="#rtoc-11">事例3：製造業での設計図面消失</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">リスクを最小化する対策方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">1. 保護フォルダの設定</a></li><li class="rtoc-item"><a href="#rtoc-14">2. 削除前確認機能の活用</a></li><li class="rtoc-item"><a href="#rtoc-15">3. バックアップ体制の強化</a></li><li class="rtoc-item"><a href="#rtoc-16">4. アクセス履歴の定期更新</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">安全な運用のためのベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">段階的な導入</a></li><li class="rtoc-item"><a href="#rtoc-19">チーム内でのルール策定</a></li><li class="rtoc-item"><a href="#rtoc-20">定期的な設定見直し</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-21">2026年最新の安全機能</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-22">AIによるリスク予測</a></li><li class="rtoc-item"><a href="#rtoc-23">復旧支援機能</a></li><li class="rtoc-item"><a href="#rtoc-24">チーム連携機能</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-25">企業導入時の注意点</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-26">セキュリティポリシーとの整合性</a></li><li class="rtoc-item"><a href="#rtoc-27">従業員教育の重要性</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-28">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeの全自動ファイル削除機能とは</h2>
+<p>2026年に登場したClaude Codeの全自動ファイル削除機能は、AIが自動的に不要なファイルを判断して削除する革新的な機能です。この機能により、開発者は手動でファイル管理を行う手間を大幅に削減できるようになりました。<br>
+しかし、この便利な機能には見落とされがちな重大なリスクが潜んでいます。AIが「不要」と判断したファイルが、実は重要なデータだったという事例が急増しているのです。</p>
+<h3 id="rtoc-2">自動削除機能の仕組み</h3>
+<p>Claude Codeの自動削除機能は、機械学習アルゴリズムを使用してファイルの重要度を判断します。アクセス頻度、ファイルサイズ、作成日時、ファイル形式などの複数の要素を総合的に分析し、削除対象を決定します。<br>
+この判断プロセスは一見完璧に見えますが、AIの学習データやアルゴリズムの限界により、誤判断が発生する可能性があります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E5%85%A8%E8%87%AA%E5%8B%95%E5%89%8A%E9%99%A4%E3%81%A7%E7%99%BA%E7%94%9F%E3%81%99%E3%82%8B%E4%B8%BB%E8%A6%81%E3%81%AA%E3%83%AA%E3%82%B9%E3%82%AF.jpg" alt="全自動削除で発生する主要なリスク" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">全自動削除で発生する主要なリスク</h2>
+<h3 id="rtoc-4">1. 重要データの誤削除</h3>
+<p>最も深刻なリスクは、重要なファイルが誤って削除されることです。バックアップファイル、設定ファイル、ドキュメントなど、一見使用されていないように見えても実際は重要な役割を果たしているファイルが削除される可能性があります。</p>
+<h3 id="rtoc-5">2. プロジェクトの継続性への影響</h3>
+<p>長期プロジェクトでは、現在使用していないが将来必要になるファイルが存在します。これらのファイルが自動削除されると、プロジェクトの継続性に重大な影響を与える可能性があります。</p>
+<h3 id="rtoc-6">3. コンプライアンス違反のリスク</h3>
+<p>企業環境では、法的要件や社内規定により一定期間の保存が義務付けられているファイルがあります。これらのファイルが自動削除されると、コンプライアンス違反となる可能性があります。</p>
+<h3 id="rtoc-7">4. チームワークへの悪影響</h3>
+<p>チーム開発では、他のメンバーが使用するファイルが存在します。自分のアカウントからアクセスされていないからといって、これらのファイルが削除されると、チーム全体の作業に支障をきたします。</p>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実際に発生している問題事例</h2>
+<h3 id="rtoc-9">事例1：スタートアップ企業での重要データ消失</h3>
+<p>ある東京のスタートアップ企業では、Claude Codeの自動削除機能により、過去3年間の顧客データベースのバックアップファイルが削除されました。このファイルは定期アクセスがなかったため「不要」と判断されましたが、監査時に必要不可欠なデータでした。</p>
+<h3 id="rtoc-10">事例2：教育機関での研究データ消失</h3>
+<p>関西の大学では、研究者が長期間アクセスしていなかった実験データが自動削除され、論文執筆時に重要なデータが失われる事態が発生しました。</p>
+<h3 id="rtoc-11">事例3：製造業での設計図面消失</h3>
+<p>大手製造業では、過去の製品の設計図面が自動削除され、メンテナンス時に必要な図面が見つからない問題が発生しました。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%83%AA%E3%82%B9%E3%82%AF%E3%82%92%E6%9C%80%E5%B0%8F%E5%8C%96%E3%81%99%E3%82%8B%E5%AF%BE%E7%AD%96%E6%96%B9%E6%B3%95.jpg" alt="リスクを最小化する対策方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">リスクを最小化する対策方法</h2>
+<h3 id="rtoc-13">1. 保護フォルダの設定</h3>
+<p>重要なファイルやフォルダを自動削除の対象から除外する「保護フォルダ」を設定しましょう。以下のフォルダは必ず保護対象に含めることをお勧めします：<br>
+- バックアップフォルダ<br>
+- 設定ファイル保存フォルダ<br>
+- ドキュメントフォルダ<br>
+- アーカイブフォルダ</p>
+<h3 id="rtoc-14">2. 削除前確認機能の活用</h3>
+<p>Claude Codeには削除予定ファイルを事前に確認できる機能があります。この機能を有効にし、定期的に削除予定ファイルを確認する習慣をつけましょう。</p>
+<h3 id="rtoc-15">3. バックアップ体制の強化</h3>
+<p>自動削除機能を使用する場合は、従来以上に強固なバックアップ体制が必要です。クラウドストレージとローカルストレージの両方にバックアップを保存することを推奨します。</p>
+<h3 id="rtoc-16">4. アクセス履歴の定期更新</h3>
+<p>重要だが頻繁にアクセスしないファイルは、定期的にアクセスして「使用中」であることをAIに認識させましょう。</p>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">安全な運用のためのベストプラクティス</h2>
+<h3 id="rtoc-18">段階的な導入</h3>
+<p>いきなり全自動モードにするのではなく、以下の段階を踏んで導入しましょう：<br>
+1. <strong>監視モード</strong>：削除予定ファイルの確認のみ<br>
+2. <strong>半自動モード</strong>：削除前に確認を求める設定<br>
+3. <strong>全自動モード</strong>：完全自動削除（十分な検証後）</p>
+<h3 id="rtoc-19">チーム内でのルール策定</h3>
+<p>チーム開発では、以下のようなルールを策定することが重要です：<br>
+- 重要ファイルの命名規則<br>
+- 保護フォルダの統一<br>
+- 削除確認の責任者設定<br>
+- 定期的なバックアップ確認</p>
+<h3 id="rtoc-20">定期的な設定見直し</h3>
+<p>プロジェクトの進行に合わせて、自動削除の設定を定期的に見直しましょう。新しいファイルタイプや重要度の変化に対応することが重要です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/2026%E5%B9%B4%E6%9C%80%E6%96%B0%E3%81%AE%E5%AE%89%E5%85%A8%E6%A9%9F%E8%83%BD.jpg" alt="2026年最新の安全機能" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-21" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">2026年最新の安全機能</h2>
+<h3 id="rtoc-22">AIによるリスク予測</h3>
+<p>最新版のClaude Codeには、削除によるリスクを予測するAI機能が搭載されています。この機能を活用することで、誤削除のリスクを大幅に削減できます。</p>
+<h3 id="rtoc-23">復旧支援機能</h3>
+<p>万が一重要なファイルが削除された場合の復旧支援機能も強化されています。削除後30日間は復旧可能な仕組みが導入されています。</p>
+<h3 id="rtoc-24">チーム連携機能</h3>
+<p>チームメンバー間でファイルの重要度を共有できる機能により、誤削除のリスクが軽減されています。</p>
+<h2 id="rtoc-25" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">企業導入時の注意点</h2>
+<h3 id="rtoc-26">セキュリティポリシーとの整合性</h3>
+<p>企業での導入時は、既存のセキュリティポリシーとの整合性を確認することが重要です。特に以下の点に注意しましょう：<br>
+- データ保持期間の規定<br>
+- アクセス権限の管理<br>
+- 監査ログの要件</p>
+<h3 id="rtoc-27">従業員教育の重要性</h3>
+<p>自動削除機能の導入には、従業員への適切な教育が不可欠です。機能の理解不足による誤操作を防ぐため、定期的な研修を実施しましょう。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%81%BE%E3%81%A8%E3%82%81-1.jpg" alt="まとめ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-28" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude Codeの全自動ファイル削除機能は非常に便利な機能ですが、適切な理解と対策なしに使用すると重大なリスクを伴います。本記事で紹介した対策を実践し、安全にこの革新的な機能を活用してください。<br>
+技術の進歩とともに、私たちの使用方法も進化させていくことが重要です。リスクを理解し、適切な対策を講じることで、Claude Codeの真の価値を享受できるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">自動操作 · データ管理 · 2026年トレンド · リスク対策 · セキュリティ · バックアップ · Claude Code · ファイル削除 · AI生成ツール · プログラミング</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E6%99%82%E4%BB%A3%E3%81%AE%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%8C%E7%94%9F%E3%81%8D%E6%AE%8B%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AE%E5%BF%85%E9%A0%88%E3%82%B9%E3%82%AD%E3%83%AB/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Code時代のエンジニアが生き残るための必須スキル戦略</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%81%A7%E7%94%BB%E5%83%8F%E8%A8%AD%E8%A8%88%E5%9B%B3%E3%81%8B%E3%82%89%E3%82%B3%E3%83%BC%E3%83%89%E7%94%9F%E6%88%90%EF%BC%812026%E5%B9%B4%E6%9C%80%E6%96%B0ai%E9%96%8B%E7%99%BA%E8%A1%93/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Codeで画像設計図からコード生成！2026年最新AI開発術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

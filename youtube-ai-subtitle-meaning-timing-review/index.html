@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTubeのAI字幕を確認するには｜否定・数値・表示時刻の照合表</title>
+<meta name="description" content="YouTubeのAI字幕を確認する方法。否定・条件・数値・固有名詞を音声と照合し、聞き取れない語を保留する手順を架空例で解説。SRTの仕様、表示時刻の確認、修正記録の項目も紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/youtube-ai-subtitle-meaning-timing-review/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="YouTubeのAI字幕を確認するには｜否定・数値・表示時刻の照合表">
+<meta property="og:description" content="YouTubeのAI字幕を確認する方法。否定・条件・数値・固有名詞を音声と照合し、聞き取れない語を保留する手順を架空例で解説。SRTの仕様、表示時刻の確認、修正記録の項目も紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/youtube-ai-subtitle-meaning-timing-review/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-youtube-ai-subtitle-meaning-timing-review-ea25c15a096d-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "YouTubeのAI字幕を確認するには｜否定・数値・表示時刻の照合表", "datePublished": "2026-11-30T13:00:00+09:00", "dateModified": "2026-11-30T13:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/youtube-ai-subtitle-meaning-timing-review/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-youtube-ai-subtitle-meaning-timing-review-ea25c15a096d-thumbnail.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-30T13:00:00+09:00">2026年11月30日</time></p><h1>YouTubeのAI字幕を確認するには｜否定・数値・表示時刻の照合表</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-youtube-ai-subtitle-meaning-timing-review-ea25c15a096d-thumbnail.jpg" alt="YouTubeのAI字幕を確認するには｜否定・数値・表示時刻の照合表" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p class="rebirth-short-answer">YouTubeのAI字幕は、<strong>音声と同じ意味か、数値や固有名詞が合っているか、話す場面に合わせて表示されるか</strong>を分けて確認します。文章だけをAIに整えさせても、聞き間違いや時刻のずれは確定できません。元の動画を再生し、否定・条件・単位を照合したうえで、判断できない箇所は保留にしてください。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">字幕で確認する範囲</a></li><li class="rtoc-item"><a href="#rtoc-2">音声・文意・表示時刻の確認順</a></li><li class="rtoc-item"><a href="#rtoc-3">架空の字幕候補を照合する</a></li><li class="rtoc-item"><a href="#rtoc-4">聞き取れない箇所と事実の扱い</a></li><li class="rtoc-item"><a href="#rtoc-5">AIに渡す指示と修正記録</a></li><li class="rtoc-item"><a href="#rtoc-6">字幕ファイルと再生画面の確認</a></li><li class="rtoc-item"><a href="#rtoc-7">共有前の確認と次の作業</a></li><li class="rtoc-item"><a href="#rtoc-8">参考資料</a></li></ol></div><h2 id="rtoc-1">字幕で確認する範囲</h2>
+<p>確認の対象は録画済み動画に付ける日本語字幕です。外国語への翻訳やライブ配信の運用とは分けて考えます。自動音声認識で得た字幕と、文章生成AIで読みやすく直した字幕では作り方が違いますが、視聴者へ出す前に元の音声との対応を見る点は共通です。字幕の文章が滑らかでも、話した内容を正しく伝えているとは限りません。</p>
+<p>YouTube公式ヘルプの<a href="https://support.google.com/youtube/answer/6373554?hl=ja">自動字幕起こし機能の説明</a>は、発音、アクセント、方言、雑音などによって内容が正しく表示されない場合があり、自動字幕を確認して誤った部分を編集するよう案内しています。自動字幕は機能する動画では自動的に公開されるとも説明されています。「人が確認するまで字幕は出ない」という前提で運用せず、動画と字幕それぞれの現在の状態を確認してください。</p>
+<p>AIに任せる範囲は、修正候補の整理、表記の統一案、確認すべき語の抽出などに限定できます。一方で、<strong>音声を聞かずに話者の意図を決めることはできません。</strong>文字だけを渡したAIが「こちらの言い方が自然です」と提案しても、それは発言の証拠にはなりません。意味を変える修正と、句読点や改行だけの修正を区別して記録します。</p>
+<h2 id="rtoc-2">音声・文意・表示時刻の確認順</h2>
+<p>まず、確認する動画の編集バージョンと言語を固定します。編集前の動画と編集後の字幕を突き合わせると、途中で場面を削った影響を字幕の誤りと取り違えることがあります。動画名、編集した日、字幕ファイル名、確認した編集バージョンを記録し、修正中も元の字幕を別に残してください。社内の未公開動画や顧客情報を外部AIへ渡す場合は、入力の許可と利用条件を先に確認します。</p>
+<p>次に、動画を再生しながら字幕を一つずつ読みます。最初の確認では音声に対応する言葉があるかを調べ、意味が変わる箇所を拾います。その後、否定、条件、数値、単位、固有名詞を重点的に照合します。最後に再生画面で、字幕の開始と終了が話す場面に合っているかを見ます。文字の修正と表示時刻の修正を別々に確かめると、どちらが残っているのか記録できます。</p>
+<figure class="wp-block-image size-full"><img src="/wp-content/uploads/2026/11/rb-youtube-ai-subtitle-meaning-timing-review-55671920b5f8-inline-one.png" alt="字幕を音声、文意、表示時刻の順に確認し、不明な語は保留する3段階の流れ" width="1200" height="800" style="max-width:100%;height:auto" loading="lazy" decoding="async"></figure>
+<p>確認表には「対象区間」「元の字幕」「聞こえた内容」「修正案」「根拠」「確認状態」を設けます。対象区間は動画へ戻るための目印です。AIが作った説明ではなく、元の音声や、正式な表記を確認した資料を根拠として記します。字幕に修正の必要がない場合も、確認済みと未確認を区別しておくと、後で作業を再開できます。</p>
+<h2 id="rtoc-3">架空の字幕候補を照合する</h2>
+<p>次は照合の判断を説明するための架空例であり、実際の音声認識結果やAIの実演、改善効果の測定ではありません。音声は用意せず、編集側が比較用の発言文と字幕候補を作っています。ここでの正誤はこの発言文を基準にした説明上の判断です。</p>
+<blockquote>
+<p>比較用の発言文：この端末は屋外では使わないでください。点検は月に2回です。試用期間は14日で、自動更新はありません。製品名は「検証用ライトA」です。</p>
+</blockquote>
+<p>この発言文に対し、「屋外で使ってください」「点検は月に2回です」「試用期間は14日で、自動更新があります」「製品名は検証用ライトBです」という字幕候補を置きます。自然な日本語であることと、発言に一致することを分けて判断します。発言文と候補の両方が見える表を使い、語の違いが視聴者の行動を変えるかを確認してください。</p>
+<table>
+<caption>架空の発言文と字幕候補を照合した判断例</caption>
+<thead>
+<tr>
+<th scope="col">項目</th>
+<th scope="col">比較する内容</th>
+<th scope="col">判断と修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">否定</th>
+<td>発言「屋外では使わないでください」／候補「屋外で使ってください」</td>
+<td>使用を禁じる意味が逆転。発言どおりに戻す</td>
+</tr>
+<tr>
+<th scope="row">回数</th>
+<td>発言・候補とも「点検は月に2回です」</td>
+<td>この文では一致。回数だけでなく「月に」も残す</td>
+</tr>
+<tr>
+<th scope="row">期間</th>
+<td>発言・候補とも「試用期間は14日」</td>
+<td>この文では一致。「14」だけでなく日という単位も照合する</td>
+</tr>
+<tr>
+<th scope="row">契約条件</th>
+<td>発言「自動更新はありません」／候補「自動更新があります」</td>
+<td>更新の有無が逆転。「ありません」に戻す</td>
+</tr>
+<tr>
+<th scope="row">固有名詞</th>
+<td>発言「検証用ライトA」／候補「検証用ライトB」</td>
+<td>識別文字が違う。「A」に戻す</td>
+</tr>
+</tbody>
+</table>
+<p>この例では、否定と自動更新の有無、製品名に修正が必要です。回数と期間は発言文に一致しています。ただし、全ての行が同じ確認結果になるとは限りません。字幕候補が「点検は2回です」だった場合は、数値が合っていても頻度の条件が落ちています。「月に」を補う根拠が発言にあるかを確認してから直します。</p>
+<p><span class="rebirth-reader-underline" style="text-decoration:underline dotted;text-underline-offset:.2em">字幕が発言に一致していること</span>と、<span class="rebirth-reader-underline" style="text-decoration:underline dotted;text-underline-offset:.2em">発言の内容が事実として正しいこと</span>は別です。比較用の発言文に一致しても、実在する製品の仕様を証明したことにはなりません。実務では字幕の照合を終えたあと、公開する説明としての正確さを別に確認します。</p>
+<figure class="wp-block-image size-full"><img src="/wp-content/uploads/2026/11/rb-youtube-ai-subtitle-meaning-timing-review-b95ce17e49ac-inline-two.png" alt="架空例の字幕照合。屋外で使ってくださいは使わないでくださいへ戻し、月に2回は頻度と回数の両方を確認する" width="1200" height="800" style="max-width:100%;height:auto" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-4">聞き取れない箇所と事実の扱い</h2>
+<p>実際の動画で言葉が聞き取れない場合は、前後を含めて再生し、必要なら録音した人や内容を知る担当者へ確認します。周囲の文章から一つに決められない名称や数字を、自然につながるという理由だけで埋めないでください。確認表には「音声不明」「表記確認待ち」などと記し、字幕として採用した文章と未解決の候補を混ぜないようにします。</p>
+<p><mark style="background:linear-gradient(transparent 62%,#ffe9a3 62%);color:inherit;padding:0">聞き取れない数字や否定を、AIの推測だけで確定しないでください。</mark>例えば「15」と「50」のどちらにも聞こえる場合、前後の説明に合う数を選ぶだけでは照合になりません。元の資料で内容が確認できても、音声自体の言い間違いなのか、字幕だけの聞き間違いなのかを分ける必要があります。</p>
+<p>話者が製品の期限や料金を言い間違えているなら、字幕だけを正しい条件へ書き換えると音声と表示が食い違います。公開前の動画であれば、発言や画面の修正、補足説明の追加などを制作担当者が判断します。既に出している動画であれば、訂正方法と影響範囲を確認してください。字幕担当者が独断で発言を別の内容に置き換えないようにします。</p>
+<p>製品名の正式な表記を確認する場合も、音声から推測した別製品へ置き換えないことが前提です。話者が何を指したかを確認したあと、該当する公式資料を照合し、略称を残すか正式名称で補うかを編集方針に合わせて決めます。確認資料のURLや版を修正記録に添えれば、同じ名称が後半に出たときも判断をたどれます。</p>
+<h2 id="rtoc-5">AIに渡す指示と修正記録</h2>
+<p>文字だけをAIに渡す場合は、できることを明示します。音声がない状態で求めるのは、聞き取りの確定ではなく、表記の修正案と照合すべき箇所の一覧です。次の指示文は説明用のたたき台で、特定サービスの動作や出力品質を保証するものではありません。利用を許可された内容だけに置き換えて使ってください。</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>次の日本語字幕の修正候補を整理してください。
+元の字幕、修正案、理由、音声で確認する語を分けてください。
+否定、条件、数値、単位、固有名詞の意味を変えないでください。
+音声は渡していません。聞き取りが正しいと断定しないでください。
+不明な箇所は推測で補わず「確認待ち」にしてください。
+タイムコードは変更せず、時刻の調整が必要そうな箇所は別に指摘してください。
+字幕：
+＜入力してよい字幕を記入＞</code></pre>
+<p>返ってきた修正案は、元の字幕との差を一つずつ読みます。口癖や重複表現を削る場合でも、条件、否定、発言の強さが変わっていないかを見ます。例えば「必ずできるわけではない」から「できます」へ直した案は、短くなっていても採用できません。<strong>修正案を採用する理由は読みやすさと発言への一致の両方から説明します。</strong></p>
+<p>修正記録には採用した文章だけでなく、根拠の区間と確認した人を残します。未解決の語は一覧に分け、動画の修正で対象区間が動いた場合は字幕側も再確認します。一括置換で同じ名称を直すときも、その文字列が別の文脈で使われていないかを調べてから適用してください。見た目が同じ語でも、必ず同じ製品や人を指すとは限りません。</p>
+<h2 id="rtoc-6">字幕ファイルと再生画面の確認</h2>
+<p>YouTube公式の<a href="https://support.google.com/youtube/answer/2734698?hl=ja">サポートされる字幕ファイル</a>によると、字幕ファイルにはテキストと表示タイミングを指定するタイムコードが含まれます。SubRip形式の拡張子は.srtで、基本バージョンのみをサポートし、スタイル情報は認識されず、書式なしのUTF-8形式が必要とされています。字幕ファイルへ色指定を書き足せば、そのままYouTubeで反映されるという前提にはできません。</p>
+<p>次はファイルの構造を説明するための架空のSRT断片です。表示時刻は説明用に決めた値であり、実際の音声と同期を確かめた結果ではありません。この値を先ほどの発言文に適した字幕の長さや時刻として使わないでください。</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>1
+00:00:03,000 --&gt; 00:00:06,000
+この端末は屋外では使わないでください。
+
+2
+00:00:06,500 --&gt; 00:00:09,000
+点検は月に2回です。</code></pre>
+<p>実際の確認では、開始が終了より後になっていないか、修正した字幕が別の場面へ移っていないかを見ます。発話の途中で字幕が消えないか、次の話題の字幕を早く出していないかも再生しながら確かめます。読み切れるかどうかは文字数だけで決めず、話す速さや場面、視聴する画面で確認してください。この例の秒数を全動画に当てるルールにはしません。</p>
+<p>YouTube公式の<a href="https://support.google.com/youtube/answer/2734705?hl=ja">字幕を編集する手順</a>では、字幕のテキストとタイムスタンプを変更できると説明されています。実際に直すときは、対象の動画、言語、字幕トラックを確認し、変更後の内容を再生して見直します。<mark style="background:linear-gradient(transparent 62%,#ffe9a3 62%);color:inherit;padding:0">ファイルを読み込めたことと、音声・表示が正しいことは別です。</mark>保存した文章と画面に出る文章も照合してください。</p>
+<h2 id="rtoc-7">共有前の確認と次の作業</h2>
+<p>字幕を使う前に、未解決の箇所と、修正後にもう一度見る範囲を確認します。確認表の空欄を「問題なし」と読み替えず、誰が何を確認したかが分かる状態で引き継ぎます。作業を止める必要がある箇所と、既に照合できた箇所を分ければ、次の担当者も元の動画へ戻れます。</p>
+<ul>
+<li>元動画と字幕の編集バージョン、対象言語、字幕トラックを確認したか。</li>
+<li>否定、条件、数値、単位、固有名詞を音声と照合したか。</li>
+<li>聞き取れない箇所や表記未確認の語を確定扱いにしていないか。</li>
+<li>修正後の字幕を再生し、開始・終了と場面の対応を見たか。</li>
+<li>発言そのものの誤りがあれば、字幕だけで隠さず制作担当者と訂正方法を決めたか。</li>
+</ul>
+<p><strong>未解決の否定・数値・条件が残る字幕は、その箇所を確認してから共有する</strong>という基準を決めておくと、文章の見た目だけで作業を終えるのを避けられます。まず短い区間で照合表を作り、判断が割れた語を確認してから、同じ方法で残りの区間を点検してください。</p>
+<p>字幕を記事や説明文にも再利用するなら、<a href="/ai-article-fact-check-claim-source-table/">主張と一次資料を対応させるファクトチェックの手順</a>で、発言への一致とは別に、掲載する仕様や数値の根拠を確認できます。元動画自体に画面の破綻や欠落が見つかった場合は、<a href="/ai-video-generation-failure-troubleshooting/">動画生成の失敗を切り分ける手順</a>を使い、字幕の修正だけで済む問題か、映像側を直す問題かを整理してください。</p>
+<h2 id="rtoc-8">参考資料</h2>
+<p>製品機能とファイル仕様は2026年11月23日に次の公式資料で確認しました。照合表、架空例、確認順は編集上の提案であり、公式の必須手順や品質保証ではありません。</p>
+<ul>
+<li><a href="https://support.google.com/youtube/answer/6373554?hl=ja" target="_blank" rel="noopener noreferrer noopener noreferrer">YouTube ヘルプ：自動字幕起こし機能を使用する</a></li>
+<li><a href="https://support.google.com/youtube/answer/2734698?hl=ja" target="_blank" rel="noopener noreferrer noopener noreferrer">YouTube ヘルプ：サポートされる字幕ファイル</a></li>
+<li><a href="https://support.google.com/youtube/answer/2734705?hl=ja" target="_blank" rel="noopener noreferrer noopener noreferrer">YouTube ヘルプ：字幕を編集または削除する</a></li>
+</ul>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-agent-old-task-recall/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AIエージェントが昔の仕事を再開したら｜今の依頼と過去の記録を分けて渡す</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-incident-report-timeline-impact-review/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AIで障害報告を作る｜時系列・影響・未確認を分ける</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

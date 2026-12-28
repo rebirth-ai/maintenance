@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeのファイル書き込み権限を徹底解説：セキュリティ対策の完全ガイド</title>
+<meta name="description" content="Claude Codeのファイル書き込み権限制限について詳しく解説します。セキュリティリスクを最小化するための権限設定方法、アクセス制御の仕組み、実際の運用における注意点まで、AI開発者が知っておくべき重要なセキュリティ対策を包括的に説明します。安全なAI開発環境の構築に役立つ実践的な情報をお届けします。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%9B%B8%E3%81%8D%E8%BE%BC%E3%81%BF%E6%A8%A9%E9%99%90%E3%82%92%E5%BE%B9%E5%BA%95%E8%A7%A3%E8%AA%AC%EF%BC%9A%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Codeのファイル書き込み権限を徹底解説：セキュリティ対策の完全ガイド">
+<meta property="og:description" content="Claude Codeのファイル書き込み権限制限について詳しく解説します。セキュリティリスクを最小化するための権限設定方法、アクセス制御の仕組み、実際の運用における注意点まで、AI開発者が知っておくべき重要なセキュリティ対策を包括的に説明します。安全なAI開発環境の構築に役立つ実践的な情報をお届けします。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%9B%B8%E3%81%8D%E8%BE%BC%E3%81%BF%E6%A8%A9%E9%99%90%E3%82%92%E5%BE%B9%E5%BA%95%E8%A7%A3%E8%AA%AC%EF%BC%9A%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%9B%B8%E3%81%8D%E8%BE%BC%E3%81%BF%E6%A8%A9%E9%99%90%E3%82%92%E5%BE%B9%E5%BA%95%E8%A7%A3%E8%AA%AC%EF%BC%9A%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E5%AF%BE%E7%AD%96%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeのファイル書き込み権限を徹底解説：セキュリティ対策の完全ガイド", "datePublished": "2026-02-25T17:28:08+09:00", "dateModified": "2026-02-25T17:28:08+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%9B%B8%E3%81%8D%E8%BE%BC%E3%81%BF%E6%A8%A9%E9%99%90%E3%82%92%E5%BE%B9%E5%BA%95%E8%A7%A3%E8%AA%AC%EF%BC%9A%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%9B%B8%E3%81%8D%E8%BE%BC%E3%81%BF%E6%A8%A9%E9%99%90%E3%82%92%E5%BE%B9%E5%BA%95%E8%A7%A3%E8%AA%AC%EF%BC%9A%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E5%AF%BE%E7%AD%96%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-25T17:28:08+09:00">2026年2月25日</time></p><h1>Claude Codeのファイル書き込み権限を徹底解説：セキュリティ対策の完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%9B%B8%E3%81%8D%E8%BE%BC%E3%81%BF%E6%A8%A9%E9%99%90%E3%82%92%E5%BE%B9%E5%BA%95%E8%A7%A3%E8%AA%AC%EF%BC%9A%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E5%AF%BE%E7%AD%96%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="Claude Codeのファイル書き込み権限を徹底解説：セキュリティ対策の完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeのファイル書き込み権限制限について詳しく解説します。セキュリティリスクを最小化するための権限設定方法、アクセス制御の仕組み、実際の運用における注意点まで、AI開発者が知っておくべき重要なセキュリティ対策を包括的に説明します。安全なAI開発環境の構築に役立つ実践的な情報をお届けします。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude Codeのファイル書き込み権限とは</a></li><li class="rtoc-item"><a href="#rtoc-2">セキュリティリスクの詳細分析</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">機密情報の漏洩リスク</a></li><li class="rtoc-item"><a href="#rtoc-4">システム破壊のリスク</a></li><li class="rtoc-item"><a href="#rtoc-5">権限昇格攻撃のリスク</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">適切な権限設定の実装方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">サンドボックス環境の構築</a></li><li class="rtoc-item"><a href="#rtoc-8">アクセス制御リスト（ACL）の活用</a></li><li class="rtoc-item"><a href="#rtoc-9">ファイルシステムレベルでの制御</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">運用における実践的な注意点</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">定期的な権限監査</a></li><li class="rtoc-item"><a href="#rtoc-12">バックアップとリカバリー戦略</a></li><li class="rtoc-item"><a href="#rtoc-13">ログ記録と監視体制</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">組織レベルでの対策と管理</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">セキュリティポリシーの策定</a></li><li class="rtoc-item"><a href="#rtoc-16">従業員教育と意識向上</a></li></ul></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeのファイル書き込み権限とは</h2>
+<p>Claude Codeは、Anthropic社が開発したAIアシスタントClaudeの一機能として、コード生成や編集作業を支援する強力なツールです。しかし、その利便性の裏側には、ファイルシステムへのアクセス権限に関する重要なセキュリティ考慮事項が存在します。<br>
+ファイル書き込み権限とは、システム上の特定のファイルやディレクトリに対して、データを書き込んだり、既存のファイルを変更したりする能力のことを指します。Claude Codeが動作する際、この権限の設定が不適切だと、意図しない重要ファイルの改変や、悪意あるコードの実行といったセキュリティリスクが発生する可能性があります。<br>
+特に企業環境や機密性の高いプロジェクトでClaude Codeを活用する場合、適切な権限制限の実装は必須となります。権限管理を怠ると、データ漏洩や システム破壊といった深刻な問題につながりかねません。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%AA%E3%82%B9%E3%82%AF%E3%81%AE%E8%A9%B3%E7%B4%B0%E5%88%86%E6%9E%90.jpg" alt="セキュリティリスクの詳細分析" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティリスクの詳細分析</h2>
+<p>Claude Codeのファイル書き込み権限に関するセキュリティリスクは、複数の側面から分析する必要があります。</p>
+<h3 id="rtoc-3">機密情報の漏洩リスク</h3>
+<p>最も重要なリスクの一つが、機密情報の意図しない漏洩です。Claude Codeが過度な書き込み権限を持つ場合、設定ファイルやログファイル、データベースファイルなど、本来アクセスすべきでない機密情報を含むファイルに対してもアクセス可能になってしまう恐れがあります。<br>
+例えば、データベースの接続文字列やAPIキーが記載された設定ファイルが改変されると、外部への情報流出経路が作られる可能性があります。また、ログファイルへの書き込み権限があると、攻撃の痕跡を隠蔽するような操作も可能になってしまいます。</p>
+<h3 id="rtoc-4">システム破壊のリスク</h3>
+<p>不適切な権限設定は、システム全体の安定性を脅かすリスクも抱えています。Claude Codeが重要なシステムファイルやライブラリファイルに対する書き込み権限を持つ場合、意図しないコード変更によってシステム全体が動作不能になる可能性があります。<br>
+特に、オペレーティングシステムの中核部分や、他のアプリケーションが依存する共有ライブラリへのアクセスが可能だと、一つのミスが連鎖的な障害を引き起こすリスクがあります。</p>
+<h3 id="rtoc-5">権限昇格攻撃のリスク</h3>
+<p>Claude Codeの権限が適切に制限されていない場合、攻撃者によって権限昇格攻撃の足がかりとして利用される可能性があります。初期の限定的なアクセス権から、段階的により高い権限を獲得し、最終的にシステム全体を制御下に置かれるという攻撃パターンです。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">適切な権限設定の実装方法</h2>
+<p>Claude Codeを安全に運用するためには、最小権限の原則に基づいた権限設定が重要です。</p>
+<h3 id="rtoc-7">サンドボックス環境の構築</h3>
+<p>最も効果的な対策の一つが、Claude Codeを専用のサンドボックス環境内で動作させることです。サンドボックスとは、プログラムが動作できる範囲を厳密に制限した隔離された環境のことです。<br>
+具体的には、以下の要素を含むサンドボックス環境を構築します：<br>
+- 専用のファイルシステム領域の確保<br>
+- ネットワークアクセスの制限<br>
+- システムリソースの使用量制限<br>
+- プロセス間通信の制御<br>
+この環境内でClaude Codeを動作させることで、万が一問題が発生しても、影響範囲を最小限に抑制できます。</p>
+<h3 id="rtoc-8">アクセス制御リスト（ACL）の活用</h3>
+<p>より細かな制御を行うためには、アクセス制御リスト（ACL）を活用した権限管理が有効です。ACLでは、特定のユーザーやグループに対して、個別のファイルやディレクトリレベルで詳細な権限設定が可能です。<br>
+Claude Code用のユーザーアカウントを作成し、そのアカウントに対して必要最小限の権限のみを付与します。具体的には：<br>
+- 作業用ディレクトリへの読み書き権限<br>
+- 一時ファイル用ディレクトリへの書き込み権限<br>
+- 実行に必要なシステムライブラリへの読み取り権限のみ<br>
+- 機密ディレクトリへのアクセス完全拒否</p>
+<h3 id="rtoc-9">ファイルシステムレベルでの制御</h3>
+<p>より強固なセキュリティを実現するために、ファイルシステムレベルでの制御機能も活用できます。多くの現代的なファイルシステムは、暗号化や整合性チェック、アクセス監査などの高度なセキュリティ機能を提供しています。<br>
+これらの機能を活用することで、Claude Codeによるファイルアクセスを詳細に監視し、異常な動作を早期に検出できます。</p>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">運用における実践的な注意点</h2>
+<p>理論的な権限設定だけでなく、実際の運用環境では追加的な注意点があります。</p>
+<h3 id="rtoc-11">定期的な権限監査</h3>
+<p>設定した権限が適切に機能しているかを定期的に確認することが重要です。権限監査では、以下の項目を重点的にチェックします：<br>
+- Claude Codeの実際のファイルアクセスパターンの分析<br>
+- 権限設定の妥当性検証<br>
+- 未使用権限の特定と削除<br>
+- セキュリティログの詳細分析<br>
+この監査を通じて、過度な権限付与や設定の不備を早期に発見し、継続的にセキュリティレベルを向上させることができます。</p>
+<h3 id="rtoc-12">バックアップとリカバリー戦略</h3>
+<p>万が一Claude Codeによってファイルが意図せず改変された場合に備えて、包括的なバックアップ戦略が必要です。単純なファイルバックアップだけでなく、権限設定や設定ファイル、システム状態の完全なスナップショットを定期的に作成することが推奨されます。<br>
+また、迅速なリカバリーを可能にするため、自動復旧プロセスの構築と、復旧手順書の整備も重要な要素です。</p>
+<h3 id="rtoc-13">ログ記録と監視体制</h3>
+<p>Claude Codeのファイルアクセスを包括的に記録し、リアルタイムで監視する体制の構築が必要です。ログには以下の情報を含めるべきです：<br>
+- アクセスしたファイルの完全パス<br>
+- アクセス時刻と実行時間<br>
+- 実行されたコマンドの詳細<br>
+- 変更されたファイルの差分情報<br>
+- エラーや例外の発生状況<br>
+これらのログを基に、異常なアクセスパターンや潜在的なセキュリティ問題を早期に検出できます。</p>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">組織レベルでの対策と管理</h2>
+<p>個人利用だけでなく、組織でClaude Codeを活用する場合は、より包括的な管理体制が必要です。</p>
+<h3 id="rtoc-15">セキュリティポリシーの策定</h3>
+<p>組織全体で一貫したセキュリティレベルを維持するため、Claude Codeの利用に関する明確なセキュリティポリシーを策定することが重要です。このポリシーには、許可されるファイルアクセス範囲、禁止される操作、セキュリティインシデント時の対応手順などを明記します。</p>
+<h3 id="rtoc-16">従業員教育と意識向上</h3>
+<p>技術的な対策と並行して、Claude Codeを利用する従業員に対する適切な教育も不可欠です。セキュリティリスクの理解、安全な利用方法の習得、インシデント報告の重要性など、包括的な教育プログラムを実施することが推奨されます。<br>
+Claude Codeのファイル書き込み権限制限は、AI技術の安全な活用において極めて重要な要素です。適切な権限設定と継続的な管理によって、セキュリティリスクを最小化しながら、AI技術の恩恵を最大限に活用することが可能になります。<br>
+今後のAI技術の発展に伴い、より高度なセキュリティ対策が必要となることが予想されますが、基本的な権限管理の原則は変わることがありません。継続的な学習と改善を通じて、安全で効率的なAI活用環境を構築していくことが重要です。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">セキュリティ対策 · セキュリティ · ファイル権限 · AI安全性 · サンドボックス · データ保護 · システム保護 · 権限管理 · Claude Code · アクセス制御</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%A7%E8%87%AA%E7%A4%BE%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E5%AD%A6%E7%BF%92%E3%82%92%E6%8B%92%E5%90%A6%E3%81%99%E3%82%8B%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95%E3%81%A8%E3%82%BB%E3%82%AD/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Codeで自社コードの学習を拒否する設定方法とセキュリティ対策</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E9%80%9A%E4%BF%A1%E3%83%AD%E3%82%B0%E3%81%AE%E4%BF%9D%E6%8C%81%E6%9C%9F%E9%96%93%E3%81%A8%E3%83%97%E3%83%A9%E3%82%A4%E3%83%90%E3%82%B7%E3%83%BC%E4%BF%9D%E8%AD%B7%E5%AF%BE%E7%AD%96/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Code通信ログの保持期間とプライバシー保護対策</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

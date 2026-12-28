@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMで記述式問題の自己添削を効率化する方法</title>
+<meta name="description" content="NotebookLMを活用した記述式問題の自己添削システムをご紹介。採点基準の明確化から効果的なプロンプト設計まで、資格試験対策を劇的に改善する具体的手法を詳しく解説します。学習効率を飛躍的に向上させたい受験生必見の内容です。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%A7%E8%A8%98%E8%BF%B0%E5%BC%8F%E5%95%8F%E9%A1%8C%E3%81%AE%E8%87%AA%E5%B7%B1%E6%B7%BB%E5%89%8A%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMで記述式問題の自己添削を効率化する方法">
+<meta property="og:description" content="NotebookLMを活用した記述式問題の自己添削システムをご紹介。採点基準の明確化から効果的なプロンプト設計まで、資格試験対策を劇的に改善する具体的手法を詳しく解説します。学習効率を飛躍的に向上させたい受験生必見の内容です。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%A7%E8%A8%98%E8%BF%B0%E5%BC%8F%E5%95%8F%E9%A1%8C%E3%81%AE%E8%87%AA%E5%B7%B1%E6%B7%BB%E5%89%8A%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E8%A8%98%E8%BF%B0%E5%BC%8F%E5%95%8F%E9%A1%8C%E3%81%AE%E8%87%AA%E5%B7%B1%E6%B7%BB%E5%89%8A%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMで記述式問題の自己添削を効率化する方法", "datePublished": "2026-02-10T07:05:43+09:00", "dateModified": "2026-02-10T07:05:43+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%A7%E8%A8%98%E8%BF%B0%E5%BC%8F%E5%95%8F%E9%A1%8C%E3%81%AE%E8%87%AA%E5%B7%B1%E6%B7%BB%E5%89%8A%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E8%A8%98%E8%BF%B0%E5%BC%8F%E5%95%8F%E9%A1%8C%E3%81%AE%E8%87%AA%E5%B7%B1%E6%B7%BB%E5%89%8A%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-10T07:05:43+09:00">2026年2月10日</time></p><h1>NotebookLMで記述式問題の自己添削を効率化する方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E8%A8%98%E8%BF%B0%E5%BC%8F%E5%95%8F%E9%A1%8C%E3%81%AE%E8%87%AA%E5%B7%B1%E6%B7%BB%E5%89%8A%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg" alt="NotebookLMで記述式問題の自己添削を効率化する方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMを活用した記述式問題の自己添削システムをご紹介。採点基準の明確化から効果的なプロンプト設計まで、資格試験対策を劇的に改善する具体的手法を詳しく解説します。学習効率を飛躍的に向上させたい受験生必見の内容です。</p>
+</div>
+<p>資格試験における記述式問題は、客観問題と比べて自己学習が困難な分野として多くの受験生を悩ませています。特に採点基準が不明確で、自分の解答がどの程度の評価を受けるかを判断することが難しいのが現状です。しかし、AI生成ツールの進化により、この課題に対する新たなアプローチが可能になってきました。<br>
+本記事では、Google NotebookLMを中心とした記述式問題の自己添削システムについて、実践的な活用方法から効果的なプロンプト設計まで包括的に解説していきます。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMが記述式問題対策に最適な理由</a></li><li class="rtoc-item"><a href="#rtoc-2">効果的な採点基準の設定方法</a></li><li class="rtoc-item"><a href="#rtoc-3">プロンプト設計の具体的手法</a></li><li class="rtoc-item"><a href="#rtoc-4">学習効率を最大化する活用戦略</a></li><li class="rtoc-item"><a href="#rtoc-5">資格別カスタマイズのポイント</a></li><li class="rtoc-item"><a href="#rtoc-6">実践的な添削プロセス</a></li><li class="rtoc-item"><a href="#rtoc-7">よくある課題と対策</a></li><li class="rtoc-item"><a href="#rtoc-8">成果測定と学習進捗の把握</a></li><li class="rtoc-item"><a href="#rtoc-9">まとめ：継続的な改善による飛躍的成長</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMが記述式問題対策に最適な理由</h2>
+<p>NotebookLMは、他のAI生成ツールと比較して記述式問題の自己添削において独自の優位性を持っています。その最大の特徴は、アップロードした資料を基盤として回答を生成する機能にあります。<br>
+従来のAI生成ツールでは、一般的な知識ベースから回答を生成するため、特定の試験や分野に特化した採点基準を適用することが困難でした。しかし、NotebookLMでは試験の過去問題、模範解答、採点基準などの資料を事前にアップロードすることで、より精度の高い添削が可能になります。<br>
+また、NotebookLMは長文の理解と分析に優れており、記述式問題の複雑な解答構造を適切に評価できる能力を持っています。これにより、単なる正誤判定ではなく、論理構成や表現方法についても具体的なフィードバックを得ることができます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E6%8E%A1%E7%82%B9%E5%9F%BA%E6%BA%96%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95.jpg" alt="効果的な採点基準の設定方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的な採点基準の設定方法</h2>
+<p>記述式問題の自己添削において最も重要なのが、明確で実用的な採点基準の設定です。採点基準が曖昧では、どれだけ優秀なAIツールを使用しても有効な添削結果を得ることはできません。<br>
+効果的な採点基準を設定するためには、まず対象となる資格試験の特性を詳細に分析する必要があります。試験によって重視される要素は大きく異なり、法律系資格では論理的な根拠の明示が、技術系資格では具体的な手順や数値の正確性が重要視される傾向があります。<br>
+採点基準の構成要素として、以下の項目を含めることが推奨されます：<br>
+<strong>内容的要素</strong>では、問題で問われている核心事項への回答の適切性、必要な専門知識の活用度、具体例や根拠の提示状況を評価します。これらの要素は配点の60-70%を占めることが一般的です。<br>
+<strong>構成的要素</strong>においては、論理的な文章構成、段落分けや見出しの適切性、結論への導き方の妥当性を検討します。これらは配点の20-30%程度を占める重要な要素です。<br>
+<strong>表現的要素</strong>として、専門用語の正確な使用、文章の読みやすさ、誤字脱字や表記の統一性を確認します。これらは配点の10-20%程度ですが、印象に大きく影響する要素でもあります。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">プロンプト設計の具体的手法</h2>
+<p>NotebookLMで記述式問題の添削を行う際のプロンプト設計は、添削の質を左右する極めて重要な要素です。効果的なプロンプトを作成するためには、明確な役割設定と詳細な指示が必要になります。<br>
+基本的なプロンプト構造として、まずNotebookLMに「資格試験の採点者」という明確な役割を与えます。この際、対象となる資格名や試験レベルを具体的に指定することで、より適切な視点からの評価が可能になります。<br>
+例えば、「あなたは〇〇資格の試験採点委員として、受験生の記述式解答を評価してください。採点は100点満点で行い、各評価項目について具体的なコメントを付けてください」といった形で役割を設定します。<br>
+次に、採点の具体的な手順を明示します。「まず解答全体を読み、問題の要求事項に対する回答の適切性を判断してください。その後、論理構成、根拠の妥当性、表現の適切性の順で評価を行ってください」というように、段階的な評価プロセスを指定することが重要です。<br>
+さらに、フィードバックの形式についても詳細に指定します。「良い点を3つ、改善すべき点を3つ挙げ、それぞれについて具体的な理由と改善提案を示してください。最後に、この解答のレベルアップのための学習アドバイスを提供してください」といった形で、建設的なフィードバックを求めます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%AD%A6%E7%BF%92%E5%8A%B9%E7%8E%87%E3%82%92%E6%9C%80%E5%A4%A7%E5%8C%96%E3%81%99%E3%82%8B%E6%B4%BB%E7%94%A8%E6%88%A6%E7%95%A5.jpg" alt="学習効率を最大化する活用戦略" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-4" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">学習効率を最大化する活用戦略</h2>
+<p>NotebookLMを使った記述式問題対策において、単発的な添削ではなく、体系的な学習戦略を構築することが成功の鍵となります。効果的な活用戦略には、段階的な難易度設定と継続的な改善サイクルの構築が含まれます。<br>
+<strong>段階的学習アプローチ</strong>では、まず基本的な記述スキルの確認から始めます。簡単な問題で記述の基本形を習得した後、徐々に複雑な問題に挑戦していきます。各段階でNotebookLMによる添削を受け、弱点を明確にしながら進めることが重要です。<br>
+この際、NotebookLMには「初級レベル」「中級レベル」「上級レベル」といった難易度に応じた採点基準を設定することで、学習段階に適した評価を受けることができます。<br>
+<strong>継続的改善サイクル</strong>の構築では、添削結果を蓄積し、自身の成長を客観的に把握します。NotebookLMで得られた評価結果やアドバイスを記録し、定期的に見返すことで、繰り返し発生する問題パターンを特定できます。<br>
+また、同じ問題に対して期間を空けて再挑戦し、前回との比較評価を行うことも効果的です。「前回の解答と比較して、改善点と新たな課題を示してください」といったプロンプトを使用することで、成長の軌跡を明確に把握できます。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">資格別カスタマイズのポイント</h2>
+<p>資格試験の特性に応じたNotebookLMのカスタマイズは、添削精度を大幅に向上させる重要な要素です。各資格の特徴を理解し、それに適した設定を行うことが成功の鍵となります。<br>
+<strong>法律系資格</strong>（司法試験、行政書士、社労士等）では、条文の正確な引用と適用、判例の適切な活用、論理的な三段論法の構成が重視されます。NotebookLMには関連法令集、重要判例集、論文作成のガイドラインを資料として提供し、これらの要素を重点的に評価するよう指示します。<br>
+プロンプトでは「法的根拠の明示は適切か」「判例の引用と解釈は正確か」「結論に至る論理構成は妥当か」といった法律系特有の評価項目を明示的に指定します。<br>
+<strong>技術系資格</strong>（技術士、情報処理、電気主任技術者等）では、技術的な正確性、計算過程の明示、図表を用いた説明能力が重要視されます。NotebookLMには技術基準、計算式集、図表作成の指針を提供し、これらの観点から評価を行います。<br>
+「計算過程は明確に示されているか」「技術的な説明に矛盾はないか」「図表は理解を助けているか」といった技術系特有の評価基準を設定します。<br>
+<strong>経営・会計系資格</strong>（中小企業診断士、公認会計士等）では、実務への適用性、数値データの分析能力、提案の実現可能性が評価されます。事例集、分析手法のマニュアル、提案書のサンプルを資料として活用し、実務的な観点からの評価を重視します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA%E6%B7%BB%E5%89%8A%E3%83%97%E3%83%AD%E3%82%BB%E3%82%B9.jpg" alt="実践的な添削プロセス" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的な添削プロセス</h2>
+<p>効果的な記述式問題の自己添削を実現するためには、体系化された添削プロセスの構築が不可欠です。以下に、NotebookLMを活用した具体的な添削プロセスを示します。<br>
+<strong>事前準備段階</strong>では、NotebookLMに必要な資料をアップロードします。過去問題集、模範解答例、採点基準、関連する法令や技術資料などを体系的に整理して提供します。この段階での資料の質と量が、後の添削精度に大きく影響します。<br>
+<strong>解答作成段階</strong>では、通常の試験と同様の環境で問題に取り組みます。時間制限を設け、実際の試験さながらの緊張感の中で解答を作成することが重要です。この際、解答作成の思考プロセスも記録しておくと、後の分析に役立ちます。<br>
+<strong>初回添削段階</strong>では、作成した解答をNotebookLMに提示し、基本的な評価を受けます。「この解答を100点満点で採点し、各項目について詳細なコメントを付けてください」といったシンプルなプロンプトから始めます。<br>
+<strong>詳細分析段階</strong>では、初回添削の結果を受けて、特定の項目について深掘りの分析を求めます。「論理構成について、どの部分をどのように改善すべきか具体的に示してください」といった形で、改善点を明確化します。<br>
+<strong>改善案作成段階</strong>では、分析結果に基づいて解答の修正を行います。修正版についても再度NotebookLMで評価を受け、改善の効果を確認します。</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">よくある課題と対策</h2>
+<p>NotebookLMを用いた記述式問題の自己添削において、多くの利用者が直面する共通の課題があります。これらの課題を事前に理解し、適切な対策を講じることで、より効果的な学習が可能になります。<br>
+<strong>評価の一貫性に関する課題</strong>は、同じ解答に対して異なる評価が出る現象です。この問題は主にプロンプトの曖昧さが原因となります。対策として、評価基準を数値化し、具体的な判定条件を明示することが有効です。<br>
+例えば、「論理構成：完全（25点）、概ね良好（20点）、一部不備（15点）、大幅改善必要（10点以下）」といった形で、明確な判定基準を設定します。<br>
+<strong>表面的な評価に留まる課題</strong>は、内容の深い部分への評価が不十分になる問題です。この対策として、多段階の評価プロセスを設計し、「まず全体評価、次に各段落の詳細評価、最後に専門知識の活用度評価」といった形で、段階的に掘り下げていきます。<br>
+<strong>改善提案の具体性不足</strong>については、「どこを」「どのように」「なぜ」改善すべきかが明確でない評価結果が出る問題です。プロンプトに「改善提案は必ず該当箇所を引用し、具体的な修正案を示してください」といった指示を含めることで解決できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E6%88%90%E6%9E%9C%E6%B8%AC%E5%AE%9A%E3%81%A8%E5%AD%A6%E7%BF%92%E9%80%B2%E6%8D%97%E3%81%AE%E6%8A%8A%E6%8F%A1.jpg" alt="成果測定と学習進捗の把握" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">成果測定と学習進捗の把握</h2>
+<p>NotebookLMを活用した学習の効果を最大化するためには、定量的な成果測定システムの構築が重要です。主観的な感覚に頼らず、客観的なデータに基づいて学習進捗を把握することで、効率的な学習戦略の調整が可能になります。<br>
+評価スコアの推移を記録することで、学習の成果を数値的に把握できます。NotebookLMから得られる点数を時系列で記録し、グラフ化することで成長の軌跡を可視化します。また、項目別の評価も記録することで、強化すべき分野を明確にできます。<br>
+解答時間の短縮度合いも重要な指標です。同程度の品質の解答をより短時間で作成できるようになることは、実践的なスキル向上を示します。定期的に同レベルの問題に挑戦し、解答時間と品質の両面での改善を測定します。<br>
+添削で指摘される問題パターンの変化も、成長の指標となります。初期段階では基本的な記述スキルの問題が多いのに対し、上達とともにより高度な論理構成や専門知識の活用に関する指摘に変化していきます。</p>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ：継続的な改善による飛躍的成長</h2>
+<p>NotebookLMを活用した記述式問題の自己添削システムは、従来の学習方法では困難だった客観的で継続的な評価を可能にします。適切な採点基準の設定、効果的なプロンプト設計、資格特性に応じたカスタマイズを組み合わせることで、学習効率の飛躍的な向上が期待できます。<br>
+重要なのは、一度システムを構築したら終わりではなく、継続的な改善を続けることです。自身の成長に合わせて採点基準を調整し、新たな課題に対応したプロンプトを開発し、より高度な評価システムを構築していくことが、長期的な成功につながります。<br>
+記述式問題の克服は、多くの資格試験において合格への重要な鍵となります。NotebookLMという強力なツールを適切に活用し、体系的な学習システムを構築することで、確実にスキルアップを図り、目標とする資格の取得を実現していきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">採点基準 · 自己添削 · NotebookLM · 学習効率 · 資格試験 · プロンプト · 記述スキル · 試験対策 · 記述式問題 · AI生成ツール</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7%E5%8D%9A%E5%A3%AB%E8%AB%96%E6%96%87%E3%81%AE%E5%85%88%E8%A1%8C%E7%A0%94%E7%A9%B6%E3%82%AE%E3%83%A3%E3%83%83%E3%83%97%E3%82%92%E7%99%BA%E8%A6%8B%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMで博士論文の先行研究ギャップを発見する方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%A7%E5%A4%89%E3%82%8F%E3%82%8B%E7%A4%BE%E4%BC%9A%E4%BA%BA%E3%81%AE%E5%AD%A6%E3%81%B3%E7%9B%B4%E3%81%97%EF%BC%81%E9%9A%99%E9%96%93%E6%99%82%E9%96%93%E6%B4%BB%E7%94%A8%E6%B3%95/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMで変わる社会人の学び直し！隙間時間活用法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

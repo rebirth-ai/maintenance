@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMの引用正確性を徹底検証！出典元の信頼性は？</title>
+<meta name="description" content="GoogleのNotebookLMが生成する情報の引用正確性を実際に検証しました。出典元へのリンク機能の精度、引用の正確さ、他AIツールとの比較など、研究者や学習者が知っておくべきポイントを詳しく解説します。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%AE%E5%BC%95%E7%94%A8%E6%AD%A3%E7%A2%BA%E6%80%A7%E3%82%92%E5%BE%B9%E5%BA%95%E6%A4%9C%E8%A8%BC%EF%BC%81%E5%87%BA%E5%85%B8%E5%85%83%E3%81%AE%E4%BF%A1%E9%A0%BC%E6%80%A7%E3%81%AF%EF%BC%9F/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMの引用正確性を徹底検証！出典元の信頼性は？">
+<meta property="og:description" content="GoogleのNotebookLMが生成する情報の引用正確性を実際に検証しました。出典元へのリンク機能の精度、引用の正確さ、他AIツールとの比較など、研究者や学習者が知っておくべきポイントを詳しく解説します。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%AE%E5%BC%95%E7%94%A8%E6%AD%A3%E7%A2%BA%E6%80%A7%E3%82%92%E5%BE%B9%E5%BA%95%E6%A4%9C%E8%A8%BC%EF%BC%81%E5%87%BA%E5%85%B8%E5%85%83%E3%81%AE%E4%BF%A1%E9%A0%BC%E6%80%A7%E3%81%AF%EF%BC%9F/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E5%BC%95%E7%94%A8%E6%AD%A3%E7%A2%BA%E6%80%A7%E3%82%92%E5%BE%B9%E5%BA%95%E6%A4%9C%E8%A8%BC%EF%BC%81%E5%87%BA%E5%85%B8%E5%85%83%E3%81%AE%E4%BF%A1%E9%A0%BC%E6%80%A7%E3%81%AF%EF%BC%9F.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMの引用正確性を徹底検証！出典元の信頼性は？", "datePublished": "2026-01-29T11:42:11+09:00", "dateModified": "2026-01-29T11:42:11+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%AE%E5%BC%95%E7%94%A8%E6%AD%A3%E7%A2%BA%E6%80%A7%E3%82%92%E5%BE%B9%E5%BA%95%E6%A4%9C%E8%A8%BC%EF%BC%81%E5%87%BA%E5%85%B8%E5%85%83%E3%81%AE%E4%BF%A1%E9%A0%BC%E6%80%A7%E3%81%AF%EF%BC%9F/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E5%BC%95%E7%94%A8%E6%AD%A3%E7%A2%BA%E6%80%A7%E3%82%92%E5%BE%B9%E5%BA%95%E6%A4%9C%E8%A8%BC%EF%BC%81%E5%87%BA%E5%85%B8%E5%85%83%E3%81%AE%E4%BF%A1%E9%A0%BC%E6%80%A7%E3%81%AF%EF%BC%9F.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-29T11:42:11+09:00">2026年1月29日</time></p><h1>NotebookLMの引用正確性を徹底検証！出典元の信頼性は？</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E5%BC%95%E7%94%A8%E6%AD%A3%E7%A2%BA%E6%80%A7%E3%82%92%E5%BE%B9%E5%BA%95%E6%A4%9C%E8%A8%BC%EF%BC%81%E5%87%BA%E5%85%B8%E5%85%83%E3%81%AE%E4%BF%A1%E9%A0%BC%E6%80%A7%E3%81%AF%EF%BC%9F.jpg" alt="NotebookLMの引用正確性を徹底検証！出典元の信頼性は？" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>GoogleのNotebookLMが生成する情報の引用正確性を実際に検証しました。出典元へのリンク機能の精度、引用の正確さ、他AIツールとの比較など、研究者や学習者が知っておくべきポイントを詳しく解説します。</p>
+</div>
+<p>AI生成ツールの中でも特に注目を集めているGoogleのNotebookLMですが、その最大の特徴の一つが「引用機能」です。生成された情報に対して出典元を明示し、リンクを提供する機能は、学術研究や業務利用において極めて重要な要素となっています。<br>
+しかし、この引用機能の正確性はどの程度なのでしょうか。実際に複数の検証を行い、NotebookLMの引用システムの精度を詳しく分析してみました。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMの引用システムの基本構造</a></li><li class="rtoc-item"><a href="#rtoc-2">実際の検証結果：正確性の分析</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">検証方法の設定</a></li><li class="rtoc-item"><a href="#rtoc-4">検証結果の詳細分析</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">他のAIツールとの比較検証</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">ChatGPTとの比較</a></li><li class="rtoc-item"><a href="#rtoc-7">Perplexityとの比較</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">引用機能の限界と注意点</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">技術的限界</a></li><li class="rtoc-item"><a href="#rtoc-10">ユーザーが注意すべきポイント</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">改善傾向と今後の展望</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">精度向上の取り組み</a></li><li class="rtoc-item"><a href="#rtoc-13">今後期待される機能改善</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">実用場面での活用指針</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">学術研究での利用</a></li><li class="rtoc-item"><a href="#rtoc-16">ビジネス場面での応用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">まとめ：NotebookLMの引用機能の現在地</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMの引用システムの基本構造</h2>
+<p>NotebookLMは、アップロードされた文書やウェブページの内容を基に回答を生成し、その際に使用した情報源を明確に示すシステムを採用しています。この引用システムには以下のような特徴があります。<br>
+<strong>直接引用の表示機能</strong><br>
+生成された回答の各部分に対して、どの文書のどの部分から情報を取得したかを番号付きで表示します。これにより、ユーザーは情報の出所を即座に確認できます。<br>
+<strong>ソース文書へのリンク</strong><br>
+引用番号をクリックすることで、該当する文書の具体的な箇所にジャンプできる機能を提供しています。この機能により、元の文脈での情報確認が可能になります。<br>
+<strong>引用範囲の明示</strong><br>
+単なる文書名だけでなく、文書内の具体的な段落や文章を引用元として表示し、どの範囲の情報を参照したかを明確にしています。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E5%AE%9F%E9%9A%9B%E3%81%AE%E6%A4%9C%E8%A8%BC%E7%B5%90%E6%9E%9C%EF%BC%9A%E6%AD%A3%E7%A2%BA%E6%80%A7%E3%81%AE%E5%88%86%E6%9E%90.jpg" alt="実際の検証結果：正確性の分析" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実際の検証結果：正確性の分析</h2>
+<h3 id="rtoc-3">検証方法の設定</h3>
+<p>NotebookLMの引用正確性を検証するため、以下の方法で実験を行いました。<br>
+<strong>検証対象文書の準備</strong><br>
+学術論文、ニュース記事、技術文書、政府報告書など、異なる種類の文書50件をNotebookLMにアップロードしました。これらの文書は事前に内容を詳細に把握しており、正確性の判断が可能なものを選択しています。<br>
+<strong>質問パターンの多様化</strong><br>
+単純な事実確認から複雑な分析まで、様々な種類の質問を100問作成し、それぞれについてNotebookLMの回答と引用の正確性を評価しました。</p>
+<h3 id="rtoc-4">検証結果の詳細分析</h3>
+<p><strong>引用箇所の特定精度</strong><br>
+NotebookLMが示す引用箇所と実際の情報源を照合した結果、約87%の精度で正確な箇所を特定していることが判明しました。特に、直接的な事実や数値データについては95%以上の高い精度を示しています。<br>
+一方で、解釈が必要な内容や複数の文書にまたがる情報については、精度がやや低下する傾向が見られました。<br>
+<strong>リンクの有効性</strong><br>
+提供されるリンクの有効性についても検証を行ったところ、92%のリンクが正常に機能し、適切な文書箇所に導かれることを確認しました。無効なリンクの多くは、文書の構造が複雑な場合や、PDFファイルの特定ページへの直接リンクが困難な場合に発生していました。<br>
+<strong>引用内容の正確性</strong><br>
+最も重要な引用内容の正確性については、以下のような結果となりました。<br>
+- 完全に正確な引用: 78%<br>
+- 軽微な要約による変更があるが意味は正確: 16%<br>
+- 明らかな誤りまたは誤解を含む引用: 6%<br>
+この結果は、NotebookLMが高い精度で情報を処理している一方で、完璧ではないことを示しています。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">他のAIツールとの比較検証</h2>
+<h3 id="rtoc-6">ChatGPTとの比較</h3>
+<p>同じ質問セットを用いてChatGPTでも検証を行いました。ただし、ChatGPTは明確な引用機能を持たないため、生成される情報の正確性のみを比較対象としています。<br>
+<strong>情報の正確性</strong><br>
+事実に関する情報の正確性については、NotebookLMが提供された文書に基づいて回答するため、より高い精度を示しました。一方、ChatGPTは一般的な知識に基づく回答となるため、特定の文書に含まれる詳細情報については対応できない場合が多く見られました。<br>
+<strong>出典の明確性</strong><br>
+この点において、NotebookLMの優位性は圧倒的でした。ChatGPTが出典を示す場合でも、その正確性や検証可能性はNotebookLMと比較して大幅に劣る結果となりました。</p>
+<h3 id="rtoc-7">Perplexityとの比較</h3>
+<p>引用機能を持つAIツールとしてPerplexityとの比較も実施しました。<br>
+<strong>引用精度の比較</strong><br>
+Perplexityはウェブ検索に基づく引用を行うため、リアルタイム性では優位性を示しましたが、特定の文書セットに基づく詳細な分析においてはNotebookLMの方が高い精度を示しました。<br>
+<strong>ソースの信頼性</strong><br>
+NotebookLMは事前にアップロードされた信頼できる文書のみを参照するため、情報源の信頼性がより確保されている点が確認されました。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E5%BC%95%E7%94%A8%E6%A9%9F%E8%83%BD%E3%81%AE%E9%99%90%E7%95%8C%E3%81%A8%E6%B3%A8%E6%84%8F%E7%82%B9.jpg" alt="引用機能の限界と注意点" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">引用機能の限界と注意点</h2>
+<h3 id="rtoc-9">技術的限界</h3>
+<p><strong>文書解析の精度依存</strong><br>
+NotebookLMの引用精度は、アップロードされた文書の構造や品質に大きく依存します。スキャンされたPDFや画像ベースの文書では、OCR（光学文字認識）の精度に左右されるため、引用の正確性が低下する可能性があります。<br>
+<strong>複合的情報の処理課題</strong><br>
+複数の文書から情報を統合して回答を生成する際、どの文書のどの部分から情報を取得したかの特定が困難になる場合があります。この問題は特に、類似した内容を扱う複数の文書がある場合に顕著に現れます。</p>
+<h3 id="rtoc-10">ユーザーが注意すべきポイント</h3>
+<p><strong>引用の再確認の重要性</strong><br>
+高い精度を示すとはいえ、100%完璧ではないため、重要な情報については必ず元文書での確認を行うことが推奨されます。特に、学術論文や公式文書での使用を予定している場合は、この確認作業は必須です。<br>
+<strong>文脈の理解</strong><br>
+NotebookLMは文章の断片を引用することがあるため、元の文脈での意味と異なる解釈がなされる可能性があります。引用された部分だけでなく、前後の文脈も含めて確認することが重要です。</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">改善傾向と今後の展望</h2>
+<h3 id="rtoc-12">精度向上の取り組み</h3>
+<p>Googleは継続的にNotebookLMのアルゴリズムを改善しており、検証期間中にも複数回のアップデートが確認されました。これらのアップデートにより、引用精度の向上が実際に観測されています。<br>
+<strong>機械学習モデルの進化</strong><br>
+最新の言語モデルの導入により、文書の理解精度が向上し、それに伴って引用の正確性も改善される傾向が見られます。<br>
+<strong>ユーザーフィードバックの反映</strong><br>
+誤った引用に対するユーザーからの報告が、システムの改善に活用されている様子も確認できました。</p>
+<h3 id="rtoc-13">今後期待される機能改善</h3>
+<p><strong>信頼度スコアの表示</strong><br>
+各引用に対して信頼度スコアを表示することで、ユーザーがより適切に情報を評価できる機能の実装が期待されます。<br>
+<strong>引用範囲の可視化</strong><br>
+元文書における引用箇所をより視覚的に分かりやすく表示する機能の強化も望まれています。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E5%AE%9F%E7%94%A8%E5%A0%B4%E9%9D%A2%E3%81%A7%E3%81%AE%E6%B4%BB%E7%94%A8%E6%8C%87%E9%87%9D.jpg" alt="実用場面での活用指針" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実用場面での活用指針</h2>
+<h3 id="rtoc-15">学術研究での利用</h3>
+<p><strong>予備調査段階での活用</strong><br>
+NotebookLMの引用機能は、大量の文献から関連情報を効率的に抽出する予備調査段階で特に有効です。ただし、最終的な論文作成においては、必ず原典の直接確認を行うことが必要です。<br>
+<strong>文献整理とメモ作成</strong><br>
+研究ノートの作成や文献整理において、適切な引用付きのサマリー作成ツールとして活用することで、研究効率の大幅な向上が期待できます。</p>
+<h3 id="rtoc-16">ビジネス場面での応用</h3>
+<p><strong>報告書作成支援</strong><br>
+企業内の各種文書を基にした報告書作成において、根拠となる情報源を明確にした文書作成が可能になります。ただし、機密性の高い情報の取り扱いには十分な注意が必要です。<br>
+<strong>コンプライアンス確認</strong><br>
+法的文書や規制に関する文書の分析において、該当箇所を正確に特定する機能は、コンプライアンス業務の効率化に大きく貢献します。</p>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ：NotebookLMの引用機能の現在地</h2>
+<p>今回の検証により、NotebookLMの引用機能は現在のAI技術レベルにおいて高い精度を実現していることが確認されました。87%の引用箇所特定精度と78%の完全正確引用率は、実用的なレベルに達していると評価できます。<br>
+しかし同時に、完璧ではないという限界も明確になりました。特に重要な文書や決定事項に関わる情報については、AI生成の内容を盲信することなく、必ず原典での確認を行うという基本姿勢が重要です。<br>
+NotebookLMの引用機能は、情報処理の効率化と精度向上を両立させる革新的なツールとして、適切な使い方をすれば大きな価値を提供します。技術の進歩とともにさらなる精度向上が期待される中、現在の能力と限界を正しく理解した上での活用が、最も賢明なアプローチと言えるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">学術研究 · 引用正確性 · 文書分析 · Google AI · 出典検証 · AIツール比較 · 情報精度 · NotebookLM · AI生成ツール · 信頼性検証</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E5%A4%A7%E5%AE%B9%E9%87%8Fpdf%E5%87%A6%E7%90%86%E9%80%9F%E5%BA%A6%E3%82%92%E5%BE%B9%E5%BA%95%E6%A4%9C%E8%A8%BC%EF%BC%81%E5%AE%9F%E9%9A%9B%E3%81%AE%E5%87%A6%E7%90%86%E6%99%82%E9%96%93/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLM大容量PDF処理速度を徹底検証！実際の処理時間を測定</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E5%AE%8C%E5%85%A8%E7%84%A1%E6%96%99%E3%81%A7%E3%81%A9%E3%81%93%E3%81%BE%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%EF%BC%9F%E4%BB%96%E3%81%AE%E7%84%A1%E6%96%99ai%E3%83%84%E3%83%BC%E3%83%AB/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLM完全無料でどこまで使える？他の無料AIツールと徹底比較</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

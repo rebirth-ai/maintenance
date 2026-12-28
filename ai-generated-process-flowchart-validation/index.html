@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIが作った業務フロー図の確認手順｜分岐・例外・終了条件を点検</title>
+<meta name="description" content="AIが作った業務フロー図を使う前に、開始・分岐・例外・終了条件を確認。架空の問い合わせ例と照合表で、人が承認するまでの点検手順を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-generated-process-flowchart-validation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIが作った業務フロー図の確認手順｜分岐・例外・終了条件を点検">
+<meta property="og:description" content="AIが作った業務フロー図を使う前に、開始・分岐・例外・終了条件を確認。架空の問い合わせ例と照合表で、人が承認するまでの点検手順を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-generated-process-flowchart-validation/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-generated-process-flowchart-validation-3e4913b6b8f7-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIが作った業務フロー図の確認手順｜分岐・例外・終了条件を点検", "datePublished": "2026-12-01T18:00:00+09:00", "dateModified": "2026-11-25T20:36:55+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-generated-process-flowchart-validation/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-generated-process-flowchart-validation-3e4913b6b8f7-thumbnail.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-01T18:00:00+09:00">2026年12月1日</time></p><h1>AIが作った業務フロー図の確認手順｜分岐・例外・終了条件を点検</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-ai-generated-process-flowchart-validation-3e4913b6b8f7-thumbnail.jpg" alt="AIが作った業務フロー図の確認手順｜分岐・例外・終了条件を点検" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>AIが作った業務フロー図は、矢印の向きだけでなく、分岐条件・例外時の行き先・終了条件を実際の業務ルールと一つずつ照合してから使います。AIは図のたたき台を作り、人は条件の事実確認、未確定事項の解消、利用承認を担当します。図が整って見えることは、業務が正しく表現された証拠にはなりません。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">図を作る前に、実際の判断条件を言葉にする</a></li><li class="rtoc-item"><a href="#rtoc-2">構造・意味・運用の三層で図を確かめる</a></li><li class="rtoc-item"><a href="#rtoc-3">架空/説明用の例で、入力から終了までを通す</a></li><li class="rtoc-item"><a href="#rtoc-4">曖昧な修正依頼を、条件と期待結果に置き換える</a></li><li class="rtoc-item"><a href="#rtoc-5">承認と版を記録してから、業務資料として使う</a></li><li class="rtoc-item"><a href="#rtoc-6">参考資料</a></li></ol></div><h2 id="rtoc-1">図を作る前に、実際の判断条件を言葉にする</h2>
+<p>AIへ依頼する前に、図で表す業務の範囲を決めます。「問い合わせ対応を図にして」だけでは、開始点、判断者、例外、終わり方が曖昧なままです。まず、担当者が知っている手順を次の項目に分けて書き出してください。</p>
+<ul>
+<li><strong>開始条件：</strong>誰が、何を受け取った時に業務が始まるか。</li>
+<li><strong>入力と前提：</strong>必要な情報、対象外の案件、情報が不足した時の扱い。</li>
+<li><strong>判断条件：</strong>誰が何を基準に分けるか。「急ぎ」などの言葉は、判断者や具体的な基準を確認する。</li>
+<li><strong>例外と停止：</strong>担当者が不在、情報が食い違う、承認が得られない場合に誰へ戻すか。</li>
+<li><strong>終了条件：</strong>どの成果物を誰が確認したら完了か。単にAIが図を出した時点ではない。</li>
+</ul>
+<p>このメモは、図の正解をAIに決めさせるためではありません。AIが補った条件と、社内で確かめた条件を見分けるための基準です。元の業務ルールで確認できない箇所は「未確認」と明記し、推測で埋めないでください。図を公開・配布する前に未確認の分岐が残っているなら、いったん担当者へ確認するのが安全です。</p>
+<h2 id="rtoc-2">構造・意味・運用の三層で図を確かめる</h2>
+<p>確認は、見た目の読みやすさだけで終わらせず、三つに分けて進めます。Mermaidの公式資料では、フローチャートはノード（図形）とエッジ（矢印・線）で構成され、ノードや接続をコードで表現します。これは図の構造を記述する方法の説明であり、描かれた業務判断が現場の規則に合っていることまで保証するものではありません。</p>
+<ol>
+<li><strong>構造：</strong>開始から終点まで線をたどれるか。矢印のない孤立した箱、行き先のない線、同じ結果へ誤って二重に進む箇所はないか。</li>
+<li><strong>意味：</strong>判断箱に具体的な問いがあるか。「はい」「いいえ」など、各出口の条件が読めるか。条件と矢印の組合せが、元の業務ルールと一致しているか。</li>
+<li><strong>運用：</strong>誰が判断し、何を残し、どこで止めるかが分かるか。実際の権限や承認を飛び越える線、担当者不在時の行き先が曖昧な線はないか。</li>
+</ol>
+<p>図形の形だけで意味を推測するのも避けます。MicrosoftのVisio資料は、図形に普遍的な意味があるとは限らず、作成者と読み手が意味を合意する必要があると説明しています。したがって、ひし形を置いただけで「判断条件を示した」とは限りません。条件文と出口のラベルを併記し、チームで読み方をそろえます。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-generated-process-flowchart-validation-b1a01ccfc38c-inline-one.png" alt="業務条件を起点に分岐と例外を確認し、人が承認して版を記録する点検の流れ" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<p><mark>判断条件が確認できない線は、正しいとも不要とも決めず「要確認」として残します。</mark>不明な分岐を図から消すと、図だけを見た後任が通常処理へ進めてしまうおそれがあるためです。</p>
+<h2 id="rtoc-3">架空/説明用の例で、入力から終了までを通す</h2>
+<p>以下は架空/説明用の例であり、実在の業務手順やAIが実行した結果ではありません。生成AIの精度や処理時間を測った実演でもありません。入力した条件と、業務担当者が期待する行き先を照らすための見本です。</p>
+<p>入力例は「問い合わせに必要情報がそろわなければ追加確認を依頼する。そろっていて緊急性が高ければ責任者へ連絡する。通常案件は回答案を作り、担当者が確認する。承認されなければ修正し、承認後に送付して記録する」です。この条件なら、図の箱と矢印を次のように一つずつ点検できます。</p>
+<table>
+<caption>架空の問い合わせフローを点検する条件と期待する行き先</caption>
+<thead>
+<tr>
+<th scope="col">与える条件</th>
+<th scope="col">期待する行き先</th>
+<th scope="col">図で確かめる点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">必要情報が不足</th>
+<td>追加確認へ進み、情報がそろうまで回答を送らない</td>
+<td>不足の出口があり、回答・送付へ直結していない</td>
+</tr>
+<tr>
+<th scope="row">情報はそろい、緊急性が高い</th>
+<td>責任者へ連絡し、通常案件と同じ列に流さない</td>
+<td>緊急の条件と連絡先が明示されている</td>
+</tr>
+<tr>
+<th scope="row">情報はそろい、通常案件</th>
+<td>回答案を作成し、担当者の確認へ進む</td>
+<td>作成と確認が別工程になっている</td>
+</tr>
+<tr>
+<th scope="row">担当者が承認しない</th>
+<td>理由を付けて修正へ戻す</td>
+<td>差し戻し先と再確認の矢印がある</td>
+</tr>
+<tr>
+<th scope="row">担当者が承認</th>
+<td>送付し、記録を残して終了する</td>
+<td>承認前の送付経路がなく、終了点まで到達できる</td>
+</tr>
+</tbody>
+</table>
+<p>分岐の境目も独立したケースとして確認します。たとえば「必要情報がそろった」の定義や緊急度の基準が数値で決まっているなら、基準値の直前・基準値・直後で期待する行き先を決めます。数値基準がない場合は、誰が何を根拠に判断するのかを業務担当者に確認してください。これは経路の意図を確かめる作業であり、実データでの効果や正答率を測るテストとは別です。</p>
+<p>この表は「AIが正しく図を作った」という結果ではなく、期待する業務条件の照合表です。実際に作られた図の線をたどり、行き先が表と異なる場合はその箇所を修正依頼にします。たとえば、承認されない経路が図にないなら、「承認されなかった時の戻り先がありません。差し戻し理由を残して回答案の修正へ戻る分岐を追加してください」と条件と結果を指定します。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-generated-process-flowchart-validation-9a0bb308a26d-inline-two.png" alt="架空の問い合わせ例で、不足・緊急・通常・承認・修正の各条件に対応する行き先を照合する図" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-4">曖昧な修正依頼を、条件と期待結果に置き換える</h2>
+<p>「分かりやすく直して」「例外も入れて」のような依頼だけでは、AIがどの条件を足したか、何を変えたかを確認しにくくなります。修正を頼むときは、確認できた事実、未確定の点、期待する出力を分けて伝えます。</p>
+<p>たとえば、次のように依頼できます。「元の手順にない業務条件は追加しないでください。判断ごとに条件文と『はい／いいえ』の行き先を明記してください。情報不足、担当者不在、承認なしの経路を別々に示し、行き先が資料から分からない箇所は『要確認』としてください。最初に、追加・変更した条件を箇条書きで示してください。」これは依頼文の例であり、特定の製品で検証したプロンプトや出力ではありません。</p>
+<p>修正後は、差分を元の条件表と再照合します。箱の追加だけでなく、分岐ラベルの変更、矢印のつなぎ替え、例外の削除も確認対象です。見栄えを整えた際に意味が変わることがあるため、修正前後の画像だけでなく、どの条件がどの出口へつながるかを読み直します。図をコードで管理している場合は、Mermaid公式資料の記法に沿って構文を確認できますが、構文エラーがないことと業務内容が正しいことは別の検査です。</p>
+<h2 id="rtoc-5">承認と版を記録してから、業務資料として使う</h2>
+<p>確認済みの図を使う前に、図の対象業務、参照した元資料、対象範囲、確認した条件、未解決事項、承認者、版と確認日を記録します。次の担当者が図だけを受け取っても、いつのルールを表すのか分からなければ、変更済みの業務に古い図を使う可能性があるからです。</p>
+<ul>
+<li>図の版と更新日、対象業務、作成・更新の担当者。</li>
+<li>確認に使った業務資料と、その資料の版または確認日。</li>
+<li>通常・境界・例外の各条件について、期待した経路と確認結果。</li>
+<li>未確認の点、保留した判断、再確認が必要になる条件。</li>
+<li>業務責任者の承認と、利用できる範囲・配布先。</li>
+</ul>
+<p>部署や担当者によって手順が違う場合は、ひとつの図に無理にまとめず、対象範囲を分けるか差分を明記します。手順が改訂されたら図も再確認し、古い版を誤って使わないよう保存先と配布方法を決めてください。AIの出力に顧客情報や社内限定資料を含める場合は、組織の利用ルールと保存先を先に確認します。図を作ることを理由に、承認されていない情報を入力したり、外部送信や本番処理を試したりしないでください。</p>
+<p>次の作業は、確認済みの図を担当者が再現できる手順へ結び付けることです。Re-BIRTHの<a href="/ai-workflow-handover-responsibility/">AI業務の引き継ぎ票</a>を参照し、対象範囲、入力元、版、未完了事項、戻し方を記録すれば、図を渡した後に誰が何を確認するかも明確になります。</p>
+<h2 id="rtoc-6">参考資料</h2>
+<ul>
+<li><a href="https://mermaid.js.org/syntax/flowchart.html" rel="noopener noreferrer noopener noreferrer" target="_blank">Mermaid公式：Flowcharts Syntax</a> — ノードとエッジ、矢印・接続の記法を確認。</li>
+<li><a href="https://support.microsoft.com/en-us/visio/create-a-basic-flowchart-in-visio" rel="noopener noreferrer noopener noreferrer" target="_blank">Microsoft Support：Create a basic flowchart in Visio</a> — フローチャートの基本と、図形の意味を作成者・読み手で合意する必要性を確認。</li>
+</ul>
+<p>この記事は、AI生成図の正確さや作業時間を実測した報告ではありません。架空/説明用の例を使って、業務条件と図の経路を照合する手順を示しました。実務に適用する際は、自社の現行ルールと責任者の判断を確認してください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">AI導入 · 生成AI · 業務改善</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-cashflow-forecast-table-check/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">資金繰り表×AI｜入金・支払の確度を分ける手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-agent-company-social-links/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">会社SNSのリンクをホームページに載せる前に｜個人用と会社発信を分けた実例</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

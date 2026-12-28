@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ハッシュURLとパラメータの完全ガイド【2025年版】SEO対策から実装まで徹底解説 - Re-BIRTH株式会社</title>
+<meta name="description" content="ハッシュURLとパラメータの基礎からSEO影響、SPA開発での実装課題まで徹底解説。Google検索エンジンの…">
+<link rel="canonical" href="https://re-birth-ai.com/technical-seo-hash-url-parameters-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="ハッシュURLとパラメータの完全ガイド【2025年版】SEO対策から実装まで徹底解説 - Re-BIRTH株式会社">
+<meta property="og:description" content="ハッシュURLとパラメータの基礎からSEO影響、SPA開発での実装課題まで徹底解説。Google検索エンジンの…">
+<meta property="og:url" content="https://re-birth-ai.com/technical-seo-hash-url-parameters-guide/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2025/06/%E3%83%8F%E3%83%83%E3%82%B7%E3%83%A5url%E3%81%A8%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%E3%80%902025%E5%B9%B4%E7%89%88%E3%80%91seo%E5%AF%BE%E7%AD%96%E3%81%8B%E3%82%89%E5%AE%9F%E8%A3%85%E3%81%BE%E3%81%A7%E5%BE%B9%E5%BA%95%E8%A7%A3%E8%AA%AC.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ハッシュURLとパラメータの完全ガイド【2025年版】SEO対策から実装まで徹底解説", "datePublished": "2025-06-28T14:10:16+09:00", "dateModified": "2025-06-28T14:10:16+09:00", "mainEntityOfPage": "https://re-birth-ai.com/technical-seo-hash-url-parameters-guide/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2025/06/%E3%83%8F%E3%83%83%E3%82%B7%E3%83%A5url%E3%81%A8%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%E3%80%902025%E5%B9%B4%E7%89%88%E3%80%91seo%E5%AF%BE%E7%AD%96%E3%81%8B%E3%82%89%E5%AE%9F%E8%A3%85%E3%81%BE%E3%81%A7%E5%BE%B9%E5%BA%95%E8%A7%A3%E8%AA%AC.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog"><header class="entry-header"><p class="entry-meta"><time datetime="2025-06-28T14:10:16+09:00">2025年6月28日</time></p><h1>ハッシュURLとパラメータの完全ガイド【2025年版】SEO対策から実装まで徹底解説</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2025/06/%E3%83%8F%E3%83%83%E3%82%B7%E3%83%A5url%E3%81%A8%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%E3%80%902025%E5%B9%B4%E7%89%88%E3%80%91seo%E5%AF%BE%E7%AD%96%E3%81%8B%E3%82%89%E5%AE%9F%E8%A3%85%E3%81%BE%E3%81%A7%E5%BE%B9%E5%BA%95%E8%A7%A3%E8%AA%AC.jpg" alt="ハッシュURLとパラメータの完全ガイド【2025年版】SEO対策から実装まで徹底解説" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>ハッシュURLとパラメータの基礎からSEO影響、SPA開発での実装課題まで徹底解説。Google検索エンジンの扱い方、History API活用法、実践的なトラブル対処法を詳しく紹介。テクニカルSEO必読ガイド。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">ハッシュURLとパラメータ：Webサイト構築の基礎知識</a></li><li class="rtoc-item"><a href="#rtoc-2">URL構造の基本：構成要素を理解する</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">各要素の役割と特徴</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-4">ハッシュURL（フラグメント）の特徴と問題点</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">ハッシュURLとは</a></li><li class="rtoc-item"><a href="#rtoc-6">SEOにおける致命的な問題</a></li><li class="rtoc-item"><a href="#rtoc-7">ハッシュバン(#!)の廃止</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">URLパラメータの種類と使い分け</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">アクティブパラメータ：コンテンツ変更型</a></li><li class="rtoc-item"><a href="#rtoc-10">パッシブパラメータ：追跡・分析型</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">SPAにおけるURL設計とHistory API</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">SPA開発での課題</a></li><li class="rtoc-item"><a href="#rtoc-13">History APIによる現代的解決法</a></li><li class="rtoc-item"><a href="#rtoc-14">サーバー側設定の重要性</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">SEO最適化のベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">1. URL設計の基本原則</a></li><li class="rtoc-item"><a href="#rtoc-17">2. 重複コンテンツ対策</a></li><li class="rtoc-item"><a href="#rtoc-18">3. パラメータ管理の戦略</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">実装時の具体的な対策方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-20">ハッシュURL問題の解決手順</a></li><li class="rtoc-item"><a href="#rtoc-21">URLパラメータの最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-22">トラブルシューティングとよくある問題</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-23">問題1：SPAでのページリロード404エラー</a></li><li class="rtoc-item"><a href="#rtoc-24">問題2：重複URLの大量生成</a></li><li class="rtoc-item"><a href="#rtoc-25">問題3：Search Consoleでのインデックス課題</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-26">モダンフレームワークでの実装例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-27">React Router（推奨設定）</a></li><li class="rtoc-item"><a href="#rtoc-28">Vue Router 4（推奨設定）</a></li><li class="rtoc-item"><a href="#rtoc-29">Angular（推奨設定）</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-30">分析・監視・改善のサイクル</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-31">重要な監視指標</a></li><li class="rtoc-item"><a href="#rtoc-32">継続的改善のポイント</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-33">まとめ：SEOを意識したURL戦略の構築</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-34">即座に実行すべき5つのアクション</a></li><li class="rtoc-item"><a href="#rtoc-35">長期的な視点での戦略</a></li></ul></li></ol></div><h2 id="rtoc-1" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">ハッシュURLとパラメータ：Webサイト構築の基礎知識</h2>
+<p class="whitespace-normal break-words">「SPAサイトを作ったのですが、GoogleでURLが検索されません」先日、開発者の方からこのような相談を受けました。実際にサイトを確認すると、URL構造に<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">https://example.com/#/products</code>のようなハッシュ記号(#)が含まれており、これがSEOの大きな障壁となっていました。</p>
+<p class="whitespace-normal break-words">このようなURL設計の問題は、<strong>ハッシュURLとパラメータの基本的な違い</strong>を理解していないことが原因です。2025年現在、シングルページアプリケーション（SPA）の普及により、この知識はWeb開発者にとって必須となっています。</p>
+<p class="whitespace-normal break-words"><strong>ハッシュURL</strong>と<strong>URLパラメータ</strong>は、どちらもWebページに追加情報を伝える仕組みですが、<strong>検索エンジンの扱い方や用途が根本的に異なります</strong>。この違いを理解しないまま開発を進めると、SEOで致命的な問題を引き起こす可能性があります。</p>
+<h2 id="rtoc-2" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">URL構造の基本：構成要素を理解する</h2>
+<p class="whitespace-normal break-words">まず、URLの基本構造を確認しましょう。以下の例で各要素の役割を説明します：</p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>https://www.example.com/products/list.php?category=shoes&amp;sort=price#section1
+│     │ │               │             │                     │
+│     │ │               │             │                     └─ フラグメント（ハッシュ）
+│     │ │               │             └─ クエリパラメータ
+│     │ │               └─ パス
+│     │ └─ ホスト名（ドメイン）
+│     └─ サブドメイン
+└─ プロトコル</code></pre>
+</div>
+</div>
+<h3 id="rtoc-3" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">各要素の役割と特徴</h3>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">要素</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">記号</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">目的</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">SEOへの影響</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>プロトコル</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">https://</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">通信方式の指定</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">HTTPS推奨（ランキング要因）</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>ホスト名</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">example.com</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">サーバーの識別</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">ドメイン権威に影響</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>パス</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">/products/list.php</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">リソースの場所</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">URL構造として評価される</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>クエリパラメータ</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">?category=shoes</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">サーバーへの追加情報</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">適切な管理が必要</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>フラグメント</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">#section1</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">ページ内位置の指定</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>検索エンジンは無視</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="rtoc-4" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">ハッシュURL（フラグメント）の特徴と問題点</h2>
+<h3 id="rtoc-5" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ハッシュURLとは</h3>
+<p class="whitespace-normal break-words"><strong>ハッシュURL（フラグメント）は、URL末尾の<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">#</code>以降の部分を指します。本来はページ内の特定位置へのジャンプ</strong>を目的として設計されました。</p>
+<p class="whitespace-normal break-words"><strong>正しい使用例：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">html</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-html"><span class="token">&lt;!-- 目次からセクションへのジャンプ --&gt;</span>
+<span class="token">&lt;</span><span class="token">a</span> <span class="token">href</span><span class="token">=</span><span class="token">"</span><span class="token">#chapter1</span><span class="token">"</span><span class="token">&gt;</span>第1章へ<span class="token">&lt;/</span><span class="token">a</span><span class="token">&gt;</span>
+
+<span class="token">&lt;!-- ページ内のsection1要素に移動 --&gt;</span>
+<span class="token">&lt;</span><span class="token">div</span> <span class="token">id</span><span class="token">=</span><span class="token">"</span><span class="token">section1</span><span class="token">"</span><span class="token">&gt;</span>コンテンツ<span class="token">&lt;/</span><span class="token">div</span><span class="token">&gt;</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-6" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">SEOにおける致命的な問題</h3>
+<p class="whitespace-normal break-words"><strong>最も重要なポイント：</strong> Googleをはじめとする検索エンジンは、<strong>ハッシュ(#)以降の部分を完全に無視</strong>します。</p>
+<p class="whitespace-normal break-words"><strong>問題のある実装例：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>❌ 悪い例：
+https://example.com/#products    → Google認識: https://example.com/
+https://example.com/#about      → Google認識: https://example.com/
+https://example.com/#contact    → Google認識: https://example.com/
+
+結果：全て同一ページとして認識され、トップページのみインデックス</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>実際の被害例：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">数百ページのコンテンツがあっても、検索結果にはトップページのみ表示</li>
+<li class="whitespace-normal break-words">各ページの個別URLでアクセスできない</li>
+<li class="whitespace-normal break-words">特定キーワードでの検索流入が期待できない</li>
+<li class="whitespace-normal break-words">サイト全体のSEO価値が大幅に低下</li>
+</ul>
+<h3 id="rtoc-7" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ハッシュバン(#!)の廃止</h3>
+<p class="whitespace-normal break-words">2011年頃、Googleは<strong>ハッシュバン形式</strong>(<code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">#!</code>)を一時的にサポートしていましたが、<strong>現在は完全に廃止</strong>されています。</p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>❌ 現在サポートされていない方法：
+https://example.com/#!/products
+https://example.com/#!/about</code></pre>
+</div>
+</div>
+<h2 id="rtoc-8" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">URLパラメータの種類と使い分け</h2>
+<p class="whitespace-normal break-words">URLパラメータは、サーバーに追加情報を伝える仕組みで、<strong>アクティブパラメータ</strong>と<strong>パッシブパラメータ</strong>の2種類に分類されます。</p>
+<h3 id="rtoc-9" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">アクティブパラメータ：コンテンツ変更型</h3>
+<p class="whitespace-normal break-words"><strong>定義：</strong> パラメータの値によって<strong>ページのコンテンツが変化</strong>するもの</p>
+<p class="whitespace-normal break-words"><strong>使用例：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>https://shop.example.com/products?category=shoes&amp;color=red&amp;size=large
+https://blog.example.com/archive?year=2024&amp;month=12
+https://news.example.com/search?q=AI技術&amp;sort=latest</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>特徴：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">ECサイトの商品絞り込み</li>
+<li class="whitespace-normal break-words">検索結果のフィルタリング</li>
+<li class="whitespace-normal break-words">ページネーション</li>
+<li class="whitespace-normal break-words">言語・地域設定</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>SEO上の注意点：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">パラメータの組み合わせで<strong>膨大な数のURLが生成</strong>される</li>
+<li class="whitespace-normal break-words">重複コンテンツの問題が発生しやすい</li>
+<li class="whitespace-normal break-words">適切な正規化対策が必要</li>
+</ul>
+<h3 id="rtoc-10" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">パッシブパラメータ：追跡・分析型</h3>
+<p class="whitespace-normal break-words"><strong>定義：</strong> ページコンテンツは変わらず、<strong>追跡や分析目的</strong>で使用</p>
+<p class="whitespace-normal break-words"><strong>使用例：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>https://example.com/blog/article1?utm_source=twitter&amp;utm_campaign=summer2024
+https://example.com/products?_ga=1.234567890.123456789.1234567890
+https://example.com/contact?ref=newsletter&amp;track_id=email123</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>特徴：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">マーケティングキャンペーンの効果測定</li>
+<li class="whitespace-normal break-words">流入元の特定</li>
+<li class="whitespace-normal break-words">A/Bテストの実施</li>
+<li class="whitespace-normal break-words">アクセス解析の強化</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>SEO上の扱い：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">コンテンツに影響しないため<strong>canonical設定で統一</strong></li>
+<li class="whitespace-normal break-words">Search Consoleでパラメータ処理を設定</li>
+<li class="whitespace-normal break-words">不要なインデックスを避ける対策が重要</li>
+</ul>
+<h2 id="rtoc-11" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">SPAにおけるURL設計とHistory API</h2>
+<h3 id="rtoc-12" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">SPA開発での課題</h3>
+<p class="whitespace-normal break-words">**シングルページアプリケーション（SPA）**では、従来のページ遷移とは異なる仕組みが必要です。JavaScriptによる動的コンテンツ変更で、<strong>ユーザーには異なるページに見えても、技術的には同一ページ</strong>という状況が発生します。</p>
+<p class="whitespace-normal break-words"><strong>初期の解決策とその問題：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">javascript</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-javascript"><span class="token">// ❌ 古い方式：ハッシュを使用（SEO不可）</span>
+<span class="token dom">window</span><span class="token">.</span><span class="token property-access">location</span><span class="token">.</span><span class="token property-access">hash</span> <span class="token">=</span> <span class="token">'#/products'</span><span class="token">;</span>
+<span class="token dom">window</span><span class="token">.</span><span class="token property-access">location</span><span class="token">.</span><span class="token property-access">hash</span> <span class="token">=</span> <span class="token">'#/about'</span><span class="token">;</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-13" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">History APIによる現代的解決法</h3>
+<p class="whitespace-normal break-words"><strong>HTML5 History API</strong>を使用することで、SEOに配慮したSPAを構築できます。</p>
+<p class="whitespace-normal break-words"><strong>推奨実装例：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">javascript</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-javascript"><span class="token">// ✅ 正しい方式：History APIを使用</span>
+<span class="token">// ページ遷移の実装</span>
+<span class="token">function</span> <span class="token">navigateTo</span><span class="token">(</span><span class="token parameter">path</span><span class="token">)</span> <span class="token">{</span>
+    <span class="token">// URLを変更（リロードなし）</span>
+    history<span class="token">.</span><span class="token method property-access">pushState</span><span class="token">(</span><span class="token">{</span><span class="token">}</span><span class="token">,</span> <span class="token">''</span><span class="token">,</span> path<span class="token">)</span><span class="token">;</span>
+    
+    <span class="token">// コンテンツを動的に更新</span>
+    <span class="token">updatePageContent</span><span class="token">(</span>path<span class="token">)</span><span class="token">;</span>
+<span class="token">}</span>
+
+<span class="token">// ブラウザの戻る/進むボタン対応</span>
+<span class="token dom">window</span><span class="token">.</span><span class="token method property-access">addEventListener</span><span class="token">(</span><span class="token">'popstate'</span><span class="token">,</span> <span class="token">function</span><span class="token">(</span><span class="token parameter">event</span><span class="token">)</span> <span class="token">{</span>
+    <span class="token">updatePageContent</span><span class="token">(</span><span class="token dom">window</span><span class="token">.</span><span class="token property-access">location</span><span class="token">.</span><span class="token property-access">pathname</span><span class="token">)</span><span class="token">;</span>
+<span class="token">}</span><span class="token">)</span><span class="token">;</span>
+
+<span class="token">// 使用例</span>
+<span class="token">navigateTo</span><span class="token">(</span><span class="token">'/products'</span><span class="token">)</span><span class="token">;</span>  <span class="token">// https://example.com/products</span>
+<span class="token">navigateTo</span><span class="token">(</span><span class="token">'/about'</span><span class="token">)</span><span class="token">;</span>     <span class="token">// https://example.com/about</span></code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>History APIの主要メソッド：</strong></p>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">メソッド</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">用途</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">履歴への影響</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">pushState()</code></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">新しい履歴エントリを追加</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">履歴に追加される</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">replaceState()</code></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">現在の履歴エントリを置換</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">履歴は増えない</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">popstate</code></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">戻る/進むボタンのイベント</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">履歴移動時に発火</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rtoc-14" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">サーバー側設定の重要性</h3>
+<p class="whitespace-normal break-words">History APIを使用する場合、<strong>サーバー側の設定</strong>が必須です。</p>
+<p class="whitespace-normal break-words"><strong>Apacheの設定例（.htaccess）：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">apache</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-apache">&lt;IfModule mod_rewrite.c&gt;
+    RewriteEngine On
+    
+    # 既存ファイル・ディレクトリ以外はindex.htmlにリダイレクト
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^.*$ /index.html [L]
+&lt;/IfModule&gt;</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>Nginxの設定例：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">nginx</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-nginx"><span class="token directive">location</span><span class="token directive"> /</span> <span class="token">{</span>
+    <span class="token directive">try_files</span> <span class="token directive">$uri</span> <span class="token directive">$uri</span><span class="token directive">/ /index.html</span><span class="token">;</span>
+<span class="token">}</span></code></pre>
+</div>
+</div>
+<h2 id="rtoc-15" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">SEO最適化のベストプラクティス</h2>
+<h3 id="rtoc-16" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">1. URL設計の基本原則</h3>
+<p class="whitespace-normal break-words"><strong>推奨されるURL構造：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>✅ 良い例：
+https://example.com/products/                    （商品一覧）
+https://example.com/products/shoes/              （靴カテゴリ）
+https://example.com/products/shoes/nike-air/     （個別商品）
+
+❌ 避けるべき例：
+https://example.com/#products
+https://example.com/products?id=123&amp;cat=shoes&amp;type=nike&amp;size=large&amp;color=red</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>設計指針：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>階層構造の明確化</strong>：カテゴリ → サブカテゴリ → 個別ページ</li>
+<li class="whitespace-normal break-words"><strong>意味のあるURL</strong>：内容が推測できる文字列</li>
+<li class="whitespace-normal break-words"><strong>パラメータの最小化</strong>：必要最小限に抑制</li>
+<li class="whitespace-normal break-words"><strong>一貫性の維持</strong>：サイト全体で統一されたルール</li>
+</ul>
+<h3 id="rtoc-17" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">2. 重複コンテンツ対策</h3>
+<p class="whitespace-normal break-words"><strong>canonical設定の実装：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">html</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-html"><span class="token">&lt;!-- パラメータ付きURLの正規化 --&gt;</span>
+<span class="token">&lt;</span><span class="token">link</span> <span class="token">rel</span><span class="token">=</span><span class="token">"</span><span class="token">canonical</span><span class="token">"</span> <span class="token">href</span><span class="token">=</span><span class="token">"</span><span class="token">https://example.com/products/shoes/</span><span class="token">"</span><span class="token">&gt;</span>
+
+<span class="token">&lt;!-- 自己参照canonical（推奨） --&gt;</span>
+<span class="token">&lt;</span><span class="token">link</span> <span class="token">rel</span><span class="token">=</span><span class="token">"</span><span class="token">canonical</span><span class="token">"</span> <span class="token">href</span><span class="token">=</span><span class="token">"</span><span class="token">https://example.com/products/shoes/</span><span class="token">"</span><span class="token">&gt;</span></code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>robots.txtでのクロール制御：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code># パッシブパラメータのクロール制限
+Disallow: /*?utm_*
+Disallow: /*?ref=*
+Disallow: /*?track_*</code></pre>
+</div>
+</div>
+<h3 id="rtoc-18" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">3. パラメータ管理の戦略</h3>
+<p class="whitespace-normal break-words"><strong>Search Consoleでのパラメータ設定：</strong></p>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">パラメータ種別</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">設定方法</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>追跡用（パッシブ）</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">「URLを変更しない」</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">utm_source, ref</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>ソート・フィルタ</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">「並べ替え」</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">sort, order</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>ページ数</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">「ページ番号」</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">page, p</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>コンテンツ変更</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">「動的」</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">category, q</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rtoc-19" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">実装時の具体的な対策方法</h2>
+<h3 id="rtoc-20" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ハッシュURL問題の解決手順</h3>
+<p class="whitespace-normal break-words"><strong>1. 現状診断：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">javascript</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-javascript"><span class="token">// ハッシュベースルーティングの確認</span>
+<span class="token console">console</span><span class="token">.</span><span class="token method property-access">log</span><span class="token">(</span><span class="token">'Current hash:'</span><span class="token">,</span> <span class="token dom">window</span><span class="token">.</span><span class="token property-access">location</span><span class="token">.</span><span class="token property-access">hash</span><span class="token">)</span><span class="token">;</span>
+<span class="token console">console</span><span class="token">.</span><span class="token method property-access">log</span><span class="token">(</span><span class="token">'Full URL:'</span><span class="token">,</span> <span class="token dom">window</span><span class="token">.</span><span class="token property-access">location</span><span class="token">.</span><span class="token property-access">href</span><span class="token">)</span><span class="token">;</span>
+
+<span class="token">// History API対応確認</span>
+<span class="token control-flow">if</span> <span class="token">(</span>history<span class="token">.</span><span class="token property-access">pushState</span><span class="token">)</span> <span class="token">{</span>
+    <span class="token console">console</span><span class="token">.</span><span class="token method property-access">log</span><span class="token">(</span><span class="token">'History API サポート済み'</span><span class="token">)</span><span class="token">;</span>
+<span class="token">}</span> <span class="token control-flow">else</span> <span class="token">{</span>
+    <span class="token console">console</span><span class="token">.</span><span class="token method property-access">log</span><span class="token">(</span><span class="token">'History API 未対応ブラウザ'</span><span class="token">)</span><span class="token">;</span>
+<span class="token">}</span></code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>2. 段階的移行：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">javascript</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-javascript"><span class="token">// 旧ハッシュURLからの自動リダイレクト</span>
+<span class="token">function</span> <span class="token">migrateHashUrls</span><span class="token">(</span><span class="token">)</span> <span class="token">{</span>
+    <span class="token">const</span> hash <span class="token">=</span> <span class="token dom">window</span><span class="token">.</span><span class="token property-access">location</span><span class="token">.</span><span class="token property-access">hash</span><span class="token">;</span>
+    <span class="token control-flow">if</span> <span class="token">(</span>hash<span class="token">.</span><span class="token method property-access">startsWith</span><span class="token">(</span><span class="token">'#/'</span><span class="token">)</span><span class="token">)</span> <span class="token">{</span>
+        <span class="token">const</span> newPath <span class="token">=</span> hash<span class="token">.</span><span class="token method property-access">substring</span><span class="token">(</span><span class="token">1</span><span class="token">)</span><span class="token">;</span>
+        history<span class="token">.</span><span class="token method property-access">replaceState</span><span class="token">(</span><span class="token">{</span><span class="token">}</span><span class="token">,</span> <span class="token">''</span><span class="token">,</span> newPath<span class="token">)</span><span class="token">;</span>
+        <span class="token">updatePageContent</span><span class="token">(</span>newPath<span class="token">)</span><span class="token">;</span>
+    <span class="token">}</span>
+<span class="token">}</span>
+
+<span class="token">// ページ読み込み時に実行</span>
+<span class="token dom">document</span><span class="token">.</span><span class="token method property-access">addEventListener</span><span class="token">(</span><span class="token">'DOMContentLoaded'</span><span class="token">,</span> migrateHashUrls<span class="token">)</span><span class="token">;</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-21" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">URLパラメータの最適化</h3>
+<p class="whitespace-normal break-words"><strong>不要パラメータの除去：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">javascript</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-javascript"><span class="token">function</span> <span class="token">cleanUrl</span><span class="token">(</span><span class="token">)</span> <span class="token">{</span>
+    <span class="token">const</span> url <span class="token">=</span> <span class="token">new</span> <span class="token">URL</span><span class="token">(</span><span class="token dom">window</span><span class="token">.</span><span class="token property-access">location</span><span class="token">)</span><span class="token">;</span>
+    
+    <span class="token">// 追跡用パラメータを除去</span>
+    <span class="token">const</span> trackingParams <span class="token">=</span> <span class="token">[</span><span class="token">'utm_source'</span><span class="token">,</span> <span class="token">'utm_medium'</span><span class="token">,</span> <span class="token">'utm_campaign'</span><span class="token">,</span> <span class="token">'ref'</span><span class="token">,</span> <span class="token">'fbclid'</span><span class="token">]</span><span class="token">;</span>
+    trackingParams<span class="token">.</span><span class="token method property-access">forEach</span><span class="token">(</span><span class="token parameter">param</span> <span class="token arrow">=&gt;</span> url<span class="token">.</span><span class="token property-access">searchParams</span><span class="token">.</span><span class="token method property-access">delete</span><span class="token">(</span>param<span class="token">)</span><span class="token">)</span><span class="token">;</span>
+    
+    <span class="token">// Clean URLに変更（History APIで）</span>
+    <span class="token control-flow">if</span> <span class="token">(</span>url<span class="token">.</span><span class="token property-access">href</span> <span class="token">!==</span> <span class="token dom">window</span><span class="token">.</span><span class="token property-access">location</span><span class="token">.</span><span class="token property-access">href</span><span class="token">)</span> <span class="token">{</span>
+        history<span class="token">.</span><span class="token method property-access">replaceState</span><span class="token">(</span><span class="token">{</span><span class="token">}</span><span class="token">,</span> <span class="token">''</span><span class="token">,</span> url<span class="token">.</span><span class="token property-access">href</span><span class="token">)</span><span class="token">;</span>
+    <span class="token">}</span>
+<span class="token">}</span></code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>パラメータの正規化：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">javascript</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-javascript"><span class="token">function</span> <span class="token">normalizeParams</span><span class="token">(</span><span class="token">)</span> <span class="token">{</span>
+    <span class="token">const</span> url <span class="token">=</span> <span class="token">new</span> <span class="token">URL</span><span class="token">(</span><span class="token dom">window</span><span class="token">.</span><span class="token property-access">location</span><span class="token">)</span><span class="token">;</span>
+    <span class="token">const</span> params <span class="token">=</span> url<span class="token">.</span><span class="token property-access">searchParams</span><span class="token">;</span>
+    
+    <span class="token">// パラメータの順序を統一</span>
+    <span class="token">const</span> sortedParams <span class="token">=</span> <span class="token">new</span> <span class="token">URLSearchParams</span><span class="token">(</span><span class="token">)</span><span class="token">;</span>
+    <span class="token">[</span><span class="token spread">...</span>params<span class="token">.</span><span class="token method property-access">keys</span><span class="token">(</span><span class="token">)</span><span class="token">]</span><span class="token">.</span><span class="token method property-access">sort</span><span class="token">(</span><span class="token">)</span><span class="token">.</span><span class="token method property-access">forEach</span><span class="token">(</span><span class="token parameter">key</span> <span class="token arrow">=&gt;</span> <span class="token">{</span>
+        sortedParams<span class="token">.</span><span class="token method property-access">append</span><span class="token">(</span>key<span class="token">,</span> params<span class="token">.</span><span class="token method property-access">get</span><span class="token">(</span>key<span class="token">)</span><span class="token">)</span><span class="token">;</span>
+    <span class="token">}</span><span class="token">)</span><span class="token">;</span>
+    
+    url<span class="token">.</span><span class="token property-access">search</span> <span class="token">=</span> sortedParams<span class="token">.</span><span class="token method property-access">toString</span><span class="token">(</span><span class="token">)</span><span class="token">;</span>
+    <span class="token control-flow">return</span> url<span class="token">.</span><span class="token property-access">href</span><span class="token">;</span>
+<span class="token">}</span></code></pre>
+</div>
+</div>
+<h2 id="rtoc-22" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">トラブルシューティングとよくある問題</h2>
+<h3 id="rtoc-23" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">問題1：SPAでのページリロード404エラー</h3>
+<p class="whitespace-normal break-words"><strong>症状：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">https://example.com/products</code>に直接アクセスすると404エラー</li>
+<li class="whitespace-normal break-words">SPA内のナビゲーションは正常動作</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>原因：</strong> サーバー側にルーティング設定がない</p>
+<p class="whitespace-normal break-words"><strong>解決策：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">apache</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-apache"># Apache設定
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^.*$ /index.html [L]</code></pre>
+</div>
+</div>
+<h3 id="rtoc-24" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">問題2：重複URLの大量生成</h3>
+<p class="whitespace-normal break-words"><strong>症状：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">同一コンテンツに複数のURLでアクセス可能</li>
+<li class="whitespace-normal break-words">Search Consoleで重複コンテンツ警告</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>原因：</strong> パラメータの組み合わせ爆発</p>
+<p class="whitespace-normal break-words"><strong>解決策：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">html</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-html"><span class="token">&lt;!-- 正規URL指定 --&gt;</span>
+<span class="token">&lt;</span><span class="token">link</span> <span class="token">rel</span><span class="token">=</span><span class="token">"</span><span class="token">canonical</span><span class="token">"</span> <span class="token">href</span><span class="token">=</span><span class="token">"</span><span class="token">https://example.com/products/shoes/</span><span class="token">"</span><span class="token">&gt;</span>
+
+<span class="token">&lt;!-- パラメータ付きURLすべてを正規URLに統一 --&gt;</span>
+<span class="token">&lt;</span><span class="token">script</span><span class="token">&gt;</span>
+<span class="token script language-javascript">function</span> <span class="token script language-javascript">setCanonical</span><span class="token script language-javascript">(</span><span class="token script language-javascript">)</span> <span class="token script language-javascript">{</span>
+    <span class="token script language-javascript">const</span><span class="token script language-javascript"> canonical </span><span class="token script language-javascript">=</span> <span class="token script language-javascript dom">document</span><span class="token script language-javascript">.</span><span class="token script language-javascript method property-access">querySelector</span><span class="token script language-javascript">(</span><span class="token script language-javascript">'link[rel="canonical"]'</span><span class="token script language-javascript">)</span><span class="token script language-javascript">;</span>
+    <span class="token script language-javascript control-flow">if</span> <span class="token script language-javascript">(</span><span class="token script language-javascript">!</span><span class="token script language-javascript">canonical</span><span class="token script language-javascript">)</span> <span class="token script language-javascript">{</span>
+        <span class="token script language-javascript">const</span><span class="token script language-javascript"> link </span><span class="token script language-javascript">=</span> <span class="token script language-javascript dom">document</span><span class="token script language-javascript">.</span><span class="token script language-javascript method property-access">createElement</span><span class="token script language-javascript">(</span><span class="token script language-javascript">'link'</span><span class="token script language-javascript">)</span><span class="token script language-javascript">;</span>
+<span class="token script language-javascript">        link</span><span class="token script language-javascript">.</span><span class="token script language-javascript property-access">rel</span> <span class="token script language-javascript">=</span> <span class="token script language-javascript">'canonical'</span><span class="token script language-javascript">;</span>
+<span class="token script language-javascript">        link</span><span class="token script language-javascript">.</span><span class="token script language-javascript property-access">href</span> <span class="token script language-javascript">=</span> <span class="token script language-javascript">generateCanonicalUrl</span><span class="token script language-javascript">(</span><span class="token script language-javascript">)</span><span class="token script language-javascript">;</span>
+        <span class="token script language-javascript dom">document</span><span class="token script language-javascript">.</span><span class="token script language-javascript property-access">head</span><span class="token script language-javascript">.</span><span class="token script language-javascript method property-access">appendChild</span><span class="token script language-javascript">(</span><span class="token script language-javascript">link</span><span class="token script language-javascript">)</span><span class="token script language-javascript">;</span>
+    <span class="token script language-javascript">}</span>
+<span class="token script language-javascript">}</span>
+<span class="token">&lt;/</span><span class="token">script</span><span class="token">&gt;</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-25" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">問題3：Search Consoleでのインデックス課題</h3>
+<p class="whitespace-normal break-words"><strong>症状：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">ページは存在するがインデックスされない</li>
+<li class="whitespace-normal break-words">Fetch as Googleでレンダリング確認が必要</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>診断方法：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">javascript</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-javascript"><span class="token">// クライアントサイドレンダリング確認</span>
+<span class="token console">console</span><span class="token">.</span><span class="token method property-access">log</span><span class="token">(</span><span class="token">'Initial HTML:'</span><span class="token">,</span> <span class="token dom">document</span><span class="token">.</span><span class="token property-access">documentElement</span><span class="token">.</span><span class="token property-access">outerHTML</span><span class="token">)</span><span class="token">;</span>
+
+<span class="token">setTimeout</span><span class="token">(</span><span class="token">(</span><span class="token">)</span> <span class="token arrow">=&gt;</span> <span class="token">{</span>
+    <span class="token console">console</span><span class="token">.</span><span class="token method property-access">log</span><span class="token">(</span><span class="token">'After JS execution:'</span><span class="token">,</span> <span class="token dom">document</span><span class="token">.</span><span class="token property-access">documentElement</span><span class="token">.</span><span class="token property-access">outerHTML</span><span class="token">)</span><span class="token">;</span>
+<span class="token">}</span><span class="token">,</span> <span class="token">2000</span><span class="token">)</span><span class="token">;</span></code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>解決策：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">**サーバーサイドレンダリング（SSR）**の導入</li>
+<li class="whitespace-normal break-words">**静的生成（SSG）**の活用</li>
+<li class="whitespace-normal break-words"><strong>プリレンダリング</strong>サービスの利用</li>
+</ul>
+<h2 id="rtoc-26" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">モダンフレームワークでの実装例</h2>
+<h3 id="rtoc-27" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">React Router（推奨設定）</h3>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">jsx</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-jsx"><span class="token module">import</span> <span class="token imports">{</span> <span class="token imports maybe-class-name">BrowserRouter</span><span class="token imports">,</span> <span class="token imports maybe-class-name">Routes</span><span class="token imports">,</span> <span class="token imports maybe-class-name">Route</span> <span class="token imports">}</span> <span class="token module">from</span> <span class="token">'react-router-dom'</span><span class="token">;</span>
+
+<span class="token">function</span> <span class="token maybe-class-name">App</span><span class="token">(</span><span class="token">)</span> <span class="token">{</span>
+    <span class="token control-flow">return</span> <span class="token">(</span>
+        <span class="token">&lt;</span><span class="token">BrowserRouter</span><span class="token">&gt;</span>
+            <span class="token">&lt;</span><span class="token">Routes</span><span class="token">&gt;</span>
+                <span class="token">&lt;</span><span class="token">Route</span> <span class="token">path</span><span class="token">=</span><span class="token">"</span><span class="token">/</span><span class="token">"</span> <span class="token">element</span><span class="token script language-javascript script-punctuation">=</span><span class="token script language-javascript">{</span><span class="token script language-javascript">&lt;</span><span class="token script language-javascript">Home</span> <span class="token script language-javascript">/&gt;</span><span class="token script language-javascript">}</span> <span class="token">/&gt;</span>
+                <span class="token">&lt;</span><span class="token">Route</span> <span class="token">path</span><span class="token">=</span><span class="token">"</span><span class="token">/products</span><span class="token">"</span> <span class="token">element</span><span class="token script language-javascript script-punctuation">=</span><span class="token script language-javascript">{</span><span class="token script language-javascript">&lt;</span><span class="token script language-javascript">Products</span> <span class="token script language-javascript">/&gt;</span><span class="token script language-javascript">}</span> <span class="token">/&gt;</span>
+                <span class="token">&lt;</span><span class="token">Route</span> <span class="token">path</span><span class="token">=</span><span class="token">"</span><span class="token">/products/:id</span><span class="token">"</span> <span class="token">element</span><span class="token script language-javascript script-punctuation">=</span><span class="token script language-javascript">{</span><span class="token script language-javascript">&lt;</span><span class="token script language-javascript">ProductDetail</span> <span class="token script language-javascript">/&gt;</span><span class="token script language-javascript">}</span> <span class="token">/&gt;</span>
+                <span class="token">&lt;</span><span class="token">Route</span> <span class="token">path</span><span class="token">=</span><span class="token">"</span><span class="token">/about</span><span class="token">"</span> <span class="token">element</span><span class="token script language-javascript script-punctuation">=</span><span class="token script language-javascript">{</span><span class="token script language-javascript">&lt;</span><span class="token script language-javascript">About</span> <span class="token script language-javascript">/&gt;</span><span class="token script language-javascript">}</span> <span class="token">/&gt;</span>
+            <span class="token">&lt;/</span><span class="token">Routes</span><span class="token">&gt;</span>
+        <span class="token">&lt;/</span><span class="token">BrowserRouter</span><span class="token">&gt;</span>
+    <span class="token">)</span><span class="token">;</span>
+<span class="token">}</span>
+
+<span class="token">// ❌ 使用しない：HashRouter</span>
+<span class="token">// import { HashRouter } from 'react-router-dom';</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-28" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">Vue Router 4（推奨設定）</h3>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">javascript</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-javascript"><span class="token module">import</span> <span class="token imports">{</span><span class="token imports"> createRouter</span><span class="token imports">,</span><span class="token imports"> createWebHistory </span><span class="token imports">}</span> <span class="token module">from</span> <span class="token">'vue-router'</span><span class="token">;</span>
+
+<span class="token">const</span> router <span class="token">=</span> <span class="token">createRouter</span><span class="token">(</span><span class="token">{</span>
+    <span class="token">// ✅ History mode（推奨）</span>
+    <span class="token literal-property">history</span><span class="token">:</span> <span class="token">createWebHistory</span><span class="token">(</span><span class="token">)</span><span class="token">,</span>
+    <span class="token literal-property">routes</span><span class="token">:</span> <span class="token">[</span>
+        <span class="token">{</span> <span class="token literal-property">path</span><span class="token">:</span> <span class="token">'/'</span><span class="token">,</span> <span class="token literal-property">component</span><span class="token">:</span> <span class="token maybe-class-name">Home</span> <span class="token">}</span><span class="token">,</span>
+        <span class="token">{</span> <span class="token literal-property">path</span><span class="token">:</span> <span class="token">'/products'</span><span class="token">,</span> <span class="token literal-property">component</span><span class="token">:</span> <span class="token maybe-class-name">Products</span> <span class="token">}</span><span class="token">,</span>
+        <span class="token">{</span> <span class="token literal-property">path</span><span class="token">:</span> <span class="token">'/products/:id'</span><span class="token">,</span> <span class="token literal-property">component</span><span class="token">:</span> <span class="token maybe-class-name">ProductDetail</span> <span class="token">}</span><span class="token">,</span>
+        <span class="token">{</span> <span class="token literal-property">path</span><span class="token">:</span> <span class="token">'/about'</span><span class="token">,</span> <span class="token literal-property">component</span><span class="token">:</span> <span class="token maybe-class-name">About</span> <span class="token">}</span>
+    <span class="token">]</span>
+<span class="token">}</span><span class="token">)</span><span class="token">;</span>
+
+<span class="token">// ❌ 使用しない：Hash mode</span>
+<span class="token">// history: createWebHashHistory()</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-29" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">Angular（推奨設定）</h3>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 text-xs p-3.5 pb-0">typescript</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-typescript"><span class="token module">import</span> <span class="token imports">{</span> <span class="token imports maybe-class-name">RouterModule</span> <span class="token imports">}</span> <span class="token module">from</span> <span class="token">'@angular/router'</span><span class="token">;</span>
+
+<span class="token decorator at">@</span><span class="token decorator">NgModule</span><span class="token">(</span><span class="token">{</span>
+    imports<span class="token">:</span> <span class="token">[</span><span class="token maybe-class-name">RouterModule</span><span class="token">.</span><span class="token method property-access">forRoot</span><span class="token">(</span>routes<span class="token">,</span> <span class="token">{</span>
+        <span class="token">// ✅ HTML5 mode（推奨）</span>
+        useHash<span class="token">:</span> <span class="token">false</span><span class="token">,</span>
+        enableTracing<span class="token">:</span> <span class="token">false</span> <span class="token">// production では false</span>
+    <span class="token">}</span><span class="token">)</span><span class="token">]</span><span class="token">,</span>
+    exports<span class="token">:</span> <span class="token">[</span><span class="token maybe-class-name">RouterModule</span><span class="token">]</span>
+<span class="token">}</span><span class="token">)</span>
+<span class="token module">export</span> <span class="token">class</span> <span class="token maybe-class-name">AppRoutingModule</span> <span class="token">{</span> <span class="token">}</span></code></pre>
+</div>
+</div>
+<h2 id="rtoc-30" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">分析・監視・改善のサイクル</h2>
+<h3 id="rtoc-31" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">重要な監視指標</h3>
+<p class="whitespace-normal break-words"><strong>1. インデックス状況の確認：</strong></p>
+<div class="relative group/copy rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>site:example.com</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>2. URL構造の分析：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">想定されるページ数 vs 実際のインデックス数</li>
+<li class="whitespace-normal break-words">パラメータURLの重複状況</li>
+<li class="whitespace-normal break-words">canonicalタグの設定状況</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>3. Search Consoleでの確認項目：</strong></p>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">項目</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">確認内容</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">対処方法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>カバレッジ</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">インデックス状況</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">エラーページの修正</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>URL検査</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">個別ページの認識</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">robots.txt、canonical確認</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>パフォーマンス</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">検索クエリ別流入</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">URL最適化の効果測定</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>エンハンスメント</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">構造化データ</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">リッチリザルト対応</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rtoc-32" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">継続的改善のポイント</h3>
+<p class="whitespace-normal break-words"><strong>定期的な監査項目：</strong></p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>新規ページのURL設計審査</strong></li>
+<li class="whitespace-normal break-words"><strong>パラメータURLの増加監視</strong></li>
+<li class="whitespace-normal break-words"><strong>重複コンテンツの早期発見</strong></li>
+<li class="whitespace-normal break-words"><strong>ユーザー行動データとの相関分析</strong></li>
+</ol>
+<p class="whitespace-normal break-words"><strong>KPIの設定例：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">インデックス率：95%以上</li>
+<li class="whitespace-normal break-words">重複URL比率：5%以下</li>
+<li class="whitespace-normal break-words">直接流入率：目標値の設定</li>
+<li class="whitespace-normal break-words">オーガニック検索での平均順位</li>
+</ul>
+<h2 id="rtoc-33" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">まとめ：SEOを意識したURL戦略の構築</h2>
+<p class="whitespace-normal break-words">ハッシュURLとパラメータの適切な使い分けは、<strong>現代のWeb開発における必須スキル</strong>です。特にSPAの普及により、従来のページベース設計では対応できない課題が増加しています。</p>
+<h3 id="rtoc-34" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">即座に実行すべき5つのアクション</h3>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>現状のURL構造監査</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">ハッシュURLの使用状況確認</li>
+<li class="whitespace-normal break-words">パラメータの分類と整理</li>
+<li class="whitespace-normal break-words">Search Consoleでのインデックス確認</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>History API導入計画</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">フレームワーク選定時の考慮</li>
+<li class="whitespace-normal break-words">サーバー側設定の準備</li>
+<li class="whitespace-normal break-words">段階的移行スケジュール</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>パラメータ管理戦略</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">アクティブ/パッシブの分類</li>
+<li class="whitespace-normal break-words">canonical設定の最適化</li>
+<li class="whitespace-normal break-words">不要パラメータの除去</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>SEO技術実装</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">構造化データの追加</li>
+<li class="whitespace-normal break-words">メタタグの最適化</li>
+<li class="whitespace-normal break-words">サイトマップの生成</li>
+</ul>
+</li>
+<li class="whitespace-normal break-words"><strong>監視・分析体制</strong>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">定期的な監査スケジュール</li>
+<li class="whitespace-normal break-words">KPI設定と効果測定</li>
+<li class="whitespace-normal break-words">継続的改善プロセス</li>
+</ul>
+</li>
+</ol>
+<h3 id="rtoc-35" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">長期的な視点での戦略</h3>
+<p class="whitespace-normal break-words">URL設計は<strong>一度決定すると変更が困難</strong>な要素です。そのため、プロジェクト初期段階での適切な設計が重要となります。特に以下の点を念頭に置いて戦略を構築してください：</p>
+<p class="whitespace-normal break-words"><strong>技術トレンドへの対応：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>Navigation API</strong>など新しいブラウザAPIの活用</li>
+<li class="whitespace-normal break-words"><strong>Core Web Vitals</strong>を意識したパフォーマンス最適化</li>
+<li class="whitespace-normal break-words"><strong>モバイルファースト</strong>インデックスへの対応</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>ユーザー体験の向上：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">直感的で分かりやすいURL構造</li>
+<li class="whitespace-normal break-words">ブックマーク・共有しやすい設計</li>
+<li class="whitespace-normal break-words">アクセシビリティを考慮した実装</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>検索エンジン最適化：</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>E-E-A-T</strong>（経験・専門性・権威性・信頼性）の向上</li>
+<li class="whitespace-normal break-words"><strong>テクニカルSEO</strong>の継続的改善</li>
+<li class="whitespace-normal break-words"><strong>構造化データ</strong>の活用による付加価値提供</li>
+</ul>
+<p class="whitespace-normal break-words">適切なURL戦略により、検索エンジンからの評価向上とユーザー体験の両立を実現できます。今回解説した内容を参考に、ぜひあなたのプロジェクトでも実践してみてください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a><span class="tags">重複コンテンツ · Angular · JavaScript · History API · URL設計 · フロントエンド · Web開発 · ハッシュURL · React Router · 検索エンジン最適化 · SEO対策 · テクニカルSEO · URLパラメータ · Vue Router · SPA</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/javascript-seo-optimization-guide/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">JavaScriptSEO対策完全ガイド【2025年最新版】</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/technical-seo-http-status-codes-guide/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">HTTPステータスコードとは？SEO担当者必見の基礎知識と実践的活用法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

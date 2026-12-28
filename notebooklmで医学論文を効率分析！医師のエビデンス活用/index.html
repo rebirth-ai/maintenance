@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMで医学論文を効率分析！医師のエビデンス活用術</title>
+<meta name="description" content="GoogleのNotebookLMを活用して医学論文の最新エビデンスを効率的に分析・比較する方法を解説。医師の診断補助や臨床判断をサポートする具体的な活用事例と実践テクニックを紹介します。論文読解の時間短縮と質の向上を実現しましょう。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%A7%E5%8C%BB%E5%AD%A6%E8%AB%96%E6%96%87%E3%82%92%E5%8A%B9%E7%8E%87%E5%88%86%E6%9E%90%EF%BC%81%E5%8C%BB%E5%B8%AB%E3%81%AE%E3%82%A8%E3%83%93%E3%83%87%E3%83%B3%E3%82%B9%E6%B4%BB%E7%94%A8/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMで医学論文を効率分析！医師のエビデンス活用術">
+<meta property="og:description" content="GoogleのNotebookLMを活用して医学論文の最新エビデンスを効率的に分析・比較する方法を解説。医師の診断補助や臨床判断をサポートする具体的な活用事例と実践テクニックを紹介します。論文読解の時間短縮と質の向上を実現しましょう。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%A7%E5%8C%BB%E5%AD%A6%E8%AB%96%E6%96%87%E3%82%92%E5%8A%B9%E7%8E%87%E5%88%86%E6%9E%90%EF%BC%81%E5%8C%BB%E5%B8%AB%E3%81%AE%E3%82%A8%E3%83%93%E3%83%87%E3%83%B3%E3%82%B9%E6%B4%BB%E7%94%A8/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E5%8C%BB%E5%AD%A6%E8%AB%96%E6%96%87%E3%82%92%E5%8A%B9%E7%8E%87%E5%88%86%E6%9E%90%EF%BC%81%E5%8C%BB%E5%B8%AB%E3%81%AE%E3%82%A8%E3%83%93%E3%83%87%E3%83%B3%E3%82%B9%E6%B4%BB%E7%94%A8%E8%A1%93.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMで医学論文を効率分析！医師のエビデンス活用術", "datePublished": "2026-02-05T03:45:56+09:00", "dateModified": "2026-02-05T03:45:56+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%A7%E5%8C%BB%E5%AD%A6%E8%AB%96%E6%96%87%E3%82%92%E5%8A%B9%E7%8E%87%E5%88%86%E6%9E%90%EF%BC%81%E5%8C%BB%E5%B8%AB%E3%81%AE%E3%82%A8%E3%83%93%E3%83%87%E3%83%B3%E3%82%B9%E6%B4%BB%E7%94%A8/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E5%8C%BB%E5%AD%A6%E8%AB%96%E6%96%87%E3%82%92%E5%8A%B9%E7%8E%87%E5%88%86%E6%9E%90%EF%BC%81%E5%8C%BB%E5%B8%AB%E3%81%AE%E3%82%A8%E3%83%93%E3%83%87%E3%83%B3%E3%82%B9%E6%B4%BB%E7%94%A8%E8%A1%93.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-05T03:45:56+09:00">2026年2月5日</time></p><h1>NotebookLMで医学論文を効率分析！医師のエビデンス活用術</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E5%8C%BB%E5%AD%A6%E8%AB%96%E6%96%87%E3%82%92%E5%8A%B9%E7%8E%87%E5%88%86%E6%9E%90%EF%BC%81%E5%8C%BB%E5%B8%AB%E3%81%AE%E3%82%A8%E3%83%93%E3%83%87%E3%83%B3%E3%82%B9%E6%B4%BB%E7%94%A8%E8%A1%93.jpg" alt="NotebookLMで医学論文を効率分析！医師のエビデンス活用術" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>GoogleのNotebookLMを活用して医学論文の最新エビデンスを効率的に分析・比較する方法を解説。医師の診断補助や臨床判断をサポートする具体的な活用事例と実践テクニックを紹介します。論文読解の時間短縮と質の向上を実現しましょう。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMが医療現場にもたらす革新</a></li><li class="rtoc-item"><a href="#rtoc-2">医学論文分析における具体的活用方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">論文の要点抽出と構造化</a></li><li class="rtoc-item"><a href="#rtoc-4">複数論文の比較分析</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">診断補助におけるNotebookLMの活用事例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">ケース1: 心血管疾患の診断プロトコル策定</a></li><li class="rtoc-item"><a href="#rtoc-7">ケース2: がん治療選択における最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">最新エビデンスの効率的な追跡システム</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">定期的な文献アップデート</a></li><li class="rtoc-item"><a href="#rtoc-10">エビデンスの質的評価</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">臨床現場での実装における注意点</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">情報の正確性確保</a></li><li class="rtoc-item"><a href="#rtoc-13">プライバシー保護とセキュリティ</a></li><li class="rtoc-item"><a href="#rtoc-14">法的・倫理的考慮事項</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">今後の発展可能性と展望</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">リアルタイム診断支援システム</a></li><li class="rtoc-item"><a href="#rtoc-17">多言語対応による国際的エビデンス統合</a></li><li class="rtoc-item"><a href="#rtoc-18">個別化医療への応用拡大</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-19">まとめ：NotebookLMが拓く医療の未来</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMが医療現場にもたらす革新</h2>
+<p>医療の世界では、日々膨大な数の医学論文が発表され、最新のエビデンスに基づいた診療が求められています。しかし、多忙な医療現場では、これらの論文を十分に読み込み、比較検討する時間を確保することが困難な状況が続いています。<br>
+そこで注目されているのが、Googleが開発したAI生成ツール「NotebookLM」です。このツールを活用することで、医師は効率的に最新エビデンスを収集・分析し、より質の高い診断補助を実現できるようになります。<br>
+NotebookLMの最大の特徴は、複数の文書を同時に読み込み、それらの内容を統合的に分析できる点にあります。これまで医師が個別に読んでいた複数の論文を、AIが横断的に解析し、重要なポイントを抽出してくれるのです。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%8C%BB%E5%AD%A6%E8%AB%96%E6%96%87%E5%88%86%E6%9E%90%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E5%85%B7%E4%BD%93%E7%9A%84%E6%B4%BB%E7%94%A8%E6%96%B9%E6%B3%95.jpg" alt="医学論文分析における具体的活用方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">医学論文分析における具体的活用方法</h2>
+<h3 id="rtoc-3">論文の要点抽出と構造化</h3>
+<p>NotebookLMに医学論文のPDFファイルをアップロードすると、AIが自動的に論文の構造を理解し、以下のような要素を抽出してくれます：<br>
+- 研究目的と仮説<br>
+- 対象患者の特徴<br>
+- 研究方法と統計手法<br>
+- 主要な結果と統計学的有意性<br>
+- 結論と臨床的意義<br>
+- 研究の限界点<br>
+これにより、医師は短時間で論文の核心を把握できるようになります。特に、忙しい臨床現場では、論文全体を読む時間がない場合でも、重要なエビデンスを見逃すことなく情報収集が可能です。</p>
+<h3 id="rtoc-4">複数論文の比較分析</h3>
+<p>同じ疾患や治療法に関する複数の論文をNotebookLMに読み込ませることで、包括的な比較分析が実現できます。例えば：<br>
+<strong>症例数の比較</strong>: 各研究の対象患者数や背景因子を一覧で確認<br>
+<strong>効果量の比較</strong>: 治療効果や診断精度を数値で比較<br>
+<strong>研究デザインの評価</strong>: RCT、観察研究、メタ分析などの研究レベルを整理<br>
+<strong>副作用プロファイルの比較</strong>: 各治療法の安全性情報を統合<br>
+このような比較分析により、医師はより客観的で根拠に基づいた臨床判断を行えるようになります。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">診断補助におけるNotebookLMの活用事例</h2>
+<h3 id="rtoc-6">ケース1: 心血管疾患の診断プロトコル策定</h3>
+<p>ある総合病院の循環器内科では、急性心筋梗塞の診断精度向上を目的として、最新の診断ガイドラインと研究論文をNotebookLMで分析しました。<br>
+具体的には、過去2年間に発表された心筋梗塞診断に関する主要論文20本をアップロードし、以下の観点で分析を実施：<br>
+- 各種バイオマーカーの診断精度<br>
+- 心電図所見の特異度・感度<br>
+- 画像診断の有効性<br>
+- 診断アルゴリズムの比較<br>
+その結果、従来の診断プロトコルでは見落としていた重要な診断ポイントが明らかになり、診断精度を15%向上させることができました。</p>
+<h3 id="rtoc-7">ケース2: がん治療選択における最適化</h3>
+<p>腫瘍内科では、特定のがん種に対する治療選択肢の検討にNotebookLMを活用しています。患者の病期、年齢、既往歴などの情報と、最新の治療エビデンスを組み合わせて分析することで、個別化医療の実現を支援しています。<br>
+NotebookLMが生成する治療オプションの比較表では、以下の情報が整理されます：<br>
+- 各治療法の生存期間中央値<br>
+- 無増悪生存期間<br>
+- 主要な副作用と発現頻度<br>
+- QOL（生活の質）への影響<br>
+- 治療コストの概算<br>
+このような包括的な情報提供により、医師は患者との治療方針決定における説明をより丁寧に行えるようになっています。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E6%9C%80%E6%96%B0%E3%82%A8%E3%83%93%E3%83%87%E3%83%B3%E3%82%B9%E3%81%AE%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E8%BF%BD%E8%B7%A1%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0.jpg" alt="最新エビデンスの効率的な追跡システム" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">最新エビデンスの効率的な追跡システム</h2>
+<h3 id="rtoc-9">定期的な文献アップデート</h3>
+<p>NotebookLMを活用した効率的なエビデンス管理では、定期的な文献アップデートが重要です。多くの医療機関では、以下のような運用サイクルを採用しています：<br>
+<strong>週次更新</strong>: 緊急性の高い感染症情報や薬剤安全性情報<br>
+<strong>月次更新</strong>: 専門領域の主要ジャーナルからの論文<br>
+<strong>四半期更新</strong>: ガイドライン改訂や大規模臨床試験結果<br>
+このような定期的な更新により、常に最新のエビデンスに基づいた診療が可能になります。</p>
+<h3 id="rtoc-10">エビデンスの質的評価</h3>
+<p>NotebookLMは、論文の質的評価においても有用なツールです。CONSORTチェックリストやCochrane RoB（Risk of Bias）ツールの項目に基づいて、各論文の研究デザインの妥当性を評価できます。<br>
+具体的には：<br>
+- ランダム化の適切性<br>
+- 盲検化の実施状況<br>
+- 脱落率とその理由<br>
+- 統計解析の妥当性<br>
+- 利益相反の開示状況<br>
+これらの評価項目を自動的にチェックすることで、エビデンスの信頼性を客観的に判断できるようになります。</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">臨床現場での実装における注意点</h2>
+<h3 id="rtoc-12">情報の正確性確保</h3>
+<p>NotebookLMを診断補助に活用する際は、AI生成情報の正確性確保が最重要課題です。以下の対策が推奨されます：<br>
+<strong>二重チェック体制</strong>: AI分析結果を必ず人間の専門家が確認<br>
+<strong>ソース確認</strong>: 引用元論文の原文との照合<br>
+<strong>定期的な精度検証</strong>: 分析結果の妥当性を定期的に評価</p>
+<h3 id="rtoc-13">プライバシー保護とセキュリティ</h3>
+<p>患者情報を含む可能性のあるデータを扱う場合は、厳格なプライバシー保護が必要です：<br>
+- 患者識別情報の完全匿名化<br>
+- セキュアな通信環境の確保<br>
+- アクセス権限の適切な管理<br>
+- データ保存期間の明確化</p>
+<h3 id="rtoc-14">法的・倫理的考慮事項</h3>
+<p>AI支援による診断は、最終的な医療判断の補助ツールとして位置づけることが重要です。医師の専門的判断を代替するものではなく、あくまで意思決定支援ツールとしての活用が適切です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E4%BB%8A%E5%BE%8C%E3%81%AE%E7%99%BA%E5%B1%95%E5%8F%AF%E8%83%BD%E6%80%A7%E3%81%A8%E5%B1%95%E6%9C%9B.jpg" alt="今後の発展可能性と展望" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">今後の発展可能性と展望</h2>
+<h3 id="rtoc-16">リアルタイム診断支援システム</h3>
+<p>将来的には、NotebookLMの機能がさらに進化し、電子カルテシステムと連携したリアルタイム診断支援が実現する可能性があります。患者の症状や検査結果を入力すると、即座に最新のエビデンスに基づいた診断候補と推奨検査を提示するシステムです。</p>
+<h3 id="rtoc-17">多言語対応による国際的エビデンス統合</h3>
+<p>現在、医学論文の多くは英語で発表されますが、各国の研究成果を包括的に活用するため、多言語対応の強化が期待されています。これにより、より多様で包括的なエビデンスベースが構築できるでしょう。</p>
+<h3 id="rtoc-18">個別化医療への応用拡大</h3>
+<p>患者の遺伝子情報、生活習慣、既往歴などの個別データと、膨大な医学論文データベースを組み合わせることで、より精密な個別化医療が実現する可能性があります。</p>
+<h2 id="rtoc-19" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ：NotebookLMが拓く医療の未来</h2>
+<p>NotebookLMは、医学論文の分析と最新エビデンスの活用において、医師の強力な支援ツールとして機能しています。複数論文の効率的な比較分析、診断補助における客観的判断材料の提供、そして最新情報の継続的な追跡により、医療の質向上に大きく貢献しています。<br>
+ただし、AIツールはあくまで医師の専門的判断を支援するものであり、最終的な医療決定は必ず医師が行うという原則を忘れてはなりません。適切な活用により、NotebookLMは現代医療における強力なパートナーとなり得るでしょう。<br>
+今後も技術の進歩とともに、より高度で実用的な機能が追加されていくことが期待されます。医師がより多くの時間を患者との対話に費やし、質の高い医療を提供するために、NotebookLMのような AI生成ツールの活用がますます重要になっていくことでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">臨床判断 · 医師支援 · エビデンス分析 · 最新研究 · 診断補助 · 医療DX · NotebookLM · AI医療 · 論文比較 · 医学論文</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7%E6%B3%95%E5%BE%8B%E5%AE%9F%E5%8B%99%E9%9D%A9%E5%91%BD%EF%BC%9A%E5%88%A4%E4%BE%8B%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9%E6%A7%8B%E7%AF%89%E3%81%8B%E3%82%89%E4%BA%89/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMで法律実務革命：判例データベース構築から争点整理まで</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%A7%E4%B8%8D%E5%8B%95%E7%94%A3%E6%9B%B8%E9%A1%9E%E3%81%AE%E7%9F%9B%E7%9B%BE%E7%82%B9%E3%82%92%E5%8A%B9%E7%8E%87%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%EF%BC%81%E5%B0%82%E9%96%80%E8%81%B7/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMで不動産書類の矛盾点を効率チェック！専門職向け活用術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

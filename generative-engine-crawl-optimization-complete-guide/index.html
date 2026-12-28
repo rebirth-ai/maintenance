@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI検索のクロール対策｜robots.txt・llms.txtの役割と確認手順 - Re-BIRTH株式会社</title>
+<meta name="description" content="robots.txt、noindex、認証、llms.txtは目的が異なります。GoogleのAI機能とOpenAIクローラーの公式情報をもとに、設定の確認手順とSearch Console・アクセスログで分かる範囲を整理します。">
+<link rel="canonical" href="https://re-birth-ai.com/generative-engine-crawl-optimization-complete-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AI検索のクロール対策｜robots.txt・llms.txtの役割と確認手順 - Re-BIRTH株式会社">
+<meta property="og:description" content="robots.txt、noindex、認証、llms.txtは目的が異なります。GoogleのAI機能とOpenAIクローラーの公式情報をもとに、設定の確認手順とSearch Console・アクセスログで分かる範囲を整理します。">
+<meta property="og:url" content="https://re-birth-ai.com/generative-engine-crawl-optimization-complete-guide/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-seo-crawl-post1613-20261108.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI検索のクロール対策｜robots.txt・llms.txtの役割と確認手順", "datePublished": "2025-09-01T19:06:00+09:00", "dateModified": "2026-11-16T14:43:48+09:00", "mainEntityOfPage": "https://re-birth-ai.com/generative-engine-crawl-optimization-complete-guide/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-seo-crawl-post1613-20261108.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog"><header class="entry-header"><p class="entry-meta"><time datetime="2025-09-01T19:06:00+09:00">2025年9月1日</time></p><h1>AI検索のクロール対策｜robots.txt・llms.txtの役割と確認手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rebirth-seo-crawl-post1613-20261108.jpg" alt="AI検索のクロール対策｜robots.txt・llms.txtの役割と確認手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>AI検索のクロール対策ではまず「アクセス」「検索登録」「回答への掲載」を分けて確認します。ChatGPTの回答に自社情報が出ない、Google AI Overviewsにも表示されない場合も、原因をrobots.txtやllms.txtだけで特定できるとは限りません。</p>
+<p>結論として、GoogleのAI機能に専用のファイルやマークアップは不要です。robots.txtはクローラーのアクセス範囲を伝えるもので、llms.txtは任意の提案形式です。どちらもAIの回答への掲載を保証しません。</p>
+<aside class="rb-article-keypoints" aria-label="設定を選ぶときの要点" style="padding:20px;border-left:4px solid #17616b;border-radius:8px;background-color:#edf5f5;color:#17323a;margin:24px 0;">
+<p><strong>先に押さえるポイント</strong></p>
+<ul>
+<li>クロール範囲を伝えるのはrobots.txtです。非公開情報の保護には使えません。</li>
+<li>Google検索からの除外にはnoindexを使い、指示を読める状態にします。</li>
+<li>閲覧自体を制限する情報は認証で保護します。</li>
+<li>llms.txtはサイト概要を案内する任意の提案形式で、GoogleのAI機能に必須のファイルではありません。</li>
+<li>アクセスの許可、検索登録、AI回答への掲載は別の確認事項です。Search Consoleやログだけで回答への掲載を証明することはできません。</li>
+</ul>
+</aside>
+<figure class="rb-article-purpose-diagram" aria-labelledby="rb-purpose-diagram-caption" style="max-width:100%;margin:24px 0;padding:18px;border:1px solid #bdd2d6;border-radius:10px;background-color:#f6f9fa;">
+<figcaption id="rb-purpose-diagram-caption" style="margin:0 0 16px;font-weight:700;">目的から選ぶ4つの手段</figcaption>
+<div role="img" aria-label="目的に応じて手段を選ぶ図。クロール範囲にはrobots.txt、Google検索からの除外にはnoindex、閲覧制限には認証、AI向け概要の案内には任意のllms.txtを使います。いずれもAI回答への掲載を保証するものではありません。" style="display:flex;flex-wrap:wrap;gap:12px;max-width:100%;">
+<div style="flex:1 1 210px;min-width:0;border:1px solid #bdd2d6;border-radius:8px;padding:14px;background-color:#ffffff;">
+<p style="margin:0 0 8px;">クロール範囲を伝えたい</p>
+<p aria-hidden="true" style="margin:0;color:#17616b;">↓</p>
+<p style="margin:8px 0 0;font-weight:700;">robots.txt</p>
+</div>
+<div style="flex:1 1 210px;min-width:0;border:1px solid #bdd2d6;border-radius:8px;padding:14px;background-color:#ffffff;">
+<p style="margin:0 0 8px;">Google検索から除外したい</p>
+<p aria-hidden="true" style="margin:0;color:#17616b;">↓</p>
+<p style="margin:8px 0 0;font-weight:700;">noindex</p>
+</div>
+<div style="flex:1 1 210px;min-width:0;border:1px solid #bdd2d6;border-radius:8px;padding:14px;background-color:#ffffff;">
+<p style="margin:0 0 8px;">閲覧自体を制限したい</p>
+<p aria-hidden="true" style="margin:0;color:#17616b;">↓</p>
+<p style="margin:8px 0 0;font-weight:700;">認証</p>
+</div>
+<div style="flex:1 1 210px;min-width:0;border:1px solid #bdd2d6;border-radius:8px;padding:14px;background-color:#ffffff;">
+<p style="margin:0 0 8px;">AI向けにサイト概要を案内したい</p>
+<p aria-hidden="true" style="margin:0;color:#17616b;">↓</p>
+<p style="margin:8px 0 0;font-weight:700;">llms.txt</p>
+</div>
+</div>
+<p style="margin:16px 0 0;">目的が複数ある場合は手段を組み合わせます。クロールを許可したり概要ファイルを置いたりしても、検索登録やAI回答への掲載が保証されるわけではありません。</p>
+</figure>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">robots.txt・noindex・認証・llms.txtの役割</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">robots.txt：クローラーのアクセス範囲</a></li><li class="rtoc-item"><a href="#rtoc-3">noindex・認証：検索結果からの除外と非公開</a></li><li class="rtoc-item"><a href="#rtoc-4">llms.txt：任意のサイト概要</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">OpenAIのクローラーは目的が異なる</a></li><li class="rtoc-item"><a href="#rtoc-6">設定を確認する手順</a></li><li class="rtoc-item"><a href="#rtoc-7">Search Consoleとアクセスログで分かること</a></li><li class="rtoc-item"><a href="#rtoc-8">参考資料</a></li></ol></div><h2 id="rtoc-1">robots.txt・noindex・認証・llms.txtの役割</h2>
+<h3 id="rtoc-2">robots.txt：クローラーのアクセス範囲</h3>
+<p>robots.txtはクローラーにサイト内のどのURLへアクセスしてよいかを伝えます。Googleの場合、Disallowでクロールを止めても、外部リンクなどからURLが知られていれば検索結果にURLだけが残ることがあります。非公開情報を守る仕組みとしては使えません。</p>
+<h3 id="rtoc-3">noindex・認証：検索結果からの除外と非公開</h3>
+<p>Google検索からページを除外したい場合はnoindexを使います。noindexは検索エンジンに読ませる指示なので、対象ページのクロールをrobots.txtで拒否しないようにします。閲覧自体を制限したい情報にはパスワード認証などを使います。robots.txtのクロール制御とは目的が異なるため、非公開情報は認証で保護してください。</p>
+<h3 id="rtoc-4">llms.txt：任意のサイト概要</h3>
+<p>llms.txtはサイトの概要や関連ページをAIエージェントが参照しやすい形で示すためのコミュニティ提案です。たとえば <code>https://example.com/llms.txt</code> に公開ページへの案内を書く方法がありますが、各社のAIが読むことや、検索順位・回答での引用が増えることは保証されていません。</p>
+<p>GoogleはAI OverviewsやAI Mode向けの特別なファイル、マークアップ、構造化データを求めていません。通常のGoogle検索でインデックス登録され、スニペット表示の対象となることが前提ですが、登録や表示自体も保証されません。</p>
+<div class="rb-article-comparison" role="region" tabindex="0" aria-labelledby="rb-comparison-caption" style="max-width:100%;overflow-x:auto;margin:24px 0;">
+<table style="display:table;width:100%;min-width:560px!important;max-width:none!important;border-collapse:collapse;">
+<caption id="rb-comparison-caption" style="text-align:left;margin:0 0 12px;font-weight:700;">各設定の役割と確認事項</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align:left;border:1px solid #bdd2d6;padding:12px;">手段</th>
+<th scope="col" style="text-align:left;border:1px solid #bdd2d6;padding:12px;">向いている目的</th>
+<th scope="col" style="text-align:left;border:1px solid #bdd2d6;padding:12px;">設定後に確かめること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align:left;border:1px solid #bdd2d6;padding:12px;">robots.txt</th>
+<td style="border:1px solid #bdd2d6;padding:12px;">クローラーにアクセス範囲を伝える</td>
+<td style="border:1px solid #bdd2d6;padding:12px;">対象のUser-agentとURLパスに対するAllow／Disallow。閲覧制限や検索結果からの除外とは分けて確認します。</td>
+</tr>
+<tr>
+<th scope="row" style="text-align:left;border:1px solid #bdd2d6;padding:12px;">noindex</th>
+<td style="border:1px solid #bdd2d6;padding:12px;">Google検索からページを除外する</td>
+<td style="border:1px solid #bdd2d6;padding:12px;">noindexの出力と、クローラーが対象ページを取得して指示を読める状態か。robots.txtで拒否すると指示を読めません。</td>
+</tr>
+<tr>
+<th scope="row" style="text-align:left;border:1px solid #bdd2d6;padding:12px;">パスワード認証</th>
+<td style="border:1px solid #bdd2d6;padding:12px;">閲覧自体を制限する</td>
+<td style="border:1px solid #bdd2d6;padding:12px;">パスワードを知らない人が内容を見られないか。公開ページのクロール方針とは区別します。</td>
+</tr>
+<tr>
+<th scope="row" style="text-align:left;border:1px solid #bdd2d6;padding:12px;">llms.txt</th>
+<td style="border:1px solid #bdd2d6;padding:12px;">AI向けにサイト概要と関連ページを案内する</td>
+<td style="border:1px solid #bdd2d6;padding:12px;">意図した公開情報とリンクがあるか。設置だけでは各社の読取や回答引用を確認したことにはなりません。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>表が画面に収まらない場合は、表の部分を横にスクロールできます。</p>
+<h2 id="rtoc-5">OpenAIのクローラーは目的が異なる</h2>
+<p>OpenAIが案内する主なクローラーは、次の3つです。</p>
+<ul>
+<li>OAI-SearchBot：ChatGPTの検索機能でサイトを見つけるためのクローラー。</li>
+<li>GPTBot：OpenAIの基盤モデルの学習に使われる可能性があるコンテンツを取得するクローラー。</li>
+<li>ChatGPT-User：利用者がChatGPTに依頼した際など、特定の操作に伴う取得に使われます。自動巡回用ではなく、検索結果への掲載可否を決めるものでもありません。</li>
+</ul>
+<p>OAI-SearchBotとGPTBotは別々に制御できます。たとえば、次は検索用クローラーを許可し、学習用クローラーを拒否する設定例です。</p>
+<pre><code class="language-text">User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+</code></pre>
+<p>この設定例は選択肢の一つで、すべてのサイトに適するとは限りません。公開方針と各クローラーの最新案内を確認して決めます。robots.txtはアクセス制御や機密情報の保護を保証するものではありません。</p>
+<h2 id="rtoc-6">設定を確認する手順</h2>
+<ol>
+<li>目的を決める：Google検索への掲載を調べたいのか、特定クローラーのアクセスを制御したいのか、ページを非公開にしたいのかを分けます。</li>
+<li>robots.txtを確認する：自社ドメインの <code>https://example.com/robots.txt</code> を開き、対象のUser-agentとURLパスに対するAllow／Disallowを確認します。<code>example.com</code> は自社ドメインに置き換えてください。</li>
+<li>llms.txtは任意で確認する：設置する場合は <code>https://自社ドメイン/llms.txt</code> にアクセスし、意図した公開情報とリンクが表示されるかを確認します。不要な非公開情報を載せないようにします。</li>
+<li>確認できた事実を分けて記録する：設定ファイルの内容、検索の指標、サーバーへのアクセス記録はそれぞれ別の情報です。AIの回答に載るかどうかまで示すものではありません。</li>
+<li>公開した設定を変えた場合は、実際のURLを開いて応答・内容を確認し、必要ならSearch Consoleで対象ページの状態も別に確かめます。設定ファイルの存在だけでは検索登録やAI回答への掲載を確認したことにはなりません。</li>
+</ol>
+<h2 id="rtoc-7">Search Consoleとアクセスログで分かること</h2>
+<p>Google Search Consoleの検索パフォーマンスでは、クリック数、表示回数、クリック率、平均掲載順位などを確認できます。Googleの説明ではAI機能からのトラフィックも「ウェブ」検索タイプに含まれますが、個々のAI回答で引用されたか、モデルが情報を取り込んだかを証明するレポートではありません。</p>
+<p>アクセスログでは、サーバーが受け取ったリクエストを確認できます。設定によってはURL、応答コード、User-Agentなどが記録されます。ただし、ログにクローラーらしいUser-Agentがあることだけでは送信元の身元を確認できず、その後に学習・検索・回答引用へ使われたかも分かりません。</p>
+<p>検索流入の指標や測り方は、<a href="/ai-search-performance-measurement-complete-guide-2025/">AI検索パフォーマンス測定の記事</a>も参考になります。インデックス登録の確認は<a href="/ai-generated-content-indexing-strategies/">生成AIコンテンツのインデックス対策の記事</a>をご覧ください。</p>
+<h2 id="rtoc-8">参考資料</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener noreferrer noopener noreferrer">Google Search Central：AI features and your website</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener noreferrer noopener noreferrer">Google Search Central：Introduction to robots.txt</a></li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing" target="_blank" rel="noopener noreferrer noopener noreferrer">Google Search Central：Block Search indexing with noindex</a></li>
+<li><a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener noreferrer noopener noreferrer">OpenAI Developers：Overview of OpenAI Crawlers</a></li>
+<li><a href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer noopener noreferrer">llms.txt：The /llms.txt file, v2（提案）</a></li>
+<li><a href="https://support.google.com/webmasters/answer/7576553" target="_blank" rel="noopener noreferrer noopener noreferrer">Google Search Console Help：検索パフォーマンス レポート</a></li>
+<li><a href="https://httpd.apache.org/docs/2.4/logs.html" target="_blank" rel="noopener noreferrer noopener noreferrer">Apache HTTP Server：Log Files</a></li>
+</ul>
+<p>出典確認日：2026年11月8日</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a><span class="tags">GEO · AIO · 生成エンジン最適化 · llms.txt · クロール最適化 · LLMO · AI検索 · テクニカル実装 · ChatGPT最適化</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-search-performance-measurement-complete-guide-2025/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AI検索の成果測定｜Search Console・アクセス解析で確認する指標</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/answer-engine-data-structure-optimization-guide/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">【2025年完全版】回答エンジン データ構造最適化：JSON-LDでAI時代の検索を制する実装ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

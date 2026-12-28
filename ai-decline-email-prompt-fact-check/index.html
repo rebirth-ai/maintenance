@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お断りメールをAIに頼むには｜理由を作らせないプロンプトと確認例</title>
+<meta name="description" content="お断りメールをAIに頼む際は、人が決めた結論と開示できる理由を指定します。架空の依頼を使い、理由の創作や未承認の約束を見つける方法、条件付き承諾との違い、送信前の確認を解説します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-decline-email-prompt-fact-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="お断りメールをAIに頼むには｜理由を作らせないプロンプトと確認例">
+<meta property="og:description" content="お断りメールをAIに頼む際は、人が決めた結論と開示できる理由を指定します。架空の依頼を使い、理由の創作や未承認の約束を見つける方法、条件付き承諾との違い、送信前の確認を解説します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-decline-email-prompt-fact-check/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-fixed-20261122-9956.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "お断りメールをAIに頼むには｜理由を作らせないプロンプトと確認例", "datePublished": "2026-11-21T13:00:00+09:00", "dateModified": "2026-11-22T02:07:46+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-decline-email-prompt-fact-check/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-fixed-20261122-9956.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-21T13:00:00+09:00">2026年11月21日</time></p><h1>お断りメールをAIに頼むには｜理由を作らせないプロンプトと確認例</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rebirth-fixed-20261122-9956.jpg" alt="お断りメールをAIに頼むには｜理由を作らせないプロンプトと確認例" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p class="rebirth-short-answer">お断りメールをAIに頼むときは、断る判断と、文章を整える作業を分けてください。人が決めた結論と伝えてよい理由を渡し、書かれていない事情は補わないよう指定します。丁寧な文でも、架空の事情や約束が入っていれば、そのまま送れません。</p>
+<p>とくに「角が立たないように」とだけ頼むと、どの条件を守ってほしいのかが伝わりません。今回は見送るのか、条件が変われば受けるのかを先に整理すると、下書きの確認対象も明確になります。以下の依頼内容、日付、文章はすべて説明用の架空例です。</p>
+<div class="rebirth-table-scroll" style="max-width:100%;overflow-x:auto">
+<table>
+<caption>AIへ渡す前に人が決めること</caption>
+<thead>
+<tr>
+<th scope="col">項目</th>
+<th scope="col">今回の架空例</th>
+<th scope="col">付け足さない内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">結論</th>
+<td>今回の追加制作は受けない</td>
+<td>既存業務の終了、来月の受注</td>
+</tr>
+<tr>
+<th scope="row">伝えてよい理由</th>
+<td>今月中に追加制作の時間を確保できない</td>
+<td>人員不足など、入力にない事情</td>
+</tr>
+<tr>
+<th scope="row">代替案と約束</th>
+<td>代替案は提示しない</td>
+<td>別日程、優先対応、他社紹介の約束</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">断る内容と伝える範囲</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">全面のお断りと条件付き承諾</a></li><li class="rtoc-item"><a href="#rtoc-3">理由の事実と開示の判断</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-4">AIへ渡す依頼メモ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">入力する情報の選別</a></li><li class="rtoc-item"><a href="#rtoc-6">お断りメールのプロンプト例</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">架空の下書きと修正文</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">前提にない内容を見つける</a></li><li class="rtoc-item"><a href="#rtoc-9">修正文と修正依頼</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">条件付きの返答を作る場合</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">条件と確約の区別</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">送る前の対照チェック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">原依頼と一文ずつ照らす</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">返答に迷うときの作業順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">文面の修正を止める基準</a></li></ul></li></ol></div><h2 id="rtoc-1">断る内容と伝える範囲</h2>
+<h3 id="rtoc-2">全面のお断りと条件付き承諾</h3>
+<p>「今回は受けない」と「納期が変われば受けられる」は違う返答です。後者なのに全面的なお断り文を作ると、調整できる余地までなくしたように伝わります。反対に、受ける予定がないのに「条件次第で検討します」と書くと、相手は再提案を準備するかもしれません。</p>
+<p>まず手元のメモに、結論を一文で書きましょう。「依頼された資料制作は受けない」「提出期限が翌月なら検討する」のように、何をどこまで決めたかを示します。まだ判断できない場合は、断る文の作成より、返答に必要な情報の確認を優先してください。</p>
+<h3 id="rtoc-3">理由の事実と開示の判断</h3>
+<p>理由には確認できている事情と、相手に伝えてよい事情があります。社内で分かっていることでも、そのまま社外に出してよいとは限りません。AIへ渡す前に、組織のルールに沿って開示できる表現へ置き換えます。</p>
+<p>理由を詳しく伝えない方針なら、「具体的な理由は記載しない」と指示できます。「予算が合わない」「担当者が不在」といった事情を、もっともらしさのために足す必要はありません。理由の非開示と、嘘の理由への置き換えを混同しないことが大切です。</p>
+<h2 id="rtoc-4">AIへ渡す依頼メモ</h2>
+<details class="rebirth-figure-details">
+<summary>図解を開く：結論と理由の入力整理</summary>
+<figure class="wp-block-image size-full rebirth-reader-diagram" style="max-width:560px;margin:1em auto"><img src="/wp-content/uploads/2026/11/rebirth-reader-post9956-input-bd4845630144.png" alt="断る結論、理由の開示範囲、入力情報を整理する図" width="1200" height="1380" style="max-width:100%;height:auto" loading="lazy" decoding="async"></figure>
+</details>
+<h3 id="rtoc-5">入力する情報の選別</h3>
+<p>元のメールを丸ごと貼る前に、宛先名、メールアドレス、金額、契約条件などを確認してください。外部のAIへ入力してよい範囲は利用する環境と社内ルールに従います。入力が認められない情報は、伏せ字にするだけで十分かも含めて確認が必要です。</p>
+<p>下書き用には「既存の取引先」「資料制作の追加依頼」のような一般化した説明を使えます。ただし、情報を省いた結果、何を断るのかが不明にならないようにします。氏名を省いても、依頼の対象、受けない範囲、伝えてよい理由は区別して残してください。</p>
+<h3 id="rtoc-6">お断りメールのプロンプト例</h3>
+<p>次は追加の資料制作を断る架空の依頼です。固有名詞を入力せず、文章の構成と禁止事項を指定しています。宛名や署名は、社内で認められた手順で最後に加える想定です。</p>
+<pre><code>既存の取引先へ送る、お断りメールの本文案を作ってください。
+依頼内容：今月末までに、既存資料とは別の説明資料を追加制作してほしい。
+人が決めた結論：今回の追加制作は引き受けない。
+伝えてよい理由：今月中に追加制作の時間を確保できない。
+伝えない情報：担当者別の予定、他の取引先の案件。
+代替案：提示しない。別日程や他社の紹介も約束しない。
+文体：簡潔な敬体。依頼へのお礼、結論、理由の順に書く。
+禁止事項：未記載の理由、社内判断の経緯、今後の対応の約束を追加しない。
+不足情報は推測せず、本文とは別に質問として示す。</code></pre>
+<p>この例では、期限を変えれば受けるという指示はありません。「来月なら対応可能です」を足せば、前提から外れます。短くする場合も、結論、理由、約束しない内容は残してください。文量の指定だけを詳しくしても、事実の補足を防ぐ指示の代わりにはなりません。</p>
+<h2 id="rtoc-7">架空の下書きと修正文</h2>
+<h3 id="rtoc-8">前提にない内容を見つける</h3>
+<p>仮に次の文が出たとします。「社内の人員不足により、ご依頼の追加資料は今月中の制作が難しい状況です。来月には優先的に対応いたします。」これは実際のAI出力を測定したものではなく、確認練習用の例文です。</p>
+<p>問題は敬語の形よりも前提との違いです。「時間を確保できない」から「人員不足」とは断定できません。また、人が決めたのは今回の依頼を受けないことであり、来月の制作や優先対応ではありません。理由の追加と、約束の追加を別々に指摘しましょう。</p>
+<h3 id="rtoc-9">修正文と修正依頼</h3>
+<p>前提に合わせると、本文案は「追加資料の制作についてご相談いただき、ありがとうございます。恐れ入りますが、今回の追加制作はお受けできません。今月中に制作の時間を確保できないためです。」となります。相手に伝える対象と、断る結論を明示した案です。</p>
+<p>AIへ修正を頼むなら、「人員不足と来月の優先対応は入力にないので削除してください。今回の追加制作を受けない結論と、時間を確保できない理由だけを残してください」と指定します。「もっと自然に」だけではどの意味を変えてはいけないかが伝わりません。</p>
+<p>この修正文も万能な定型文ではありません。すでに約束していた業務を断る場面や、契約上の義務がある場面には、そのまま流用しないでください。文面を整えることと、依頼を断ってよいかの判断は別です。必要に応じて、社内の責任者や担当部署に確認します。</p>
+<h2 id="rtoc-10">条件付きの返答を作る場合</h2>
+<h3 id="rtoc-11">条件と確約の区別</h3>
+<p>条件付きで検討できる場合は、結論の入力から作り直します。たとえば「今月末の提出は受けられない。提出期限を翌月15日に変更できるなら、制作を検討する」という架空の前提です。「検討する」を「対応する」に変えると、確約の強さが変わります。</p>
+<p>この場合の文面案は「今月末までの制作はお受けできません。提出期限を翌月15日に変更いただける場合は、制作を検討いたします。期限の変更が可能か、お知らせいただけますでしょうか。」です。具体的な月日は、送信前に人が確定してください。相対的な日付のまま転記すると、読み手が基準月を取り違えるおそれがあります。</p>
+<p>相手の回答を受けてから社内調整するなら、その手順も入力します。「変更が可能であれば受注確定」と読める文になっていないかを確認してください。条件を付けたことだけで、受ける義務の有無まで判断したことにはなりません。</p>
+<h2 id="rtoc-12">送る前の対照チェック</h2>
+<details class="rebirth-figure-details">
+<summary>図解を開く：送信前に照らし合わせる項目</summary>
+<figure class="wp-block-image size-full rebirth-reader-diagram" style="max-width:560px;margin:1em auto"><img src="/wp-content/uploads/2026/11/rebirth-reader-post9956-check-575d510a78a2.png" alt="お断りメールの対象、理由、将来の約束を照合する図" width="1200" height="1380" style="max-width:100%;height:auto" loading="lazy" decoding="async"></figure>
+</details>
+<h3 id="rtoc-13">原依頼と一文ずつ照らす</h3>
+<p>完成した案は、元の依頼と人が決めた結論を横に置いて読みます。「どの依頼を断るか」「全部か一部か」「今回だけか継続的なお断りか」を確かめてください。今回の追加制作を断る文で、既存の業務まで終了するように読めないかも確認対象です。</p>
+<p>次に理由を一つずつ確認します。予定、予算、社内方針など、入力にない事情があれば削除するか、人が事実を確かめます。事実として分かっても、伝えてよいかは別に判断します。AIに「この理由は本当ですか」と聞き直すだけでは、社内事情の確認にはなりません。</p>
+<p>最後に、未来の約束を示す箇所へ目を向けます。「次回は」「優先して」「必ず」「改めて連絡します」などの表現には、それぞれ行動が伴います。実施する担当や方針が決まっていないなら、丁寧さのために残さないでください。</p>
+<h2 id="rtoc-14">返答に迷うときの作業順</h2>
+<h3 id="rtoc-15">文面の修正を止める基準</h3>
+<p>結論が決まっていないとき、理由を開示できるか不明なとき、既存の約束との関係が分からないときは、言い換えを重ねても解決しません。判断が必要な項目を分けて、適切な担当者へ確認してください。AIには未確定な部分を質問として整理する作業を頼めます。</p>
+<p>送信前には伏せていた宛名、依頼名、日付を実際の情報へ戻した文でもう一度確認します。本文だけを見て合格にせず、件名、宛先、返信履歴、添付ファイルも照合しましょう。下書きを保存する場所も組織の情報管理のルールに合わせてください。</p>
+<p>最初の一通では文章の美しさより、決めた範囲を超えていないかを確認する方が実務に役立ちます。採用した文を再利用するときも、前回の理由や条件を残したまま送らず、今回の依頼メモから照らし直してください。</p>
+<div class="rebirth-related-reading">
+<p><strong>次に進める作業</strong></p>
+<ul>
+<li>本文全体の依頼条件を整える：<a href="/ai-business-email-draft/">AIでビジネスメールを下書きする手順</a></li>
+<li>本文に合う件名を決める：<a href="/ai-email-subject-purpose-deadline-check/">用件・期限・本文をそろえる件名の確認例</a></li>
+</ul>
+</div>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/wordpress-ai-plugin-slow-performance-check/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AIプラグインでWordPressが遅いとき｜測定条件と調査の進め方</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-email-subject-purpose-deadline-check/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">メールの件名をAIで考えるには｜用件・期限・本文をそろえる確認例</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

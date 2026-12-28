@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaudeでJest・Pytestテストコード生成の完全ガイド</title>
+<meta name="description" content="ClaudeでJestやPytestのテストコードを効率的に生成する方法を詳しく解説。プロンプト設計のコツから実践的なコード例、品質向上のテクニックまで、開発者必見のテストコード生成術をご紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/claude%E3%81%A7jest%E3%83%BBpytest%E3%83%86%E3%82%B9%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E7%94%9F%E6%88%90%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="ClaudeでJest・Pytestテストコード生成の完全ガイド">
+<meta property="og:description" content="ClaudeでJestやPytestのテストコードを効率的に生成する方法を詳しく解説。プロンプト設計のコツから実践的なコード例、品質向上のテクニックまで、開発者必見のテストコード生成術をご紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/claude%E3%81%A7jest%E3%83%BBpytest%E3%83%86%E3%82%B9%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E7%94%9F%E6%88%90%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E3%81%A7jest%E3%83%BBpytest%E3%83%86%E3%82%B9%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E7%94%9F%E6%88%90%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ClaudeでJest・Pytestテストコード生成の完全ガイド", "datePublished": "2026-03-23T09:33:19+09:00", "dateModified": "2026-03-23T09:33:19+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude%E3%81%A7jest%E3%83%BBpytest%E3%83%86%E3%82%B9%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E7%94%9F%E6%88%90%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E3%81%A7jest%E3%83%BBpytest%E3%83%86%E3%82%B9%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E7%94%9F%E6%88%90%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-uncategorized"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-23T09:33:19+09:00">2026年3月23日</time></p><h1>ClaudeでJest・Pytestテストコード生成の完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude%E3%81%A7jest%E3%83%BBpytest%E3%83%86%E3%82%B9%E3%83%88%E3%82%B3%E3%83%BC%E3%83%89%E7%94%9F%E6%88%90%E3%81%AE%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="ClaudeでJest・Pytestテストコード生成の完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>ClaudeでJestやPytestのテストコードを効率的に生成する方法を詳しく解説。プロンプト設計のコツから実践的なコード例、品質向上のテクニックまで、開発者必見のテストコード生成術をご紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claudeによるテストコード生成の基礎知識</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">なぜClaudeがテストコード生成に適しているのか</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">Jest向けテストコード生成のテクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">基本的なプロンプト設計</a></li><li class="rtoc-item"><a href="#rtoc-5">実践的なJestテストコード例</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">Pytest向けテストコード生成の活用法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">Pytestの特性を活かしたプロンプト設計</a></li><li class="rtoc-item"><a href="#rtoc-8">高度なPytestテスト生成例</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">効果的なプロンプト設計のポイント</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">具体性と明確性</a></li><li class="rtoc-item"><a href="#rtoc-11">コンテキストの提供</a></li><li class="rtoc-item"><a href="#rtoc-12">期待する品質レベルの明示</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">テストコード品質向上のための応用テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">レビューとリファクタリング</a></li><li class="rtoc-item"><a href="#rtoc-15">継続的改善</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-16">モックとスタブの効果的な活用</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-17">モック生成のベストプラクティス</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">エラーハンドリングテストの充実</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-19">包括的エラーテスト戦略</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">パフォーマンステストの自動生成</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">効果的なパフォーマンステスト設計</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-22">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claudeによるテストコード生成の基礎知識</h2>
+<p>AI技術の進化により、開発者の作業効率は飛躍的に向上しています。特にテストコードの生成は、時間のかかる作業の一つとして、AIの活用が期待される分野です。Claudeは、その高い理解力と文脈把握能力により、質の高いテストコードを生成できる優れたAIアシスタントです。<br>
+テストコード生成におけるClaudeの強みは、関数の仕様を理解し、エッジケースまで考慮したテストケースを提案できることです。また、JestやPytestといった主要なテストフレームワークの構文や規約を理解しており、実際のプロジェクトですぐに使用できる形式でコードを生成してくれます。</p>
+<h3 id="rtoc-2">なぜClaudeがテストコード生成に適しているのか</h3>
+<p>Claudeがテストコード生成に優れている理由は複数あります。まず、コードの文脈を深く理解できるため、単純な入出力テストだけでなく、例外処理やエラーハンドリングのテストケースも適切に生成できます。<br>
+さらに、Claudeは人間らしい思考プロセスでテストケースを考案します。開発者が手動でテストを書く際に考慮する観点を理解し、それを自動化できるのです。これにより、機械的なテスト生成ツールでは見落としがちな重要なテストケースも含めることができます。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Jest向けテストコード生成のテクニック</h2>
+<p>JestはJavaScript/TypeScriptのテストフレームワークとして広く使用されており、Claudeと組み合わせることで効率的なテストコード生成が可能です。</p>
+<h3 id="rtoc-4">基本的なプロンプト設計</h3>
+<p>Claudeに効果的にJestテストを生成させるためには、プロンプトの設計が重要です。以下の要素を含めると良い結果が得られます：<br>
+- テスト対象の関数やクラスの詳細な説明<br>
+- 期待される動作の明確化<br>
+- エッジケースの指定<br>
+- テストカバレッジの要求レベル<br>
+例えば、以下のようなプロンプトが効果的です：<br>
+「次のJavaScript関数に対するJestテストコードを生成してください。関数名はcalculateDiscountで、価格と割引率を受け取り、割引後価格を返します。負の値、0、非数値の入力に対するエラーハンドリングも含めてテストしてください。」</p>
+<h3 id="rtoc-5">実践的なJestテストコード例</h3>
+<p>Claudeが生成するJestテストコードの典型例を見てみましょう。以下は、ユーザー認証機能のテストコードです：<br>
+describe('UserAuthentication', () => {<br>
+let authService;<br>
+beforeEach(() => {<br>
+authService = new UserAuthenticationService();<br>
+});<br>
+test('should authenticate valid user credentials', () => {<br>
+const user = { username: 'testuser', password: 'validpassword' };<br>
+const result = authService.authenticate(user);<br>
+expect(result.success).toBe(true);<br>
+expect(result.token).toBeDefined();<br>
+});<br>
+test('should reject invalid credentials', () => {<br>
+const user = { username: 'testuser', password: 'wrongpassword' };<br>
+const result = authService.authenticate(user);<br>
+expect(result.success).toBe(false);<br>
+expect(result.error).toBe('Invalid credentials');<br>
+});<br>
+test('should handle missing username', () => {<br>
+const user = { password: 'validpassword' };<br>
+expect(() => authService.authenticate(user)).toThrow('Username is required');<br>
+});<br>
+});<br>
+このようなテストコードをClaudeは関数の仕様から自動生成でき、開発者の時間を大幅に節約できます。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Pytest向けテストコード生成の活用法</h2>
+<p>PythonのテストフレームワークであるPytestについても、Claudeは高品質なテストコードを生成できます。Pytestの特徴的な機能を活かしたテストコード生成のコツを見ていきましょう。</p>
+<h3 id="rtoc-7">Pytestの特性を活かしたプロンプト設計</h3>
+<p>PytestはJestとは異なる特徴があるため、プロンプト設計も調整が必要です。Pytestの強力なfixture機能やparametrizeデコレータを活用したテスト生成を依頼する際は、これらの機能を明示的に要求しましょう。<br>
+「以下のPython関数に対するPytestテストを生成してください。fixtureを使用してテストデータを準備し、parametrizeを使って複数のテストケースを効率的にテストできるようにしてください。」</p>
+<h3 id="rtoc-8">高度なPytestテスト生成例</h3>
+<p>Claudeが生成するPytestの高度なテスト例を確認してみましょう：<br>
+import pytest<br>
+from unittest.mock import Mock, patch<br>
+import pandas as pd<br>
+class TestDataProcessor:<br>
+@pytest.fixture<br>
+def sample_data(self):<br>
+return pd.DataFrame({<br>
+'id': [1, 2, 3, 4],<br>
+'value': [10, 20, 30, 40],<br>
+'category': ['A', 'B', 'A', 'C']<br>
+})<br>
+@pytest.fixture<br>
+def processor(self):<br>
+return DataProcessor()<br>
+@pytest.mark.parametrize("category,expected_sum", [<br>
+('A', 40),<br>
+('B', 20),<br>
+('C', 40)<br>
+])<br>
+def test_sum_by_category(self, processor, sample_data, category, expected_sum):<br>
+result = processor.sum_by_category(sample_data, category)<br>
+assert result == expected_sum<br>
+def test_process_empty_dataframe(self, processor):<br>
+empty_df = pd.DataFrame()<br>
+with pytest.raises(ValueError, match="DataFrame cannot be empty"):<br>
+processor.process(empty_df)<br>
+@patch('external_api.fetch_data')<br>
+def test_fetch_and_process(self, mock_fetch, processor, sample_data):<br>
+mock_fetch.return_value = sample_data<br>
+result = processor.fetch_and_process()<br>
+assert len(result) == 4<br>
+mock_fetch.assert_called_once()<br>
+このようなテストコードは、Pytestの強力な機能を活用し、保守性と可読性の高いテストを実現しています。</p>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的なプロンプト設計のポイント</h2>
+<p>Claudeから高品質なテストコードを生成するためには、プロンプト設計が重要です。以下のポイントを意識することで、より良い結果を得られます。</p>
+<h3 id="rtoc-10">具体性と明確性</h3>
+<p>曖昧な指示ではなく、具体的で明確な要求を心がけましょう。「テストを作って」ではなく、「指定した関数について、正常系3パターン、異常系2パターンのテストケースを含むJestテストコードを生成してください」といった具体的な指示が効果的です。</p>
+<h3 id="rtoc-11">コンテキストの提供</h3>
+<p>テスト対象のコードだけでなく、そのコードが使用される文脈や依存関係についても情報を提供しましょう。これにより、Claudeはより適切なテストケースを生成できます。</p>
+<h3 id="rtoc-12">期待する品質レベルの明示</h3>
+<p>「プロダクション環境で使用可能なレベル」「コードカバレッジ90%以上を目指す」など、期待する品質レベルを明示することで、それに応じたテストコードを生成してもらえます。</p>
+<h2 id="rtoc-13" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">テストコード品質向上のための応用テクニック</h2>
+<p>生成されたテストコードの品質をさらに向上させるためのテクニックをご紹介します。</p>
+<h3 id="rtoc-14">レビューとリファクタリング</h3>
+<p>Claudeが生成したテストコードは高品質ですが、プロジェクト固有の要件に合わせて調整が必要な場合があります。生成されたコードを基盤として、以下の観点でレビューを行いましょう：<br>
+- テストケースの網羅性<br>
+- テストデータの適切性<br>
+- モックやスタブの使用法<br>
+- テスト実行速度</p>
+<h3 id="rtoc-15">継続的改善</h3>
+<p>一度生成したテストコードを継続的に改善していくことが重要です。新機能の追加や仕様変更に合わせて、Claudeに追加のテストケースを生成してもらったり、既存のテストケースの更新を依頼したりできます。</p>
+<h2 id="rtoc-16" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">モックとスタブの効果的な活用</h2>
+<p>複雑なシステムのテストでは、外部依存関係をモックやスタブで置き換える必要があります。Claudeは適切なモック戦略も提案できます。</p>
+<h3 id="rtoc-17">モック生成のベストプラクティス</h3>
+<p>Claudeにモックを含むテストコード生成を依頼する際は、以下のポイントを明確にしましょう：<br>
+- モック対象の外部依存関係<br>
+- モックの振る舞いの詳細<br>
+- テスト環境の制約事項<br>
+例えば、「データベース接続をモックし、APIレスポンスをスタブで置き換えたテストコードを生成してください」といった具体的な要求が効果的です。</p>
+<h2 id="rtoc-18" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">エラーハンドリングテストの充実</h2>
+<p>ロバストなアプリケーションにはエラーハンドリングが重要であり、そのテストも同様に重要です。Claudeは様々なエラーシナリオを考慮したテストケースを生成できます。</p>
+<h3 id="rtoc-19">包括的エラーテスト戦略</h3>
+<p>エラーハンドリングのテストでは、以下の観点を含めるよう依頼しましょう：<br>
+- 予期される例外の適切な処理<br>
+- リソース不足時の動作<br>
+- ネットワーク障害時の復旧処理<br>
+- 不正な入力データに対する応答</p>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">パフォーマンステストの自動生成</h2>
+<p>機能テストだけでなく、パフォーマンステストもClaudeで生成可能です。実行時間の計測や負荷テストのコードも、適切なプロンプトで生成できます。</p>
+<h3 id="rtoc-21">効果的なパフォーマンステスト設計</h3>
+<p>パフォーマンステストを依頼する際は、以下の要素を明確にしましょう：<br>
+- 期待される実行時間の目標<br>
+- テスト対象の処理量<br>
+- 測定すべきメトリクス</p>
+<h2 id="rtoc-22" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claudeを活用したテストコード生成は、開発効率を大幅に向上させる強力な手法です。適切なプロンプト設計と継続的な改善により、高品質なテストコードを効率的に生成できます。JestやPytestといったフレームワークの特性を理解し、プロジェクトの要件に合わせてClaudeの能力を最大限活用しましょう。<br>
+今後のAI技術の発展により、テストコード生成はさらに高度化すると予想されます。Claudeのようなツールを早期から活用し、その恩恵を最大限に享受することが、競争優位性の確保につながるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/uncategorized/" rel="category tag">Uncategorized</a><span class="tags">プロンプト設計 · AI開発ツール · Claude · Pytest · 自動テスト · テストコード生成 · Python · Jest · 品質向上 · JavaScript</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude%E3%81%A7%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E6%9B%B8%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claudeで要件定義書を効率化！プロンプトテンプレート完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude%E6%B4%BB%E7%94%A8%E3%81%A7%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%83%BC%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E9%9D%A9%E5%91%BD%EF%BC%81%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E8%BF%94/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude活用でカスタマーサポート革命！問い合わせ返信の自動化と効率化</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

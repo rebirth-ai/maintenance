@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI検索時代に必須！構造化データ実装完全ガイド【2025年最新版】 - Re-BIRTH株式会社</title>
+<meta name="description" content="AI検索で上位表示を目指すなら構造化データは必須です。JSON-LD形式での実装手順から効果測定まで、初心者で…">
+<link rel="canonical" href="https://re-birth-ai.com/ai-search-structured-data-implementation-guide-2025/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AI検索時代に必須！構造化データ実装完全ガイド【2025年最新版】 - Re-BIRTH株式会社">
+<meta property="og:description" content="AI検索で上位表示を目指すなら構造化データは必須です。JSON-LD形式での実装手順から効果測定まで、初心者で…">
+<meta property="og:url" content="https://re-birth-ai.com/ai-search-structured-data-implementation-guide-2025/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2025/08/ai%E6%A4%9C%E7%B4%A2%E6%99%82%E4%BB%A3%E3%81%AB%E5%BF%85%E9%A0%88%EF%BC%81%E6%A7%8B%E9%80%A0%E5%8C%96%E3%83%87%E3%83%BC%E3%82%BF%E5%AE%9F%E8%A3%85%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI検索時代に必須！構造化データ実装完全ガイド【2025年最新版】", "datePublished": "2025-08-25T18:53:29+09:00", "dateModified": "2025-08-26T02:36:15+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-search-structured-data-implementation-guide-2025/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2025/08/ai%E6%A4%9C%E7%B4%A2%E6%99%82%E4%BB%A3%E3%81%AB%E5%BF%85%E9%A0%88%EF%BC%81%E6%A7%8B%E9%80%A0%E5%8C%96%E3%83%87%E3%83%BC%E3%82%BF%E5%AE%9F%E8%A3%85%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog"><header class="entry-header"><p class="entry-meta"><time datetime="2025-08-25T18:53:29+09:00">2025年8月25日</time></p><h1>AI検索時代に必須！構造化データ実装完全ガイド【2025年最新版】</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2025/08/ai%E6%A4%9C%E7%B4%A2%E6%99%82%E4%BB%A3%E3%81%AB%E5%BF%85%E9%A0%88%EF%BC%81%E6%A7%8B%E9%80%A0%E5%8C%96%E3%83%87%E3%83%BC%E3%82%BF%E5%AE%9F%E8%A3%85%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91.jpg" alt="AI検索時代に必須！構造化データ実装完全ガイド【2025年最新版】" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>AI検索で上位表示を目指すなら構造化データは必須です。JSON-LD形式での実装手順から効果測定まで、初心者でも分かる実践的なガイドを専門家が解説。GoogleのAI Overviewに対応した最新の構造化データ戦略で、検索結果での視認性を劇的に向上させましょう。リッチリザルト表示によるクリック率改善も実現できます。</p>
+</div>
+<p class="whitespace-normal break-words">Google検索が劇的に進化する中、私たちのWebサイトも変化に対応する必要があります。特に2025年現在、AI検索の普及により「検索エンジンがWebサイトの内容を正確に理解できるか」が、これまで以上に重要になっています。</p>
+<p class="whitespace-normal break-words">そんな中で注目すべきが「構造化データの実装」です。適切に実装されたサイトでは、リッチリザルト表示によりクリック率が30%以上向上したという事例も報告されています。しかし「コードが複雑そう」「何から始めればいいか分からない」という声も多く聞かれます。</p>
+<p class="whitespace-normal break-words">この記事では、AI検索時代に対応した構造化データの実装方法を、技術的な経験がない方でも理解できるよう、ステップバイステップで詳しく解説していきます。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">AI検索時代における構造化データの重要性</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">検索エンジンからAI検索エンジンへの進化</a></li><li class="rtoc-item"><a href="#rtoc-3">AI Overviewとリッチリザルトへの影響</a></li><li class="rtoc-item"><a href="#rtoc-4">SXO（検索体験最適化）への貢献</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">実装すべき構造化データの種類と優先順位</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">優先度1：必須の構造化データタイプ</a></li><li class="rtoc-item"><a href="#rtoc-7">優先度2：業種・サイト種別による選択実装</a></li><li class="rtoc-item"><a href="#rtoc-8">優先度3：特定用途での追加実装</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">JSON-LD形式での具体的実装手順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">JSON-LDが推奨される理由</a></li><li class="rtoc-item"><a href="#rtoc-11">基本的な記述構造の理解</a></li><li class="rtoc-item"><a href="#rtoc-12">実装ステップ1：FAQPageの実装</a></li><li class="rtoc-item"><a href="#rtoc-13">実装ステップ2：Organization（組織情報）の実装</a></li><li class="rtoc-item"><a href="#rtoc-14">実装ステップ3：BlogPosting（記事情報）の実装</a></li><li class="rtoc-item"><a href="#rtoc-15">複数タイプの組み合わせ実装</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-16">効果測定と最適化のポイント</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-17">Google Search Consoleでの確認方法</a></li><li class="rtoc-item"><a href="#rtoc-18">効果的な測定指標の設定</a></li><li class="rtoc-item"><a href="#rtoc-19">継続的な最適化のポイント</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">よくあるトラブルと解決法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">実装時によく発生するエラーパターン</a></li><li class="rtoc-item"><a href="#rtoc-22">Search Consoleでの警告への対処</a></li><li class="rtoc-item"><a href="#rtoc-23">パフォーマンス低下時のトラブルシューティング</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-24">まとめ：AI検索時代の構造化データ戦略</a></li></ol></div><h2 id="rtoc-1" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">AI検索時代における構造化データの重要性</h2>
+<h3 id="rtoc-2" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">検索エンジンからAI検索エンジンへの進化</h3>
+<p class="whitespace-normal break-words">従来の検索エンジンは、主にキーワードマッチングで情報を判断していました。しかし現在のAI検索エンジンは、構造化データは、AIがコンテンツを理解する手助けをすると同時に、リッチリザルトとして検索結果に表示されることで、ユーザーのクリック率向上にも貢献します。</p>
+<p class="whitespace-normal break-words">つまり、AI検索エンジンにとって構造化データは、Webサイトの内容を理解するための「翻訳機」のような役割を果たしているのです。構造化データで「東京タワー」が「ランドマーク」であることを明示することで、AI検索エンジンは、このWebサイトが東京タワーという観光名所に関する情報であることを正確に理解することができます。</p>
+<h3 id="rtoc-3" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">AI Overviewとリッチリザルトへの影響</h3>
+<p class="whitespace-normal break-words">2025年現在、Googleの検索結果には「AI Overview」という機能が表示されることが増えています。FAQPage：よくある質問とその回答を構造化データでマークアップすることで、AI Overviewに表示される可能性が高まります。これは、適切な構造化データを実装することで、通常の検索結果よりも目立つ位置に情報が表示される可能性を示しています。</p>
+<p class="whitespace-normal break-words">さらに、構造化データを実装することで得られるリッチリザルトは、検索結果での視認性を大幅に向上させます。商品情報であれば価格や評価、FAQであれば質問と回答が直接検索結果に表示され、ユーザーにとって有益な情報をすぐに届けることができるのです。</p>
+<h3 id="rtoc-4" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">SXO（検索体験最適化）への貢献</h3>
+<p class="whitespace-normal break-words">構造化データの実装は、単なるSEO対策を超えて、SXO（Search Experience Optimization）の重要な要素となっています。検索者が求める情報を適切な形で提供することで、検索体験そのものを向上させることができます。</p>
+<p class="whitespace-normal break-words">例えば、レシピサイトで構造化データを実装すれば、調理時間やカロリー情報が検索結果に表示され、ユーザーは実際にページを訪問する前に必要な情報を把握できます。このような体験価値の向上が、結果的に検索エンジンからの評価向上にもつながるのです。</p>
+<h2 id="rtoc-5" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">実装すべき構造化データの種類と優先順位</h2>
+<h3 id="rtoc-6" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">優先度1：必須の構造化データタイプ</h3>
+<p class="whitespace-normal break-words">AI検索時代に最も重要とされる構造化データタイプをご紹介します。小規模サイトや中小企業が全てを網羅する必要はありません。むしろ、リソースを分散させて中途半端な実装になるよりも、上記のようにもっとも重要なタイプに絞り、質の高い構造化データを提供することに注力すべきです。</p>
+<p class="whitespace-normal break-words"><strong>FAQPage（FAQ構造化データ）</strong> よくある質問ページは、AI検索での表示可能性が特に高いタイプです。ユーザーの疑問に直接答えるコンテンツとして、AI Overviewでも優先的に表示される傾向があります。実装が比較的簡単で効果も実感しやすいため、最初に取り組むべきタイプといえます。</p>
+<p class="whitespace-normal break-words"><strong>Organization（組織情報）</strong> 企業やブランドの基本情報を明示するために必要です。会社名、所在地、ロゴ、連絡先情報を構造化することで、AI検索エンジンが正確に企業情報を理解できるようになります。</p>
+<p class="whitespace-normal break-words"><strong>BlogPosting/Article（記事情報）</strong> ブログ記事は、コンテンツマーケティングの重要な要素です。記事のタイトル、著者、公開日、概要などを構造化データでマークアップすることで、検索エンジンが記事の内容をより深く理解し、評価を高めることに繋がります。</p>
+<h3 id="rtoc-7" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">優先度2：業種・サイト種別による選択実装</h3>
+<p class="whitespace-normal break-words">業種やWebサイトの目的に応じて、追加で実装すべき構造化データタイプをご紹介します。</p>
+<p class="whitespace-normal break-words"><strong>Product（商品情報）</strong> ECサイトや商品紹介ページでは必須です。商品名、価格、在庫状況、評価などを構造化することで、Googleショッピングでの表示や、検索結果でのリッチリザルト表示が期待できます。</p>
+<p class="whitespace-normal break-words"><strong>LocalBusiness（店舗・事業所情報）</strong> 実店舗を持つ事業者には重要です。営業時間、所在地、電話番号、評価などを構造化することで、ローカル検索での表示向上が期待できます。</p>
+<p class="whitespace-normal break-words"><strong>HowTo（手順・方法）</strong> 操作方法や作業手順を説明するページには効果的です。ステップバイステップの説明を構造化することで、検索結果に手順が表示される可能性があります。</p>
+<h3 id="rtoc-8" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">優先度3：特定用途での追加実装</h3>
+<p class="whitespace-normal break-words">特定の目的や高度な施策として検討すべきタイプです。</p>
+<p class="whitespace-normal break-words"><strong>Review（レビュー・評価）</strong> 商品レビューやサービス評価を掲載している場合、星評価などが検索結果に表示される可能性があります。</p>
+<p class="whitespace-normal break-words"><strong>BreadcrumbList（パンくずリスト）</strong> サイト構造を明示するために有効です。ユーザーが現在位置を把握しやすくなり、ユーザー体験向上につながります。</p>
+<p class="whitespace-normal break-words"><strong>Event（イベント情報）</strong> セミナーやイベントを開催する場合、開催日時や場所が検索結果に表示される可能性があります。</p>
+<h2 id="rtoc-9" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">JSON-LD形式での具体的実装手順</h2>
+<h3 id="rtoc-10" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">JSON-LDが推奨される理由</h3>
+<p class="whitespace-normal break-words">構造化データの実装には複数の形式がありますが、一般的に、Google はサイトの設定で許容されている限り、JSON-LD を構造化データに使用することを推奨します。これは、ウェブサイトの所有者が実装と管理を最も容易に行うことができる（つまり、ユーザーエラーの発生する可能性が低い）ソリューションであるためです。</p>
+<p class="whitespace-normal break-words">JSON-LDの具体的なメリットは以下の通りです：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">既存のHTMLを変更する必要がない</li>
+<li class="whitespace-normal break-words">&lt;head&gt;タグ内にスクリプトとして記述するだけで実装完了</li>
+<li class="whitespace-normal break-words">複数の構造化データを1つのスクリプト内にまとめて記述可能</li>
+<li class="whitespace-normal break-words">メンテナンスが容易で、エラーが発生しにくい</li>
+</ul>
+<h3 id="rtoc-11" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">基本的な記述構造の理解</h3>
+<p class="whitespace-normal break-words">JSON-LDの基本構造を理解しましょう。まず、「&lt;script type="application/ld+json"&gt;」の部分で、この構造化データはjson-ldのフォーマットで記述することを指定します。次に「"@context": "https://schema.org/",」の部分で、意味付けをする規格がschema.org/であることを提示します。</p>
+<p class="whitespace-normal break-words"><strong>基本的な記述パターン</strong></p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">json</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-json">&lt;script type=<span class="token">"application/ld+json"</span>&gt;
+<span class="token">{</span>
+  <span class="token">"@context"</span><span class="token">:</span> <span class="token">"https://schema.org"</span><span class="token">,</span>
+  <span class="token">"@type"</span><span class="token">:</span> <span class="token">"タイプ名"</span><span class="token">,</span>
+  <span class="token">"プロパティ名"</span><span class="token">:</span> <span class="token">"値"</span><span class="token">,</span>
+  <span class="token">"プロパティ名"</span><span class="token">:</span> <span class="token">"値"</span>
+<span class="token">}</span>
+&lt;/script&gt;</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words">この構造において、重要な要素は以下の通りです：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">@context</code>: 構造化データの規格を示す（常に<a class="underline" href="https://schema.org%EF%BC%89">https://schema.org）</a></li>
+<li class="whitespace-normal break-words"><code class="bg-text-200/5 border border-0.5 border-border-300 text-danger-000 whitespace-pre-wrap rounded-[0.4rem] px-1 py-px text-[0.9rem]">@type</code>: データの種類（Organization、Article、Productなど）</li>
+<li class="whitespace-normal break-words">プロパティ: 具体的な情報（name、url、datePublishedなど）</li>
+</ul>
+<h3 id="rtoc-12" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">実装ステップ1：FAQPageの実装</h3>
+<p class="whitespace-normal break-words">最も効果的で実装しやすいFAQPageから始めましょう。</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">json</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-json">&lt;script type=<span class="token">"application/ld+json"</span>&gt;
+<span class="token">{</span>
+  <span class="token">"@context"</span><span class="token">:</span> <span class="token">"https://schema.org"</span><span class="token">,</span>
+  <span class="token">"@type"</span><span class="token">:</span> <span class="token">"FAQPage"</span><span class="token">,</span>
+  <span class="token">"mainEntity"</span><span class="token">:</span> <span class="token">[</span>
+    <span class="token">{</span>
+      <span class="token">"@type"</span><span class="token">:</span> <span class="token">"Question"</span><span class="token">,</span>
+      <span class="token">"name"</span><span class="token">:</span> <span class="token">"構造化データとは何ですか？"</span><span class="token">,</span>
+      <span class="token">"acceptedAnswer"</span><span class="token">:</span> <span class="token">{</span>
+        <span class="token">"@type"</span><span class="token">:</span> <span class="token">"Answer"</span><span class="token">,</span>
+        <span class="token">"text"</span><span class="token">:</span> <span class="token">"構造化データとは、Webページの内容を検索エンジンが理解しやすい形式で記述したデータのことです。HTML内に特定の形式で記述することで、検索結果にリッチリザルトとして表示される可能性があります。"</span>
+      <span class="token">}</span>
+    <span class="token">}</span><span class="token">,</span>
+    <span class="token">{</span>
+      <span class="token">"@type"</span><span class="token">:</span> <span class="token">"Question"</span><span class="token">,</span> 
+      <span class="token">"name"</span><span class="token">:</span> <span class="token">"JSON-LDの利点は何ですか？"</span><span class="token">,</span>
+      <span class="token">"acceptedAnswer"</span><span class="token">:</span> <span class="token">{</span>
+        <span class="token">"@type"</span><span class="token">:</span> <span class="token">"Answer"</span><span class="token">,</span>
+        <span class="token">"text"</span><span class="token">:</span> <span class="token">"JSON-LDは既存のHTMLを変更せずに実装でき、メンテナンスが容易で、Googleが推奨する形式です。また、複数の構造化データを1つのスクリプトにまとめて記述できるため、管理が簡単です。"</span>
+      <span class="token">}</span>
+    <span class="token">}</span>
+  <span class="token">]</span>
+<span class="token">}</span>
+&lt;/script&gt;</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>実装時の注意点</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">質問と回答は実際にページ内に存在する内容のみを記述する</li>
+<li class="whitespace-normal break-words">質問文は簡潔で具体的にする</li>
+<li class="whitespace-normal break-words">回答は十分な情報を含む完全な文章にする</li>
+</ul>
+<h3 id="rtoc-13" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">実装ステップ2：Organization（組織情報）の実装</h3>
+<p class="whitespace-normal break-words">企業情報の構造化データは、ブランドの信頼性向上に重要な役割を果たします。</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">json</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-json">&lt;script type=<span class="token">"application/ld+json"</span>&gt;
+<span class="token">{</span>
+  <span class="token">"@context"</span><span class="token">:</span> <span class="token">"https://schema.org"</span><span class="token">,</span>
+  <span class="token">"@type"</span><span class="token">:</span> <span class="token">"Organization"</span><span class="token">,</span>
+  <span class="token">"name"</span><span class="token">:</span> <span class="token">"株式会社○○○○"</span><span class="token">,</span>
+  <span class="token">"url"</span><span class="token">:</span> <span class="token">"https://example.com"</span><span class="token">,</span>
+  <span class="token">"logo"</span><span class="token">:</span> <span class="token">"https://example.com/logo.png"</span><span class="token">,</span>
+  <span class="token">"description"</span><span class="token">:</span> <span class="token">"AI検索最適化とWebマーケティングの専門企業"</span><span class="token">,</span>
+  <span class="token">"address"</span><span class="token">:</span> <span class="token">{</span>
+    <span class="token">"@type"</span><span class="token">:</span> <span class="token">"PostalAddress"</span><span class="token">,</span>
+    <span class="token">"streetAddress"</span><span class="token">:</span> <span class="token">"○○区○○町1-2-3"</span><span class="token">,</span>
+    <span class="token">"addressLocality"</span><span class="token">:</span> <span class="token">"東京"</span><span class="token">,</span>
+    <span class="token">"addressRegion"</span><span class="token">:</span> <span class="token">"東京都"</span><span class="token">,</span> 
+    <span class="token">"postalCode"</span><span class="token">:</span> <span class="token">"123-4567"</span><span class="token">,</span>
+    <span class="token">"addressCountry"</span><span class="token">:</span> <span class="token">"JP"</span>
+  <span class="token">}</span><span class="token">,</span>
+  <span class="token">"contactPoint"</span><span class="token">:</span> <span class="token">{</span>
+    <span class="token">"@type"</span><span class="token">:</span> <span class="token">"ContactPoint"</span><span class="token">,</span>
+    <span class="token">"telephone"</span><span class="token">:</span> <span class="token">"+81-3-1234-5678"</span><span class="token">,</span>
+    <span class="token">"contactType"</span><span class="token">:</span> <span class="token">"customer service"</span>
+  <span class="token">}</span><span class="token">,</span>
+  <span class="token">"sameAs"</span><span class="token">:</span> <span class="token">[</span>
+    <span class="token">"https://www.facebook.com/yourcompany"</span><span class="token">,</span>
+    <span class="token">"https://www.twitter.com/yourcompany"</span>
+  <span class="token">]</span>
+<span class="token">}</span>
+&lt;/script&gt;</code></pre>
+</div>
+</div>
+<h3 id="rtoc-14" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">実装ステップ3：BlogPosting（記事情報）の実装</h3>
+<p class="whitespace-normal break-words">ブログ記事やコラムページでの実装例です。</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">json</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-json">&lt;script type=<span class="token">"application/ld+json"</span>&gt;
+<span class="token">{</span>
+  <span class="token">"@context"</span><span class="token">:</span> <span class="token">"https://schema.org"</span><span class="token">,</span>
+  <span class="token">"@type"</span><span class="token">:</span> <span class="token">"BlogPosting"</span><span class="token">,</span>
+  <span class="token">"headline"</span><span class="token">:</span> <span class="token">"AI検索時代に必須！構造化データ実装完全ガイド"</span><span class="token">,</span>
+  <span class="token">"description"</span><span class="token">:</span> <span class="token">"AI検索で上位表示を目指すなら構造化データは必須です。JSON-LD形式での実装手順から効果測定まで解説。"</span><span class="token">,</span>
+  <span class="token">"image"</span><span class="token">:</span> <span class="token">"https://example.com/article-image.jpg"</span><span class="token">,</span>
+  <span class="token">"author"</span><span class="token">:</span> <span class="token">{</span>
+    <span class="token">"@type"</span><span class="token">:</span> <span class="token">"Person"</span><span class="token">,</span>
+    <span class="token">"name"</span><span class="token">:</span> <span class="token">"山田太郎"</span><span class="token">,</span>
+    <span class="token">"url"</span><span class="token">:</span> <span class="token">"https://example.com/author/yamada"</span>
+  <span class="token">}</span><span class="token">,</span>
+  <span class="token">"publisher"</span><span class="token">:</span> <span class="token">{</span>
+    <span class="token">"@type"</span><span class="token">:</span> <span class="token">"Organization"</span><span class="token">,</span>
+    <span class="token">"name"</span><span class="token">:</span> <span class="token">"株式会社○○○○"</span><span class="token">,</span>
+    <span class="token">"logo"</span><span class="token">:</span> <span class="token">{</span>
+      <span class="token">"@type"</span><span class="token">:</span> <span class="token">"ImageObject"</span><span class="token">,</span>
+      <span class="token">"url"</span><span class="token">:</span> <span class="token">"https://example.com/logo.png"</span><span class="token">,</span>
+      <span class="token">"width"</span><span class="token">:</span> <span class="token">600</span><span class="token">,</span>
+      <span class="token">"height"</span><span class="token">:</span> <span class="token">60</span>
+    <span class="token">}</span>
+  <span class="token">}</span><span class="token">,</span>
+  <span class="token">"datePublished"</span><span class="token">:</span> <span class="token">"2025-08-25"</span><span class="token">,</span>
+  <span class="token">"dateModified"</span><span class="token">:</span> <span class="token">"2025-08-25"</span><span class="token">,</span>
+  <span class="token">"mainEntityOfPage"</span><span class="token">:</span> <span class="token">{</span>
+    <span class="token">"@type"</span><span class="token">:</span> <span class="token">"WebPage"</span><span class="token">,</span>
+    <span class="token">"@id"</span><span class="token">:</span> <span class="token">"https://example.com/structured-data-guide"</span>
+  <span class="token">}</span>
+<span class="token">}</span>
+&lt;/script&gt;</code></pre>
+</div>
+</div>
+<h3 id="rtoc-15" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">複数タイプの組み合わせ実装</h3>
+<p class="whitespace-normal break-words">1つのページに複数の構造化データを実装する場合の方法をご紹介します。</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative">
+<div class="flex items-center justify-center transition-all opacity-100 scale-100"></div>
+<div class="flex items-center justify-center absolute top-0 left-0 transition-all opacity-0 scale-50"></div>
+</div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">json</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-json">&lt;script type=<span class="token">"application/ld+json"</span>&gt;
+<span class="token">[</span>
+  <span class="token">{</span>
+    <span class="token">"@context"</span><span class="token">:</span> <span class="token">"https://schema.org"</span><span class="token">,</span>
+    <span class="token">"@type"</span><span class="token">:</span> <span class="token">"Organization"</span><span class="token">,</span>
+    <span class="token">"name"</span><span class="token">:</span> <span class="token">"株式会社○○○○"</span><span class="token">,</span>
+    <span class="token">"url"</span><span class="token">:</span> <span class="token">"https://example.com"</span>
+  <span class="token">}</span><span class="token">,</span>
+  <span class="token">{</span>
+    <span class="token">"@context"</span><span class="token">:</span> <span class="token">"https://schema.org"</span><span class="token">,</span> 
+    <span class="token">"@type"</span><span class="token">:</span> <span class="token">"BreadcrumbList"</span><span class="token">,</span>
+    <span class="token">"itemListElement"</span><span class="token">:</span> <span class="token">[</span>
+      <span class="token">{</span>
+        <span class="token">"@type"</span><span class="token">:</span> <span class="token">"ListItem"</span><span class="token">,</span>
+        <span class="token">"position"</span><span class="token">:</span> <span class="token">1</span><span class="token">,</span>
+        <span class="token">"name"</span><span class="token">:</span> <span class="token">"ホーム"</span><span class="token">,</span>
+        <span class="token">"item"</span><span class="token">:</span> <span class="token">"https://example.com"</span>
+      <span class="token">}</span><span class="token">,</span>
+      <span class="token">{</span>
+        <span class="token">"@type"</span><span class="token">:</span> <span class="token">"ListItem"</span><span class="token">,</span>
+        <span class="token">"position"</span><span class="token">:</span> <span class="token">2</span><span class="token">,</span>
+        <span class="token">"name"</span><span class="token">:</span> <span class="token">"ブログ"</span><span class="token">,</span>
+        <span class="token">"item"</span><span class="token">:</span> <span class="token">"https://example.com/blog"</span>
+      <span class="token">}</span>
+    <span class="token">]</span>
+  <span class="token">}</span>
+<span class="token">]</span>
+&lt;/script&gt;</code></pre>
+</div>
+</div>
+<h2 id="rtoc-16" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">効果測定と最適化のポイント</h2>
+<h3 id="rtoc-17" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">Google Search Consoleでの確認方法</h3>
+<p class="whitespace-normal break-words">構造化データの実装効果を測定するには、Google Search Consoleの活用が必須です。</p>
+<p class="whitespace-normal break-words"><strong>拡張機能メニューでの確認</strong></p>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">Google Search Consoleにログイン</li>
+<li class="whitespace-normal break-words">左メニューの「拡張」から該当する構造化データタイプを選択</li>
+<li class="whitespace-normal break-words">エラーや警告の有無を確認</li>
+<li class="whitespace-normal break-words">「有効」な項目数の推移をチェック</li>
+</ol>
+<p class="whitespace-normal break-words"><strong>リッチリザルトテストでの事前確認</strong> 実装前後には、Googleのリッチリザルトテストツールで検証を行います。URLを入力するか、コードを直接貼り付けて、構造化データが正しく認識されているかを確認できます。</p>
+<h3 id="rtoc-18" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">効果的な測定指標の設定</h3>
+<p class="whitespace-normal break-words">構造化データ実装の効果を適切に測定するため、以下の指標を継続的にモニタリングしましょう。</p>
+<p class="whitespace-normal break-words"><strong>直接的な効果指標</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">リッチリザルトの表示回数・クリック数</li>
+<li class="whitespace-normal break-words">平均掲載順位の変化</li>
+<li class="whitespace-normal break-words">クリック率（CTR）の改善度</li>
+<li class="whitespace-normal break-words">インプレッション数の推移</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>間接的な効果指標</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">ページ滞在時間の変化</li>
+<li class="whitespace-normal break-words">直帰率の改善</li>
+<li class="whitespace-normal break-words">コンバージョン率への影響</li>
+<li class="whitespace-normal break-words">ブランド名検索の増加</li>
+</ul>
+<h3 id="rtoc-19" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">継続的な最適化のポイント</h3>
+<p class="whitespace-normal break-words">構造化データは「実装して終わり」ではなく、継続的な改善が重要です。</p>
+<p class="whitespace-normal break-words"><strong>定期的なメンテナンス作業</strong></p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">新しいコンテンツタイプに対応した構造化データの追加</li>
+<li class="whitespace-normal break-words">既存の構造化データの内容更新（価格変更、情報修正など）</li>
+<li class="whitespace-normal break-words">エラーや警告への迅速な対応</li>
+<li class="whitespace-normal break-words">新しい構造化データタイプへの対応検討</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>パフォーマンス改善のための調整</strong> 検索パフォーマンスのデータを基に、以下の調整を行います：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">より効果的なプロパティの追加</li>
+<li class="whitespace-normal break-words">不要な構造化データの削除</li>
+<li class="whitespace-normal break-words">より具体的で魅力的な記述への変更</li>
+<li class="whitespace-normal break-words">競合サイトとの差別化要素の強化</li>
+</ul>
+<h2 id="rtoc-20" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">よくあるトラブルと解決法</h2>
+<h3 id="rtoc-21" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">実装時によく発生するエラーパターン</h3>
+<p class="whitespace-normal break-words">構造化データ実装時によく遭遇するエラーと、その解決方法をご紹介します。</p>
+<p class="whitespace-normal break-words"><strong>必須プロパティの不足エラー</strong> 最も多いのが、必須プロパティが抜けているエラーです。例えば、Productタイプでは「name」「image」「offers」が必須ですが、これらのいずれかが不足するとエラーになります。</p>
+<p class="whitespace-normal break-words">解決方法：Schema.orgの公式ドキュメントで、各タイプの必須プロパティを確認し、漏れなく実装します。不明な場合は、リッチリザルトテストツールでエラー内容を詳細に確認しましょう。</p>
+<p class="whitespace-normal break-words"><strong>データ形式の不一致エラー</strong> 日付や価格の形式が正しくない場合によく発生します。特に日付は「YYYY-MM-DD」形式、価格は数値のみで通貨記号を含めないなど、決められた形式があります。</p>
+<p class="whitespace-normal break-words">解決方法：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">日付：「2025-08-25」形式で記述</li>
+<li class="whitespace-normal break-words">価格：「9800」（「¥9,800」や「9,800円」ではない）</li>
+<li class="whitespace-normal break-words">URL：完全なURL（<a class="underline" href="https://%E3%81%8B%E3%82%89%E5%A7%8B%E3%81%BE%E3%82%8B%E5%BD%A2%E5%BC%8F%EF%BC%89">https://から始まる形式）</a></li>
+</ul>
+<p class="whitespace-normal break-words"><strong>重複コンテンツの警告</strong> 同じ構造化データが複数回記述されている場合の警告です。</p>
+<p class="whitespace-normal break-words">解決方法：ページ内に同じタイプの構造化データが複数ないかを確認し、重複を削除します。CMSやテンプレートの設定で自動生成される場合もあるので注意が必要です。</p>
+<h3 id="rtoc-22" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">Search Consoleでの警告への対処</h3>
+<p class="whitespace-normal break-words">Google Search Consoleで表示される警告の主要パターンと対処法をご紹介します。</p>
+<p class="whitespace-normal break-words"><strong>「推奨プロパティが不足しています」警告</strong> 必須ではないが、推奨されているプロパティが不足している場合の警告です。</p>
+<p class="whitespace-normal break-words">対処法：可能な限り推奨プロパティも実装します。例えば、Articleタイプでは「dateModified」「author」「publisher」などが推奨されています。これらの実装により、リッチリザルト表示の可能性が高まります。</p>
+<p class="whitespace-normal break-words"><strong>「値が無効です」警告</strong> プロパティの値が期待される形式と異なる場合の警告です。</p>
+<p class="whitespace-normal break-words">対処法：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">画像URLが有効かを確認（404エラーになっていないか）</li>
+<li class="whitespace-normal break-words">日付形式が正しいかを確認</li>
+<li class="whitespace-normal break-words">必要な場合はプロパティの値を修正</li>
+</ul>
+<h3 id="rtoc-23" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">パフォーマンス低下時のトラブルシューティング</h3>
+<p class="whitespace-normal break-words">構造化データ実装後にページパフォーマンスが低下した場合の対処法です。</p>
+<p class="whitespace-normal break-words"><strong>ページ読み込み速度への影響</strong> 大量の構造化データがページ速度に影響を与える場合があります。</p>
+<p class="whitespace-normal break-words">対処法：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">不要な構造化データの削除</li>
+<li class="whitespace-normal break-words">画像URLの最適化</li>
+<li class="whitespace-normal break-words">JSON-LDコードの軽量化</li>
+<li class="whitespace-normal break-words">重要度の低い構造化データの削除検討</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>インデックス登録の遅延</strong> 新しい構造化データが反映されない場合の対処法です。</p>
+<p class="whitespace-normal break-words">対処法：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">Google Search ConsoleのURL検査ツールでインデックス登録をリクエスト</li>
+<li class="whitespace-normal break-words">サイトマップの更新と再送信</li>
+<li class="whitespace-normal break-words">ページ内容の更新による再クロールの促進</li>
+</ul>
+<p class="whitespace-normal break-words">実装後も継続的にモニタリングを行い、問題が発生した場合は迅速に対応することで、構造化データの効果を最大化できます。</p>
+<h2 id="rtoc-24" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">まとめ：AI検索時代の構造化データ戦略</h2>
+<p class="whitespace-normal break-words">AI検索が主流となる2025年、構造化データの実装は「やったほうがいい施策」から「必須の対策」へと変化しています。適切に実装された構造化データは、検索エンジンがWebサイトの内容を正確に理解し、ユーザーに価値ある検索体験を提供するための重要な要素となります。</p>
+<p class="whitespace-normal break-words">この記事でご紹介したJSON-LD形式での実装は、技術的な知識がない方でも段階的に取り組むことができます。まずはFAQPageから始めて、徐々に組織情報や記事情報へと実装範囲を広げることで、着実に検索パフォーマンスの向上を実現できるでしょう。</p>
+<p class="whitespace-normal break-words">構造化データの実装は継続的な改善が重要です。定期的な効果測定と最適化を通じて、AI検索時代に対応した強いWebサイトを構築していきましょう。検索者にとって価値ある体験を提供することが、結果的に検索エンジンからの評価向上にもつながるのです。</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a><span class="tags">SEO · 構造化データ実装 · リッチリザルト · Googleマークアップ · 検索エンジン最適化 · SXO · JSON-LD · AI検索最適化</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-optimization-glossary-essential-terms/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AI最適化用語集：検索マーケティング担当者必携の重要キーワード解説</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/llm-optimized-site-architecture-design-guide-2025/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">LLM対応サイト構造設計完全ガイド【2025年最新版】</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudeの回答完了通知を設定する方法｜効率的な作業環境を構築</title>
+<meta name="description" content="Claude AIを使用中に回答完了の通知を受け取る方法を詳しく解説。ブラウザ通知の設定手順、サウンド通知の活用法、通知設定のトラブルシューティングまで、効率的なAI作業環境の構築に必要な情報を網羅的に紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/claude%E3%81%AE%E5%9B%9E%E7%AD%94%E5%AE%8C%E4%BA%86%E9%80%9A%E7%9F%A5%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%EF%BD%9C%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E4%BD%9C%E6%A5%AD/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claudeの回答完了通知を設定する方法｜効率的な作業環境を構築">
+<meta property="og:description" content="Claude AIを使用中に回答完了の通知を受け取る方法を詳しく解説。ブラウザ通知の設定手順、サウンド通知の活用法、通知設定のトラブルシューティングまで、効率的なAI作業環境の構築に必要な情報を網羅的に紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/claude%E3%81%AE%E5%9B%9E%E7%AD%94%E5%AE%8C%E4%BA%86%E9%80%9A%E7%9F%A5%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%EF%BD%9C%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E4%BD%9C%E6%A5%AD/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E3%81%AE%E5%9B%9E%E7%AD%94%E5%AE%8C%E4%BA%86%E9%80%9A%E7%9F%A5%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%EF%BD%9C%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E4%BD%9C%E6%A5%AD%E7%92%B0%E5%A2%83%E3%82%92%E6%A7%8B%E7%AF%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claudeの回答完了通知を設定する方法｜効率的な作業環境を構築", "datePublished": "2026-03-21T22:00:31+09:00", "dateModified": "2026-03-21T22:00:31+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude%E3%81%AE%E5%9B%9E%E7%AD%94%E5%AE%8C%E4%BA%86%E9%80%9A%E7%9F%A5%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%EF%BD%9C%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E4%BD%9C%E6%A5%AD/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/03/claude%E3%81%AE%E5%9B%9E%E7%AD%94%E5%AE%8C%E4%BA%86%E9%80%9A%E7%9F%A5%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%EF%BD%9C%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E4%BD%9C%E6%A5%AD%E7%92%B0%E5%A2%83%E3%82%92%E6%A7%8B%E7%AF%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-uncategorized"><header class="entry-header"><p class="entry-meta"><time datetime="2026-03-21T22:00:31+09:00">2026年3月21日</time></p><h1>Claudeの回答完了通知を設定する方法｜効率的な作業環境を構築</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/03/claude%E3%81%AE%E5%9B%9E%E7%AD%94%E5%AE%8C%E4%BA%86%E9%80%9A%E7%9F%A5%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%EF%BD%9C%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E4%BD%9C%E6%A5%AD%E7%92%B0%E5%A2%83%E3%82%92%E6%A7%8B%E7%AF%89.jpg" alt="Claudeの回答完了通知を設定する方法｜効率的な作業環境を構築" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude AIを使用中に回答完了の通知を受け取る方法を詳しく解説。ブラウザ通知の設定手順、サウンド通知の活用法、通知設定のトラブルシューティングまで、効率的なAI作業環境の構築に必要な情報を網羅的に紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude通知設定の基本概要</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">Claude通知機能の種類</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">ブラウザ通知の設定手順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">Chrome での設定方法</a></li><li class="rtoc-item"><a href="#rtoc-5">Firefox での設定方法</a></li><li class="rtoc-item"><a href="#rtoc-6">Safari での設定方法</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">モバイル端末での通知設定</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">iOS Safari での設定</a></li><li class="rtoc-item"><a href="#rtoc-9">Android Chrome での設定</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">高度な通知設定とカスタマイズ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">通知の表示時間設定</a></li><li class="rtoc-item"><a href="#rtoc-12">通知音のカスタマイズ</a></li><li class="rtoc-item"><a href="#rtoc-13">優先度設定</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">トラブルシューティング</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">通知が表示されない場合</a></li><li class="rtoc-item"><a href="#rtoc-16">通知が遅延する場合</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">生産性向上のための活用方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-18">マルチタスク環境での活用</a></li><li class="rtoc-item"><a href="#rtoc-19">ワークフロー統合</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">セキュリティと プライバシー考慮事項</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">通知内容のプライバシー</a></li><li class="rtoc-item"><a href="#rtoc-22">企業環境での運用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-23">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude通知設定の基本概要</h2>
+<p>Claude AIを効率的に活用するためには、回答完了の通知機能を適切に設定することが重要です。特に長文生成や複雑な質問を投げかける際、回答完了まで時間がかかる場合があります。この間、他の作業を行いながらClaude の回答を待つことができれば、生産性が大幅に向上します。<br>
+現在のClaude（Claude.ai）では、デフォルトで視覚的な通知機能が実装されていますが、ユーザーの環境や設定によって通知の受け取り方は異なります。本記事では、これらの通知機能を最大限活用する方法について詳しく解説します。</p>
+<h3 id="rtoc-2">Claude通知機能の種類</h3>
+<p>Claudeの通知機能は主に以下の種類があります：<br>
+<strong>ブラウザ通知</strong><br>
+ブラウザのプッシュ通知機能を活用した通知です。Claude が回答を完了すると、デスクトップやモバイル端末の通知エリアに通知が表示されます。<br>
+<strong>視覚的通知</strong><br>
+ブラウザのタブタイトルの変更やファビコンの変更による通知です。ブラウザのタブを見ることで、回答の完了状況を確認できます。<br>
+<strong>サウンド通知</strong><br>
+一部のブラウザ環境では、回答完了時にサウンド通知を受け取ることも可能です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E9%80%9A%E7%9F%A5%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%89%8B%E9%A0%86.jpg" alt="ブラウザ通知の設定手順" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ブラウザ通知の設定手順</h2>
+<h3 id="rtoc-4">Chrome での設定方法</h3>
+<p>Chrome ブラウザでClaude の通知を有効にする手順は以下の通りです：<br>
+1. Claude.ai にアクセスし、ログインを完了させます<br>
+2. ブラウザのアドレスバー左側にある鍵マークまたは情報アイコンをクリック<br>
+3. 「通知」の項目を探し、「許可」に設定します<br>
+4. 設定変更後、ページを再読み込みして設定を反映させます<br>
+より詳細な設定を行いたい場合は：<br>
+1. Chrome の設定メニュー（三点リーダーアイコン）を開きます<br>
+2. 「設定」→「プライバシーとセキュリティ」→「サイトの設定」を選択<br>
+3. 「通知」の項目をクリック<br>
+4. 「通知の送信を許可するサイト」にclaude.ai を追加</p>
+<h3 id="rtoc-5">Firefox での設定方法</h3>
+<p>Firefox での通知設定は以下の手順で行います：<br>
+1. Claude.ai にアクセス後、アドレスバー左側の盾アイコンをクリック<br>
+2. 「通知」の設定を「許可」に変更<br>
+3. または、Firefox メニューから「設定」→「プライバシーとセキュリティ」を選択<br>
+4. 「許可設定」セクションの「通知」横の「設定」ボタンをクリック<br>
+5. claude.ai のドメインを追加し、「許可」に設定</p>
+<h3 id="rtoc-6">Safari での設定方法</h3>
+<p>macOS のSafari では：<br>
+1. Safari メニューから「Safari」→「設定」を選択<br>
+2. 「ウェブサイト」タブを開き、「通知」を選択<br>
+3. claude.ai を見つけて「許可」に設定<br>
+4. または、サイト訪問時に表示される通知許可のダイアログで「許可」をクリック</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">モバイル端末での通知設定</h2>
+<h3 id="rtoc-8">iOS Safari での設定</h3>
+<p>iOS 端末でSafari を使用している場合：<br>
+1. 「設定」アプリを開きます<br>
+2. 「Safari」→「詳細」→「Webサイトデータ」を確認<br>
+3. claude.ai での通知が許可されているか確認<br>
+4. iOS 16以降では、Safari でもWebプッシュ通知がサポートされています</p>
+<h3 id="rtoc-9">Android Chrome での設定</h3>
+<p>Android端末では：<br>
+1. Chrome アプリの設定メニューを開きます<br>
+2. 「サイトの設定」→「通知」を選択<br>
+3. claude.ai ドメインの通知設定を「許可」に変更<br>
+4. Android の設定から Chrome アプリの通知権限も確認</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E9%AB%98%E5%BA%A6%E3%81%AA%E9%80%9A%E7%9F%A5%E8%A8%AD%E5%AE%9A%E3%81%A8%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA.jpg" alt="高度な通知設定とカスタマイズ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-10" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度な通知設定とカスタマイズ</h2>
+<h3 id="rtoc-11">通知の表示時間設定</h3>
+<p>Windows 環境では、通知の表示時間をカスタマイズできます：<br>
+1. Windows設定から「システム」→「通知とアクション」を選択<br>
+2. 「通知」セクションで表示時間を調整<br>
+3. 重要な通知を見逃さないよう、適切な表示時間を設定</p>
+<h3 id="rtoc-12">通知音のカスタマイズ</h3>
+<p>ブラウザによっては、通知音をカスタマイズできる場合があります：<br>
+1. ブラウザの拡張機能を活用<br>
+2. システム設定での通知音変更<br>
+3. サードパーティツールの活用</p>
+<h3 id="rtoc-13">優先度設定</h3>
+<p>重要な作業でClaude を使用する際は、通知の優先度を高く設定：<br>
+1. Windows の集中モード設定で例外に追加<br>
+2. macOS のおやすみモード設定での例外設定<br>
+3. モバイル端末でのVIP通知設定</p>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティング</h2>
+<h3 id="rtoc-15">通知が表示されない場合</h3>
+<p>通知が正常に表示されない場合の対処法：<br>
+<strong>ブラウザ設定の確認</strong><br>
+- 通知権限が正しく許可されているか確認<br>
+- ブラウザのバージョンが最新かチェック<br>
+- キャッシュとCookie の削除<br>
+<strong>システム設定の確認</strong><br>
+- OS レベルでの通知設定確認<br>
+- ブラウザアプリの通知権限確認<br>
+- セキュリティソフトの設定確認<br>
+<strong>ネットワーク環境の確認</strong><br>
+- 企業ネットワークのファイアウォール設定<br>
+- VPN 接続による影響の確認<br>
+- プロキシ設定の影響確認</p>
+<h3 id="rtoc-16">通知が遅延する場合</h3>
+<p>通知の遅延が発生する場合：<br>
+1. ブラウザのバックグラウンド実行設定確認<br>
+2. 端末の電力管理設定見直し<br>
+3. ネットワーク接続の安定性確認</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E7%94%9F%E7%94%A3%E6%80%A7%E5%90%91%E4%B8%8A%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E6%B4%BB%E7%94%A8%E6%96%B9%E6%B3%95.jpg" alt="生産性向上のための活用方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">生産性向上のための活用方法</h2>
+<h3 id="rtoc-18">マルチタスク環境での活用</h3>
+<p>Claude 通知を活用することで、以下のようなマルチタスク環境を構築できます：<br>
+<strong>デュアルモニター環境</strong><br>
+- メインモニターで他の作業を継続<br>
+- サブモニターでClaude を表示<br>
+- 通知によるタイムリーな確認<br>
+<strong>タブ管理の最適化</strong><br>
+- Claude専用ブラウザウィンドウの設定<br>
+- ピン留め機能の活用<br>
+- 通知による効率的なタブ切り替え</p>
+<h3 id="rtoc-19">ワークフロー統合</h3>
+<p>Claude 通知を既存のワークフローに統合：<br>
+1. プロジェクト管理ツールとの連携<br>
+2. カレンダーアプリでの時間管理<br>
+3. タスク管理ツールでの進捗追跡</p>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティと プライバシー考慮事項</h2>
+<h3 id="rtoc-21">通知内容のプライバシー</h3>
+<p>通知設定時のプライバシー保護：<br>
+- 通知に表示される情報の制御<br>
+- 機密情報を含む会話での注意点<br>
+- 共有端末での通知設定考慮事項</p>
+<h3 id="rtoc-22">企業環境での運用</h3>
+<p>企業環境でClaude 通知を使用する際の注意点：<br>
+1. 情報セキュリティポリシーの確認<br>
+2. ネットワーク管理者との調整<br>
+3. コンプライアンス要件の考慮</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/03/%E3%81%BE%E3%81%A8%E3%82%81-36.jpg" alt="まとめ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-23" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claude の回答完了通知設定は、AI を活用した作業効率向上において重要な要素です。適切な通知設定により、回答待機時間を他の作業に有効活用できるようになります。<br>
+ブラウザごとの設定手順を理解し、自身の作業環境に最適化された通知設定を構築することで、Claude をより効果的に活用できるでしょう。また、トラブルシューティングの知識を身につけることで、通知機能の問題にも迅速に対応できます。<br>
+定期的な設定見直しと、新機能への対応により、常に最適なClaude 利用環境を維持することをおすすめします。</p>
+</div><footer class="entry-footer"><a href="/category/uncategorized/" rel="category tag">Uncategorized</a><span class="tags">Web通知 · AI生成ツール · Claude基本操作 · Claude · 生産性向上 · ブラウザ設定 · 通知設定 · 回答完了 · 作業環境</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E7%89%88%E3%83%80%E3%83%BC%E3%82%AF%E3%83%A2%E3%83%BC%E3%83%89%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95%E3%81%A8%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claudeブラウザ版ダークモードの設定方法と切り替えガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude%E6%B4%BB%E7%94%A8%E8%A1%93%EF%BC%9A%E5%A5%91%E7%B4%84%E6%9B%B8%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%BB%E4%BF%AE%E6%AD%A3%E6%A1%88%E4%BD%9C%E6%88%90%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude活用術：契約書チェック・修正案作成の効果的プロンプト集</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

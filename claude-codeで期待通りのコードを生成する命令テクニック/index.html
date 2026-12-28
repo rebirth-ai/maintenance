@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeで期待通りのコードを生成する命令テクニック完全ガイド</title>
+<meta name="description" content="Claude Codeから期待通りのコードを生成するための具体的な命令テクニックを徹底解説。効果的なプロンプトの書き方、コード品質向上のコツ、実践的な例文まで、開発効率を劇的に改善する方法をプロが伝授します。AI活用でコーディング作業を最適化したい開発者必見の内容です。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7%E6%9C%9F%E5%BE%85%E9%80%9A%E3%82%8A%E3%81%AE%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%91%BD%E4%BB%A4%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Codeで期待通りのコードを生成する命令テクニック完全ガイド">
+<meta property="og:description" content="Claude Codeから期待通りのコードを生成するための具体的な命令テクニックを徹底解説。効果的なプロンプトの書き方、コード品質向上のコツ、実践的な例文まで、開発効率を劇的に改善する方法をプロが伝授します。AI活用でコーディング作業を最適化したい開発者必見の内容です。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7%E6%9C%9F%E5%BE%85%E9%80%9A%E3%82%8A%E3%81%AE%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%91%BD%E4%BB%A4%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7%E6%9C%9F%E5%BE%85%E9%80%9A%E3%82%8A%E3%81%AE%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%91%BD%E4%BB%A4%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeで期待通りのコードを生成する命令テクニック完全ガイド", "datePublished": "2026-02-22T16:09:23+09:00", "dateModified": "2026-02-22T16:09:23+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7%E6%9C%9F%E5%BE%85%E9%80%9A%E3%82%8A%E3%81%AE%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%91%BD%E4%BB%A4%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7%E6%9C%9F%E5%BE%85%E9%80%9A%E3%82%8A%E3%81%AE%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%91%BD%E4%BB%A4%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-22T16:09:23+09:00">2026年2月22日</time></p><h1>Claude Codeで期待通りのコードを生成する命令テクニック完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%A7%E6%9C%9F%E5%BE%85%E9%80%9A%E3%82%8A%E3%81%AE%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%91%BD%E4%BB%A4%E3%83%86%E3%82%AF%E3%83%8B%E3%83%83%E3%82%AF%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="Claude Codeで期待通りのコードを生成する命令テクニック完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeから期待通りのコードを生成するための具体的な命令テクニックを徹底解説。効果的なプロンプトの書き方、コード品質向上のコツ、実践的な例文まで、開発効率を劇的に改善する方法をプロが伝授します。AI活用でコーディング作業を最適化したい開発者必見の内容です。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude Codeの可能性を最大限に引き出すプロンプト戦略</a></li><li class="rtoc-item"><a href="#rtoc-2">基本的なプロンプト構造の設計原則</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">1. コンテキストの明確化</a></li><li class="rtoc-item"><a href="#rtoc-4">2. 機能要件の詳細化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">高品質なコード生成のための高度なテクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">コード品質向上の指示方法</a></li><li class="rtoc-item"><a href="#rtoc-7">テストとドキュメントの統合指示</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">実践的なプロンプト例とその効果</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">Before: 曖昧な指示の例</a></li><li class="rtoc-item"><a href="#rtoc-10">After: 具体的で詳細な指示の例</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">デバッグとコード改善の効果的な指示方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">エラー解決のプロンプト戦略</a></li><li class="rtoc-item"><a href="#rtoc-13">コードリファクタリングの依頼方法</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">プロジェクト規模別のプロンプト戦略</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">小規模プロジェクト向けアプローチ</a></li><li class="rtoc-item"><a href="#rtoc-16">大規模プロジェクト向けアプローチ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">まとめ: Claude Codeを最大限活用するために</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeの可能性を最大限に引き出すプロンプト戦略</h2>
+<p>Claude Codeは優秀なAIコーディングアシスタントですが、その真価を発揮するには適切な命令の与え方が不可欠です。多くの開発者が「思っていたコードと違う」「動作しない」といった課題に直面していますが、これらの問題は実は命令の仕方を改善することで劇的に解決できます。<br>
+効果的なプロンプト設計の核心は、AIに対して人間と同じように詳細で具体的な指示を与えることです。曖昧な指示では曖昧な結果しか得られません。逆に、明確で構造化された命令を与えることで、期待を上回る高品質なコードを生成できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E6%A7%8B%E9%80%A0%E3%81%AE%E8%A8%AD%E8%A8%88%E5%8E%9F%E5%89%87.jpg" alt="基本的なプロンプト構造の設計原則" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">基本的なプロンプト構造の設計原則</h2>
+<h3 id="rtoc-3">1. コンテキストの明確化</h3>
+<p>Claude Codeに最初に伝えるべきは、開発しているプロジェクトの全体像です。単に「ログイン機能を作って」と伝えるのではなく、以下のような情報を含めましょう。<br>
+<strong>プロジェクトの背景</strong>: どのような種類のアプリケーションなのか、誰が使用するのか、主要な機能は何かを明記します。例えば、「ECサイトの管理者向けダッシュボードの一部として、セキュアなログイン機能を実装したい」といった具合です。<br>
+<strong>技術スタックの指定</strong>: 使用する言語、フレームワーク、データベース、ライブラリなどを具体的に列挙します。「React 18、TypeScript、Next.js 14、Prisma ORM、PostgreSQLを使用」のように詳細に指定することで、適切な技術選択でコードが生成されます。<br>
+<strong>制約条件の共有</strong>: パフォーマンス要件、セキュリティ基準、コーディング規約、ファイル構成など、プロジェクト固有の制約を事前に伝えます。</p>
+<h3 id="rtoc-4">2. 機能要件の詳細化</h3>
+<p>機能の説明では、表面的な動作だけでなく、内部的な処理フローまで詳しく記述します。<br>
+<strong>入力と出力の定義</strong>: 関数やAPIが受け取るパラメータの型、形式、必須/任意の区別を明確にし、返却値の構造も詳細に指定します。<br>
+<strong>エラーハンドリングの要件</strong>: どのようなエラーケースを想定し、それぞれに対してどのような処理を行うかを具体的に記述します。バリデーションルール、例外処理の方針、ユーザーへの通知方法なども含めます。<br>
+<strong>業務ロジックの詳細</strong>: 単純な CRUD 操作を超えた複雑な業務ルールがある場合、その詳細なフローチャートや条件分岐を文章で表現します。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高品質なコード生成のための高度なテクニック</h2>
+<h3 id="rtoc-6">コード品質向上の指示方法</h3>
+<p>Claude Codeに品質の高いコードを生成させるには、品質基準を明示的に指定することが重要です。<br>
+<strong>可読性の向上</strong>: 「変数名は意味が分かりやすいものを使用し、関数は単一責任の原則に従って設計してください」「複雑な処理には適切なコメントを付けてください」といった指示を含めます。<br>
+<strong>保守性の確保</strong>: 「将来的な機能拡張を考慮した設計にしてください」「設定値は外部ファイルまたは環境変数から読み込むようにしてください」などの指示により、保守しやすいコードが生成されます。<br>
+<strong>パフォーマンスの最適化</strong>: 「大量データの処理を想定し、メモリ効率を重視した実装にしてください」「データベースクエリの最適化を考慮してください」といった性能面での要求も明記します。</p>
+<h3 id="rtoc-7">テストとドキュメントの統合指示</h3>
+<p>品質の高い開発では、メインのコードと同時にテストコードとドキュメントも必要です。Claude Codeには以下のような指示で包括的な成果物を求めましょう。<br>
+<strong>テストコードの生成</strong>: 「単体テスト、結合テスト、エンドツーエンドテストを含む包括的なテストスイートも同時に生成してください」「テストカバレッジ90%以上を目指し、エッジケースも含めてテストしてください」<br>
+<strong>ドキュメント作成</strong>: 「APIドキュメント、README、インラインコメントを含む完全なドキュメントセットを作成してください」「初心者でも理解できるよう、セットアップ手順と使用例を詳細に記載してください」</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E4%BE%8B%E3%81%A8%E3%81%9D%E3%81%AE%E5%8A%B9%E6%9E%9C.jpg" alt="実践的なプロンプト例とその効果" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的なプロンプト例とその効果</h2>
+<h3 id="rtoc-9">Before: 曖昧な指示の例</h3>
+<p>「ユーザー登録機能を作ってください。Reactを使います。」<br>
+このような曖昧な指示では、Claude Codeは多くの推測に基づいてコードを生成する必要があり、期待と異なる結果になりがちです。</p>
+<h3 id="rtoc-10">After: 具体的で詳細な指示の例</h3>
+<p>「Next.js 14とTypeScriptを使用したユーザー登録機能を実装してください。<br>
+<strong>技術仕様:</strong><br>
+- React Hook Formとzodを使用したバリデーション<br>
+- bcryptによるパスワードハッシュ化<br>
+- Prisma ORMによるデータベース操作<br>
+- JWT認証の実装<br>
+<strong>機能要件:</strong><br>
+1. メールアドレス、パスワード、氏名の入力フィールド<br>
+2. リアルタイムバリデーション（メール形式、パスワード強度チェック）<br>
+3. 重複メールアドレスの検出<br>
+4. 登録成功時の確認メール送信<br>
+5. レスポンシブデザイン対応<br>
+<strong>セキュリティ要件:</strong><br>
+- パスワードは8文字以上、大小文字・数字・記号を含む<br>
+- CSRF攻撃対策<br>
+- レート制限の実装<br>
+<strong>追加要求:</strong><br>
+- エラーハンドリングの充実<br>
+- アクセシビリティ対応<br>
+- Jest/React Testing Libraryによるテストコード<br>
+- 詳細なコメントとドキュメント」<br>
+この詳細な指示により、Claude Codeは期待通りの高品質なコードを生成できます。</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">デバッグとコード改善の効果的な指示方法</h2>
+<h3 id="rtoc-12">エラー解決のプロンプト戦略</h3>
+<p>生成されたコードにエラーがある場合、効果的なデバッグ指示の方法があります。<br>
+<strong>エラー情報の詳細共有</strong>: 「以下のエラーが発生しています」として、完全なエラーメッセージ、スタックトレース、発生条件を詳細に共有します。<br>
+<strong>環境情報の提供</strong>: Node.jsのバージョン、使用しているライブラリのバージョン、OS環境などの技術的な詳細も合わせて伝えます。<br>
+<strong>期待動作の再確認</strong>: 「本来は〇〇の動作を期待していますが、実際は××になっています」として、期待と現実のギャップを明確にします。</p>
+<h3 id="rtoc-13">コードリファクタリングの依頼方法</h3>
+<p>既存のコードを改善したい場合の効果的な指示方法も重要です。<br>
+<strong>改善目標の明確化</strong>: パフォーマンス向上、可読性改善、保守性向上など、具体的な改善目標を設定します。<br>
+<strong>制約条件の共有</strong>: 「既存のAPIとの互換性を保つ必要がある」「特定の関数の呼び出し方法は変更できない」などの制約があれば事前に共有します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E8%A6%8F%E6%A8%A1%E5%88%A5%E3%81%AE%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E6%88%A6%E7%95%A5.jpg" alt="プロジェクト規模別のプロンプト戦略" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">プロジェクト規模別のプロンプト戦略</h2>
+<h3 id="rtoc-15">小規模プロジェクト向けアプローチ</h3>
+<p>個人プロジェクトや小規模な機能開発では、シンプルで実用的なコードを素早く生成することが重要です。<br>
+「プロトタイプレベルの実装で構いません。動作することを最優先し、過度な設計は不要です。ただし、基本的なエラーハンドリングとセキュリティ対策は含めてください。」</p>
+<h3 id="rtoc-16">大規模プロジェクト向けアプローチ</h3>
+<p>企業レベルの大規模開発では、拡張性と保守性を重視した設計が必要です。<br>
+「エンタープライズレベルの品質を想定し、SOLID原則に従った設計にしてください。将来的なチーム開発を考慮し、明確なインターフェース定義と包括的なドキュメントを含めてください。また、CI/CD パイプラインでの自動テスト実行を想定したテスト構成にしてください。」</p>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ: Claude Codeを最大限活用するために</h2>
+<p>Claude Codeから期待通りのコードを生成するための最も重要な原則は「明確で具体的な指示」です。曖昧な要求では曖昧な結果しか得られませんが、詳細で構造化された指示により、プロフェッショナルレベルのコードを生成できます。<br>
+効果的なプロンプト設計には、コンテキストの明確化、技術仕様の詳細化、品質要件の具体化、そして適切なエラーハンドリングの指示が不可欠です。これらのテクニックを習得することで、Claude Codeは単なるコード生成ツールから、開発効率を劇的に向上させる強力なパートナーへと変わります。<br>
+継続的な改善を意識し、生成されたコードの品質を評価し、プロンプトを調整していくことで、より精度の高いコード生成が可能になります。Claude Codeの真の力を引き出し、開発プロジェクトの成功に活用してください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">プロンプト設計 · コーディング技術 · AIプログラミング · Claude Code · 実践テクニック · プログラミング効率化 · コード生成 · AI開発ツール · 開発プロセス · 開発支援AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/mcp%E9%80%A3%E6%90%BA%E3%81%A7%E9%80%B2%E5%8C%96%E3%81%99%E3%82%8Bclaude-code%EF%BC%9A%E9%96%8B%E7%99%BA%E8%80%85%E3%81%AE%E6%9C%AA%E6%9D%A5%E3%82%92%E5%A4%89%E3%81%88%E3%82%8B%E9%9D%A9%E6%96%B0/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">MCP連携で進化するClaude Code：開発者の未来を変える革新技術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code-y%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A7%E5%85%A8%E8%87%AA%E5%8B%95%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%EF%BC%9A%E4%BF%AE%E6%AD%A3%E3%81%BE/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Code -yオプションで全自動プログラミング：修正まで一気に完成</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIでWebサイトのリンク切れを確認するには｜404と転送先を見分ける手順</title>
+<meta name="description" content="AIでWebサイトのリンク切れを確認する手順を解説。404と301などの転送、アクセス制限を区別し、リンク元・HTTP状態・最終URLを記録。AIの分類を人が確かめ、修正後に再検査する方法を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-website-broken-link-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIでWebサイトのリンク切れを確認するには｜404と転送先を見分ける手順">
+<meta property="og:description" content="AIでWebサイトのリンク切れを確認する手順を解説。404と301などの転送、アクセス制限を区別し、リンク元・HTTP状態・最終URLを記録。AIの分類を人が確かめ、修正後に再検査する方法を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-website-broken-link-check/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-website-broken-link-check-3ef89643842d-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIでWebサイトのリンク切れを確認するには｜404と転送先を見分ける手順", "datePublished": "2026-12-05T09:00:00+09:00", "dateModified": "2026-12-04T11:27:12+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-website-broken-link-check/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-website-broken-link-check-3ef89643842d-thumbnail.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-05T09:00:00+09:00">2026年12月5日</time></p><h1>AIでWebサイトのリンク切れを確認するには｜404と転送先を見分ける手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-ai-website-broken-link-check-3ef89643842d-thumbnail.jpg" alt="AIでWebサイトのリンク切れを確認するには｜404と転送先を見分ける手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>AIでWebサイトのリンク切れを確認するには、対象ページとリンク先の一覧を作り、HTTP状態と転送先を取得したうえで、AIに確認候補を分類させます。404だけで削除と決めず、リンク元・遷移先の内容・アクセス制限を人が確かめてから直すのが基本です。</p>
+<p>AIはURLの整理や記録の比較を手伝えますが、ページへ実際に接続できたことや、リンク先が読者の目的に合うことまでは、入力した記録だけで証明できません。まずリンク一覧を作り、事実の取得と判断を分けて進めましょう。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">AIに任せるのは「整理」、接続確認は実測で行う</a></li><li class="rtoc-item"><a href="#rtoc-2">最初に確認対象と終了条件を決める</a></li><li class="rtoc-item"><a href="#rtoc-3">AIへ渡す前に、リンク一覧を整える</a></li><li class="rtoc-item"><a href="#rtoc-4">HTTP状態は「リンク切れ」の確定判定ではない</a></li><li class="rtoc-item"><a href="#rtoc-5">AIには記録の分類と確認項目を頼む</a></li><li class="rtoc-item"><a href="#rtoc-6">架空の例で、分類と修正判断を分ける</a></li><li class="rtoc-item"><a href="#rtoc-7">修正後はリンク元からもう一度たどる</a></li><li class="rtoc-item"><a href="#rtoc-8">リンク切れを直す最後のチェック</a></li><li class="rtoc-item"><a href="#rtoc-9">参考にした公式資料</a></li></ol></div><h2 id="rtoc-1">AIに任せるのは「整理」、接続確認は実測で行う</h2>
+<p>「このサイトのリンク切れを全部見つけて」とAIへ頼んでも、AIが対象ページを巡回したり、現在のHTTP応答を取得したりしたとは限りません。ブラウザーやリンク検査ツールなど、実際にURLへアクセスする手段を別に使い、その結果をAIへ渡す必要があります。</p>
+<p>役割を分けると、AIにはリンク情報の分類、同じURLの重複整理、修正候補の一覧化を任せられます。担当者は、対象範囲の決定、アクセス権の確認、結果の再現、リンク先が期待どおりかの確認、修正の承認を持ちます。<strong>「AIが見つけた」ではなく、どのページをいつ確認した結果か</strong>を記録してください。</p>
+<p>非公開ページや認証が必要なURLを、利用条件が分からない外部サービスへ貼り付けるのは避けます。検査ツールの接続範囲と保存先を確かめ、必要な場合は公開URLだけに絞るか、社内で承認された環境を使います。ログイン情報、Cookie、顧客情報は検査用の一覧に含めません。</p>
+<h2 id="rtoc-2">最初に確認対象と終了条件を決める</h2>
+<p>サイト全体を一度に調べると、対象外のページや同じリンクを何度も確認しやすくなります。最初に、点検するページ、リンクの種類、対象期間、除外条件を決めます。たとえば「会社案内とサービスページの本文にあるリンクを、今週の更新分まで確認する」と定めれば、範囲を説明しやすくなります。</p>
+<p>対象ページは、ページURLだけでなく、公開中か、更新日、担当部署、確認対象にした理由も残します。サイトマップやCMSの公開一覧からURLを集める場合は、非公開・予約・テストページが混ざらないようにします。別ドメインへの遷移や、ログイン後にしか見えないページを調べるときは、権限と利用条件を先に確かめます。</p>
+<p>終わりの条件も先に決めておきます。たとえば「対象にした全ページのリンクが一覧にあり、未確認理由を含めて各行に結果がある」「修正したURLは修正後に再確認した」といった条件です。検査したURL数だけで完了にせず、例外や未確認が残っているかを見える形にします。</p>
+<h2 id="rtoc-3">AIへ渡す前に、リンク一覧を整える</h2>
+<p>点検表は一つのリンクにつき一行にし、最低限「リンク元ページ」「リンクに表示される文字」「リンク先URL」「確認日時」「取得方法」「HTTP状態」「最終到達URL」「メモ」を分けます。リンク先URLが同じでも、リンク元や表示文字が違えば、読者がたどる文脈は異なります。行をまとめる場合も、元のページを追える列を残してください。</p>
+<table>
+<caption>リンク確認表に残す項目と、その理由</caption>
+<thead>
+<tr>
+<th scope="col">項目</th>
+<th scope="col">記録する内容</th>
+<th scope="col">確認できること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">リンク元</th>
+<td>記事・ページのURLと見出し</td>
+<td>どこを直すか、同じリンクの文脈が何か</td>
+</tr>
+<tr>
+<th scope="row">表示文字</th>
+<td>実際のリンク文言</td>
+<td>リンク先との意味のずれ、説明不足</td>
+</tr>
+<tr>
+<th scope="row">取得結果</th>
+<td>確認日時、HTTP状態、最終URL</td>
+<td>その時点での応答と転送の有無</td>
+</tr>
+<tr>
+<th scope="row">人の判定</th>
+<td>再確認、修正、保留、対象外と理由</td>
+<td>AIの分類と実際に行う対応の区別</td>
+</tr>
+</tbody>
+</table>
+<p>URLの一覧だけをAIへ渡すのではなく、リンク元の表示文字も合わせます。「こちら」だけではリンクの目的を判断できないことがあります。Google Search Centralは、Googleがクロール可能なリンクの例として、href属性を持つa要素を示し、リンクテキストが利用者とGoogleに内容を伝えると説明しています。リンク先だけでなく、ページ上でどう案内しているかも確認対象にする理由です。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-website-broken-link-check-cd302d0a1c9b-inline-one.png" alt="対象ページからリンク一覧を作り、HTTP結果の取得、AIによる候補整理、人の確認、修正後の再検査へ進む流れ" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-4">HTTP状態は「リンク切れ」の確定判定ではない</h2>
+<p>HTTP応答は、アクセスした時点のサーバーの返答です。IETFのRFC 9110では、404 Not Foundは要求されたリソースの現在の表現が見つからない、または存在を明らかにしたくない場合に使われる応答として定義されています。一方、301や302などは転送を示す応答です。したがって、404を見ただけで「ページが削除された」と断定したり、転送応答をそのまま失敗扱いにしたりしないでください。</p>
+<table>
+<caption>よく見るHTTP状態と、リンクを直す前の判断</caption>
+<thead>
+<tr>
+<th scope="col">取得結果</th>
+<th scope="col">まず考えること</th>
+<th scope="col">次に行う確認</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">200</th>
+<td>応答は返った</td>
+<td>内容がリンクの意図と合うか、エラー案内だけのページではないかを読む</td>
+</tr>
+<tr>
+<th scope="row">301・302・307・308</th>
+<td>転送先が案内されている</td>
+<td>最終URLとページ内容を確認し、旧URLを更新する必要があるか決める</td>
+</tr>
+<tr>
+<th scope="row">404・410</th>
+<td>そのURLで目的の内容を取得できない可能性</td>
+<td>URLの誤記、削除、移転、リンク元の古さを確認し、代替先か削除かを判断する</td>
+</tr>
+<tr>
+<th scope="row">401・403・429・5xx</th>
+<td>認証・アクセス制限・頻度制限・サーバー側の問題などの可能性</td>
+<td>時間や検査条件を変えて再確認し、リンク切れと確定しない</td>
+</tr>
+</tbody>
+</table>
+<p>「200」でも安心しきれません。URLは応答していても、移転告知、ログイン画面、サイトのトップページに着地していて、元のリンクが約束した情報へ進めないことがあります。逆に、403や一時的な5xxが返ったときは、検査ツールの接続元が拒否された可能性もあります。URLの状態とページ内容を別々に記録しましょう。</p>
+<p>状態コードは変わり得るので、記録には確認日時と検査手段を残します。クロール頻度が高すぎると、相手サイトへ不要な負荷をかけたり、アクセス制限に触れたりするおそれがあります。対象URLだけを必要な頻度で確認し、連続アクセスを避け、再試行は間隔を置いて行います。人が確認する場合も、相手サイトの利用条件に従ってください。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-website-broken-link-check-93dacec8d907-inline-two.png" alt="HTTP応答ごとに内容確認、転送先確認、再試行、削除や代替の判断へ分ける確認表" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-5">AIには記録の分類と確認項目を頼む</h2>
+<p>一覧の準備ができたら、AIへ「原因を断定して修正案を決める」のではなく、行ごとの分類と不足情報の指摘を頼みます。入力には、調査対象の目的、使ってよい分類、断定してはいけない条件を明記します。渡した表にHTTP状態がない行は、AIに想像させず「未確認」に分類させます。</p>
+<p>依頼文の例は次のとおりです。</p>
+<blockquote>
+<p>次の表を、修正候補・転送先の確認・再検査・リンク先の内容確認・対象外に分類してください。根拠は各行にある状態コード、最終URL、リンク元の表示文字だけに限定してください。状態がない、または401・403・429・5xxの行は「未確定」とし、原因や削除を断定しないでください。各行に分類理由と、人が次に確認する作業を一つずつ付けてください。URLの内容を開けた、または問題が直ったとは、記録にない限り書かないでください。</p>
+</blockquote>
+<p>結果を受け取ったら、元の表と件数を照合します。AIがURLを落としていないか、同じリンク元の別リンクをまとめていないか、未確認を「正常」に変えていないかを見ます。回答に新しいURLや原因の説明が出てきても、元の一覧や実際の応答にない情報は採用しません。</p>
+<h2 id="rtoc-6">架空の例で、分類と修正判断を分ける</h2>
+<p>以下は架空/説明用の例で、実際のサイトを検査した結果やAIの実出力ではありません。リンク元に「料金プランはこちら」と表示され、リンク先で404が返った記録をAIへ渡したとします。AIは「修正候補」と整理できますが、担当者はまずURLの入力誤り、リンク先の移転、料金案内の公開場所を確認します。</p>
+<p>もし新しい料金ページが実在し、案内内容も同じなら、元ページのリンク先を新URLに直して再確認します。似た名前のページがあっても、料金や対象プランが異なるなら代替先に選びません。該当する案内が終了していて、後継情報もないなら、リンクを削除するだけでなく、読者が必要な次の行動を取れる説明へ置き換えるかを検討します。</p>
+<p>この例の「404」は検査時点の事実ですが、「削除済み」「移転済み」は別途確認する仮説です。AIの分類と人が確かめた結論を同じ欄に混ぜず、確認した人と判断日も残せば、別の担当者が後から経緯を追えます。</p>
+<h2 id="rtoc-7">修正後はリンク元からもう一度たどる</h2>
+<p>修正したURLを直接開くだけでは、リンク元ページが古いURLのまま残っている場合を見落とします。必ずリンク元ページを再表示し、実際のリンクを選択して、期待したページへ移動するか確かめます。モバイル表示、別の言語ページ、共通フッターなど、影響する場所が複数ある場合は対象範囲を分けて確認します。</p>
+<p>点検記録には、修正前の状態、変更したURL、変更者、修正日、修正後の確認日時、未解決事項を残します。検査レポートを差し替えるだけでなく、CMSの実ページで修正されたことを確認します。予約中の記事や非公開ページは公開状態のページと混同せず、公開前チェックとして別に扱います。</p>
+<p>リンクが見つからなかったページや、権限の都合で確認できなかったURLも、結果から消さないでください。「対象外」「アクセス不可」「再確認待ち」と理由を記録すれば、完了した範囲と残りの作業を分けて引き継げます。定期点検をする場合は、同じ対象範囲と条件で比較できるようにしておきます。</p>
+<h2 id="rtoc-8">リンク切れを直す最後のチェック</h2>
+<p>修正を終える前に、次の点を確認します。</p>
+<ul>
+<li>対象ページと除外したページが記録されている。</li>
+<li>リンク元、表示文字、リンク先、取得日時、HTTP状態、最終URLを行ごとに追える。</li>
+<li>404や転送応答を、理由確認なしに削除・修正の結論へ変えていない。</li>
+<li>アクセス制限や一時障害を、未確認のまま正常・切れたのどちらにも分類していない。</li>
+<li>AIの分類は元データと照合し、未確認事項や新規の推測が混ざっていない。</li>
+<li>修正後にリンク元ページからたどり、リンク先の内容と読者の目的が一致している。</li>
+</ul>
+<p>リンクの技術的な応答だけでなく、表示文字が移動先を説明しているかも確認しましょう。Google Search Centralは、リンクテキストを人と検索エンジンが内容を理解する手掛かりとして説明しています。検索順位が上がると約束するのではなく、利用者が行き先を判断しやすい案内になっているかを基準にします。</p>
+<p>リンクの確認が終わったら、次はサイト内でどのページからどこへ案内するかを整理できます。内部リンクの考え方や設置手順を見直す場合は、<a href="/internal-link-design-strategy-2025/">Re-BIRTHの内部リンク設計の記事</a>を参考に、読者が次に必要とする情報へ進める構成になっているかを確認してください。</p>
+<h2 id="rtoc-9">参考にした公式資料</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable" target="_blank" rel="noopener noreferrer noopener noreferrer">Google Search Central「リンクのベストプラクティス」</a>：クロール可能なリンクの形式と、リンクテキストの役割を確認。</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-404-not-found" target="_blank" rel="noopener noreferrer noopener noreferrer">IETF RFC 9110「HTTP Semantics」</a>：404応答とHTTP状態の意味を確認。</li>
+</ul>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">AI SEO · Google SEO</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-image-alt-text-review/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">AIが作ったaltテキストを公開前に確認するには？画像の役割・事実・文脈を照合する手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-agent-generation-cost-protection/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">画像はできたのに投稿できない。生成費を守る自動投稿の試し方</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

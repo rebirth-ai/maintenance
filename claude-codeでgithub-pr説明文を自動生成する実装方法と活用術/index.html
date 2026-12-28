@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude CodeでGitHub PR説明文を自動生成する実装方法と活用術</title>
+<meta name="description" content="Claude CodeとGitHub APIを活用してプルリクエストの説明文を自動生成する手法を詳しく解説。コード例とベストプラクティスを通じて、開発効率を劇的に向上させる方法をお伝えします。AI技術を使った開発ワークフローの自動化を実現しましょう。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%A7github-pr%E8%AA%AC%E6%98%8E%E6%96%87%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%AE%9F%E8%A3%85%E6%96%B9%E6%B3%95%E3%81%A8%E6%B4%BB%E7%94%A8%E8%A1%93/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude CodeでGitHub PR説明文を自動生成する実装方法と活用術">
+<meta property="og:description" content="Claude CodeとGitHub APIを活用してプルリクエストの説明文を自動生成する手法を詳しく解説。コード例とベストプラクティスを通じて、開発効率を劇的に向上させる方法をお伝えします。AI技術を使った開発ワークフローの自動化を実現しましょう。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%A7github-pr%E8%AA%AC%E6%98%8E%E6%96%87%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%AE%9F%E8%A3%85%E6%96%B9%E6%B3%95%E3%81%A8%E6%B4%BB%E7%94%A8%E8%A1%93/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7github-pr%E8%AA%AC%E6%98%8E%E6%96%87%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%AE%9F%E8%A3%85%E6%96%B9%E6%B3%95%E3%81%A8%E6%B4%BB%E7%94%A8%E8%A1%93.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude CodeでGitHub PR説明文を自動生成する実装方法と活用術", "datePublished": "2026-02-28T19:16:18+09:00", "dateModified": "2026-02-28T19:16:18+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%A7github-pr%E8%AA%AC%E6%98%8E%E6%96%87%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%AE%9F%E8%A3%85%E6%96%B9%E6%B3%95%E3%81%A8%E6%B4%BB%E7%94%A8%E8%A1%93/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%A7github-pr%E8%AA%AC%E6%98%8E%E6%96%87%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%AE%9F%E8%A3%85%E6%96%B9%E6%B3%95%E3%81%A8%E6%B4%BB%E7%94%A8%E8%A1%93.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-28T19:16:18+09:00">2026年2月28日</time></p><h1>Claude CodeでGitHub PR説明文を自動生成する実装方法と活用術</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%A7github-pr%E8%AA%AC%E6%98%8E%E6%96%87%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E5%AE%9F%E8%A3%85%E6%96%B9%E6%B3%95%E3%81%A8%E6%B4%BB%E7%94%A8%E8%A1%93.jpg" alt="Claude CodeでGitHub PR説明文を自動生成する実装方法と活用術" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude CodeとGitHub APIを活用してプルリクエストの説明文を自動生成する手法を詳しく解説。コード例とベストプラクティスを通じて、開発効率を劇的に向上させる方法をお伝えします。AI技術を使った開発ワークフローの自動化を実現しましょう。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude CodeによるGitHub PR自動化の革命</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">なぜPR説明文の自動生成が必要なのか</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">Claude Codeの基本的な実装方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">環境設定と必要なツール</a></li><li class="rtoc-item"><a href="#rtoc-5">コード変更の解析機能</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">高度な自動化機能の実装</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">テンプレートベースの説明文生成</a></li><li class="rtoc-item"><a href="#rtoc-8">品質チェック機能の統合</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">実際の導入事例とワークフロー</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">開発チームでの運用方法</a></li><li class="rtoc-item"><a href="#rtoc-11">CI/CDパイプラインとの統合</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">パフォーマンス最適化とトラブルシューティング</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">レスポンス時間の改善</a></li><li class="rtoc-item"><a href="#rtoc-14">エラーハンドリングとフォールバック</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">セキュリティとプライバシーの考慮事項</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">機密情報の保護</a></li><li class="rtoc-item"><a href="#rtoc-17">アクセス制御と監査ログ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">今後の展望と発展可能性</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-19">AIモデルの進化への対応</a></li><li class="rtoc-item"><a href="#rtoc-20">多言語対応と国際化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-21">まとめ：開発効率の革新的向上</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude CodeによるGitHub PR自動化の革命</h2>
+<p>現代の開発現場において、プルリクエスト（PR）の作成と管理は日常業務の重要な部分を占めています。しかし、詳細な説明文の作成は時間がかかる上に、品質にばらつきが生じることも少なくありません。Claude Codeを活用することで、この課題を根本的に解決し、開発チームの生産性を飛躍的に向上させることが可能です。</p>
+<h3 id="rtoc-2">なぜPR説明文の自動生成が必要なのか</h3>
+<p>開発チームが直面する課題として、以下のような問題があります：<br>
+<strong>時間効率の問題</strong><br>
+開発者は一日に複数のプルリクエストを作成することがあり、それぞれに適切な説明文を書く作業は累積すると相当な時間を消費します。特に、変更内容が複雑な場合や複数のファイルにまたがる修正の場合、包括的な説明を書くのは困難です。<br>
+<strong>品質のばらつき</strong><br>
+チームメンバーによって説明文の詳細度や書き方にばらつきが生じ、レビュアーが内容を理解するのに時間がかかることがあります。また、急いでいる時には説明が不十分になりがちです。<br>
+<strong>一貫性の欠如</strong><br>
+プロジェクト全体でのPR説明文のフォーマットや記載内容に統一感がなく、後から変更履歴を振り返る際に困難を生じることがあります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/claude-code%E3%81%AE%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E5%AE%9F%E8%A3%85%E6%96%B9%E6%B3%95.jpg" alt="Claude Codeの基本的な実装方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeの基本的な実装方法</h2>
+<p>Claude CodeとGitHub APIを組み合わせた自動化システムを構築するための基本的な実装方法を詳しく見ていきましょう。</p>
+<h3 id="rtoc-4">環境設定と必要なツール</h3>
+<p>まず、開発環境を整える必要があります。Python環境でのベーシックな実装から始めましょう。<br>
+必要なライブラリとしては、requestsでGitHub APIとの通信を行い、Claude APIとの連携には専用のSDKを使用します。また、gitリポジトリの情報を取得するためにGitPythonライブラリも活用します。<br>
+基本的な設定ファイルでは、GitHub のパーソナルアクセストークンとClaude APIのキーを安全に管理する必要があります。環境変数として設定することで、セキュリティを保ちながら運用できます。</p>
+<h3 id="rtoc-5">コード変更の解析機能</h3>
+<p>効果的なPR説明文を生成するためには、まずコードの変更内容を正確に解析する必要があります。<br>
+git diffコマンドを使用して変更されたファイルの一覧と具体的な変更内容を取得します。この情報をClaude Codeに渡すことで、変更の意図や影響範囲を理解させることができます。<br>
+ファイルタイプの判定機能も重要です。JavaScript、Python、CSS、HTMLなど、それぞれの言語の特性に応じて解析方法を調整することで、より精度の高い説明文を生成できます。<br>
+変更量の計算も含めることで、小さな修正から大規模なリファクタリングまで、適切なレベルの詳細度で説明文を作成できます。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">高度な自動化機能の実装</h2>
+<h3 id="rtoc-7">テンプレートベースの説明文生成</h3>
+<p>チームやプロジェクトの特性に応じたテンプレートを用意することで、一貫性のある高品質な説明文を自動生成できます。<br>
+機能追加、バグ修正、リファクタリング、ドキュメント更新など、変更の種類に応じて適切なテンプレートを選択する機能を実装します。Claude Codeは変更内容を解析して、最適なテンプレートを自動選択し、具体的な内容を埋め込みます。<br>
+テンプレートには以下の要素を含めることが重要です：<br>
+- 変更の概要と目的<br>
+- 主な変更内容の詳細<br>
+- 影響範囲とリスク評価<br>
+- テスト方法と確認事項<br>
+- 関連するIssueやドキュメントへのリンク</p>
+<h3 id="rtoc-8">品質チェック機能の統合</h3>
+<p>生成された説明文の品質を自動的にチェックする機能も実装できます。<br>
+文字数や必要な項目の有無をチェックし、不足している情報があれば追加で生成するよう促します。また、技術用語の使用頻度や説明の分かりやすさを評価し、必要に応じて書き直しを行います。<br>
+コード変更と説明文の整合性もチェックします。実際の変更内容と説明文に矛盾がないかを確認し、より正確な説明文の生成を支援します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%AE%9F%E9%9A%9B%E3%81%AE%E5%B0%8E%E5%85%A5%E4%BA%8B%E4%BE%8B%E3%81%A8%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BC.jpg" alt="実際の導入事例とワークフロー" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実際の導入事例とワークフロー</h2>
+<h3 id="rtoc-10">開発チームでの運用方法</h3>
+<p>実際の開発チームでこのシステムを導入する場合の具体的なワークフローを紹介します。<br>
+開発者がfeatureブランチで作業を完了した後、PRを作成する際に自動化スクリプトを実行します。スクリプトは変更内容を解析し、Claude Codeに送信して説明文を生成します。<br>
+生成された説明文は開発者が確認・編集できる状態でGitHub上に作成され、必要に応じて手動で調整を加えることができます。これにより、完全自動化と人間の判断のバランスを取ることができます。</p>
+<h3 id="rtoc-11">CI/CDパイプラインとの統合</h3>
+<p>GitHub ActionsやJenkins等のCI/CDツールと統合することで、より効率的な自動化を実現できます。<br>
+PRが作成されたタイミングで自動的にワークフローが動作し、説明文の生成だけでなく、関連するテストの実行やドキュメントの更新も同時に行えます。<br>
+コードレビューのプロセスも自動化の対象となります。Claude Codeは変更内容を分析して、特に注意すべきポイントやレビュー時の観点をレビュアー向けのコメントとして生成できます。</p>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">パフォーマンス最適化とトラブルシューティング</h2>
+<h3 id="rtoc-13">レスポンス時間の改善</h3>
+<p>大規模なコードベースでの運用時には、処理時間の最適化が重要になります。<br>
+差分の前処理を行い、重要な変更部分に焦点を当てることで、Claude Codeへの送信データ量を削減できます。また、キャッシュ機能を実装して、類似の変更パターンに対しては過去の結果を参考にすることで処理速度を向上させます。<br>
+並列処理の導入も効果的です。複数のファイルの変更を同時に解析し、結果をマージすることで全体の処理時間を短縮できます。</p>
+<h3 id="rtoc-14">エラーハンドリングとフォールバック</h3>
+<p>システムの安定性を保つため、適切なエラーハンドリング機能を実装します。<br>
+Claude APIが利用できない場合や、GitHub APIでエラーが発生した場合のフォールバック機能を用意します。基本的なテンプレートベースの説明文生成や、過去の類似PRからの推薦機能などが考えられます。<br>
+ネットワーク問題やレート制限への対応も重要です。リトライ機能や段階的なバックオフ機能を実装することで、一時的な問題に対して堅牢性を持たせることができます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%81%A8%E3%83%97%E3%83%A9%E3%82%A4%E3%83%90%E3%82%B7%E3%83%BC%E3%81%AE%E8%80%83%E6%85%AE%E4%BA%8B%E9%A0%85-4.jpg" alt="セキュリティとプライバシーの考慮事項" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティとプライバシーの考慮事項</h2>
+<h3 id="rtoc-16">機密情報の保護</h3>
+<p>企業環境での導入時には、ソースコードや機密情報の取り扱いに特別な注意が必要です。<br>
+コード内容をClaude APIに送信する前に、機密情報やAPIキー、パスワードなどの情報をフィルタリングする機能を実装します。正規表現やパターンマッチングを使用して、センシティブな情報を自動的に除外または匿名化します。<br>
+オンプレミス環境での運用も検討事項の一つです。セキュリティ要件が厳しい組織では、ローカル環境でのAIモデルの実行を検討する必要があります。</p>
+<h3 id="rtoc-17">アクセス制御と監査ログ</h3>
+<p>システムの利用状況を適切に監視し、不正な利用を防ぐための機能も重要です。<br>
+ユーザー認証機能を実装し、チームメンバーのみがシステムを利用できるようにします。また、すべての操作について詳細なログを記録し、後から監査できるようにします。<br>
+生成された説明文の品質や利用頻度についてもメトリクスを収集し、システムの改善に活用します。</p>
+<h2 id="rtoc-18" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">今後の展望と発展可能性</h2>
+<h3 id="rtoc-19">AIモデルの進化への対応</h3>
+<p>Claude Codeは継続的に進化しており、新しい機能やより高精度な解析能力が追加されています。<br>
+既存のシステムをモジュラー設計にすることで、新しいAIモデルへの移行や複数モデルの組み合わせ利用が容易になります。A/Bテスト機能を実装して、異なるモデルの性能を比較評価することも重要です。</p>
+<h3 id="rtoc-20">多言語対応と国際化</h3>
+<p>グローバルな開発チームでの利用を考慮し、多言語対応機能の実装も検討できます。<br>
+開発者の言語設定に応じて、適切な言語で説明文を生成する機能や、技術用語については英語を維持しつつ説明部分を現地語化する機能などが考えられます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%81%BE%E3%81%A8%E3%82%81%EF%BC%9A%E9%96%8B%E7%99%BA%E5%8A%B9%E7%8E%87%E3%81%AE%E9%9D%A9%E6%96%B0%E7%9A%84%E5%90%91%E4%B8%8A.jpg" alt="まとめ：開発効率の革新的向上" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-21" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ：開発効率の革新的向上</h2>
+<p>Claude CodeによるGitHub PR説明文の自動生成は、単なる時間節約以上の価値を提供します。一貫性のある高品質な説明文により、チーム全体のコミュニケーションが改善され、コードレビューの効率も向上します。<br>
+実装時には段階的なアプローチを取ることが重要です。まず基本的な自動生成機能から始めて、チームのフィードバックを取り入れながら機能を拡張していくことで、組織に最適化されたシステムを構築できます。<br>
+セキュリティとプライバシーの考慮事項を適切に対応し、継続的な改善を行うことで、長期的に価値のあるツールとして活用できるでしょう。AI技術の進歩とともに、さらに高度な自動化機能の実現も期待できます。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">ワークフロー自動化 · PR自動化 · プルリクエスト · ソフトウェア開発 · コードレビュー · AI活用 · 開発効率化 · 説明文生成 · Claude Code · GitHub API</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%A7%E3%82%B3%E3%83%9F%E3%83%83%E3%83%88%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%EF%BC%81%E9%96%8B%E7%99%BA%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%AE/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Codeでコミットメッセージ自動生成！開発効率化の完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%81%A7%E5%AE%9F%E7%8F%BE%E3%81%99%E3%82%8B%E5%AE%9A%E6%9C%9F%E7%9A%84%E3%81%AA%E3%82%B3%E3%83%BC%E3%83%89%E3%83%A1%E3%83%B3%E3%83%86%E3%83%8A%E3%83%B3%E3%82%B9%E8%87%AA%E5%8B%95%E5%8C%96/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Codeで実現する定期的なコードメンテナンス自動化術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

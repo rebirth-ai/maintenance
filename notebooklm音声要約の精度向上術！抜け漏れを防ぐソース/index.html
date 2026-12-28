@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLM音声要約の精度向上術！抜け漏れを防ぐソース最適化法</title>
+<meta name="description" content="NotebookLMの音声解説機能で要約精度を向上させる方法を徹底解説。ソースの準備から構造化まで、抜け漏れを防ぐ具体的なテクニックを紹介します。重要ポイントの見落としを最小限に抑え、より価値の高い音声コンテンツを生成するためのノウハウが満載です。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E9%9F%B3%E5%A3%B0%E8%A6%81%E7%B4%84%E3%81%AE%E7%B2%BE%E5%BA%A6%E5%90%91%E4%B8%8A%E8%A1%93%EF%BC%81%E6%8A%9C%E3%81%91%E6%BC%8F%E3%82%8C%E3%82%92%E9%98%B2%E3%81%90%E3%82%BD%E3%83%BC%E3%82%B9/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLM音声要約の精度向上術！抜け漏れを防ぐソース最適化法">
+<meta property="og:description" content="NotebookLMの音声解説機能で要約精度を向上させる方法を徹底解説。ソースの準備から構造化まで、抜け漏れを防ぐ具体的なテクニックを紹介します。重要ポイントの見落としを最小限に抑え、より価値の高い音声コンテンツを生成するためのノウハウが満載です。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E9%9F%B3%E5%A3%B0%E8%A6%81%E7%B4%84%E3%81%AE%E7%B2%BE%E5%BA%A6%E5%90%91%E4%B8%8A%E8%A1%93%EF%BC%81%E6%8A%9C%E3%81%91%E6%BC%8F%E3%82%8C%E3%82%92%E9%98%B2%E3%81%90%E3%82%BD%E3%83%BC%E3%82%B9/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E9%9F%B3%E5%A3%B0%E8%A6%81%E7%B4%84%E3%81%AE%E7%B2%BE%E5%BA%A6%E5%90%91%E4%B8%8A%E8%A1%93%EF%BC%81%E6%8A%9C%E3%81%91%E6%BC%8F%E3%82%8C%E3%82%92%E9%98%B2%E3%81%90%E3%82%BD%E3%83%BC%E3%82%B9%E6%9C%80%E9%81%A9%E5%8C%96%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLM音声要約の精度向上術！抜け漏れを防ぐソース最適化法", "datePublished": "2026-01-19T17:28:04+09:00", "dateModified": "2026-01-19T17:28:04+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E9%9F%B3%E5%A3%B0%E8%A6%81%E7%B4%84%E3%81%AE%E7%B2%BE%E5%BA%A6%E5%90%91%E4%B8%8A%E8%A1%93%EF%BC%81%E6%8A%9C%E3%81%91%E6%BC%8F%E3%82%8C%E3%82%92%E9%98%B2%E3%81%90%E3%82%BD%E3%83%BC%E3%82%B9/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E9%9F%B3%E5%A3%B0%E8%A6%81%E7%B4%84%E3%81%AE%E7%B2%BE%E5%BA%A6%E5%90%91%E4%B8%8A%E8%A1%93%EF%BC%81%E6%8A%9C%E3%81%91%E6%BC%8F%E3%82%8C%E3%82%92%E9%98%B2%E3%81%90%E3%82%BD%E3%83%BC%E3%82%B9%E6%9C%80%E9%81%A9%E5%8C%96%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-19T17:28:04+09:00">2026年1月19日</time></p><h1>NotebookLM音声要約の精度向上術！抜け漏れを防ぐソース最適化法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm%E9%9F%B3%E5%A3%B0%E8%A6%81%E7%B4%84%E3%81%AE%E7%B2%BE%E5%BA%A6%E5%90%91%E4%B8%8A%E8%A1%93%EF%BC%81%E6%8A%9C%E3%81%91%E6%BC%8F%E3%82%8C%E3%82%92%E9%98%B2%E3%81%90%E3%82%BD%E3%83%BC%E3%82%B9%E6%9C%80%E9%81%A9%E5%8C%96%E6%B3%95.jpg" alt="NotebookLM音声要約の精度向上術！抜け漏れを防ぐソース最適化法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMの音声解説機能で要約精度を向上させる方法を徹底解説。ソースの準備から構造化まで、抜け漏れを防ぐ具体的なテクニックを紹介します。重要ポイントの見落としを最小限に抑え、より価値の高い音声コンテンツを生成するためのノウハウが満載です。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLM音声要約の現状と課題</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">音声要約における一般的な抜け漏れパターン</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">ソース準備の最適化戦略</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">情報階層の明確化</a></li><li class="rtoc-item"><a href="#rtoc-5">ソース文書の構成テクニック</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">複数ソースの戦略的活用法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">ソースの役割分担設計</a></li><li class="rtoc-item"><a href="#rtoc-8">ソース間の整合性確保</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">重要ポイントの強調手法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">テキスト強調の効果的活用</a></li><li class="rtoc-item"><a href="#rtoc-11">文章構造による強調</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">文書構造の最適化テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">論理的な情報配置</a></li><li class="rtoc-item"><a href="#rtoc-14">セクション間の連携強化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">実践的な検証と改善方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">要約品質の評価指標</a></li><li class="rtoc-item"><a href="#rtoc-17">改善のためのフィードバックループ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLM音声要約の現状と課題</h2>
+<p>NotebookLMの音声解説機能（Audio Studio）は、膨大な資料を短時間で理解できる革新的なツールとして注目を集めています。しかし、実際に使用してみると「重要な情報が抜け落ちている」「優先順位が想定と違う」といった課題に直面することも少なくありません。<br>
+これらの問題の多くは、AIがソース情報をどのように解釈し、要約するかという仕組みを理解していないことに起因します。NotebookLMは単純にテキストを読み上げるのではなく、複数のソースから情報を統合し、独自の判断で重要度を決定して音声コンテンツを生成しています。</p>
+<h3 id="rtoc-2">音声要約における一般的な抜け漏れパターン</h3>
+<p><strong>1. 数値データの軽視</strong><br>
+具体的な統計情報や定量的なデータが省略されがちです。特にグラフや表形式のデータは、テキスト化された際に重要性が正しく伝わらない場合があります。<br>
+<strong>2. 文脈の欠落</strong><br>
+前後の関係性や因果関係が不明確になり、結論だけが強調されて背景情報が省略されることがあります。<br>
+<strong>3. 専門用語の説明不足</strong><br>
+業界特有の用語や概念について、十分な説明がなされずに進んでしまうケースが見られます。<br>
+<strong>4. 時系列情報の混乱</strong><br>
+複数の時期にわたる情報が混在する場合、時間軸が曖昧になることがあります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%82%BD%E3%83%BC%E3%82%B9%E6%BA%96%E5%82%99%E3%81%AE%E6%9C%80%E9%81%A9%E5%8C%96%E6%88%A6%E7%95%A5.jpg" alt="ソース準備の最適化戦略" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">ソース準備の最適化戦略</h2>
+<p>要約精度を向上させるには、NotebookLMに投入するソース資料の準備段階が極めて重要です。以下の戦略的アプローチを実践することで、抜け漏れを大幅に削減できます。</p>
+<h3 id="rtoc-4">情報階層の明確化</h3>
+<p><strong>見出し構造の最適化</strong><br>
+ソース文書の見出し構造を明確にすることで、AIが情報の重要度を正しく判断しやすくなります。H1、H2、H3といった階層を適切に設定し、各セクションの関係性を明示しましょう。<br>
+重要な情報ほど上位の見出しレベルに配置し、補足情報や詳細は下位レベルに整理します。この構造化により、NotebookLMは優先順位を正確に把握し、音声要約での取捨選択をより適切に行えます。<br>
+<strong>キーワードの戦略的配置</strong><br>
+音声要約で必ず触れてほしい重要なポイントは、文書の冒頭や各章の最初の段落に配置します。AIは文書の構造を解析する際、これらの位置にある情報を重要視する傾向があります。</p>
+<h3 id="rtoc-5">ソース文書の構成テクニック</h3>
+<p><strong>要約ブロックの挿入</strong><br>
+各章や重要なセクションの最後に、そのセクションのポイントをまとめた要約ブロックを設けます。これにより、AIが各部分の核心を正確に把握し、音声要約に反映させやすくなります。<br>
+<strong>関連性の明示</strong><br>
+異なるトピック間の関係性を明確に記述します。「これは前述の○○と関連しており」「次の点は△△の具体例です」といった接続表現を積極的に使用することで、情報の関連性が音声要約でも保持されます。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">複数ソースの戦略的活用法</h2>
+<p>NotebookLMの真価は、複数のソース文書を統合して包括的な要約を生成できることにあります。この機能を最大限活用するための手法をご紹介します。</p>
+<h3 id="rtoc-7">ソースの役割分担設計</h3>
+<p><strong>メインソース</strong><br>
+最も重要な情報を含む中核的な文書を1つ選定します。このソースは情報の骨格となるため、構造が明確で論理的に整理されている必要があります。<br>
+<strong>補完ソース</strong><br>
+メインソースでは不足している詳細情報や具体例を提供するソースを追加します。データ集、事例集、関連資料などがこれに該当します。<br>
+<strong>背景ソース</strong><br>
+基礎知識や業界動向など、理解を深めるための背景情報を含むソースを配置します。これにより、音声要約でも適切な文脈説明が行われます。</p>
+<h3 id="rtoc-8">ソース間の整合性確保</h3>
+<p><strong>用語の統一</strong><br>
+同じ概念を指す用語は、すべてのソース間で統一します。異なる表現が混在すると、AIが別々の概念として認識し、要約の一貫性が損なわれる可能性があります。<br>
+<strong>情報の重複管理</strong><br>
+複数のソースで同じ情報が重複している場合、最も詳細で正確なバージョンを残し、他は削除または簡略化します。重複情報は要約の質を低下させる要因となります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E9%87%8D%E8%A6%81%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%81%AE%E5%BC%B7%E8%AA%BF%E6%89%8B%E6%B3%95.jpg" alt="重要ポイントの強調手法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">重要ポイントの強調手法</h2>
+<p>NotebookLMに重要な情報を確実に認識させ、音声要約に反映させるための具体的手法をご説明します。</p>
+<h3 id="rtoc-10">テキスト強調の効果的活用</h3>
+<p><strong>太字・斜体の戦略的使用</strong><br>
+絶対に外してはならないキーポイントには太字を適用します。ただし、多用すると効果が薄れるため、本当に重要な箇所のみに限定しましょう。<br>
+補足的に重要な情報には斜体を使用し、強調レベルに階層を設けることで、AIが優先順位を正しく判断できます。<br>
+<strong>リスト形式の活用</strong><br>
+重要な要素を箇条書きやナンバリングリストで整理します。これにより、AIは各要素を個別に認識し、音声要約でも漏れなく言及する可能性が高まります。</p>
+<h3 id="rtoc-11">文章構造による強調</h3>
+<p><strong>要点先出し方式</strong><br>
+各段落や章で最も重要な結論を最初に述べ、その後に説明や根拠を展開します。この構造により、AIは要点を正確に把握し、適切に要約できます。<br>
+<strong>重要度の明示的表現</strong><br>
+「最も重要な点は」「特に注目すべきは」「絶対に忘れてはならないのは」といった表現を使用して、重要度を明示的に示します。</p>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">文書構造の最適化テクニック</h2>
+<p>効果的な音声要約を生成するための文書構造設計について、詳細なテクニックをご紹介します。</p>
+<h3 id="rtoc-13">論理的な情報配置</h3>
+<p><strong>ピラミッド構造の採用</strong><br>
+最重要情報を頂点とし、詳細情報を下層に配置するピラミッド構造を採用します。この構造により、AIは情報の重要度を直感的に理解し、適切な要約を行えます。<br>
+<strong>PREP法の活用</strong><br>
+Point（要点）、Reason（理由）、Example（具体例）、Point（要点の再確認）の順序で情報を整理します。この手法により、論理的な流れが明確になり、音声要約でも筋の通った説明が生成されます。</p>
+<h3 id="rtoc-14">セクション間の連携強化</h3>
+<p><strong>導入部の充実</strong><br>
+各セクションの冒頭で、そのセクションの目的と全体における位置づけを明確に説明します。これにより、AIは文脈を正しく理解し、適切な要約を生成できます。<br>
+<strong>まとめの戦略的配置</strong><br>
+重要なセクションの最後には、必ずそのセクションの要点をまとめた段落を設けます。この習慣により、AIが各セクションの核心を確実に把握できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA%E6%A4%9C%E8%A8%BC%E3%81%A8%E6%94%B9%E5%96%84%E6%96%B9%E6%B3%95.jpg" alt="実践的な検証と改善方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的な検証と改善方法</h2>
+<p>NotebookLMで生成された音声要約の質を評価し、継続的に改善するための方法論をご説明します。</p>
+<h3 id="rtoc-16">要約品質の評価指標</h3>
+<p><strong>網羅性の確認</strong><br>
+重要ポイントが漏れなく含まれているかをチェックリスト形式で確認します。事前に「絶対に含まれるべき要素」のリストを作成し、音声要約と照合します。<br>
+<strong>正確性の検証</strong><br>
+数値データ、日付、固有名詞などの事実情報が正確に伝達されているかを確認します。特に定量的な情報は、音声要約で省略されがちな要素です。<br>
+<strong>論理性の評価</strong><br>
+因果関係や時系列が適切に表現されているか、論理的な飛躍がないかを評価します。</p>
+<h3 id="rtoc-17">改善のためのフィードバックループ</h3>
+<p><strong>要約結果の分析</strong><br>
+期待した内容が含まれなかった場合、ソース文書のどの部分に問題があったかを特定します。見出しの付け方、強調方法、情報の配置などを見直しましょう。<br>
+<strong>ソース文書の反復改善</strong><br>
+分析結果を基に、ソース文書を修正し、再度音声要約を生成します。この反復プロセスにより、最適なソース構成を見つけることができます。</p>
+<h2 id="rtoc-18" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>NotebookLMの音声要約機能で抜け漏れを防ぎ、高精度な要約を得るためには、AIの特性を理解した戦略的なソース準備が不可欠です。情報の階層化、重要ポイントの明示的な強調、論理的な文書構造の構築を通じて、意図した通りの音声コンテンツを生成できるようになります。<br>
+今回ご紹介したテクニックは、単体で使用するよりも組み合わせることで、より大きな効果を発揮します。継続的な検証と改善を通じて、あなた独自の最適なソース作成手法を確立してください。<br>
+適切に準備されたソースから生成される音声要約は、情報の理解促進と学習効率の向上に大きく貢献します。ぜひ実践的に活用し、NotebookLMの可能性を最大限引き出してください。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">音声要約 · 抜け漏れ防止 · ソース最適化 · AI生成ツール · コンテンツ生成 · 文書構造 · Studio機能 · 要約精度 · NotebookLM · 情報整理</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7%E8%A4%87%E6%95%B0%E4%BA%BA%E3%81%AE%E4%BC%9A%E8%A9%B1%E5%BD%A2%E5%BC%8F%E9%9F%B3%E5%A3%B0%E3%82%92%E4%BD%9C%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8%E6%B4%BB%E7%94%A8%E8%A1%93/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMで複数人の会話形式音声を作る方法と活用術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%A7%E9%9D%A9%E6%96%B0%E7%9A%84%E3%81%AA%E8%8B%B1%E8%AA%9E%E3%83%AA%E3%82%B9%E3%83%8B%E3%83%B3%E3%82%B0%E6%95%99%E6%9D%90%E3%82%92%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMで革新的な英語リスニング教材を作成する方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

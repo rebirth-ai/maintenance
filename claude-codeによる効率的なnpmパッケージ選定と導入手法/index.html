@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Codeによる効率的なnpmパッケージ選定と導入手法</title>
+<meta name="description" content="Claude CodeのAI機能を活用したフロントエンド開発におけるnpmパッケージの選定から導入まで、開発効率を大幅に向上させる実践的な手法を詳しく解説します。パッケージ管理の課題解決から自動化まで、実務で使えるノウハウが満載です。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code%E3%81%AB%E3%82%88%E3%82%8B%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AAnpm%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E9%81%B8%E5%AE%9A%E3%81%A8%E5%B0%8E%E5%85%A5%E6%89%8B%E6%B3%95/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Codeによる効率的なnpmパッケージ選定と導入手法">
+<meta property="og:description" content="Claude CodeのAI機能を活用したフロントエンド開発におけるnpmパッケージの選定から導入まで、開発効率を大幅に向上させる実践的な手法を詳しく解説します。パッケージ管理の課題解決から自動化まで、実務で使えるノウハウが満載です。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code%E3%81%AB%E3%82%88%E3%82%8B%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AAnpm%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E9%81%B8%E5%AE%9A%E3%81%A8%E5%B0%8E%E5%85%A5%E6%89%8B%E6%B3%95/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%AB%E3%82%88%E3%82%8B%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AAnpm%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E9%81%B8%E5%AE%9A%E3%81%A8%E5%B0%8E%E5%85%A5%E6%89%8B%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeによる効率的なnpmパッケージ選定と導入手法", "datePublished": "2026-02-16T22:00:32+09:00", "dateModified": "2026-02-16T22:00:32+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code%E3%81%AB%E3%82%88%E3%82%8B%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AAnpm%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E9%81%B8%E5%AE%9A%E3%81%A8%E5%B0%8E%E5%85%A5%E6%89%8B%E6%B3%95/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code%E3%81%AB%E3%82%88%E3%82%8B%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AAnpm%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E9%81%B8%E5%AE%9A%E3%81%A8%E5%B0%8E%E5%85%A5%E6%89%8B%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-16T22:00:32+09:00">2026年2月16日</time></p><h1>Claude Codeによる効率的なnpmパッケージ選定と導入手法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code%E3%81%AB%E3%82%88%E3%82%8B%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AAnpm%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E9%81%B8%E5%AE%9A%E3%81%A8%E5%B0%8E%E5%85%A5%E6%89%8B%E6%B3%95.jpg" alt="Claude Codeによる効率的なnpmパッケージ選定と導入手法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude CodeのAI機能を活用したフロントエンド開発におけるnpmパッケージの選定から導入まで、開発効率を大幅に向上させる実践的な手法を詳しく解説します。パッケージ管理の課題解決から自動化まで、実務で使えるノウハウが満載です。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">はじめに：Claude Codeによる開発革命</a></li><li class="rtoc-item"><a href="#rtoc-2">Claude Codeによるパッケージ選定戦略</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">要件分析から始める選定プロセス</a></li><li class="rtoc-item"><a href="#rtoc-4">比較分析とリスク評価</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">効率的な導入プロセスの実装</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">セットアップ自動化の実現</a></li><li class="rtoc-item"><a href="#rtoc-7">依存関係管理の最適化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">パフォーマンス最適化とモニタリング</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">バンドルサイズの最適化</a></li><li class="rtoc-item"><a href="#rtoc-10">パフォーマンス監視の実装</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">セキュリティとコンプライアンス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">セキュリティリスクの評価</a></li><li class="rtoc-item"><a href="#rtoc-13">ライセンス管理の自動化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">継続的改善とメンテナンス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">アップデート戦略の構築</a></li><li class="rtoc-item"><a href="#rtoc-16">チーム知識の共有と標準化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-17">まとめ：Claude Codeがもたらす開発の未来</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">はじめに：Claude Codeによる開発革命</h2>
+<p>フロントエンド開発において、適切なnpmパッケージの選定と導入は、プロジェクトの成功を左右する重要な要素です。Claude Codeの登場により、AIの力を借りてより効率的で確実なパッケージ管理が可能になりました。<br>
+現代の開発現場では、数十万にも上るnpmパッケージの中から最適なものを選択し、適切に導入することが求められています。従来の手動による調査や選定では時間がかかり、さらには互換性の問題やセキュリティリスクの見落としなど、様々な課題が発生していました。<br>
+Claude Codeは、これらの課題を解決し、開発者がより創造的な作業に集中できる環境を提供します。本記事では、実際の開発現場で活用できる具体的な手法を詳しく解説していきます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/claude-code%E3%81%AB%E3%82%88%E3%82%8B%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E9%81%B8%E5%AE%9A%E6%88%A6%E7%95%A5.jpg" alt="Claude Codeによるパッケージ選定戦略" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude Codeによるパッケージ選定戦略</h2>
+<h3 id="rtoc-3">要件分析から始める選定プロセス</h3>
+<p>Claude Codeを活用する際、まず重要なのは要件の明確化です。AIに対して具体的で詳細な要件を伝えることで、より適切な選択肢を得ることができます。<br>
+「React プロジェクトでデータ可視化を行いたい。パフォーマンス重視で、カスタマイズ性が高く、TypeScript サポートがあるライブラリを推薦してください。バンドルサイズは可能な限り小さく、モバイル対応も必要です。」<br>
+このような具体的な要件を提示することで、Claude Codeは以下のような多角的な分析を行います：<br>
+機能要件と非機能要件の分離、パフォーマンス指標の比較、開発チームのスキルレベルとの適合性、長期的なメンテナンス性の評価、ライセンス条件やコミュニティサポートの確認。</p>
+<h3 id="rtoc-4">比較分析とリスク評価</h3>
+<p>Claude Codeの強みは、複数のパッケージを同時に比較分析できる点にあります。従来のように個別に調査する必要がなく、包括的な比較表を瞬時に生成できます。<br>
+例えば、状態管理ライブラリの選定において、Redux、Zustand、Recoil、Jotaiなどの選択肢がある場合、以下の観点で比較分析を行います：<br>
+学習コストとチームの習得容易性、パフォーマンス特性とメモリ使用量、開発者体験とデバッグツールの充実度、TypeScript統合の完成度、コミュニティの活発度と将来性、既存コードベースとの統合コスト。<br>
+この分析により、プロジェクトの特性に最も適したパッケージを選定できます。</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効率的な導入プロセスの実装</h2>
+<h3 id="rtoc-6">セットアップ自動化の実現</h3>
+<p>Claude Codeを活用することで、パッケージの導入作業を大幅に自動化できます。単純なインストールコマンドの実行から、複雑な設定ファイルの生成まで、一連の作業をスクリプト化することが可能です。<br>
+package.jsonの設定最適化、webpack や Vite などのビルドツール設定、TypeScript の型定義設定、ESLint や Prettier の設定調整、テスト環境の構築、CI/CD パイプラインの更新。<br>
+これらの作業をClaude Codeが生成するスクリプトで自動化することにより、人的ミスを減らし、環境構築の時間を大幅に短縮できます。</p>
+<h3 id="rtoc-7">依存関係管理の最適化</h3>
+<p>複数のパッケージを導入する際に発生する依存関係の競合は、開発現場でよく遭遇する問題です。Claude Codeは、これらの問題を事前に予測し、適切な解決策を提示します。<br>
+依存関係のバージョン競合の検出、ピア依存関係の不整合の解決、devDependencies と dependencies の適切な分類、不要な重複パッケージの特定と除去、セキュリティ脆弱性のあるパッケージの検出。<br>
+特に大規模なプロジェクトでは、依存関係の管理が複雑になりがちですが、Claude Codeの支援により、クリーンで保守しやすい構成を維持できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%83%91%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%B3%E3%82%B9%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%A8%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0.jpg" alt="パフォーマンス最適化とモニタリング" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">パフォーマンス最適化とモニタリング</h2>
+<h3 id="rtoc-9">バンドルサイズの最適化</h3>
+<p>フロントエンドアプリケーションにおいて、バンドルサイズは直接的にユーザー体験に影響します。Claude Codeは、パッケージ選定の段階からバンドルサイズを考慮した最適化を提案します。<br>
+Tree-shaking対応パッケージの優先選定、動的インポートによる遅延読み込みの実装、代替パッケージによるサイズ削減の提案、不要な依存関係の除去、重複機能を持つパッケージの統合。<br>
+例えば、日付処理ライブラリとして moment.js の代わりに day.js や date-fns を推奨し、具体的なバンドルサイズの削減効果を数値で示すことができます。</p>
+<h3 id="rtoc-10">パフォーマンス監視の実装</h3>
+<p>導入したパッケージが実際にアプリケーションのパフォーマンスに与える影響を継続的に監視することは重要です。Claude Codeは、効果的なモニタリング体制の構築をサポートします。<br>
+Web Vitals の測定実装、バンドル分析ツールの設定、パフォーマンス回帰の検出システム、ユーザー体験指標の追跡、継続的改善のための分析レポート生成。</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティとコンプライアンス</h2>
+<h3 id="rtoc-12">セキュリティリスクの評価</h3>
+<p>npmパッケージの導入において、セキュリティは最重要事項の一つです。Claude Codeは、パッケージのセキュリティ状況を包括的に評価し、リスクを最小化する手法を提示します。<br>
+既知の脆弱性の検出とアップデート推奨、依存関係全体のセキュリティ監査、サプライチェーン攻撃のリスク評価、パッケージメンテナーの信頼性確認、ライセンス条件のコンプライアンスチェック。<br>
+特に企業環境では、セキュリティポリシーへの準拠が必須となるため、これらの評価機能は非常に価値があります。</p>
+<h3 id="rtoc-13">ライセンス管理の自動化</h3>
+<p>オープンソースパッケージを使用する際のライセンス管理は、法的リスクを回避するために重要です。Claude Codeは、ライセンスの種類や制限事項を自動的に分析し、適切な管理手法を提案します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E7%B6%99%E7%B6%9A%E7%9A%84%E6%94%B9%E5%96%84%E3%81%A8%E3%83%A1%E3%83%B3%E3%83%86%E3%83%8A%E3%83%B3%E3%82%B9.jpg" alt="継続的改善とメンテナンス" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">継続的改善とメンテナンス</h2>
+<h3 id="rtoc-15">アップデート戦略の構築</h3>
+<p>パッケージのアップデートは、セキュリティの維持と機能向上のために不可欠ですが、同時に既存機能への影響リスクも伴います。Claude Codeは、安全で効率的なアップデート戦略の構築を支援します。<br>
+セマンティックバージョニングに基づく影響度評価、段階的アップデートの計画立案、後方互換性の確認、テストカバレッジの拡充、ロールバック計画の策定。</p>
+<h3 id="rtoc-16">チーム知識の共有と標準化</h3>
+<p>Claude Codeで蓄積された知見を、チーム全体で活用するための仕組み作りも重要です。パッケージ選定の基準やベストプラクティスを文書化し、継続的な改善サイクルを確立します。</p>
+<h2 id="rtoc-17" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ：Claude Codeがもたらす開発の未来</h2>
+<p>Claude Codeを活用したnpmパッケージの選定と導入は、従来の開発プロセスを大きく変革します。AIの支援により、より迅速で正確な意思決定が可能になり、開発者はより創造的で付加価値の高い作業に集中できるようになります。<br>
+重要なのは、Claude Codeを単なるツールとして使うのではなく、開発チームの知識と経験を補完し、増強する存在として活用することです。継続的な学習と改善を通じて、より良い開発環境を構築していきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">AI開発支援 · TypeScript · 開発効率化 · パフォーマンス最適化 · Claude Code · npmパッケージ · フロントエンド開発 · ライブラリ選定 · JavaScript · セキュリティ</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%A7%E4%BD%9C%E3%82%8B%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E3%82%A8%E3%83%B3%E3%83%89%E6%8F%8F%E7%94%BB%E6%9C%80%E9%81%A9%E5%8C%96%EF%BC%9A%E9%AB%98%E9%80%9F%E5%8C%96%E3%83%86%E3%82%AF/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Codeで作るフロントエンド描画最適化：高速化テクニック完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%81%A7%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AAstorybook%E7%92%B0%E5%A2%83%E3%82%92%E6%A7%8B%E7%AF%89%EF%BC%9A%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E6%A7%8B%E6%88%90%E3%81%A8/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Codeで効率的なStorybook環境を構築：プロジェクト構成と実装手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

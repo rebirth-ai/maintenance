@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIでWebフォームのエラー表示を見直すには｜原因・入力欄・次の操作を照合する</title>
+<meta name="description" content="AIでWebフォームのエラー表示を見直す手順を解説。入力項目・条件・案内文を照合し、AIの提案を草稿として扱いながら実際の再入力や送信動作を人が確認する方法を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-web-form-error-message-review/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIでWebフォームのエラー表示を見直すには｜原因・入力欄・次の操作を照合する">
+<meta property="og:description" content="AIでWebフォームのエラー表示を見直す手順を解説。入力項目・条件・案内文を照合し、AIの提案を草稿として扱いながら実際の再入力や送信動作を人が確認する方法を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-web-form-error-message-review/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-web-form-error-message-review-7e85ed5e8a50-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIでWebフォームのエラー表示を見直すには｜原因・入力欄・次の操作を照合する", "datePublished": "2026-12-04T13:00:00+09:00", "dateModified": "2026-11-27T17:36:15+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-web-form-error-message-review/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Organization", "name": "Re-BIRTH株式会社"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rb-ai-web-form-error-message-review-7e85ed5e8a50-thumbnail.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-04T13:00:00+09:00">2026年12月4日</time></p><h1>AIでWebフォームのエラー表示を見直すには｜原因・入力欄・次の操作を照合する</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rb-ai-web-form-error-message-review-7e85ed5e8a50-thumbnail.jpg" alt="AIでWebフォームのエラー表示を見直すには｜原因・入力欄・次の操作を照合する" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>AIでWebフォームのエラー表示を見直すときは、入力項目・受け付ける条件・エラー時の文面を一緒に渡し、「どの項目で、何が合わず、次に何をすればよいか」が伝わるかを点検します。AIの案は草稿として扱い、担当者が実際の画面と再入力の動作を確かめてから反映してください。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">「正しく入力してください」だけでは、直し方が分からない</a></li><li class="rtoc-item"><a href="#rtoc-2">AIに渡す前に、フォームの条件を短く整理する</a></li><li class="rtoc-item"><a href="#rtoc-3">5段階で文案を点検する</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">1. 利用者が見ている文言をそのまま控える</a></li><li class="rtoc-item"><a href="#rtoc-5">2. 条件と表示の食い違いを探す</a></li><li class="rtoc-item"><a href="#rtoc-6">3. エラー文に「欄・原因・次の操作」があるか見る</a></li><li class="rtoc-item"><a href="#rtoc-7">4. 短くても、必要な条件を削らない</a></li><li class="rtoc-item"><a href="#rtoc-8">5. 直した後の動作を人が確かめる</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">架空のフォームで考える、案内文の直し方</a></li><li class="rtoc-item"><a href="#rtoc-10">入力規則と画面の動作は、別々に確認する</a></li><li class="rtoc-item"><a href="#rtoc-11">AIへ渡す依頼文のひな型</a></li><li class="rtoc-item"><a href="#rtoc-12">反映前の最終確認</a></li></ol></div><h2 id="rtoc-1">「正しく入力してください」だけでは、直し方が分からない</h2>
+<p>フォームで送信に失敗した人が知りたいのは、失敗した事実だけではありません。どの欄を見直すのか、何が条件に合わなかったのか、どの形に直せば次へ進めるのかが必要です。「入力内容に誤りがあります」だけの表示では、複数の欄のどこが問題かを探させてしまいます。</p>
+<p>エラー表示は、フォームを作った側が利用者へ返す作業案内です。短くするだけでなく、対象の欄と次の操作が結び付いているかを見ます。たとえばメールアドレス欄なら「メールアドレスの形式をご確認ください。例：name@example.com」のように、対象と修正の方向を示せます。ただし、実際にどの形式を受け付けるかは、そのフォームの仕様に合わせてください。</p>
+<p>AIへ任せるのは、項目と条件を読み取ったうえで、文案の不足や矛盾を指摘するところまでです。どの入力で本当にエラーになるか、送信後に入力が保持されるか、スマートフォンでも案内に気づけるかは、実ページを操作して確かめます。</p>
+<h2 id="rtoc-2">AIに渡す前に、フォームの条件を短く整理する</h2>
+<p>AIに文面だけを見せると、フォームが受け付ける条件を知らないまま、もっともらしい案を作るおそれがあります。先に、どの利用者が何を入力するフォームなのか、必須欄と任意欄、許可する形式、送信前後の流れを確認してください。条件が決まっていない欄は「未確定」と明記し、AIに補完させないのが安全です。</p>
+<ul>
+<li>項目名と画面上のラベル：例「メールアドレス」</li>
+<li>必須か任意か：任意欄で未入力をエラー扱いしない</li>
+<li>受け付ける条件：許可する書式、文字数、ファイル形式など</li>
+<li>現在の案内文：送信前の説明と、エラー時の表示を分ける</li>
+<li>次にできる操作：入力を直す、別の方法で連絡する、担当へ問い合わせる</li>
+</ul>
+<p>実在の顧客情報や、実際に送られた問い合わせ本文は入力に含めません。例を作る場合は、メールアドレスや氏名を架空の値に置き換えます。AIへ渡す文章は、作業に必要な条件だけに絞り、フォームの管理画面にある認証情報や非公開の設定値は含めないでください。</p>
+<h2 id="rtoc-3">5段階で文案を点検する</h2>
+<h3 id="rtoc-4">1. 利用者が見ている文言をそのまま控える</h3>
+<p>フォームのラベル、説明、必須表示、エラー文、送信ボタンを項目ごとに並べます。エラー文が画面上のどこに出るか、送信後に表示されるのか入力中に表示されるのかも記録します。スクリーンショットを使う場合は、個人情報や管理画面の情報が写っていないことを確認します。</p>
+<h3 id="rtoc-5">2. 条件と表示の食い違いを探す</h3>
+<p>「任意」と表示した欄が送信時に必須になっていないか、案内文が実際の入力規則と一致しているかを確認します。たとえば半角英数字のみを受け付けるのに、その説明が見つからなければ、エラーが出た後で初めて利用者が知ることになります。AIには仕様と表示文を並べて渡し、矛盾・不足・曖昧な語を項目ごとに挙げるよう依頼します。</p>
+<h3 id="rtoc-6">3. エラー文に「欄・原因・次の操作」があるか見る</h3>
+<p>すべての文面を同じ定型句に置き換えるのではなく、エラーの種類に応じて必要な案内を足します。入力が空、文字数超過、形式違い、送信側の一時的な問題では、利用者が取るべき行動が異なるためです。原因が画面から特定できない場合、原因を断定する文面ではなく、確認できる範囲と問い合わせ先を示します。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-web-form-error-message-review-a9f8c03505bc-inline-one.png" alt="フォームのエラー表示を項目名・原因・次の操作の三点で点検する図" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<h3 id="rtoc-7">4. 短くても、必要な条件を削らない</h3>
+<p>文案を短くする際は、対象の項目名や修正例まで落としていないか確認します。「形式が違います」だけでは、利用者がどの形式を入力すべきか分からない場合があります。一方で、システム内部のコードや利用者に関係のない実装説明は表示しません。AIの候補をそのまま採用せず、文字数よりも次の一手が読み取れるかで決めます。</p>
+<h3 id="rtoc-8">5. 直した後の動作を人が確かめる</h3>
+<p>正常な値だけでなく、未入力、境界値、形式違い、長すぎる入力など、仕様から選んだケースで送信を試します。エラーが対象欄と結び付いているか、キーボード操作でも見つけられるか、修正時にほかの入力が消えないかを確認します。実際のフォームがメール送信やデータ保存を行う場合は、テスト環境や許可されたテストデータを使い、誤送信を防いでください。</p>
+<h2 id="rtoc-9">架空のフォームで考える、案内文の直し方</h2>
+<p>架空の問い合わせフォームを使った説明用の例です。これはAIの実出力でも、実サイトの検証結果でもありません。</p>
+<p>入力条件が「メールアドレス欄は必須、一般的なメール形式を受け付ける」と決まっているのに、エラー文が「正しく入力してください」だけだとします。この文面だけでは、メール欄の問題なのか、別の必須項目なのか判断できません。</p>
+<table>
+<caption>架空例で、入力条件とエラー文を照合する</caption>
+<thead>
+<tr>
+<th scope="col">確認点</th>
+<th scope="col">説明用の入力・表示</th>
+<th scope="col">担当者が決めること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">項目</th>
+<td>メールアドレス（必須）</td>
+<td>ラベルとエラー表示の対象を一致させる</td>
+</tr>
+<tr>
+<th scope="row">条件</th>
+<td>一般的なメール形式を受け付ける</td>
+<td>実装が受け付ける条件を仕様書で確認する</td>
+</tr>
+<tr>
+<th scope="row">現在の文面</th>
+<td>「正しく入力してください」</td>
+<td>対象と修正の方向が不足している</td>
+</tr>
+<tr>
+<th scope="row">改善案</th>
+<td>「メールアドレスの形式をご確認ください」</td>
+<td>実際の条件に合う場合だけ採用し、テストする</td>
+</tr>
+</tbody>
+</table>
+<p>この例の判断は、AIが受け付け条件を決めることではありません。担当者が仕様を確かめ、エラー文が仕様を正確に案内しているかを見ることです。もし実装が許す形式が分からないなら、例のアドレスを文面に足さず、仕様を確認する作業を先にします。</p>
+<h2 id="rtoc-10">入力規則と画面の動作は、別々に確認する</h2>
+<p>HTMLには入力欄の種類や制約を表す仕組みがあり、ブラウザー側で入力値を確認する機能もあります。WHATWGの<a href="https://html.spec.whatwg.org/multipage/forms.html#client-side-form-validation">HTML Standardのフォーム検証に関する節</a>と<a href="https://html.spec.whatwg.org/multipage/input.html#the-input-element">input要素の仕様</a>を参照し、実際に使っている入力欄と設定を照合できます。ただし、文書を読んだだけで自社フォームの実装が正しいと判断することはできません。</p>
+<p>ブラウザーで表示されるエラーと、サーバー側（送信を受け取って処理する仕組み）が受け付ける条件は、区別して点検します。AIがHTML断片や仕様書から指摘できるのは、渡した材料の範囲です。送信先の応答、ネットワーク障害、保存処理、ブラウザーや端末ごとの表示は、画面と実際のテストで確かめてください。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-web-form-error-message-review-5b7d1e335f76-inline-two.png" alt="入力条件の確認からエラー案内、再入力、担当者の動作確認へ進む点検フロー" width="1200" height="800" loading="lazy" decoding="async"></figure>
+<h2 id="rtoc-11">AIへ渡す依頼文のひな型</h2>
+<p>次のように、AIに判断させる範囲と、勝手に補わない条件を指定します。実際の画面やルールに合わせて、角括弧の部分を置き換えてください。</p>
+<blockquote>
+<p>あなたはフォーム文面の確認役です。次の条件と表示文を照合し、①項目名が分かるか、②エラー原因を断定しすぎていないか、③利用者が取る次の操作が分かるか、④必須・任意と受け付け条件に矛盾がないかを表にしてください。条件に書かれていない仕様は推測せず「要確認」としてください。文案を提案する場合は、元の文面・修正案・変更理由を並べ、実際の動作を確認したとは書かないでください。<br>フォームの目的：[説明]<br>入力項目：[項目名、必須/任意]<br>受け付ける条件：[確認済みの条件]<br>現在の案内文：[個人情報を除いた文面]</p>
+</blockquote>
+<p>この依頼文は回答の正しさを保証するものではありません。AIが「要確認」とした条件を人が仕様書や管理者に確認し、提案がある場合も、表示できる長さやフォームの挙動に合わせて調整します。自動で本番の文面を上書きする運用にはせず、変更前後の文面とテスト結果を一緒に記録してください。</p>
+<h2 id="rtoc-12">反映前の最終確認</h2>
+<p>公開前に、必須/任意の表示、入力規則、エラー文、エラーの位置、修正後の再送、入力内容の保持、スマートフォン幅、キーボード操作をチェックリストで確認します。すべての項目で、仕様にない内容をAIが補っていないか、文面が原因を決め付けていないかも見直してください。まだ仕様が決まっていない項目は、文面の完成扱いにせず、担当者と条件を決めるところから進めます。</p>
+<p>フォームの文面を直したら、次は送信後の計測を確かめます。変更前後を比べる準備が必要なら、公開中の<a href="/%E3%80%902025%E5%B9%B4%E6%9C%80%E6%96%B0%E7%89%88%E3%80%91google-analytics-4%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95%EF%BD%9C%E5%88%9D%E5%BF%83%E8%80%85%E5%90%91%E3%81%91%E5%AE%8C%E5%85%A8/">Google Analytics 4の設定方法</a>を入口に、フォーム送信を記録できる設定か、実際のイベント受信まで確認してください。掲載中の記事は基本の確認先として使い、現在の画面や計測条件は最新の公式資料と自社の設定で読み替えます。設定が確認できていない段階で、改善の効果や離脱率の変化を断定しないことが大切です。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">AIエージェント</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>Re-BIRTH株式会社</h3><p>Re-BIRTH株式会社は、その名が示す通り「Birth（創造）」と「Reverse（復活）」という二つの理念を核に、AI技術を通じた新しい価値創造と可能性の復活を追求します。私たちは、テクノロジーの力で埋もれていた潜在能力を呼び覚まし、ビジネスと社会に革新的な変革をもたらすことを目指します。</p>
+</section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-agent-google-post-deduplication/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Googleへの記事紹介をAIに任せるには？既存投稿と1件の公開を照合する</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-image-alt-text-review/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AIが作ったaltテキストを公開前に確認するには？画像の役割・事実・文脈を照合する手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

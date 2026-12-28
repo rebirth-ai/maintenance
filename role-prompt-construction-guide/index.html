@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ロールプロンプトの作り方｜役割・担当範囲・出力を分ける - Re-BIRTH株式会社</title>
+<meta name="description" content="ロールプロンプトの作り方を、役割、作業、材料、判断の範囲、出力に分けて解説。原文と修正版の条件を点検する架空の入力例、チャットとAPI設定の違い、役割の有無を比較するときの確認項目を紹介します。精度向上や専門家の監修を保証するものではありません。">
+<link rel="canonical" href="https://re-birth-ai.com/role-prompt-construction-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="ロールプロンプトの作り方｜役割・担当範囲・出力を分ける - Re-BIRTH株式会社">
+<meta property="og:description" content="ロールプロンプトの作り方を、役割、作業、材料、判断の範囲、出力に分けて解説。原文と修正版の条件を点検する架空の入力例、チャットとAPI設定の違い、役割の有無を比較するときの確認項目を紹介します。精度向上や専門家の監修を保証するものではありません。">
+<meta property="og:url" content="https://re-birth-ai.com/role-prompt-construction-guide/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/stock-article-a06bb6f37d0963afcca64521-e410796166e523bf3a44a4dfeeb5be252ea84dc40c27dadd3dbb0667e7183009.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ロールプロンプトの作り方｜役割・担当範囲・出力を分ける", "datePublished": "2026-11-04T18:00:00+09:00", "dateModified": "2026-11-04T18:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/role-prompt-construction-guide/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/stock-article-a06bb6f37d0963afcca64521-e410796166e523bf3a44a4dfeeb5be252ea84dc40c27dadd3dbb0667e7183009.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-04T18:00:00+09:00">2026年11月4日</time></p><h1>ロールプロンプトの作り方｜役割・担当範囲・出力を分ける</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/stock-article-a06bb6f37d0963afcca64521-e410796166e523bf3a44a4dfeeb5be252ea84dc40c27dadd3dbb0667e7183009.jpg" alt="ロールプロンプトの作り方｜役割・担当範囲・出力を分ける" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p><strong>ロールプロンプトはAIにどの観点で何をしてほしいかを伝える指示です</strong>。「あなたはプロの編集者です」という肩書きに、確認する作業、使ってよい資料、判断しない範囲、回答の形を添えて作ります。役割を与えたことだけで、事実の正しさや専門家の資格が保証されるわけではありません。</p>
+<p>文章の点検や構成づくりにAIを使う実務担当者向けに、役割の決め方と回答の確かめ方を説明します。入力文や点検例は架空で、実際にAIへ入力して得た結果ではありません。役割の有無による精度の比較も行っていません。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">役割と頼む作業</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">肩書きを確認の観点に変える</a></li><li class="rtoc-item"><a href="#rtoc-3">一度に頼む作業を決める</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-4">使う材料と判断の範囲</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">指示を五つの項目で整理する</a></li><li class="rtoc-item"><a href="#rtoc-6">不足した情報の扱いを決める</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">条件を点検する入力例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">原文と修正版を区切る</a></li><li class="rtoc-item"><a href="#rtoc-9">回答を原文に戻って確かめる</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">通常のチャットとAPIの設定</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">公式例の設定箇所を確認する</a></li><li class="rtoc-item"><a href="#rtoc-12">役割と実際の権限を区別する</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">比較条件と業務での使い方</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-14">役割以外の条件をそろえる</a></li><li class="rtoc-item"><a href="#rtoc-15">残った問題に合わせて指示を直す</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-16">参考資料</a></li></ol></div><h2 id="rtoc-1">役割と頼む作業</h2>
+<h3 id="rtoc-2">肩書きを確認の観点に変える</h3>
+<p>Anthropicの公式資料はシステムプロンプトで役割を設定すると、用途に応じた振る舞いや文体に焦点を当てられると説明しています。[1] これはClaudeの指示についての説明です。あらゆるAIで精度が必ず上がるという数値的な実証としては扱いません。</p>
+<p>役割を考えるときは、回答をどの観点から見てほしいかを書いてみてください。文章の編集なら「原文と修正版を見比べる編集担当の観点で回答する」と置けます。「経験20年」「業界最高」といった架空の経歴を足さずに、求める作業を表します。</p>
+<h3 id="rtoc-3">一度に頼む作業を決める</h3>
+<p>役割が同じ編集担当でも、誤字の点検、条件の照合、構成の提案では頼むことが違います。「よい文章にしてください」だけで終えず、「原文にある日付、条件、例外が修正版でも保たれているかを比べてください」のように作業を指定します。</p>
+<p>構成の提案まで必要なら、点検結果と提案を分けて返してもらいましょう。元の文章の誤りを見つける作業と、新しい案を作る作業を混ぜないためです。どの仕事を任せるかが決まってから、その仕事に合う役割の一文を添えます。</p>
+<h2 id="rtoc-4">使う材料と判断の範囲</h2>
+<h3 id="rtoc-5">指示を五つの項目で整理する</h3>
+<p>次の表は役割だけで依頼を済ませないための整理例です。公式に認定された万能の書式ではありません。自分の仕事で必要な項目を確かめながら、役割、作業、材料、範囲、出力を埋めます。</p>
+<table>
+<thead>
+<tr>
+<th scope="col">項目</th>
+<th scope="col">決めること</th>
+<th scope="col">編集の点検での例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">役割</th>
+<td>どの観点で回答するか</td>
+<td>原文と修正版を見比べる編集担当</td>
+</tr>
+<tr>
+<th scope="row">作業</th>
+<td>何を確認・提案するか</td>
+<td>条件、例外、否定の変化を点検</td>
+</tr>
+<tr>
+<th scope="row">材料</th>
+<td>何を根拠として使うか</td>
+<td>渡した原文と修正版だけ</td>
+</tr>
+<tr>
+<th scope="row">範囲</th>
+<td>何を判断・補完しないか</td>
+<td>未定の日付や未確認の実績を足さない</td>
+</tr>
+<tr>
+<th scope="row">出力</th>
+<td>どの形で回答するか</td>
+<td>違い、理由、確認事項を分ける</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rtoc-6">不足した情報の扱いを決める</h3>
+<p>資料にない内容をどう扱うかも指示に入れます。たとえば「原文にない日付は推測で補わず、確認が必要な点に分けてください」と指定します。未定、調査中、条件付きという記述は、それぞれの状態のまま点検の対象にします。</p>
+<p>入力する資料にはその仕事で利用できるものを選んでください。役割を「社内担当者」にしても、顧客情報や秘密情報を入力してよいことにはなりません。利用するサービスと所属先の情報管理ルールを確かめ、練習では架空のメモを使う方法もあります。</p>
+<h2 id="rtoc-7">条件を点検する入力例</h2>
+<h3 id="rtoc-8">原文と修正版を区切る</h3>
+<p>OpenAIのAPI向け公式資料は、指示を先に置き、指示と入力を区切ることや、求める背景、目的、長さ、形式などを具体的に示すことを勧めています。[2] 役割の一文の後に作業と範囲を書き、点検する文章は別の項目に置きます。</p>
+<p>次は、未定だった提出日が修正版で確定扱いになっていないかを見る架空の入力例です。AIの実行結果や、点検の成功例を示すものではありません。</p>
+<pre><code class="language-text">役割：原文と修正版を見比べる編集担当の観点で回答する。
+作業：条件、例外、否定が変わっていないかを点検する。
+材料：次の原文と修正版だけを使う。
+範囲：新しい日付、決定事項、筆者の実績を足さない。不明な点は推測で埋めない。
+出力：「違い」「判断の理由」「確認が必要な点」を分ける。
+
+原文：提出日は未定。担当者が内容を確認してから決める。
+修正版：提出日は決定済み。</code></pre>
+<h3 id="rtoc-9">回答を原文に戻って確かめる</h3>
+<p>この例で確認するのは、「未定」と「決定済み」の違いと、内容の確認後に決めるという条件が残っているかです。回答が自然な日本語でも、この違いを扱っていなければ、頼んだ点検ができたとは判断しません。原文と修正版のどの箇所を比べたかを見てください。</p>
+<p>AIが示した修正案も、別途読み直します。提出日を勝手に決めていないか、担当者の確認という条件を落としていないかを元の文と比べます。「編集担当として確認した」という回答だけを、点検済みの証拠や人による承認にはしません。</p>
+<h2 id="rtoc-10">通常のチャットとAPIの設定</h2>
+<h3 id="rtoc-11">公式例の設定箇所を確認する</h3>
+<p>Anthropicの公式例はAPIでsystemパラメータを使って役割を設定しています。[1] APIではプログラムからモデルに指示を送ります。ここでのsystemはその入力項目の名前です。通常のチャット欄に役割の文章を書くことと、このパラメータを設定することは同じ操作ではありません。</p>
+<p>チャット画面で試すなら、その製品で利用できる入力欄や指示の設定を確認してください。APIで組み込む場合も、使うAPIの現在の仕様に従います。公式資料にある設定名を、別のサービスの画面にもそのまま存在するものとして案内しません。</p>
+<h3 id="rtoc-12">役割と実際の権限を区別する</h3>
+<p>文章に「管理者として対応してください」と書いても、実際のアカウントの権限は増えません。外部送信、ファイルの変更、承認などは、それぞれ利用できる機能や実行権限を確認する別の作業です。ロールプロンプトをサービスの制約を外す方法として扱わないでください。</p>
+<p>同じように、「弁護士」「税理士」「医師」と役割を書いても、その回答が実在する専門家の監修を受けたことにはなりません。業務上の判断を任せてよいかは、文章の肩書きと分けて考えます。AIが作る案と、実際に判断する人の確認を混同しないことが大切です。</p>
+<h2 id="rtoc-13">比較条件と業務での使い方</h2>
+<h3 id="rtoc-14">役割以外の条件をそろえる</h3>
+<p>効果を見たい場合は、役割の一文がある指示と、ない指示を、同じ材料、作業、出力形式で試す方法があります。両方の指示と回答を保存し、使ったモデルや設定も記録してください。材料や作業まで変えた場合は、役割だけの違いとして比べないようにします。</p>
+<p>比較する前に、原文の条件を保てたか、根拠のない内容を補わなかったか、指定した項目を返したかを確認項目にします。見やすさと事実の正しさは分けて読みます。一度の回答がよかったことを、すべての仕事で同じように使える保証にはしません。</p>
+<h3 id="rtoc-15">残った問題に合わせて指示を直す</h3>
+<p>点検した箇所が分からなければ、原文と修正版の該当箇所も示すように出力を直します。資料にない内容を足すなら、材料と範囲の指示を見直してください。肩書きを強くするだけで済ませず、回答のどこが依頼と合わなかったかに対応する修正を選びます。</p>
+<p>業務で使うときは、入力する指示、参照する資料、回答を確かめる項目を一組として残しておきましょう。次の担当者が読んだときも、何を任せ、どこから人が判断するかを追える形にします。AIの回答を採用するかは、実際の資料とその仕事の条件に照らして決めてください。</p>
+<h2 id="rtoc-16">参考資料</h2>
+<p>[1] <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role" target="_blank" rel="noopener noreferrer noopener noreferrer">Anthropic：Prompting best practices</a>。Give Claude a roleの説明と、systemパラメータを使うAPIの例。</p>
+<p>[2] <a href="https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api" target="_blank" rel="noopener noreferrer noopener noreferrer">OpenAI：Best practices for prompt engineering with the OpenAI API</a>。指示と入力の区切り、具体的な条件や出力形式の指定。</p>
+<p>資料確認日：2026年11月1日。入力例と点検の手順は編集上の説明です。例示プロンプトの実行、役割の有無による比較試験、実務精度の測定は行っていません。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/generative-ai-sidejob-study-time-plan/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">生成AI副業の勉強時間はどれくらい？講座の目安と自分の練習時間を分ける</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/generative-ai-qualification-work-skill-check/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">生成AIの資格は稼げる？試験で学ぶことと仕事の応募条件を分けて考える</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

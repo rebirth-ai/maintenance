@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【トークナイザー完全解説】仕組みから実装まで自然言語処理の基盤技術 - Re-BIRTH株式会社</title>
+<meta name="description" content="トークナイザーの仕組みを基礎から実装まで徹底解説。BPE、WordPiece、SentencePieceの違い…">
+<link rel="canonical" href="https://re-birth-ai.com/tokenizer-comprehensive-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="【トークナイザー完全解説】仕組みから実装まで自然言語処理の基盤技術 - Re-BIRTH株式会社">
+<meta property="og:description" content="トークナイザーの仕組みを基礎から実装まで徹底解説。BPE、WordPiece、SentencePieceの違い…">
+<meta property="og:url" content="https://re-birth-ai.com/tokenizer-comprehensive-guide/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2025/07/%E3%80%90%E3%83%88%E3%83%BC%E3%82%AF%E3%83%8A%E3%82%A4%E3%82%B6%E3%83%BC%E5%AE%8C%E5%85%A8%E8%A7%A3%E8%AA%AC%E3%80%91%E4%BB%95%E7%B5%84%E3%81%BF%E3%81%8B%E3%82%89%E5%AE%9F%E8%A3%85%E3%81%BE%E3%81%A7%E8%87%AA%E7%84%B6%E8%A8%80%E8%AA%9E%E5%87%A6%E7%90%86%E3%81%AE%E5%9F%BA%E7%9B%A4%E6%8A%80%E8%A1%93.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "【トークナイザー完全解説】仕組みから実装まで自然言語処理の基盤技術", "datePublished": "2025-07-23T10:29:16+09:00", "dateModified": "2025-07-23T10:29:16+09:00", "mainEntityOfPage": "https://re-birth-ai.com/tokenizer-comprehensive-guide/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2025/07/%E3%80%90%E3%83%88%E3%83%BC%E3%82%AF%E3%83%8A%E3%82%A4%E3%82%B6%E3%83%BC%E5%AE%8C%E5%85%A8%E8%A7%A3%E8%AA%AC%E3%80%91%E4%BB%95%E7%B5%84%E3%81%BF%E3%81%8B%E3%82%89%E5%AE%9F%E8%A3%85%E3%81%BE%E3%81%A7%E8%87%AA%E7%84%B6%E8%A8%80%E8%AA%9E%E5%87%A6%E7%90%86%E3%81%AE%E5%9F%BA%E7%9B%A4%E6%8A%80%E8%A1%93.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog"><header class="entry-header"><p class="entry-meta"><time datetime="2025-07-23T10:29:16+09:00">2025年7月23日</time></p><h1>【トークナイザー完全解説】仕組みから実装まで自然言語処理の基盤技術</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2025/07/%E3%80%90%E3%83%88%E3%83%BC%E3%82%AF%E3%83%8A%E3%82%A4%E3%82%B6%E3%83%BC%E5%AE%8C%E5%85%A8%E8%A7%A3%E8%AA%AC%E3%80%91%E4%BB%95%E7%B5%84%E3%81%BF%E3%81%8B%E3%82%89%E5%AE%9F%E8%A3%85%E3%81%BE%E3%81%A7%E8%87%AA%E7%84%B6%E8%A8%80%E8%AA%9E%E5%87%A6%E7%90%86%E3%81%AE%E5%9F%BA%E7%9B%A4%E6%8A%80%E8%A1%93.jpg" alt="【トークナイザー完全解説】仕組みから実装まで自然言語処理の基盤技術" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>トークナイザーの仕組みを基礎から実装まで徹底解説。BPE、WordPiece、SentencePieceの違いと特徴、日本語処理の課題、Hugging Face実装例まで網羅的に紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">はじめに：私がトークナイザーの重要性を実感した瞬間</a></li><li class="rtoc-item"><a href="#rtoc-2">トークナイザーとは：自然言語処理の入り口</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">トークナイザーの基本概念</a></li><li class="rtoc-item"><a href="#rtoc-4">なぜトークナイザーが重要なのか</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">主要なトークナイザーアルゴリズム</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">1. Byte-Pair Encoding (BPE)</a></li><li class="rtoc-item"><a href="#rtoc-7">2. WordPiece</a></li><li class="rtoc-item"><a href="#rtoc-8">3. SentencePiece</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">日本語処理における特殊な課題と対応</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">日本語の言語的特徴</a></li><li class="rtoc-item"><a href="#rtoc-11">日本語対応の解決策</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">Hugging Face Transformersでの実装</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">基本的な使用方法</a></li><li class="rtoc-item"><a href="#rtoc-14">カスタムトークナイザーの学習</a></li><li class="rtoc-item"><a href="#rtoc-15">高度な機能</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-16">パフォーマンスと最適化</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-17">計算効率の比較</a></li><li class="rtoc-item"><a href="#rtoc-18">語彙サイズとモデル性能の関係</a></li><li class="rtoc-item"><a href="#rtoc-19">メモリ効率化の技術</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">トークナイザーの評価手法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">品質評価指標</a></li><li class="rtoc-item"><a href="#rtoc-22">ドメイン適応の評価</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-23">実用的なベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-24">1. トークナイザー選択の指針</a></li><li class="rtoc-item"><a href="#rtoc-25">2. 前処理のベストプラクティス</a></li><li class="rtoc-item"><a href="#rtoc-26">3. エラーハンドリング</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-27">2025年の最新動向と将来展望</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-28">現在のトレンド</a></li><li class="rtoc-item"><a href="#rtoc-29">技術革新の方向性</a></li><li class="rtoc-item"><a href="#rtoc-30">実用化への課題と解決策</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-31">まとめ：トークナイザーの未来</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-32">技術者への推奨事項</a></li><li class="rtoc-item"><a href="#rtoc-33">研究開発の展望</a></li></ul></li></ol></div><h2 id="rtoc-1" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">はじめに：私がトークナイザーの重要性を実感した瞬間</h2>
+<p class="whitespace-normal break-words">昨年、多言語対応のチャットボット開発プロジェクトに携わった際、「なぜ英語は上手く理解するのに日本語では精度が落ちるのか？」という問題に直面しました。調査を進めると、その原因がトークナイザーにあることが判明しました。</p>
+<p class="whitespace-normal break-words">英語用に設計されたトークナイザーが日本語の「こんにちは」を「こ」「ん」「に」「ち」「は」と文字レベルで細かく分割してしまい、意味のある単位として認識できていなかったのです。この経験を通じて、トークナイザーがAIモデルの性能を大きく左右する重要な技術であることを痛感しました。</p>
+<p class="whitespace-normal break-words">2025年現在、ChatGPTやGeminiなどの大規模言語モデル（LLM）が日常的に使われる中で、その性能を支える重要な基盤技術の一つがトークナイザーです。今回は、私の実体験と最新の技術動向を踏まえて、トークナイザーの仕組みから実装まで包括的に解説します。</p>
+<h2 id="rtoc-2" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">トークナイザーとは：自然言語処理の入り口</h2>
+<h3 id="rtoc-3" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">トークナイザーの基本概念</h3>
+<p class="whitespace-normal break-words"><strong>トークナイザー</strong>とは、自然言語処理において、<strong>文章をトークンと呼ばれる最小単位に分割するツール</strong>です。コンピューターは文字をそのまま理解できないため、テキストを数値化可能な単位に変換する必要があります。</p>
+<p class="whitespace-normal break-words">例えば、「東京エレクトロンデバイスは、日本の会社です」という文章を以下のように分割します：</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code>入力: "東京エレクトロンデバイスは、日本の会社です"
+出力: ['東京', 'エレクト', 'ロン', 'デバイス', 'は', '、', '日本の', '会社', 'です']</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words">この分割された各要素（トークン）に一意のID（数字）を割り当て、AIモデルが処理できる数値データに変換します。</p>
+<h3 id="rtoc-4" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">なぜトークナイザーが重要なのか</h3>
+<p class="whitespace-normal break-words">トークナイザーの品質がAIモデルの性能に直接影響する理由：</p>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">影響領域</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">良いトークン化</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">悪いトークン化</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>語彙効率</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">意味のある単位で分割</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">過度に細かい分割</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>未知語対応</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">サブワードで柔軟対応</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">未知語で処理停止</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>計算効率</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">適切なシーケンス長</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">無駄に長いシーケンス</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>多言語対応</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">言語特性を考慮</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">特定言語に偏重</td>
+</tr>
+</tbody>
+</table>
+<p class="whitespace-normal break-words">私が開発プロジェクトで学んだのは、「AIモデルがどれだけ高性能でも、入力の前処理が適切でなければその性能を活かせない」ということでした。</p>
+<h2 id="rtoc-5" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">主要なトークナイザーアルゴリズム</h2>
+<h3 id="rtoc-6" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">1. Byte-Pair Encoding (BPE)</h3>
+<p class="whitespace-normal break-words">BPEはもともとデータ圧縮分野で開発された技術で、自然言語処理に応用されました。</p>
+<h4 class="text-base font-bold text-text-100 mt-1">動作原理</h4>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>初期化</strong>: 文字レベルから開始</li>
+<li class="whitespace-normal break-words"><strong>頻度計算</strong>: 隣接する文字ペアの出現頻度を計算</li>
+<li class="whitespace-normal break-words"><strong>結合</strong>: 最頻出ペアを結合して新しいトークンを作成</li>
+<li class="whitespace-normal break-words"><strong>反復</strong>: 指定した語彙サイズに達するまで繰り返し</li>
+</ol>
+<h4 class="text-base font-bold text-text-100 mt-1">具体例</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 初期状態（文字レベル）</span>
+文字<span class="token">:</span> <span class="token">[</span><span class="token">'h'</span><span class="token">,</span> <span class="token">'u'</span><span class="token">,</span> <span class="token">'g'</span><span class="token">,</span> <span class="token">'s'</span><span class="token">]</span>
+語彙<span class="token">:</span> <span class="token">[</span><span class="token">'h'</span><span class="token">,</span> <span class="token">'u'</span><span class="token">,</span> <span class="token">'g'</span><span class="token">,</span> <span class="token">'s'</span><span class="token">]</span>
+
+<span class="token"># Step 1: "u"+"g" が最頻出 → "ug"を作成</span>
+文字<span class="token">:</span> <span class="token">[</span><span class="token">'h'</span><span class="token">,</span> <span class="token">'ug'</span><span class="token">,</span> <span class="token">'s'</span><span class="token">]</span> 
+語彙<span class="token">:</span> <span class="token">[</span><span class="token">'h'</span><span class="token">,</span> <span class="token">'u'</span><span class="token">,</span> <span class="token">'g'</span><span class="token">,</span> <span class="token">'s'</span><span class="token">,</span> <span class="token">'ug'</span><span class="token">]</span>
+
+<span class="token"># Step 2: "h"+"ug" が最頻出 → "hug"を作成</span>
+文字<span class="token">:</span> <span class="token">[</span><span class="token">'hug'</span><span class="token">,</span> <span class="token">'s'</span><span class="token">]</span>
+語彙<span class="token">:</span> <span class="token">[</span><span class="token">'h'</span><span class="token">,</span> <span class="token">'u'</span><span class="token">,</span> <span class="token">'g'</span><span class="token">,</span> <span class="token">'s'</span><span class="token">,</span> <span class="token">'ug'</span><span class="token">,</span> <span class="token">'hug'</span><span class="token">]</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">特徴と利点</h4>
+<p class="whitespace-normal break-words"><strong>利点</strong>:</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">未知語に対する高い汎化性能</li>
+<li class="whitespace-normal break-words">実装の単純さ</li>
+<li class="whitespace-normal break-words">言語に依存しない汎用性</li>
+</ul>
+<p class="whitespace-normal break-words"><strong>欠点</strong>:</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">貪欲な結合により局所最適解に陥りやすい</li>
+<li class="whitespace-normal break-words">文脈を考慮しない統計的アプローチ</li>
+</ul>
+<h4 class="text-base font-bold text-text-100 mt-1">使用モデル</h4>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">GPT系列（GPT-2、GPT-3など）</li>
+<li class="whitespace-normal break-words">RoBERTa</li>
+<li class="whitespace-normal break-words">XLNet</li>
+</ul>
+<h3 id="rtoc-7" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">2. WordPiece</h3>
+<p class="whitespace-normal break-words">GoogleがBERTで採用したアルゴリズムで、BPEの改良版です。</p>
+<h4 class="text-base font-bold text-text-100 mt-1">BPEとの主な違い</h4>
+<p class="whitespace-normal break-words">WordPieceは単純な頻度ではなく、<strong>尤度最大化</strong>を基準にペアを選択します。</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># BPEの場合</span>
+選択基準<span class="token">:</span> 頻度が最も高いペア
+
+<span class="token"># WordPieceの場合  </span>
+選択基準<span class="token">:</span> P<span class="token">(</span>AB<span class="token">)</span> <span class="token">/</span> <span class="token">(</span>P<span class="token">(</span>A<span class="token">)</span> × P<span class="token">(</span>B<span class="token">)</span><span class="token">)</span> が最大のペア</code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">具体的な処理フロー</h4>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>語彙初期化</strong>: 文字レベルの語彙から開始</li>
+<li class="whitespace-normal break-words"><strong>言語モデル学習</strong>: 現在の語彙で言語モデルを学習</li>
+<li class="whitespace-normal break-words"><strong>最適ペア選択</strong>: 尤度を最大化するペアを選択</li>
+<li class="whitespace-normal break-words"><strong>語彙更新</strong>: 選択されたペアを語彙に追加</li>
+<li class="whitespace-normal break-words"><strong>反復</strong>: 目標語彙サイズまで繰り返し</li>
+</ol>
+<h4 class="text-base font-bold text-text-100 mt-1">実装における特徴</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># WordPieceのトークン表現</span>
+トークン例<span class="token">:</span> <span class="token">[</span><span class="token">'Tra'</span><span class="token">,</span> <span class="token">'##nsform'</span><span class="token">,</span> <span class="token">'##ers'</span><span class="token">]</span>
+<span class="token"># ##マークで非語頭を示す</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">使用モデル</h4>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">BERT系列（BERT、DistilBERT、ELECTRA）</li>
+<li class="whitespace-normal break-words">日本語モデル（一部）</li>
+</ul>
+<h3 id="rtoc-8" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">3. SentencePiece</h3>
+<p class="whitespace-normal break-words">Googleが開発した最も先進的なトークナイザーライブラリです。</p>
+<h4 class="text-base font-bold text-text-100 mt-1">革新的な特徴</h4>
+<p class="whitespace-normal break-words"><strong>生テキストからの直接学習</strong>： 従来手法では事前の単語分割が必要でしたが、SentencePieceは生のテキストから直接学習が可能です。</p>
+<p class="whitespace-normal break-words"><strong>言語に依存しない設計</strong>： スペースを通常の文字として扱い、多言語対応を実現しています。</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># スペースの扱い</span>
+入力<span class="token">:</span> <span class="token">"Hello World"</span>
+内部表現<span class="token">:</span> <span class="token">"Hello▁World"</span>
+<span class="token"># ▁（U+2581）でスペースを表現</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">アルゴリズムの選択</h4>
+<p class="whitespace-normal break-words">SentencePieceは複数のアルゴリズムをサポートしています：</p>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">アルゴリズム</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">特徴</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>BPE</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">高速、シンプル</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">一般的用途</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>Unigram</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">確率的、最適化重視</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">高品質が必要</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>Word</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">単語単位分割</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">特殊用途</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>Character</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">文字単位分割</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">デバッグ用</td>
+</tr>
+</tbody>
+</table>
+<h4 class="text-base font-bold text-text-100 mt-1">Unigram言語モデル</h4>
+<p class="whitespace-normal break-words">SentencePieceの特徴的アルゴリズムで、BPE/WordPieceとは逆のアプローチを採用：</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># BPE/WordPiece: 小さい語彙から拡張</span>
+初期語彙 → 徐々に拡張 → 最終語彙
+
+<span class="token"># Unigram: 大きい語彙から削減</span>
+初期語彙（大） → 徐々に削減 → 最終語彙</code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">実装における優位性</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 可逆的な変換が可能</span>
+元テキスト ⟷ トークン列
+<span class="token"># 情報の損失なし</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">使用モデル</h4>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words">T5</li>
+<li class="whitespace-normal break-words">ALBERT</li>
+<li class="whitespace-normal break-words">XLNet</li>
+<li class="whitespace-normal break-words">多くの多言語モデル</li>
+</ul>
+<h2 id="rtoc-9" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">日本語処理における特殊な課題と対応</h2>
+<h3 id="rtoc-10" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">日本語の言語的特徴</h3>
+<h4 class="text-base font-bold text-text-100 mt-1">1. 単語境界の曖昧性</h4>
+<p class="whitespace-normal break-words">英語のようなスペース区切りが存在しないため、単語の境界が明確ではありません。</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 英語の例</span>
+<span class="token">"Hello world"</span> → <span class="token">[</span><span class="token">"Hello"</span><span class="token">,</span> <span class="token">"world"</span><span class="token">]</span>  <span class="token"># 明確な区切り</span>
+
+<span class="token"># 日本語の例</span>
+<span class="token">"こんにちは世界"</span> → ?
+<span class="token"># 考えられる分割:</span>
+<span class="token"># ["こんにちは", "世界"]</span>
+<span class="token"># ["こん", "にちは", "世界"]  </span>
+<span class="token"># ["こ", "ん", "に", "ち", "は", "せ", "か", "い"]</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">2. 複数の文字体系</h4>
+<p class="whitespace-normal break-words">ひらがな、カタカナ、漢字が混在し、それぞれ異なる特性を持ちます。</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python">文字体系の例<span class="token">:</span>
+ひらがな<span class="token">:</span> <span class="token">"ひらがな"</span>    <span class="token"># 音韻文字</span>
+カタカナ<span class="token">:</span> <span class="token">"カタカナ"</span>    <span class="token"># 外来語表記</span>
+漢字<span class="token">:</span>     <span class="token">"漢字"</span>       <span class="token"># 表意文字</span>
+混合<span class="token">:</span>     <span class="token">"日本語処理"</span>  <span class="token"># 複合語</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">3. 活用と語尾変化</h4>
+<p class="whitespace-normal break-words">動詞や形容詞の活用により、同じ語根でも様々な形態をとります。</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python">語根<span class="token">:</span> <span class="token">"食べ"</span>
+活用例<span class="token">:</span> <span class="token">[</span><span class="token">"食べる"</span><span class="token">,</span> <span class="token">"食べた"</span><span class="token">,</span> <span class="token">"食べない"</span><span class="token">,</span> <span class="token">"食べられる"</span><span class="token">,</span> <span class="token">"食べさせる"</span><span class="token">]</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-11" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">日本語対応の解決策</h3>
+<h4 class="text-base font-bold text-text-100 mt-1">1. 形態素解析との組み合わせ</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># MeCab + SentencePiece のアプローチ</span>
+<span class="token">import</span> MeCab
+<span class="token">import</span> sentencepiece <span class="token">as</span> spm
+
+<span class="token"># Step 1: 形態素解析で単語分割</span>
+wakati <span class="token">=</span> MeCab<span class="token">.</span>Tagger<span class="token">(</span><span class="token">"-O wakati"</span><span class="token">)</span>
+words <span class="token">=</span> wakati<span class="token">.</span>parse<span class="token">(</span><span class="token">"自然言語処理は面白い"</span><span class="token">)</span><span class="token">.</span>strip<span class="token">(</span><span class="token">)</span><span class="token">.</span>split<span class="token">(</span><span class="token">)</span>
+<span class="token"># ['自然', '言語', '処理', 'は', '面白い']</span>
+
+<span class="token"># Step 2: SentencePieceでサブワード化</span>
+sp <span class="token">=</span> spm<span class="token">.</span>SentencePieceProcessor<span class="token">(</span><span class="token">)</span>
+tokens <span class="token">=</span> sp<span class="token">.</span>encode_as_pieces<span class="token">(</span><span class="token">" "</span><span class="token">.</span>join<span class="token">(</span>words<span class="token">)</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">2. 専用トークナイザーの開発</h4>
+<p class="whitespace-normal break-words"><strong>Japanese StableLM Alpha</strong>の例：</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># NovelAI Tokenizerを採用</span>
+<span class="token"># 日本語と英語を効率的に処理</span>
+語彙サイズ<span class="token">:</span> 約<span class="token">100</span><span class="token">,</span><span class="token">000</span>
+対応言語<span class="token">:</span> 日本語 <span class="token">+</span> 英語
+特徴<span class="token">:</span> 日本語の語彙を大幅に拡張</code></pre>
+</div>
+</div>
+<p class="whitespace-normal break-words"><strong>ELYZA-japanese-Llama-2-7b</strong>の例：</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 既存モデルの語彙拡張</span>
+ベースモデル<span class="token">:</span> Llama2 <span class="token">(</span>英語中心<span class="token">)</span>
+拡張後<span class="token">:</span> 日本語語彙を追加
+学習データ<span class="token">:</span> 約<span class="token">180</span>億トークンの日本語テキスト</code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">3. 最適な語彙サイズの設定</h4>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">モデル</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">語彙サイズ</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">特徴</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>従来日本語LLM</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">~50,000</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">標準的なサイズ</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>Qwen</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">~150,000</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">大語彙による高性能</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>Gemma</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">~250,000</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">多言語対応</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]"><strong>Team Kumaモデル</strong></td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">56,320</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">性能とのバランス重視</td>
+</tr>
+</tbody>
+</table>
+<p class="whitespace-normal break-words">私の経験では、日本語処理において語彙サイズの選択は性能に大きく影響します。小さすぎると日本語の豊富な語彙を表現できず、大きすぎると計算コストが増大します。</p>
+<h2 id="rtoc-12" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">Hugging Face Transformersでの実装</h2>
+<h3 id="rtoc-13" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">基本的な使用方法</h3>
+<h4 class="text-base font-bold text-text-100 mt-1">1. 事前学習済みトークナイザーの使用</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">from</span> transformers <span class="token">import</span> AutoTokenizer
+
+<span class="token"># BERT日本語モデルのトークナイザー</span>
+tokenizer <span class="token">=</span> AutoTokenizer<span class="token">.</span>from_pretrained<span class="token">(</span><span class="token">"cl-tohoku/bert-base-japanese-v2"</span><span class="token">)</span>
+
+<span class="token"># トークン化の実行</span>
+text <span class="token">=</span> <span class="token">"自然言語処理は面白い技術です。"</span>
+tokens <span class="token">=</span> tokenizer<span class="token">.</span>tokenize<span class="token">(</span>text<span class="token">)</span>
+<span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"トークン: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">tokens</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span>
+<span class="token"># ['自然', '言語', '処理', 'は', '面白い', '技術', 'です', '。']</span>
+
+<span class="token"># ID変換</span>
+input_ids <span class="token">=</span> tokenizer<span class="token">.</span>encode<span class="token">(</span>text<span class="token">)</span>
+<span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"ID: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">input_ids</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span>
+<span class="token"># [2, 12345, 23456, 34567, ...]</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">2. 複数モデルでの比較</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python">models <span class="token">=</span> <span class="token">[</span>
+    <span class="token">"bert-base-uncased"</span><span class="token">,</span>           <span class="token"># 英語BERT（WordPiece）</span>
+    <span class="token">"roberta-base"</span><span class="token">,</span>                <span class="token"># 英語RoBERTa（BPE）  </span>
+    <span class="token">"cl-tohoku/bert-base-japanese-v2"</span><span class="token">,</span> <span class="token"># 日本語BERT</span>
+    <span class="token">"microsoft/graphcodebert-base"</span> <span class="token"># コード用BERT</span>
+<span class="token">]</span>
+
+text <span class="token">=</span> <span class="token">"Hello, 世界! def hello_world():"</span>
+
+<span class="token">for</span> model_name <span class="token">in</span> models<span class="token">:</span>
+    tokenizer <span class="token">=</span> AutoTokenizer<span class="token">.</span>from_pretrained<span class="token">(</span>model_name<span class="token">)</span>
+    tokens <span class="token">=</span> tokenizer<span class="token">.</span>tokenize<span class="token">(</span>text<span class="token">)</span>
+    <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">model_name</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">tokens</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">3. バッチ処理</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python">texts <span class="token">=</span> <span class="token">[</span>
+    <span class="token">"機械学習は人工知能の一分野です。"</span><span class="token">,</span>
+    <span class="token">"深層学習はニューラルネットワークを使用します。"</span><span class="token">,</span>
+    <span class="token">"Transformerアーキテクチャが注目されています。"</span>
+<span class="token">]</span>
+
+<span class="token"># バッチエンコーディング</span>
+encoded <span class="token">=</span> tokenizer<span class="token">(</span>
+    texts<span class="token">,</span>
+    padding<span class="token">=</span><span class="token">True</span><span class="token">,</span>           <span class="token"># 長さを揃える</span>
+    truncation<span class="token">=</span><span class="token">True</span><span class="token">,</span>        <span class="token"># 最大長で切り詰め</span>
+    max_length<span class="token">=</span><span class="token">128</span><span class="token">,</span>         <span class="token"># 最大長設定</span>
+    return_tensors<span class="token">=</span><span class="token">"pt"</span>     <span class="token"># PyTorchテンソルで返す</span>
+<span class="token">)</span>
+
+<span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"Input IDs shape: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">encoded</span><span class="token string-interpolation interpolation">[</span><span class="token string-interpolation interpolation">'input_ids'</span><span class="token string-interpolation interpolation">]</span><span class="token string-interpolation interpolation">.</span><span class="token string-interpolation interpolation">shape</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span>
+<span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"Attention mask: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">encoded</span><span class="token string-interpolation interpolation">[</span><span class="token string-interpolation interpolation">'attention_mask'</span><span class="token string-interpolation interpolation">]</span><span class="token string-interpolation interpolation">.</span><span class="token string-interpolation interpolation">shape</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-14" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">カスタムトークナイザーの学習</h3>
+<h4 class="text-base font-bold text-text-100 mt-1">1. データセットの準備</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">from</span> datasets <span class="token">import</span> load_dataset
+
+<span class="token"># WikiTextデータセットの使用</span>
+dataset <span class="token">=</span> load_dataset<span class="token">(</span><span class="token">"wikitext"</span><span class="token">,</span> <span class="token">"wikitext-103-raw-v1"</span><span class="token">,</span> split<span class="token">=</span><span class="token">"train"</span><span class="token">)</span>
+
+<span class="token">def</span> <span class="token">get_training_corpus</span><span class="token">(</span><span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""学習用コーパスのジェネレータ"""</span>
+    <span class="token">for</span> i <span class="token">in</span> <span class="token">range</span><span class="token">(</span><span class="token">0</span><span class="token">,</span> <span class="token">len</span><span class="token">(</span>dataset<span class="token">)</span><span class="token">,</span> <span class="token">1000</span><span class="token">)</span><span class="token">:</span>
+        <span class="token">yield</span> dataset<span class="token">[</span>i<span class="token">:</span>i<span class="token">+</span><span class="token">1000</span><span class="token">]</span><span class="token">[</span><span class="token">"text"</span><span class="token">]</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">2. BPEトークナイザーの学習</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">from</span> tokenizers <span class="token">import</span> <span class="token">(</span>
+    Tokenizer<span class="token">,</span>
+    models<span class="token">,</span>
+    pre_tokenizers<span class="token">,</span>
+    decoders<span class="token">,</span>
+    trainers<span class="token">,</span>
+    processors<span class="token">,</span>
+<span class="token">)</span>
+
+<span class="token"># BPEモデルの初期化</span>
+tokenizer <span class="token">=</span> Tokenizer<span class="token">(</span>models<span class="token">.</span>BPE<span class="token">(</span>unk_token<span class="token">=</span><span class="token">"&lt;unk&gt;"</span><span class="token">)</span><span class="token">)</span>
+
+<span class="token"># 前処理設定</span>
+tokenizer<span class="token">.</span>pre_tokenizer <span class="token">=</span> pre_tokenizers<span class="token">.</span>ByteLevel<span class="token">(</span>add_prefix_space<span class="token">=</span><span class="token">False</span><span class="token">)</span>
+
+<span class="token"># トレーナー設定</span>
+trainer <span class="token">=</span> trainers<span class="token">.</span>BpeTrainer<span class="token">(</span>
+    vocab_size<span class="token">=</span><span class="token">30000</span><span class="token">,</span>                    <span class="token"># 語彙サイズ</span>
+    min_frequency<span class="token">=</span><span class="token">2</span><span class="token">,</span>                     <span class="token"># 最小出現頻度</span>
+    special_tokens<span class="token">=</span><span class="token">[</span><span class="token">"&lt;unk&gt;"</span><span class="token">,</span> <span class="token">"&lt;pad&gt;"</span><span class="token">,</span> <span class="token">"&lt;s&gt;"</span><span class="token">,</span> <span class="token">"&lt;/s&gt;"</span><span class="token">]</span>
+<span class="token">)</span>
+
+<span class="token"># 学習実行</span>
+tokenizer<span class="token">.</span>train_from_iterator<span class="token">(</span>get_training_corpus<span class="token">(</span><span class="token">)</span><span class="token">,</span> trainer<span class="token">)</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">3. WordPieceトークナイザーの学習</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># WordPieceモデルの初期化</span>
+tokenizer <span class="token">=</span> Tokenizer<span class="token">(</span>models<span class="token">.</span>WordPiece<span class="token">(</span>unk_token<span class="token">=</span><span class="token">"[UNK]"</span><span class="token">)</span><span class="token">)</span>
+
+<span class="token"># 前処理（BERT風）</span>
+tokenizer<span class="token">.</span>pre_tokenizer <span class="token">=</span> pre_tokenizers<span class="token">.</span>BertPreTokenizer<span class="token">(</span><span class="token">)</span>
+
+<span class="token"># トレーナー設定</span>
+trainer <span class="token">=</span> trainers<span class="token">.</span>WordPieceTrainer<span class="token">(</span>
+    vocab_size<span class="token">=</span><span class="token">30000</span><span class="token">,</span>
+    special_tokens<span class="token">=</span><span class="token">[</span><span class="token">"[UNK]"</span><span class="token">,</span> <span class="token">"[CLS]"</span><span class="token">,</span> <span class="token">"[SEP]"</span><span class="token">,</span> <span class="token">"[PAD]"</span><span class="token">,</span> <span class="token">"[MASK]"</span><span class="token">]</span>
+<span class="token">)</span>
+
+tokenizer<span class="token">.</span>train_from_iterator<span class="token">(</span>get_training_corpus<span class="token">(</span><span class="token">)</span><span class="token">,</span> trainer<span class="token">)</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-15" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">高度な機能</h3>
+<h4 class="text-base font-bold text-text-100 mt-1">1. オフセットマッピング</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># Fast tokenizerでのオフセット取得</span>
+tokenizer <span class="token">=</span> AutoTokenizer<span class="token">.</span>from_pretrained<span class="token">(</span><span class="token">"bert-base-cased"</span><span class="token">,</span> use_fast<span class="token">=</span><span class="token">True</span><span class="token">)</span>
+
+text <span class="token">=</span> <span class="token">"Hello world!"</span>
+encoding <span class="token">=</span> tokenizer<span class="token">(</span>text<span class="token">,</span> return_offsets_mapping<span class="token">=</span><span class="token">True</span><span class="token">)</span>
+
+<span class="token">print</span><span class="token">(</span><span class="token">"トークン -&gt; 元テキスト位置:"</span><span class="token">)</span>
+<span class="token">for</span> i<span class="token">,</span> <span class="token">(</span>start<span class="token">,</span> end<span class="token">)</span> <span class="token">in</span> <span class="token">enumerate</span><span class="token">(</span>encoding<span class="token">.</span>offset_mapping<span class="token">)</span><span class="token">:</span>
+    token <span class="token">=</span> tokenizer<span class="token">.</span>convert_ids_to_tokens<span class="token">(</span>encoding<span class="token">.</span>input_ids<span class="token">[</span>i<span class="token">]</span><span class="token">)</span>
+    original_text <span class="token">=</span> text<span class="token">[</span>start<span class="token">:</span>end<span class="token">]</span> <span class="token">if</span> start <span class="token">!=</span> end <span class="token">else</span> <span class="token">""</span>
+    <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">token</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation"> -&gt; '</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">original_text</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">' [</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">start</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">:</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">end</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">]"</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">2. 特別トークンの処理</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 特別トークンの設定</span>
+special_tokens_dict <span class="token">=</span> <span class="token">{</span>
+    <span class="token">"pad_token"</span><span class="token">:</span> <span class="token">"&lt;pad&gt;"</span><span class="token">,</span>
+    <span class="token">"unk_token"</span><span class="token">:</span> <span class="token">"&lt;unk&gt;"</span><span class="token">,</span>
+    <span class="token">"bos_token"</span><span class="token">:</span> <span class="token">"&lt;s&gt;"</span><span class="token">,</span>
+    <span class="token">"eos_token"</span><span class="token">:</span> <span class="token">"&lt;/s&gt;"</span><span class="token">,</span>
+    <span class="token">"sep_token"</span><span class="token">:</span> <span class="token">"&lt;sep&gt;"</span><span class="token">,</span>
+    <span class="token">"cls_token"</span><span class="token">:</span> <span class="token">"&lt;cls&gt;"</span><span class="token">,</span>
+    <span class="token">"mask_token"</span><span class="token">:</span> <span class="token">"&lt;mask&gt;"</span>
+<span class="token">}</span>
+
+<span class="token"># 特別トークンの追加</span>
+tokenizer<span class="token">.</span>add_special_tokens<span class="token">(</span>special_tokens_dict<span class="token">)</span>
+
+<span class="token"># カスタムトークンの追加</span>
+new_tokens <span class="token">=</span> <span class="token">[</span><span class="token">"&lt;PERSON&gt;"</span><span class="token">,</span> <span class="token">"&lt;DATE&gt;"</span><span class="token">,</span> <span class="token">"&lt;LOCATION&gt;"</span><span class="token">]</span>
+tokenizer<span class="token">.</span>add_tokens<span class="token">(</span>new_tokens<span class="token">)</span></code></pre>
+</div>
+</div>
+<h2 id="rtoc-16" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">パフォーマンスと最適化</h2>
+<h3 id="rtoc-17" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">計算効率の比較</h3>
+<h4 class="text-base font-bold text-text-100 mt-1">処理速度の測定</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">import</span> time
+<span class="token">from</span> transformers <span class="token">import</span> AutoTokenizer
+
+<span class="token">def</span> <span class="token">measure_tokenization_speed</span><span class="token">(</span>tokenizer<span class="token">,</span> texts<span class="token">,</span> num_runs<span class="token">=</span><span class="token">100</span><span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""トークン化速度の測定"""</span>
+    start_time <span class="token">=</span> time<span class="token">.</span>time<span class="token">(</span><span class="token">)</span>
+    
+    <span class="token">for</span> _ <span class="token">in</span> <span class="token">range</span><span class="token">(</span>num_runs<span class="token">)</span><span class="token">:</span>
+        <span class="token">for</span> text <span class="token">in</span> texts<span class="token">:</span>
+            tokens <span class="token">=</span> tokenizer<span class="token">.</span>tokenize<span class="token">(</span>text<span class="token">)</span>
+    
+    elapsed_time <span class="token">=</span> time<span class="token">.</span>time<span class="token">(</span><span class="token">)</span> <span class="token">-</span> start_time
+    <span class="token">return</span> elapsed_time <span class="token">/</span> <span class="token">(</span>num_runs <span class="token">*</span> <span class="token">len</span><span class="token">(</span>texts<span class="token">)</span><span class="token">)</span>
+
+<span class="token"># 異なるトークナイザーでの性能比較</span>
+tokenizers <span class="token">=</span> <span class="token">{</span>
+    <span class="token">"BERT"</span><span class="token">:</span> <span class="token">"bert-base-uncased"</span><span class="token">,</span>
+    <span class="token">"RoBERTa"</span><span class="token">:</span> <span class="token">"roberta-base"</span><span class="token">,</span> 
+    <span class="token">"Japanese BERT"</span><span class="token">:</span> <span class="token">"cl-tohoku/bert-base-japanese-v2"</span>
+<span class="token">}</span>
+
+test_texts <span class="token">=</span> <span class="token">[</span>
+    <span class="token">"自然言語処理は機械学習の重要な分野です。"</span><span class="token">,</span>
+    <span class="token">"Deep learning has revolutionized artificial intelligence."</span><span class="token">,</span>
+    <span class="token">"Transformer models are state-of-the-art in NLP tasks."</span>
+<span class="token">]</span> <span class="token">*</span> <span class="token">100</span>
+
+<span class="token">for</span> name<span class="token">,</span> model <span class="token">in</span> tokenizers<span class="token">.</span>items<span class="token">(</span><span class="token">)</span><span class="token">:</span>
+    tokenizer <span class="token">=</span> AutoTokenizer<span class="token">.</span>from_pretrained<span class="token">(</span>model<span class="token">)</span>
+    speed <span class="token">=</span> measure_tokenization_speed<span class="token">(</span>tokenizer<span class="token">,</span> test_texts<span class="token">)</span>
+    <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">name</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">speed</span><span class="token string-interpolation interpolation">:</span><span class="token string-interpolation interpolation format-spec">.4f</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">秒/テキスト"</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-18" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">語彙サイズとモデル性能の関係</h3>
+<table class="bg-bg-100 min-w-full border-separate border-spacing-0 text-sm leading-[1.88888] whitespace-normal">
+<thead class="border-b-border-100/50 border-b-[0.5px] text-left">
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">語彙サイズ</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">メモリ使用量</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">処理速度</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">未知語率</th>
+<th class="text-text-000 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] font-400 px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">推奨用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">8,000</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">低</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">高速</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">高</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">リソース制限環境</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">32,000</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">中</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">中程度</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">中</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">一般的用途</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">64,000</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">高</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">低速</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">低</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">高品質が必要</td>
+</tr>
+<tr class="[tbody&gt;&amp;]:odd:bg-bg-500/10">
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">128,000+</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">非常に高</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">低速</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">非常に低</td>
+<td class="border-t-border-100/50 [&amp;:not(:first-child)]:-x-[hsla(var(--border-100) / 0.5)] border-t-[0.5px] px-2 [&amp;:not(:first-child)]:border-l-[0.5px]">多言語・専門分野</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rtoc-19" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">メモリ効率化の技術</h3>
+<h4 class="text-base font-bold text-text-100 mt-1">1. 語彙圧縮</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 未使用語彙の削除</span>
+<span class="token">def</span> <span class="token">compress_vocabulary</span><span class="token">(</span>tokenizer<span class="token">,</span> corpus<span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""実際に使用される語彙のみを保持"""</span>
+    used_tokens <span class="token">=</span> <span class="token">set</span><span class="token">(</span><span class="token">)</span>
+    
+    <span class="token">for</span> text <span class="token">in</span> corpus<span class="token">:</span>
+        tokens <span class="token">=</span> tokenizer<span class="token">.</span>tokenize<span class="token">(</span>text<span class="token">)</span>
+        used_tokens<span class="token">.</span>update<span class="token">(</span>tokens<span class="token">)</span>
+    
+    <span class="token"># 新しい語彙作成</span>
+    compressed_vocab <span class="token">=</span> <span class="token">{</span>token<span class="token">:</span> i <span class="token">for</span> i<span class="token">,</span> token <span class="token">in</span> <span class="token">enumerate</span><span class="token">(</span>used_tokens<span class="token">)</span><span class="token">}</span>
+    <span class="token">return</span> compressed_vocab</code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">2. 量子化</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># トークンIDの量子化</span>
+<span class="token">import</span> numpy <span class="token">as</span> np
+
+<span class="token">def</span> <span class="token">quantize_token_ids</span><span class="token">(</span>token_ids<span class="token">,</span> bits<span class="token">=</span><span class="token">16</span><span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""トークンIDを低精度で表現"""</span>
+    max_id <span class="token">=</span> <span class="token">max</span><span class="token">(</span>token_ids<span class="token">)</span>
+    
+    <span class="token">if</span> bits <span class="token">==</span> <span class="token">16</span><span class="token">:</span>
+        dtype <span class="token">=</span> np<span class="token">.</span>uint16
+        max_val <span class="token">=</span> <span class="token">65535</span>
+    <span class="token">elif</span> bits <span class="token">==</span> <span class="token">8</span><span class="token">:</span>
+        dtype <span class="token">=</span> np<span class="token">.</span>uint8  
+        max_val <span class="token">=</span> <span class="token">255</span>
+    
+    <span class="token">if</span> max_id <span class="token">&lt;=</span> max_val<span class="token">:</span>
+        <span class="token">return</span> np<span class="token">.</span>array<span class="token">(</span>token_ids<span class="token">,</span> dtype<span class="token">=</span>dtype<span class="token">)</span>
+    <span class="token">else</span><span class="token">:</span>
+        <span class="token">raise</span> ValueError<span class="token">(</span><span class="token string-interpolation">f"語彙サイズが</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">bits</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">bitを超えています"</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<h2 id="rtoc-20" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">トークナイザーの評価手法</h2>
+<h3 id="rtoc-21" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">品質評価指標</h3>
+<h4 class="text-base font-bold text-text-100 mt-1">1. 圧縮率</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">def</span> <span class="token">calculate_compression_ratio</span><span class="token">(</span>original_text<span class="token">,</span> tokens<span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""圧縮率の計算"""</span>
+    original_chars <span class="token">=</span> <span class="token">len</span><span class="token">(</span>original_text<span class="token">)</span>
+    token_count <span class="token">=</span> <span class="token">len</span><span class="token">(</span>tokens<span class="token">)</span>
+    <span class="token">return</span> original_chars <span class="token">/</span> token_count
+
+<span class="token"># 例</span>
+text <span class="token">=</span> <span class="token">"自然言語処理の研究開発"</span>
+tokens <span class="token">=</span> tokenizer<span class="token">.</span>tokenize<span class="token">(</span>text<span class="token">)</span>
+ratio <span class="token">=</span> calculate_compression_ratio<span class="token">(</span>text<span class="token">,</span> tokens<span class="token">)</span>
+<span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"圧縮率: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">ratio</span><span class="token string-interpolation interpolation">:</span><span class="token string-interpolation interpolation format-spec">.2f</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation"> (文字数/トークン数)"</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">2. 未知語率</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">def</span> <span class="token">calculate_oov_rate</span><span class="token">(</span>tokenizer<span class="token">,</span> test_corpus<span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""Out-of-Vocabulary率の計算"""</span>
+    total_tokens <span class="token">=</span> <span class="token">0</span>
+    oov_tokens <span class="token">=</span> <span class="token">0</span>
+    
+    <span class="token">for</span> text <span class="token">in</span> test_corpus<span class="token">:</span>
+        tokens <span class="token">=</span> tokenizer<span class="token">.</span>tokenize<span class="token">(</span>text<span class="token">)</span>
+        total_tokens <span class="token">+=</span> <span class="token">len</span><span class="token">(</span>tokens<span class="token">)</span>
+        
+        <span class="token">for</span> token <span class="token">in</span> tokens<span class="token">:</span>
+            <span class="token">if</span> token <span class="token">==</span> tokenizer<span class="token">.</span>unk_token<span class="token">:</span>
+                oov_tokens <span class="token">+=</span> <span class="token">1</span>
+                
+    <span class="token">return</span> oov_tokens <span class="token">/</span> total_tokens <span class="token">if</span> total_tokens <span class="token">&gt;</span> <span class="token">0</span> <span class="token">else</span> <span class="token">0</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">3. 語彙重複度</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">def</span> <span class="token">vocabulary_overlap</span><span class="token">(</span>tokenizer1<span class="token">,</span> tokenizer2<span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""2つのトークナイザー間の語彙重複度"""</span>
+    vocab1 <span class="token">=</span> <span class="token">set</span><span class="token">(</span>tokenizer1<span class="token">.</span>get_vocab<span class="token">(</span><span class="token">)</span><span class="token">.</span>keys<span class="token">(</span><span class="token">)</span><span class="token">)</span>
+    vocab2 <span class="token">=</span> <span class="token">set</span><span class="token">(</span>tokenizer2<span class="token">.</span>get_vocab<span class="token">(</span><span class="token">)</span><span class="token">.</span>keys<span class="token">(</span><span class="token">)</span><span class="token">)</span>
+    
+    intersection <span class="token">=</span> vocab1 <span class="token">&amp;</span> vocab2
+    union <span class="token">=</span> vocab1 <span class="token">|</span> vocab2
+    
+    jaccard_similarity <span class="token">=</span> <span class="token">len</span><span class="token">(</span>intersection<span class="token">)</span> <span class="token">/</span> <span class="token">len</span><span class="token">(</span>union<span class="token">)</span>
+    <span class="token">return</span> jaccard_similarity</code></pre>
+</div>
+</div>
+<h3 id="rtoc-22" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">ドメイン適応の評価</h3>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">def</span> <span class="token">evaluate_domain_adaptation</span><span class="token">(</span>tokenizer<span class="token">,</span> domains<span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""ドメイン別パフォーマンス評価"""</span>
+    results <span class="token">=</span> <span class="token">{</span><span class="token">}</span>
+    
+    <span class="token">for</span> domain<span class="token">,</span> texts <span class="token">in</span> domains<span class="token">.</span>items<span class="token">(</span><span class="token">)</span><span class="token">:</span>
+        compression_ratios <span class="token">=</span> <span class="token">[</span><span class="token">]</span>
+        oov_rates <span class="token">=</span> <span class="token">[</span><span class="token">]</span>
+        
+        <span class="token">for</span> text <span class="token">in</span> texts<span class="token">:</span>
+            tokens <span class="token">=</span> tokenizer<span class="token">.</span>tokenize<span class="token">(</span>text<span class="token">)</span>
+            
+            <span class="token"># 圧縮率</span>
+            ratio <span class="token">=</span> calculate_compression_ratio<span class="token">(</span>text<span class="token">,</span> tokens<span class="token">)</span>
+            compression_ratios<span class="token">.</span>append<span class="token">(</span>ratio<span class="token">)</span>
+            
+            <span class="token"># 未知語率  </span>
+            oov_count <span class="token">=</span> <span class="token">sum</span><span class="token">(</span><span class="token">1</span> <span class="token">for</span> t <span class="token">in</span> tokens <span class="token">if</span> t <span class="token">==</span> tokenizer<span class="token">.</span>unk_token<span class="token">)</span>
+            oov_rate <span class="token">=</span> oov_count <span class="token">/</span> <span class="token">len</span><span class="token">(</span>tokens<span class="token">)</span> <span class="token">if</span> tokens <span class="token">else</span> <span class="token">0</span>
+            oov_rates<span class="token">.</span>append<span class="token">(</span>oov_rate<span class="token">)</span>
+        
+        results<span class="token">[</span>domain<span class="token">]</span> <span class="token">=</span> <span class="token">{</span>
+            <span class="token">"avg_compression_ratio"</span><span class="token">:</span> np<span class="token">.</span>mean<span class="token">(</span>compression_ratios<span class="token">)</span><span class="token">,</span>
+            <span class="token">"avg_oov_rate"</span><span class="token">:</span> np<span class="token">.</span>mean<span class="token">(</span>oov_rates<span class="token">)</span>
+        <span class="token">}</span>
+    
+    <span class="token">return</span> results
+
+<span class="token"># 使用例</span>
+domains <span class="token">=</span> <span class="token">{</span>
+    <span class="token">"医療"</span><span class="token">:</span> medical_texts<span class="token">,</span>
+    <span class="token">"法律"</span><span class="token">:</span> legal_texts<span class="token">,</span> 
+    <span class="token">"技術"</span><span class="token">:</span> technical_texts<span class="token">,</span>
+    <span class="token">"日常会話"</span><span class="token">:</span> casual_texts
+<span class="token">}</span>
+
+performance <span class="token">=</span> evaluate_domain_adaptation<span class="token">(</span>tokenizer<span class="token">,</span> domains<span class="token">)</span>
+<span class="token">for</span> domain<span class="token">,</span> metrics <span class="token">in</span> performance<span class="token">.</span>items<span class="token">(</span><span class="token">)</span><span class="token">:</span>
+    <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">domain</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">: 圧縮率 </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">metrics</span><span class="token string-interpolation interpolation">[</span><span class="token string-interpolation interpolation">'avg_compression_ratio'</span><span class="token string-interpolation interpolation">]</span><span class="token string-interpolation interpolation">:</span><span class="token string-interpolation interpolation format-spec">.2f</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">, "</span>
+          <span class="token string-interpolation">f"未知語率 </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">metrics</span><span class="token string-interpolation interpolation">[</span><span class="token string-interpolation interpolation">'avg_oov_rate'</span><span class="token string-interpolation interpolation">]</span><span class="token string-interpolation interpolation">:</span><span class="token string-interpolation interpolation format-spec">.3f</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<h2 id="rtoc-23" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">実用的なベストプラクティス</h2>
+<h3 id="rtoc-24" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">1. トークナイザー選択の指針</h3>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 用途別推奨トークナイザー</span>
+recommendations <span class="token">=</span> <span class="token">{</span>
+    <span class="token">"英語一般"</span><span class="token">:</span> <span class="token">"roberta-base"</span><span class="token">,</span>           <span class="token"># BPE</span>
+    <span class="token">"日本語一般"</span><span class="token">:</span> <span class="token">"cl-tohoku/bert-base-japanese-v2"</span><span class="token">,</span>  <span class="token"># WordPiece</span>
+    <span class="token">"多言語"</span><span class="token">:</span> <span class="token">"xlm-roberta-base"</span><span class="token">,</span>         <span class="token"># SentencePiece</span>
+    <span class="token">"コード"</span><span class="token">:</span> <span class="token">"microsoft/codebert-base"</span><span class="token">,</span>  <span class="token"># BPE</span>
+    <span class="token">"科学技術"</span><span class="token">:</span> <span class="token">"allenai/scibert_scivocab_uncased"</span><span class="token">,</span>  <span class="token"># WordPiece</span>
+    <span class="token">"医療"</span><span class="token">:</span> <span class="token">"dmis-lab/biobert-v1.1"</span><span class="token">,</span>     <span class="token"># WordPiece</span>
+<span class="token">}</span>
+
+<span class="token">def</span> <span class="token">select_tokenizer</span><span class="token">(</span>use_case<span class="token">,</span> language<span class="token">=</span><span class="token">"en"</span><span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""用途に応じたトークナイザーの選択"""</span>
+    <span class="token">if</span> language <span class="token">==</span> <span class="token">"ja"</span><span class="token">:</span>
+        <span class="token">if</span> use_case <span class="token">in</span> <span class="token">[</span><span class="token">"general"</span><span class="token">,</span> <span class="token">"news"</span><span class="token">,</span> <span class="token">"web"</span><span class="token">]</span><span class="token">:</span>
+            <span class="token">return</span> <span class="token">"cl-tohoku/bert-base-japanese-v2"</span>
+        <span class="token">elif</span> use_case <span class="token">==</span> <span class="token">"casual"</span><span class="token">:</span>
+            <span class="token">return</span> <span class="token">"rinna/japanese-gpt2-medium"</span>
+    
+    <span class="token">elif</span> language <span class="token">==</span> <span class="token">"en"</span><span class="token">:</span>
+        <span class="token">return</span> recommendations<span class="token">.</span>get<span class="token">(</span>use_case<span class="token">,</span> <span class="token">"bert-base-uncased"</span><span class="token">)</span>
+    
+    <span class="token">else</span><span class="token">:</span>  <span class="token"># 多言語</span>
+        <span class="token">return</span> <span class="token">"xlm-roberta-base"</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-25" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">2. 前処理のベストプラクティス</h3>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">import</span> re
+<span class="token">import</span> unicodedata
+
+<span class="token">def</span> <span class="token">preprocess_text</span><span class="token">(</span>text<span class="token">,</span> language<span class="token">=</span><span class="token">"ja"</span><span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""言語に応じたテキスト前処理"""</span>
+    
+    <span class="token"># Unicode正規化</span>
+    text <span class="token">=</span> unicodedata<span class="token">.</span>normalize<span class="token">(</span><span class="token">'NFKC'</span><span class="token">,</span> text<span class="token">)</span>
+    
+    <span class="token">if</span> language <span class="token">==</span> <span class="token">"ja"</span><span class="token">:</span>
+        <span class="token"># 全角英数字を半角に変換</span>
+        text <span class="token">=</span> text<span class="token">.</span>translate<span class="token">(</span><span class="token">str</span><span class="token">.</span>maketrans<span class="token">(</span>
+            <span class="token">'０１２３４５６７８９ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ'</span><span class="token">,</span>
+            <span class="token">'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'</span>
+        <span class="token">)</span><span class="token">)</span>
+        
+        <span class="token"># 不要な空白の除去</span>
+        text <span class="token">=</span> re<span class="token">.</span>sub<span class="token">(</span><span class="token">r'\s+'</span><span class="token">,</span> <span class="token">' '</span><span class="token">,</span> text<span class="token">)</span>
+        
+    <span class="token">elif</span> language <span class="token">==</span> <span class="token">"en"</span><span class="token">:</span>
+        <span class="token"># 基本的なクリーニング</span>
+        text <span class="token">=</span> re<span class="token">.</span>sub<span class="token">(</span><span class="token">r'\s+'</span><span class="token">,</span> <span class="token">' '</span><span class="token">,</span> text<span class="token">)</span>
+        text <span class="token">=</span> text<span class="token">.</span>strip<span class="token">(</span><span class="token">)</span>
+    
+    <span class="token">return</span> text
+
+<span class="token"># 使用例</span>
+texts <span class="token">=</span> <span class="token">[</span>
+    <span class="token">"これは　　テスト　　です。"</span><span class="token">,</span>  <span class="token"># 余分な空白</span>
+    <span class="token">"１２３ＡＢＣ"</span><span class="token">,</span>              <span class="token"># 全角文字</span>
+    <span class="token">"Hello    World!"</span><span class="token">,</span>           <span class="token"># 英語の余分な空白</span>
+<span class="token">]</span>
+
+<span class="token">for</span> text <span class="token">in</span> texts<span class="token">:</span>
+    cleaned <span class="token">=</span> preprocess_text<span class="token">(</span>text<span class="token">,</span> <span class="token">"ja"</span><span class="token">)</span>
+    <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"元: '</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">text</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">' -&gt; 後: '</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">cleaned</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">'"</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-26" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">3. エラーハンドリング</h3>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token">class</span> <span class="token">TokenizerError</span><span class="token">(</span>Exception<span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""トークナイザー関連のエラー"""</span>
+    <span class="token">pass</span>
+
+<span class="token">def</span> <span class="token">safe_tokenize</span><span class="token">(</span>tokenizer<span class="token">,</span> text<span class="token">,</span> max_length<span class="token">=</span><span class="token">512</span><span class="token">)</span><span class="token">:</span>
+    <span class="token triple-quoted-string">"""安全なトークン化処理"""</span>
+    <span class="token">try</span><span class="token">:</span>
+        <span class="token"># 前処理</span>
+        <span class="token">if</span> <span class="token">not</span> <span class="token">isinstance</span><span class="token">(</span>text<span class="token">,</span> <span class="token">str</span><span class="token">)</span><span class="token">:</span>
+            <span class="token">raise</span> TokenizerError<span class="token">(</span><span class="token string-interpolation">f"入力はstrである必要があります: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">type</span><span class="token string-interpolation interpolation">(</span><span class="token string-interpolation interpolation">text</span><span class="token string-interpolation interpolation">)</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span>
+        
+        <span class="token">if</span> <span class="token">not</span> text<span class="token">.</span>strip<span class="token">(</span><span class="token">)</span><span class="token">:</span>
+            <span class="token">return</span> <span class="token">[</span><span class="token">]</span>
+        
+        <span class="token"># トークン化</span>
+        tokens <span class="token">=</span> tokenizer<span class="token">.</span>tokenize<span class="token">(</span>text<span class="token">)</span>
+        
+        <span class="token"># 長さチェック</span>
+        <span class="token">if</span> <span class="token">len</span><span class="token">(</span>tokens<span class="token">)</span> <span class="token">&gt;</span> max_length<span class="token">:</span>
+            <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"警告: トークン長が最大長を超えています (</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">len</span><span class="token string-interpolation interpolation">(</span><span class="token string-interpolation interpolation">tokens</span><span class="token string-interpolation interpolation">)</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation"> &gt; </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">max_length</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">)"</span><span class="token">)</span>
+            tokens <span class="token">=</span> tokens<span class="token">[</span><span class="token">:</span>max_length<span class="token">]</span>
+        
+        <span class="token">return</span> tokens
+        
+    <span class="token">except</span> Exception <span class="token">as</span> e<span class="token">:</span>
+        <span class="token">raise</span> TokenizerError<span class="token">(</span><span class="token string-interpolation">f"トークン化中にエラーが発生: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">str</span><span class="token string-interpolation interpolation">(</span><span class="token string-interpolation interpolation">e</span><span class="token string-interpolation interpolation">)</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span>
+
+<span class="token"># 使用例</span>
+<span class="token">try</span><span class="token">:</span>
+    tokens <span class="token">=</span> safe_tokenize<span class="token">(</span>tokenizer<span class="token">,</span> problematic_text<span class="token">)</span>
+    <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"成功: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">len</span><span class="token string-interpolation interpolation">(</span><span class="token string-interpolation interpolation">tokens</span><span class="token string-interpolation interpolation">)</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">個のトークンを生成"</span><span class="token">)</span>
+<span class="token">except</span> TokenizerError <span class="token">as</span> e<span class="token">:</span>
+    <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"エラー: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">e</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">"</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<h2 id="rtoc-27" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">2025年の最新動向と将来展望</h2>
+<h3 id="rtoc-28" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">現在のトレンド</h3>
+<h4 class="text-base font-bold text-text-100 mt-1">1. より大規模な語彙</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 2025年のトレンド</span>
+model_trends <span class="token">=</span> <span class="token">{</span>
+    <span class="token">"GPT-4"</span><span class="token">:</span> <span class="token">{</span><span class="token">"vocab_size"</span><span class="token">:</span> <span class="token">100000</span><span class="token">+</span><span class="token">,</span> <span class="token">"approach"</span><span class="token">:</span> <span class="token">"BPE"</span><span class="token">}</span><span class="token">,</span>
+    <span class="token">"Claude"</span><span class="token">:</span> <span class="token">{</span><span class="token">"vocab_size"</span><span class="token">:</span> <span class="token">100000</span><span class="token">+</span><span class="token">,</span> <span class="token">"approach"</span><span class="token">:</span> <span class="token">"BPE"</span><span class="token">}</span><span class="token">,</span> 
+    <span class="token">"Gemini"</span><span class="token">:</span> <span class="token">{</span><span class="token">"vocab_size"</span><span class="token">:</span> <span class="token">250000</span><span class="token">+</span><span class="token">,</span> <span class="token">"approach"</span><span class="token">:</span> <span class="token">"SentencePiece"</span><span class="token">}</span><span class="token">,</span>
+    <span class="token">"Japanese LLMs"</span><span class="token">:</span> <span class="token">{</span><span class="token">"vocab_size"</span><span class="token">:</span> <span class="token">50000</span><span class="token">-</span><span class="token">100000</span><span class="token">,</span> <span class="token">"approach"</span><span class="token">:</span> <span class="token">"Mixed"</span><span class="token">}</span>
+<span class="token">}</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">2. 多言語統合アプローチ</h4>
+<p class="whitespace-normal break-words">最新のモデルでは、単一のトークナイザーで100以上の言語をカバーする技術が実用化されています。</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 多言語対応の例</span>
+multilingual_examples <span class="token">=</span> <span class="token">{</span>
+    <span class="token">"日本語"</span><span class="token">:</span> <span class="token">"自然言語処理の研究"</span><span class="token">,</span>
+    <span class="token">"English"</span><span class="token">:</span> <span class="token">"Natural language processing research"</span><span class="token">,</span> 
+    <span class="token">"中文"</span><span class="token">:</span> <span class="token">"自然语言处理研究"</span><span class="token">,</span>
+    <span class="token">"한국어"</span><span class="token">:</span> <span class="token">"자연어 처리 연구"</span><span class="token">,</span>
+    <span class="token">"العربية"</span><span class="token">:</span> <span class="token">"بحوث معالجة اللغة الطبيعية"</span>
+<span class="token">}</span>
+
+<span class="token"># 同一トークナイザーで全言語を処理</span>
+tokenizer <span class="token">=</span> AutoTokenizer<span class="token">.</span>from_pretrained<span class="token">(</span><span class="token">"xlm-roberta-large"</span><span class="token">)</span>
+<span class="token">for</span> lang<span class="token">,</span> text <span class="token">in</span> multilingual_examples<span class="token">.</span>items<span class="token">(</span><span class="token">)</span><span class="token">:</span>
+    tokens <span class="token">=</span> tokenizer<span class="token">.</span>tokenize<span class="token">(</span>text<span class="token">)</span>
+    <span class="token">print</span><span class="token">(</span><span class="token string-interpolation">f"</span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">lang</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">: </span><span class="token string-interpolation interpolation">{</span><span class="token string-interpolation interpolation">len</span><span class="token string-interpolation interpolation">(</span><span class="token string-interpolation interpolation">tokens</span><span class="token string-interpolation interpolation">)</span><span class="token string-interpolation interpolation">}</span><span class="token string-interpolation">トークン"</span><span class="token">)</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">3. ドメイン特化トークナイザー</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python">domain_specialized <span class="token">=</span> <span class="token">{</span>
+    <span class="token">"科学技術"</span><span class="token">:</span> <span class="token">"allenai/scibert_scivocab_uncased"</span><span class="token">,</span>
+    <span class="token">"医療"</span><span class="token">:</span> <span class="token">"dmis-lab/biobert-v1.1"</span><span class="token">,</span> 
+    <span class="token">"金融"</span><span class="token">:</span> <span class="token">"ProsusAI/finbert"</span><span class="token">,</span>
+    <span class="token">"法律"</span><span class="token">:</span> <span class="token">"nlpaueb/legal-bert-base-uncased"</span><span class="token">,</span>
+    <span class="token">"プログラミング"</span><span class="token">:</span> <span class="token">"microsoft/codebert-base"</span>
+<span class="token">}</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-29" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">技術革新の方向性</h3>
+<h4 class="text-base font-bold text-text-100 mt-1">1. 適応的トークナイザー</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 概念的な適応的トークナイザー</span>
+<span class="token">class</span> <span class="token">AdaptiveTokenizer</span><span class="token">:</span>
+    <span class="token">def</span> <span class="token">__init__</span><span class="token">(</span>self<span class="token">,</span> base_tokenizer<span class="token">)</span><span class="token">:</span>
+        self<span class="token">.</span>base <span class="token">=</span> base_tokenizer
+        self<span class="token">.</span>domain_cache <span class="token">=</span> <span class="token">{</span><span class="token">}</span>
+    
+    <span class="token">def</span> <span class="token">tokenize_with_domain</span><span class="token">(</span>self<span class="token">,</span> text<span class="token">,</span> domain<span class="token">=</span><span class="token">None</span><span class="token">)</span><span class="token">:</span>
+        <span class="token">if</span> domain <span class="token">and</span> domain <span class="token">in</span> self<span class="token">.</span>domain_cache<span class="token">:</span>
+            <span class="token"># ドメイン特化の語彙を優先使用</span>
+            specialized_tokens <span class="token">=</span> self<span class="token">.</span>domain_cache<span class="token">[</span>domain<span class="token">]</span>
+            <span class="token">return</span> self<span class="token">.</span>apply_domain_vocabulary<span class="token">(</span>text<span class="token">,</span> specialized_tokens<span class="token">)</span>
+        <span class="token">else</span><span class="token">:</span>
+            <span class="token">return</span> self<span class="token">.</span>base<span class="token">.</span>tokenize<span class="token">(</span>text<span class="token">)</span>
+    
+    <span class="token">def</span> <span class="token">learn_domain_vocabulary</span><span class="token">(</span>self<span class="token">,</span> domain<span class="token">,</span> texts<span class="token">)</span><span class="token">:</span>
+        <span class="token"># ドメイン特有の語彙を学習</span>
+        domain_vocab <span class="token">=</span> self<span class="token">.</span>extract_domain_terms<span class="token">(</span>texts<span class="token">)</span>
+        self<span class="token">.</span>domain_cache<span class="token">[</span>domain<span class="token">]</span> <span class="token">=</span> domain_vocab</code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">2. 文脈考慮型トークナイザー</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 将来の文脈考慮型トークナイザーの概念</span>
+<span class="token">class</span> <span class="token">ContextAwareTokenizer</span><span class="token">:</span>
+    <span class="token">def</span> <span class="token">tokenize_with_context</span><span class="token">(</span>self<span class="token">,</span> text<span class="token">,</span> context<span class="token">=</span><span class="token">None</span><span class="token">)</span><span class="token">:</span>
+        <span class="token triple-quoted-string">"""文脈に応じてトークン化方法を調整"""</span>
+        <span class="token">if</span> context<span class="token">:</span>
+            <span class="token"># 文脈に基づいてトークン化戦略を変更</span>
+            <span class="token">if</span> context<span class="token">.</span>get<span class="token">(</span><span class="token">"formal"</span><span class="token">,</span> <span class="token">False</span><span class="token">)</span><span class="token">:</span>
+                <span class="token">return</span> self<span class="token">.</span>formal_tokenize<span class="token">(</span>text<span class="token">)</span>
+            <span class="token">elif</span> context<span class="token">.</span>get<span class="token">(</span><span class="token">"casual"</span><span class="token">,</span> <span class="token">False</span><span class="token">)</span><span class="token">:</span>
+                <span class="token">return</span> self<span class="token">.</span>casual_tokenize<span class="token">(</span>text<span class="token">)</span>
+        
+        <span class="token">return</span> self<span class="token">.</span>default_tokenize<span class="token">(</span>text<span class="token">)</span></code></pre>
+</div>
+</div>
+<h3 id="rtoc-30" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">実用化への課題と解決策</h3>
+<h4 class="text-base font-bold text-text-100 mt-1">課題1: 計算コストの増大</h4>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 解決策: 効率化技術</span>
+optimization_techniques <span class="token">=</span> <span class="token">{</span>
+    <span class="token">"語彙剪定"</span><span class="token">:</span> <span class="token">"使用頻度の低い語彙を削除"</span><span class="token">,</span>
+    <span class="token">"量子化"</span><span class="token">:</span> <span class="token">"低精度での表現"</span><span class="token">,</span> 
+    <span class="token">"キャッシュ"</span><span class="token">:</span> <span class="token">"頻出パターンの事前計算"</span><span class="token">,</span>
+    <span class="token">"並列化"</span><span class="token">:</span> <span class="token">"バッチ処理の最適化"</span>
+<span class="token">}</span></code></pre>
+</div>
+</div>
+<h4 class="text-base font-bold text-text-100 mt-1">課題2: 言語間の不均衡</h4>
+<p class="whitespace-normal break-words">私の経験では、多言語モデルでも英語以外の言語の表現力に課題があります。</p>
+<div class="relative group/copy bg-bg-000/50 border-0.5 border-border-400 rounded-lg">
+<div class="sticky opacity-0 group-hover/copy:opacity-100 top-2 py-2 h-12 w-0 float-right">
+<div class="absolute right-0 h-8 px-2 items-center inline-flex">
+<div class="relative"></div>
+</div>
+</div>
+<div class="text-text-500 font-small p-3.5 pb-0">python</div>
+<div>
+<pre class="code-block__code !my-0 !rounded-lg !text-sm !leading-relaxed"><code class="language-python"><span class="token"># 解決の方向性</span>
+solutions <span class="token">=</span> <span class="token">{</span>
+    <span class="token">"言語固有エンベッディング"</span><span class="token">:</span> <span class="token">"言語ごとの特殊化層"</span><span class="token">,</span>
+    <span class="token">"転移学習"</span><span class="token">:</span> <span class="token">"高リソース言語から低リソース言語へ"</span><span class="token">,</span> 
+    <span class="token">"合成データ"</span><span class="token">:</span> <span class="token">"不足データの人工生成"</span><span class="token">,</span>
+    <span class="token">"クロスリンガル事前学習"</span><span class="token">:</span> <span class="token">"多言語同時学習"</span>
+<span class="token">}</span></code></pre>
+</div>
+</div>
+<h2 id="rtoc-31" class="text-xl font-bold text-text-100 mt-1 -mb-0.5">まとめ：トークナイザーの未来</h2>
+<p class="whitespace-normal break-words">トークナイザーは単なる前処理ツールから、AIモデルの性能を決定する重要な技術要素へと進化しています。私自身の開発経験を通じて学んだのは、適切なトークナイザーの選択と設計が、プロジェクトの成功を大きく左右するということです。</p>
+<h3 id="rtoc-32" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">技術者への推奨事項</h3>
+<ol class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-decimal space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>用途に応じた選択</strong>: 処理対象言語とドメインを明確にし、最適なアルゴリズムを選択</li>
+<li class="whitespace-normal break-words"><strong>継続的な評価</strong>: 本番データでの性能を定期的に測定し、必要に応じて調整</li>
+<li class="whitespace-normal break-words"><strong>最新動向の把握</strong>: 新しいアルゴリズムやツールの動向を継続的にフォロー</li>
+<li class="whitespace-normal break-words"><strong>実装の最適化</strong>: メモリ効率と処理速度のバランスを考慮した実装</li>
+</ol>
+<h3 id="rtoc-33" class="text-lg font-bold text-text-100 mt-1 -mb-1.5">研究開発の展望</h3>
+<p class="whitespace-normal break-words">2025年現在のトレンドを見ると、以下の方向での発展が期待されます：</p>
+<ul class="[&amp;:not(:last-child)_ul]:pb-1 [&amp;:not(:last-child)_ol]:pb-1 list-disc space-y-1.5 pl-7">
+<li class="whitespace-normal break-words"><strong>コンテキスト適応性の向上</strong>: 文脈や用途に応じた動的なトークン化</li>
+<li class="whitespace-normal break-words"><strong>計算効率の改善</strong>: より少ない計算資源での高性能化</li>
+<li class="whitespace-normal break-words"><strong>多言語統合</strong>: 言語の壁を越えた統一的な処理</li>
+<li class="whitespace-normal break-words"><strong>ドメイン特化</strong>: 専門分野での精度向上</li>
+</ul>
+<p class="whitespace-normal break-words">トークナイザーは、人間とAIを繋ぐ重要な架け橋として、今後もその重要性を増していくでしょう。この記事が、皆さんの自然言語処理への理解を深め、実践的な活用に役立てば幸いです。</p>
+<p class="whitespace-normal break-words">テキストという人間の最も基本的な表現形式を、機械が理解できる形に変換する技術の奥深さと可能性を、これからも一緒に探求していきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a><span class="tags">テキスト処理 · BPE · WordPiece · 自然言語処理 · SentencePiece · Hugging Face · トークナイザー · 機械学習 · NLP · サブワード</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ai-bias-understanding-and-solutions/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">【AIバイアス完全ガイド】理解から対策まで実践的解説</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/vector-embedding-basics-guide/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">ベクトル埋め込み基本完全ガイド【2025年最新】初心者向けわかりやすい解説</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

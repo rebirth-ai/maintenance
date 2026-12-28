@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLM音声オーバービューで複数人対話形式を指定する方法</title>
+<meta name="description" content="NotebookLMのAudio Overview機能で複数人による対話形式を指定する応用テクニックを解説。効果的な対話パターンの作り方から、専門的なディスカッション形式まで、実践的な活用方法を詳しく紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E9%9F%B3%E5%A3%B0%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%93%E3%83%A5%E3%83%BC%E3%81%A7%E8%A4%87%E6%95%B0%E4%BA%BA%E5%AF%BE%E8%A9%B1%E5%BD%A2%E5%BC%8F%E3%82%92%E6%8C%87%E5%AE%9A%E3%81%99/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLM音声オーバービューで複数人対話形式を指定する方法">
+<meta property="og:description" content="NotebookLMのAudio Overview機能で複数人による対話形式を指定する応用テクニックを解説。効果的な対話パターンの作り方から、専門的なディスカッション形式まで、実践的な活用方法を詳しく紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E9%9F%B3%E5%A3%B0%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%93%E3%83%A5%E3%83%BC%E3%81%A7%E8%A4%87%E6%95%B0%E4%BA%BA%E5%AF%BE%E8%A9%B1%E5%BD%A2%E5%BC%8F%E3%82%92%E6%8C%87%E5%AE%9A%E3%81%99/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E9%9F%B3%E5%A3%B0%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%93%E3%83%A5%E3%83%BC%E3%81%A7%E8%A4%87%E6%95%B0%E4%BA%BA%E5%AF%BE%E8%A9%B1%E5%BD%A2%E5%BC%8F%E3%82%92%E6%8C%87%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLM音声オーバービューで複数人対話形式を指定する方法", "datePublished": "2026-02-07T20:12:02+09:00", "dateModified": "2026-02-07T20:12:02+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E9%9F%B3%E5%A3%B0%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%93%E3%83%A5%E3%83%BC%E3%81%A7%E8%A4%87%E6%95%B0%E4%BA%BA%E5%AF%BE%E8%A9%B1%E5%BD%A2%E5%BC%8F%E3%82%92%E6%8C%87%E5%AE%9A%E3%81%99/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E9%9F%B3%E5%A3%B0%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%93%E3%83%A5%E3%83%BC%E3%81%A7%E8%A4%87%E6%95%B0%E4%BA%BA%E5%AF%BE%E8%A9%B1%E5%BD%A2%E5%BC%8F%E3%82%92%E6%8C%87%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-07T20:12:02+09:00">2026年2月7日</time></p><h1>NotebookLM音声オーバービューで複数人対話形式を指定する方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/notebooklm%E9%9F%B3%E5%A3%B0%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%93%E3%83%A5%E3%83%BC%E3%81%A7%E8%A4%87%E6%95%B0%E4%BA%BA%E5%AF%BE%E8%A9%B1%E5%BD%A2%E5%BC%8F%E3%82%92%E6%8C%87%E5%AE%9A%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg" alt="NotebookLM音声オーバービューで複数人対話形式を指定する方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMのAudio Overview機能で複数人による対話形式を指定する応用テクニックを解説。効果的な対話パターンの作り方から、専門的なディスカッション形式まで、実践的な活用方法を詳しく紹介します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMの音声オーバービューとは</a></li><li class="rtoc-item"><a href="#rtoc-2">複数人対話形式の基本概念</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">標準的な対話パターン</a></li><li class="rtoc-item"><a href="#rtoc-4">対話の自然さを高める要素</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-5">対話形式の指定テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-6">プロンプトによる形式指定</a></li><li class="rtoc-item"><a href="#rtoc-7">文書内での役割指定</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-8">実践的な応用例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-9">ビジネス資料の対話化</a></li><li class="rtoc-item"><a href="#rtoc-10">学術論文の解説</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-11">対話品質の向上テクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-12">文脈の事前設定</a></li><li class="rtoc-item"><a href="#rtoc-13">対話の構造化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">特殊な対話形式の活用</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">デバート形式</a></li><li class="rtoc-item"><a href="#rtoc-16">時系列対話</a></li><li class="rtoc-item"><a href="#rtoc-17">多角的分析</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">トラブルシューティング</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-19">よくある問題と対策</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">応用の可能性</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">教育分野での活用</a></li><li class="rtoc-item"><a href="#rtoc-22">ビジネス分野での活用</a></li><li class="rtoc-item"><a href="#rtoc-23">研究分野での活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-24">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMの音声オーバービューとは</h2>
+<p>NotebookLMのAudio Overview機能は、アップロードした資料を基に自然な音声対話を生成する革新的な機能です。単なる読み上げとは異なり、複数の話者が内容について議論する形式で情報を整理・解説してくれます。<br>
+この機能の最大の特徴は、まるで専門家同士が資料について話し合っているような自然な対話を生成できることです。デフォルトでは2人の話者による対話が生成されますが、適切な指定方法を使うことで、より多様な対話形式を実現できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E8%A4%87%E6%95%B0%E4%BA%BA%E5%AF%BE%E8%A9%B1%E5%BD%A2%E5%BC%8F%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5.jpg" alt="複数人対話形式の基本概念" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">複数人対話形式の基本概念</h2>
+<h3 id="rtoc-3">標準的な対話パターン</h3>
+<p>NotebookLMの標準的な対話では、以下のようなパターンが見られます：<br>
+- <strong>質問者と回答者</strong>：一方が疑問を投げかけ、もう一方が詳しく説明する<br>
+- <strong>補完関係</strong>：互いに異なる視点から情報を補完し合う<br>
+- <strong>議論形式</strong>：異なる意見や解釈について建設的に議論する</p>
+<h3 id="rtoc-4">対話の自然さを高める要素</h3>
+<p>効果的な対話には以下の要素が重要です：<br>
+- <strong>適切な間</strong>：話者の切り替わりのタイミング<br>
+- <strong>相づち</strong>：相手の発言に対する自然な反応<br>
+- <strong>質問の流れ</strong>：論理的で自然な質問の連鎖<br>
+- <strong>専門用語の説明</strong>：必要に応じた用語解説</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">対話形式の指定テクニック</h2>
+<h3 id="rtoc-6">プロンプトによる形式指定</h3>
+<p>NotebookLMでは、資料と一緒に特定のプロンプトを含めることで対話形式を調整できます。効果的な指定方法には以下があります：<br>
+<strong>専門家パネル形式</strong><br>
+「この内容について、3人の専門家によるパネルディスカッション形式で議論してください。それぞれ異なる専門分野の視点から発言してください。」<br>
+<strong>インタビュー形式</strong><br>
+「ホストが専門家にインタビューする形式で、重要なポイントを深掘りしながら解説してください。」<br>
+<strong>教育対話形式</strong><br>
+「教師と生徒の対話形式で、基礎から応用まで段階的に説明してください。適切な質問と回答を織り交ぜてください。」</p>
+<h3 id="rtoc-7">文書内での役割指定</h3>
+<p>資料内に以下のような役割指定を含めることで、より具体的な対話を生成できます：<br>
+- 研究者A：技術的な観点から解説<br>
+- 実践者B：実用性や応用面を重視<br>
+- 初心者C：基本的な質問を投げかける</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA%E5%BF%9C%E7%94%A8%E4%BE%8B.jpg" alt="実践的な応用例" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的な応用例</h2>
+<h3 id="rtoc-9">ビジネス資料の対話化</h3>
+<p>企業の報告書や提案書を複数人対話形式で処理する場合：<br>
+<strong>設定例</strong><br>
+「経営陣、現場責任者、外部コンサルタントの3つの立場から、この提案について議論してください。それぞれの関心事項や懸念点を明確にしながら対話を進めてください。」<br>
+この指定により、以下のような視点の違いが反映された対話が生成されます：<br>
+- 経営陣：投資効果や戦略的意義<br>
+- 現場責任者：実装の課題や運用面<br>
+- 外部コンサルタント：業界動向や比較分析</p>
+<h3 id="rtoc-10">学術論文の解説</h3>
+<p>複雑な学術論文を一般向けに解説する場合：<br>
+<strong>設定例</strong><br>
+「研究者、科学ジャーナリスト、一般読者の3者による座談会形式で、この研究の意義と内容を分かりやすく解説してください。」<br>
+この形式では：<br>
+- 研究者：専門的な詳細や手法の説明<br>
+- ジャーナリスト：社会的インパクトや応用可能性<br>
+- 一般読者：素朴な疑問や実生活への影響</p>
+<h2 id="rtoc-11" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">対話品質の向上テクニック</h2>
+<h3 id="rtoc-12">文脈の事前設定</h3>
+<p>対話の質を高めるため、以下の情報を事前に提供することが効果的です：<br>
+<strong>背景情報の明確化</strong><br>
+- 対象読者・聞き手の設定<br>
+- 議論の目的や到達点<br>
+- 重視すべき観点や価値観<br>
+<strong>専門レベルの指定</strong><br>
+- 想定する知識レベル<br>
+- 使用する専門用語の範囲<br>
+- 説明の深さや詳細度</p>
+<h3 id="rtoc-13">対話の構造化</h3>
+<p>効果的な対話のため、以下の構造を意識した指定を行います：<br>
+<strong>導入部</strong><br>
+「まず全体概要を簡潔に紹介し、今回の議論のポイントを確認してください。」<br>
+<strong>展開部</strong><br>
+「各項目について、疑問→解説→具体例→まとめの流れで議論を進めてください。」<br>
+<strong>結論部</strong><br>
+「最後に、主要なポイントを振り返り、実践への示唆をまとめてください。」</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E7%89%B9%E6%AE%8A%E3%81%AA%E5%AF%BE%E8%A9%B1%E5%BD%A2%E5%BC%8F%E3%81%AE%E6%B4%BB%E7%94%A8.jpg" alt="特殊な対話形式の活用" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">特殊な対話形式の活用</h2>
+<h3 id="rtoc-15">デバート形式</h3>
+<p>異なる立場からの議論を生成する場合：<br>
+「賛成派と反対派に分かれ、モデレーターを交えた3者構成でこの提案について議論してください。感情的にならず、建設的な議論を心がけてください。」</p>
+<h3 id="rtoc-16">時系列対話</h3>
+<p>歴史的な変遷や発展過程を扱う場合：<br>
+「過去、現在、未来の3つの時点から、それぞれの専門家が議論に参加する設定で対話を進めてください。」</p>
+<h3 id="rtoc-17">多角的分析</h3>
+<p>複雑な問題を多面的に分析する場合：<br>
+「技術、経済、社会、環境の4つの観点から、それぞれの専門家が参加する形式で総合的に議論してください。」</p>
+<h2 id="rtoc-18" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティング</h2>
+<h3 id="rtoc-19">よくある問題と対策</h3>
+<p><strong>対話が単調になる場合</strong><br>
+- より具体的な役割設定を追加<br>
+- 対立する視点や疑問点を明示<br>
+- 実例や事例の活用を指示<br>
+<strong>専門性が不足する場合</strong><br>
+- 専門分野や経験年数を具体的に設定<br>
+- 使用すべき専門用語や概念を事前指定<br>
+- 参考文献や理論的背景を明示<br>
+<strong>対話の流れが不自然な場合</strong><br>
+- 質問のパターンや順序を事前設計<br>
+- 相づちや反応のタイミングを調整<br>
+- 話者の性格や話し方の特徴を設定</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%BF%9C%E7%94%A8%E3%81%AE%E5%8F%AF%E8%83%BD%E6%80%A7.jpg" alt="応用の可能性" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">応用の可能性</h2>
+<h3 id="rtoc-21">教育分野での活用</h3>
+<p>- 複雑な概念の多角的解説<br>
+- 学習者のレベルに応じた段階的説明<br>
+- 異なる教育手法の組み合わせ</p>
+<h3 id="rtoc-22">ビジネス分野での活用</h3>
+<p>- 会議の事前シミュレーション<br>
+- 提案書の多角的検証<br>
+- ステークホルダー別の影響分析</p>
+<h3 id="rtoc-23">研究分野での活用</h3>
+<p>- 論文の査読プロセス模擬<br>
+- 異分野間の学際的議論<br>
+- 研究成果の社会実装検討</p>
+<h2 id="rtoc-24" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>NotebookLMのAudio Overview機能における複数人対話形式の指定は、適切なプロンプト設計と役割設定により、多様で質の高い音声コンテンツを生成できる強力な手法です。<br>
+成功のポイントは：<br>
+1. 明確な役割と専門性の設定<br>
+2. 対話の目的と構造の事前設計<br>
+3. 聞き手のレベルに合わせた調整<br>
+4. 自然な対話の流れの実現<br>
+これらの技術を習得することで、単なる情報伝達を超えた、深い理解と学習を促進する音声コンテンツの作成が可能になります。今後のAI活用において、このような対話形式の指定技術は益々重要になってくるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">NotebookLM · 複数話者 · 学習支援 · AI活用 · 音声AI · ビジネス活用 · 音声生成 · プロンプト設計 · Audio Overview · 対話形式</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%E6%8A%80%E6%B3%95%E6%9B%B8%E3%82%92%E8%A6%81%E7%B4%84%EF%BC%81%E5%8A%B9%E7%8E%87%E7%9A%84%E3%81%AA%E7%B7%B4%E7%BF%92%E3%83%A1%E3%83%8B%E3%83%A5/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMでイラスト技法書を要約！効率的な練習メニュー作成術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%AE%E9%9F%B3%E5%A3%B0%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%93%E3%83%A5%E3%83%BC%E3%82%92%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5%EF%BC%81%E3%83%9D%E3%83%83%E3%83%89%E3%82%AD%E3%83%A3/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMの音声オーバービューを完全攻略！ポッドキャスト風スクリプト編集術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

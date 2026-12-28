@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLM Audio Overview完全ガイド：日本語対応音声解説の生成手順</title>
+<meta name="description" content="GoogleのNotebookLM Audio Overview機能で日本語音声解説を生成する詳細手順を解説。資料アップロードから音声生成まで、実際の操作画面と共に分かりやすく説明します。AI技術を活用した革新的な音声要約機能の使い方をマスターしましょう。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm-audio-overview%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%AF%BE%E5%BF%9C%E9%9F%B3%E5%A3%B0%E8%A7%A3%E8%AA%AC%E3%81%AE%E7%94%9F%E6%88%90%E6%89%8B/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLM Audio Overview完全ガイド：日本語対応音声解説の生成手順">
+<meta property="og:description" content="GoogleのNotebookLM Audio Overview機能で日本語音声解説を生成する詳細手順を解説。資料アップロードから音声生成まで、実際の操作画面と共に分かりやすく説明します。AI技術を活用した革新的な音声要約機能の使い方をマスターしましょう。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm-audio-overview%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%AF%BE%E5%BF%9C%E9%9F%B3%E5%A3%B0%E8%A7%A3%E8%AA%AC%E3%81%AE%E7%94%9F%E6%88%90%E6%89%8B/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm-audio-overview%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%AF%BE%E5%BF%9C%E9%9F%B3%E5%A3%B0%E8%A7%A3%E8%AA%AC%E3%81%AE%E7%94%9F%E6%88%90%E6%89%8B%E9%A0%86.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLM Audio Overview完全ガイド：日本語対応音声解説の生成手順", "datePublished": "2026-01-18T23:47:29+09:00", "dateModified": "2026-01-18T23:47:29+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm-audio-overview%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%AF%BE%E5%BF%9C%E9%9F%B3%E5%A3%B0%E8%A7%A3%E8%AA%AC%E3%81%AE%E7%94%9F%E6%88%90%E6%89%8B/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm-audio-overview%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%AF%BE%E5%BF%9C%E9%9F%B3%E5%A3%B0%E8%A7%A3%E8%AA%AC%E3%81%AE%E7%94%9F%E6%88%90%E6%89%8B%E9%A0%86.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-18T23:47:29+09:00">2026年1月18日</time></p><h1>NotebookLM Audio Overview完全ガイド：日本語対応音声解説の生成手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm-audio-overview%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%AF%BE%E5%BF%9C%E9%9F%B3%E5%A3%B0%E8%A7%A3%E8%AA%AC%E3%81%AE%E7%94%9F%E6%88%90%E6%89%8B%E9%A0%86.jpg" alt="NotebookLM Audio Overview完全ガイド：日本語対応音声解説の生成手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>GoogleのNotebookLM Audio Overview機能で日本語音声解説を生成する詳細手順を解説。資料アップロードから音声生成まで、実際の操作画面と共に分かりやすく説明します。AI技術を活用した革新的な音声要約機能の使い方をマスターしましょう。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLM Audio Overviewとは</a></li><li class="rtoc-item"><a href="#rtoc-2">Audio Overview機能の特徴と利点</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">自然な対話形式での解説</a></li><li class="rtoc-item"><a href="#rtoc-4">多様なファイル形式への対応</a></li><li class="rtoc-item"><a href="#rtoc-5">高品質な音声生成技術</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">日本語でのAudio Overview生成手順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">ステップ1：NotebookLMへのアクセスと準備</a></li><li class="rtoc-item"><a href="#rtoc-8">ステップ2：資料のアップロード</a></li><li class="rtoc-item"><a href="#rtoc-9">ステップ3：資料の処理と確認</a></li><li class="rtoc-item"><a href="#rtoc-10">ステップ4：Audio Overview機能の実行</a></li><li class="rtoc-item"><a href="#rtoc-11">ステップ5：生成オプションの設定</a></li><li class="rtoc-item"><a href="#rtoc-12">ステップ6：音声生成の実行と待機</a></li><li class="rtoc-item"><a href="#rtoc-13">ステップ7：生成された音声の確認と活用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">効果的な活用方法と応用例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">学習・教育分野での活用</a></li><li class="rtoc-item"><a href="#rtoc-16">ビジネス分野での活用</a></li><li class="rtoc-item"><a href="#rtoc-17">アクセシビリティ向上への貢献</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">トラブルシューティングと最適化のコツ</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-19">よくある問題と解決方法</a></li><li class="rtoc-item"><a href="#rtoc-20">最適な資料の準備方法</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-21">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLM Audio Overviewとは</h2>
+<p>NotebookLM Audio Overview（旧称：NotebookLM Studio）は、Googleが開発したAI生成ツールの中でも特に革新的な機能です。この機能は、アップロードした文書やWebページの内容を基に、あたかも二人の専門家が対話しているかのような自然な音声解説を自動生成します。<br>
+従来の音声読み上げ機能とは大きく異なり、Audio Overviewは単純なテキスト読み上げではなく、内容を理解・分析した上で、会話形式の解説音声を作成する点が画期的です。この技術により、複雑な文書内容も聞きやすく理解しやすい形で音声化されます。<br>
+2024年9月のリリース当初は英語のみの対応でしたが、現在は日本語を含む多言語に対応し、日本のユーザーにとってもより身近で実用的なツールとなっています。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/audio-overview%E6%A9%9F%E8%83%BD%E3%81%AE%E7%89%B9%E5%BE%B4%E3%81%A8%E5%88%A9%E7%82%B9.jpg" alt="Audio Overview機能の特徴と利点" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Audio Overview機能の特徴と利点</h2>
+<h3 id="rtoc-3">自然な対話形式での解説</h3>
+<p>Audio Overviewの最大の特徴は、機械的な読み上げではなく、二人の話者による自然な対話形式で内容が解説される点です。一方の話者が質問し、もう一方が答えるという形式や、両者で議論を展開する形式など、状況に応じて最適な会話スタイルが選択されます。<br>
+この対話形式により、単調になりがちな音声学習に変化とリズムが生まれ、聞き手の集中力を維持しやすくなります。また、重要なポイントが自然に強調されるため、内容の理解度向上にも寄与します。</p>
+<h3 id="rtoc-4">多様なファイル形式への対応</h3>
+<p>NotebookLMは、PDF、Word文書、テキストファイル、Google ドキュメント、スライド、さらにはYouTubeのURLなど、幅広いファイル形式に対応しています。この柔軟性により、学術論文、ビジネス資料、プレゼンテーション、動画コンテンツなど、様々な情報源から音声解説を生成できます。<br>
+特に研究者や学生にとっては、複数の論文やレポートを効率的に音声化して聞き流し学習ができるという大きなメリットがあります。</p>
+<h3 id="rtoc-5">高品質な音声生成技術</h3>
+<p>Audio Overviewは、Googleの最新AI技術を活用しており、生成される音声は非常に自然で聞きやすいものです。話者の声質、イントネーション、話すスピードなども最適化されており、長時間の聴取でも疲労を感じにくい設計となっています。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">日本語でのAudio Overview生成手順</h2>
+<h3 id="rtoc-7">ステップ1：NotebookLMへのアクセスと準備</h3>
+<p>まず、Webブラウザで「NotebookLM」と検索し、公式サイトにアクセスします。Googleアカウントでのログインが必要なので、事前にアカウントを用意しておきましょう。<br>
+ログイン後、新しいノートブックを作成するか、既存のノートブックを開きます。初回利用の場合は「新しいノートブック」をクリックして開始します。</p>
+<h3 id="rtoc-8">ステップ2：資料のアップロード</h3>
+<p>ノートブック画面が開いたら、音声化したい資料をアップロードします。画面左側の「ソースを追加」ボタンをクリックし、以下の方法で資料を追加できます：<br>
+<strong>ファイルアップロード方法：</strong><br>
+- 「ファイルをアップロード」：PDF、Word、テキストファイルなどを直接選択<br>
+- 「Google ドライブから」：ドライブ内の文書やスライドを選択<br>
+- 「ウェブサイトをコピー」：URLを貼り付けてWebページを取り込み<br>
+- 「YouTube URLを貼り付け」：動画の内容を文字起こしして取り込み<br>
+複数の資料を同時にアップロードすることも可能で、その場合は全ての資料内容を統合した音声解説が生成されます。</p>
+<h3 id="rtoc-9">ステップ3：資料の処理と確認</h3>
+<p>アップロード完了後、NotebookLMが資料内容を自動分析します。この処理には数秒から数分程度かかる場合があります。処理完了後、画面右側に資料の要約や主要なポイントが表示されるので、内容が正しく認識されているかを確認しましょう。<br>
+日本語の資料の場合、この段階で文字化けや認識エラーがないことを確認することが重要です。万が一問題がある場合は、ファイル形式を変更して再アップロードを試してください。</p>
+<h3 id="rtoc-10">ステップ4：Audio Overview機能の実行</h3>
+<p>資料の準備が完了したら、いよいよAudio Overview機能を使用します。画面上部のメニューから「Audio Overview」または「音声概要」のボタンを探してクリックします。<br>
+初回使用時には機能の説明画面が表示される場合があるので、内容を確認して「生成開始」または「Generate」ボタンをクリックします。</p>
+<h3 id="rtoc-11">ステップ5：生成オプションの設定</h3>
+<p>Audio Overview生成前に、以下のオプション設定が可能です：<br>
+<strong>言語設定：</strong><br>
+日本語での音声生成を確実に行うため、言語設定を「日本語」に変更します。資料が日本語の場合は自動的に日本語が選択されることが多いですが、念のため確認しましょう。<br>
+<strong>音声の長さ：</strong><br>
+生成される音声の長さをおおよそ指定できます。短時間（5-10分程度）での要約か、詳細な解説（15-30分程度）かを選択できます。<br>
+<strong>フォーカスポイント：</strong><br>
+特に重点的に解説してほしい部分や観点がある場合、テキストボックスに指示を入力できます。例えば「技術的な側面を中心に」「初心者向けに分かりやすく」などの指示が有効です。</p>
+<h3 id="rtoc-12">ステップ6：音声生成の実行と待機</h3>
+<p>設定完了後、「生成開始」ボタンをクリックします。音声生成には資料の分量にもよりますが、通常5-15分程度の時間がかかります。<br>
+生成中は進行状況が表示され、他の作業を行うことも可能です。ブラウザタブを閉じても生成は継続されるので、完了通知を待ちましょう。</p>
+<h3 id="rtoc-13">ステップ7：生成された音声の確認と活用</h3>
+<p>音声生成が完了すると、画面上に再生ボタンが表示されます。まずは冒頭部分を再生して、音質や内容が期待通りかを確認しましょう。<br>
+<strong>音声の操作機能：</strong><br>
+- 再生・一時停止<br>
+- 早送り・巻き戻し（15秒単位）<br>
+- 再生速度調整（0.5倍〜2倍速）<br>
+- 音量調整<br>
+<strong>ダウンロードとシェア：</strong><br>
+生成された音声は、MP3形式でダウンロードできます。また、URLでのシェア機能も提供されており、チームメンバーや同僚との情報共有も簡単に行えます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E6%B4%BB%E7%94%A8%E6%96%B9%E6%B3%95%E3%81%A8%E5%BF%9C%E7%94%A8%E4%BE%8B.jpg" alt="効果的な活用方法と応用例" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-14" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的な活用方法と応用例</h2>
+<h3 id="rtoc-15">学習・教育分野での活用</h3>
+<p><strong>研究論文の理解促進：</strong><br>
+複雑な学術論文をAudio Overviewで音声化することで、通勤時間や運動中などの「ながら学習」が可能になります。特に英語論文を日本語で解説させることで、内容理解が格段に向上します。<br>
+<strong>講義資料の復習：</strong><br>
+大学の講義スライドや配布資料を音声化することで、効率的な復習ツールとして活用できます。視覚的な学習が苦手な学生にとって、聴覚的な学習手段として大きな助けとなります。</p>
+<h3 id="rtoc-16">ビジネス分野での活用</h3>
+<p><strong>会議資料の事前学習：</strong><br>
+重要な会議の前に、議題関連の資料をAudio Overviewで音声化し、移動時間を活用した事前学習に利用できます。これにより、会議での理解度と参加度を向上させることができます。<br>
+<strong>業界レポートの効率的な把握：</strong><br>
+長文の業界レポートや市場分析資料を音声化することで、忙しいビジネスパーソンでも最新の業界動向を効率的にキャッチアップできます。</p>
+<h3 id="rtoc-17">アクセシビリティ向上への貢献</h3>
+<p>視覚に障害のある方や、読字困難のある方にとって、Audio Overviewは情報アクセスの重要な手段となります。従来のスクリーンリーダーとは異なり、内容を理解した上での自然な解説により、より深い理解が可能になります。</p>
+<h2 id="rtoc-18" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">トラブルシューティングと最適化のコツ</h2>
+<h3 id="rtoc-19">よくある問題と解決方法</h3>
+<p><strong>音声生成が開始されない場合：</strong><br>
+- ファイルサイズが大きすぎる場合：ファイルを分割するか、テキストのみの軽量版を作成<br>
+- 対応していないファイル形式：PDF、Word、テキストファイルのいずれかに変換<br>
+- インターネット接続の確認：安定した高速回線での利用を推奨<br>
+<strong>日本語音声の品質向上：</strong><br>
+- 原文資料が日本語の場合の音声品質が最も高くなります<br>
+- 英語資料を日本語で解説させる場合、専門用語の読み方に注意が必要<br>
+- 略語や固有名詞が多い場合は、事前に用語集を作成して併せてアップロードすると効果的</p>
+<h3 id="rtoc-20">最適な資料の準備方法</h3>
+<p><strong>テキストの構造化：</strong><br>
+見出しや章立てが明確な資料ほど、Audio Overviewの品質が向上します。可能であれば、アップロード前に資料の構造を整理しておくことを推奨します。<br>
+<strong>適切な分量の調整：</strong><br>
+一度に処理する資料の分量は、A4用紙10-20ページ程度が最適です。それ以上の大容量資料は、章ごとに分けて処理することで、より高品質な音声解説を生成できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%81%BE%E3%81%A8%E3%82%81-20.jpg" alt="まとめ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-21" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>NotebookLM Audio Overview機能は、AI技術を活用した画期的な音声生成ツールです。日本語対応により、国内のユーザーにとってもより実用的な機能となりました。<br>
+正しい手順で利用することで、学習効率の向上、情報アクセシビリティの改善、業務効率化など、様々な分野でその恩恵を受けることができます。今後もAI技術の進歩に伴い、さらなる機能向上が期待されるこのツールを、ぜひ積極的に活用してみてください。<br>
+継続的な利用により、個人の学習スタイルや業務パターンに最適化された活用方法を見つけることができるでしょう。AI生成ツールの可能性を最大限に引き出し、情報処理と学習の新たな境地を開拓していきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">Google · 音声解説 · AI生成ツール · 音声生成 · 生成手順 · 日本語対応 · 機械学習 · NotebookLM · Audio Overview · 自動要約</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E5%89%8A%E9%99%A4%E6%96%B9%E6%B3%95%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89%EF%BC%9A%E4%B8%80%E6%8B%AC%E5%89%8A%E9%99%A4%E3%81%A8%E3%83%8E%E3%83%BC/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMのソース削除方法完全ガイド：一括削除とノートブック消去</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E9%9F%B3%E5%A3%B0%E8%A7%A3%E8%AA%AC%E3%81%AE%E9%95%B7%E3%81%95%E3%82%92%E8%87%AA%E7%94%B1%E8%87%AA%E5%9C%A8%E3%81%AB%EF%BC%81%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E8%AA%BF%E6%95%B4%E6%96%B9/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLM音声解説の長さを自由自在に！効果的な調整方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

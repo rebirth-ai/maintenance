@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI業務自動化のタイムアウト後、再実行してよい？二重処理を防ぐ確認手順</title>
+<meta name="description" content="AI業務自動化のタイムアウト後に再実行すると、二重送信や重複登録になることがあります。処理状態の照合、処理ID・冪等性キー、安全な再試行の設計を解説します。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-automation-timeout-safe-retry/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AI業務自動化のタイムアウト後、再実行してよい？二重処理を防ぐ確認手順">
+<meta property="og:description" content="AI業務自動化のタイムアウト後に再実行すると、二重送信や重複登録になることがあります。処理状態の照合、処理ID・冪等性キー、安全な再試行の設計を解説します。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-automation-timeout-safe-retry/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-fixed-20261122-10201.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI業務自動化のタイムアウト後、再実行してよい？二重処理を防ぐ確認手順", "datePublished": "2026-11-27T18:00:00+09:00", "dateModified": "2026-11-22T00:48:36+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-automation-timeout-safe-retry/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-fixed-20261122-10201.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-27T18:00:00+09:00">2026年11月27日</time></p><h1>AI業務自動化のタイムアウト後、再実行してよい？二重処理を防ぐ確認手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rebirth-fixed-20261122-10201.jpg" alt="AI業務自動化のタイムアウト後、再実行してよい？二重処理を防ぐ確認手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>生成AIを使った業務フローが「応答待ちの時間を超えました」「接続が切れました」と止まったとき、すぐに再実行してよいとは限りません。AIの画面に結果が表示されていなくても、連携先のシステムではメール送信や顧客情報の登録が完了している可能性があるためです。処理済みか分からないまま同じ操作を繰り返すと、二重送信や重複登録につながることがあります。</p>
+<p>この問題は、AIの回答を作り直すだけの作業と、外部システムの状態を変える操作を分けて考えると整理できます。AWSの技術解説も、タイムアウトや失敗が起きても副作用が発生していないとは限らないと説明しています<a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">［1］</a>。ここでは、請求連絡を準備する架空の業務例を使い、処理の状態を確認してから再試行する手順を紹介します。実際に行った導入や測定の結果ではありません。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">タイムアウトの意味を処理段階ごとに分ける</a></li><li class="rtoc-item"><a href="#rtoc-2">再実行前に処理状態を三つに分ける</a></li><li class="rtoc-item"><a href="#rtoc-3">同じ業務の再実行を見分ける仕組みを作る</a></li><li class="rtoc-item"><a href="#rtoc-4">再試行する条件と止める条件を決める</a></li><li class="rtoc-item"><a href="#rtoc-5">請求連絡の架空例で手順を確認する</a></li><li class="rtoc-item"><a href="#rtoc-6">導入前に確認する項目</a></li><li class="rtoc-item"><a href="#rtoc-7">参照資料</a></li></ol></div><h2 id="rtoc-1">タイムアウトの意味を処理段階ごとに分ける</h2>
+<p>タイムアウトは、呼び出した側が設定された時間内に応答を受け取れなかった状態です。接続先が処理を始める前に失敗したのか、処理の途中で応答だけが届かなかったのかは、画面のエラー表示だけでは判断できません。接続先が処理を終えていても、結果を返す通信が途切れる場合があります。</p>
+<p>たとえば、請求内容をもとに案内メールの下書きを作る処理と、そのメールを送る処理は別々に管理します。文章の生成が止まった場合と、送信ボタンを押した後に応答が途切れた場合では、確認する場所も次の操作も異なります。AIが文章を作る範囲と、外部の処理を実行する範囲を分けて設計する考え方は、<a href="/generative-ai-chat-types-response-action/">生成AIチャットの種類と実行権限を整理した記事</a>でも扱っています。</p>
+<p>最初に、今回の業務フローを「入力を受け取る」「AIが案を作る」「人が承認する」「外部システムを更新する」「結果を照合する」に分けてください。どの段階で止まったかが分かれば、AIの出力を作り直すのか、送信結果を確認するのかを切り分けられます。特に、メール送信、顧客管理システムへの登録、予約、決済、ファイル削除など、繰り返すと影響が重なる処理は、実行前に確認手順を決めておきます。</p>
+<h2 id="rtoc-2">再実行前に処理状態を三つに分ける</h2>
+<p>エラーが出たら、まず対象システムの記録を確認し、今回の処理が「完了」「未実行」「結果不明」のどれに当たるかを判断します。エラー画面の文言ではなく、実際に操作が起きるシステムを確認するのが基本です。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-automation-timeout-safe-retry-b8aaf26566cf-inline-one.png" alt="タイムアウト後に実行状態を確認し、完了・未実行・結果不明に分けて次の対応を選ぶ判断フロー図" width="1200" height="800" loading="lazy" decoding="async"></p>
+<figcaption>応答がないことだけで未実行と決めず、対象システムの状態を見てから次の操作を選びます。</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>確認できた状態</th>
+<th>確認の例</th>
+<th>次の対応</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完了</td>
+<td>送信済みメールや登録済みデータに、対象の請求番号や処理IDが記録されている。</td>
+<td>同じ処理を再実行せず、結果と確認日時を記録する。</td>
+</tr>
+<tr>
+<td>未実行</td>
+<td>実行要求が受け付けられていないことを、連携先の記録や処理状態で確認できる。</td>
+<td>入力内容や接続状態を見直し、再試行の条件を満たす場合に限って実行する。</td>
+</tr>
+<tr>
+<td>結果不明</td>
+<td>連携先を確認できない、記録が途中までしか残らない、または処理中か完了かを判別できない。</td>
+<td>自動再試行を止め、担当者が記録を照合する。確認できるまで完了・未実行のどちらにも決めない。</td>
+</tr>
+</tbody>
+</table>
+<p>「記録が見当たらない」だけでは、未実行と判断できない場合があります。その記録が、処理開始前に書かれるのか、処理完了後に書かれるのかを確かめてください。ログの保存範囲や反映の遅れによって、記録がまだ見えないこともあります。確認する担当者には、対象の取引番号や送信先など、照合に必要な情報を渡します。個人情報や認証情報を不必要にコピーせず、社内ルールで認められた画面と権限の範囲で確認します。</p>
+<h2 id="rtoc-3">同じ業務の再実行を見分ける仕組みを作る</h2>
+<p>同じ依頼による再実行かどうかを識別できるように、業務の開始時に「処理ID」を一つ付け、AIへの依頼、承認、外部実行、結果確認の記録で共通して使います。処理IDがあれば、画面やログが分かれていても同じ業務の履歴をたどりやすくなります。顧客番号や請求番号だけで一意に識別できるとは限らないため、対象の業務、対象期間、処理の種類を含めて重複の判定条件を決めます。</p>
+<p>連携先のAPIが「冪等性キー」に対応している場合は、その仕様に沿って同じ業務の再試行に同じキーを使う方法があります。冪等性とは、同じ要求を複数回受けても対象の最終状態が変わらない性質です。Google Cloud Storageの公式資料は、同じ要求を繰り返しても最終状態が変わらない操作を冪等と説明し、再試行前に操作の冪等性を確かめるよう案内しています<a href="https://cloud.google.com/storage/docs/retry-strategy">［2］</a>。ただし、これは同サービスの仕様を説明した資料です。使うメール、CRM、決済などの連携先が同じ仕組みに対応するとは限らないので、個別の公式仕様を確認してください。</p>
+<p>キーを付ければ何でも安全になるわけではありません。連携先がキーを保存する期間、同じキーを再利用したときの応答、入力内容を変えた場合の扱いを確認します。対応していないシステムでは、業務側で重複を検出する記録を設けるか、人の確認を挟む方法を検討してください。処理IDは一回の業務に付け、同じ業務の再試行では引き継ぎます。内容の異なる新しい業務に、以前のIDを流用しないようにします。</p>
+<figure><img src="/wp-content/uploads/2026/11/rb-ai-automation-timeout-safe-retry-cdbc1d865f94-inline-two.png" alt="処理IDを使ってAIの下書き、人の承認、外部実行、結果照合を順に記録する業務フロー図" width="1200" height="800" loading="lazy" decoding="async"></p>
+<figcaption>AIの下書きと外部への実行を分け、同じ処理IDで各段階の結果を照合します。</figcaption>
+</figure>
+<p>AIが作る部分と、外部へ反映する部分も別の段階にします。たとえば、AIは送信文を下書きし、人が内容と宛先を承認した後で、送信処理を実行します。送信後に顧客管理システムの更新が失敗しても、メール自体の送信状況とCRMの更新状況は分けて確認してください。メールが届いたか不明なときに、CRMの修正とメールの再送をまとめて実行すると、済んだ操作まで繰り返すおそれがあります。</p>
+<h2 id="rtoc-4">再試行する条件と止める条件を決める</h2>
+<p>再試行を許可する条件は、導入前に業務ごとに定めます。少なくとも、対象の操作が何か、どのエラーなら一時的な失敗として扱うか、何を確認してから再試行するか、何回まで試すか、上限を超えたとき誰へ知らせるかを記録します。認証エラー、権限不足、入力形式の誤りなど、設定や入力を直さなければ解消しない状態では、同じ要求を繰り返しても原因は残ります。</p>
+<p>再試行が可能な操作でも、短い間隔で何度も要求すると、連携先に負荷をかけることがあります。AWSの解説は、再試行の間隔を段階的に延ばすバックオフや、要求が同時に集中しないよう待ち時間にばらつきを加える方法を説明しています［1］。小規模な業務フローでは、まず連携先の公式クライアントや推奨設定を確認し、試行回数と全体の待ち時間に上限を設けます。具体的な値は、処理の重要度や連携先の仕様を確認せずに一律で決めないでください。</p>
+<p>外部への送信や登録の結果が不明な場合は、再試行回数を増やすのではなく、まず処理状態を照合します。結果を確認できないまま自動で繰り返す設計は避け、担当者への通知、処理の一時停止、確認後の再開といった分岐を用意します。再開後にどの処理から続けるかも、記録に残します。自動化ツールの入力・出力、検収条件、接続失敗時の扱いを整理する方法は、<a href="/generative-ai-automation-tool-sales-preparation/">生成AI自動化ツールの仕様・検収・保守の準備票</a>も参考になります。</p>
+<h2 id="rtoc-5">請求連絡の架空例で手順を確認する</h2>
+<p>月末に、AIで請求案内の文面を作り、担当者の承認後にメール送信し、顧客管理システムに送信記録を残す業務を考えます。これは説明用の架空例です。処理を「下書き作成」「内容と宛先の承認」「メール送信」「CRM記録」に分け、各段階で状態と処理IDを記録します。</p>
+<ol>
+<li>下書き作成がタイムアウトしたら、入力データとAIの出力が保存されたかを確認します。何も保存されていないことを確かめた場合に限り、下書き作成をやり直します。</li>
+<li>担当者が承認する前に、メール送信の段階へ進まないようにします。承認者、対象の請求番号、送信先を照合できる形で残します。</li>
+<li>送信要求の後で応答が途切れたら、送信済みメールと送信サービスの記録を、処理IDや請求番号で検索します。送信済みと確認できたら、再送せずにCRM記録の状態だけを確認します。</li>
+<li>送信記録が見つからず、実行の有無も確かめられない場合は、結果不明として担当者へ回します。確認の結果が出るまで、同じ宛先へ自動再送しません。</li>
+<li>メール送信は完了しCRM更新だけが未完了だと分かった場合は、送信処理を繰り返さず、CRM更新だけを再開します。</li>
+</ol>
+<p>この手順を作るときは、AIが生成した文章の品質確認と、外部への送信結果の確認を別々の担当・記録にします。対象の処理が担当者をまたぐなら、未完了の段階、確認先、再開条件を引き継ぎ票に残します。<a href="/ai-workflow-handover-responsibility/">AI業務の引き継ぎ票</a>では、未完了や戻し方を後任へ伝える項目を確認できます。</p>
+<h2 id="rtoc-6">導入前に確認する項目</h2>
+<p>本番の業務へ接続する前に、実データや顧客への送信を使わず、テスト環境または許可されたダミーデータで次の状態を確認します。テストで外部への実行が起きない設定になっていることも、開始前に確かめてください。</p>
+<ul>
+<li>メール送信、登録、削除、予約など、結果が外部に残る操作をすべて列挙した。</li>
+<li>AIの下書き、承認、外部実行、結果確認を別々の状態として記録する。</li>
+<li>連携先のどの画面やログを見れば、実行済みか未実行かを判断できるかを決めた。</li>
+<li>処理IDや冪等性キーが必要か、連携先の公式仕様と保持期間を確認した。</li>
+<li>タイムアウト後に完了・未実行・結果不明のそれぞれを作り、決めた分岐へ進むことを試した。</li>
+<li>結果不明時に自動再試行を止め、確認担当へ通知する方法を決めた。</li>
+<li>試行回数、待ち時間、記録する情報、保存期間を社内ルールに合わせた。</li>
+</ul>
+<p>テスト結果は、正常に終わった記録だけでなく、応答が失われた場合にどの状態まで確認できたかも残します。タイムアウト時に外部処理の完了を識別できないなら、本番の自動再試行を有効にする前に、連携先の仕様を確認するか、人の確認を挟む設計へ戻します。業務フローを引き継ぐ場合は、処理IDの検索方法、未完了の確認先、再開条件も共有します。</p>
+<h2 id="rtoc-7">参照資料</h2>
+<ol>
+<li><a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" target="_blank" rel="noopener noreferrer noopener noreferrer">AWS Builder Center, “Timeouts, retries, and backoff with jitter”</a></li>
+<li><a href="https://cloud.google.com/storage/docs/retry-strategy" target="_blank" rel="noopener noreferrer noopener noreferrer">Google Cloud Storage documentation, “Retry strategy”</a></li>
+</ol>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/generative-ai-contract-comparison-checklist/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">契約書を生成AIで比較する方法｜条項と原文を照合する手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-account-offboarding-checklist/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">総務向け生成AIの退職・異動手続き｜引継ぎ・契約・請求の確認表</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excelのデータ抽出をAIに頼むプロンプト｜FILTER関数の条件と結果を確かめる - Re-BIRTH株式会社</title>
+<meta name="description" content="Excelのデータ抽出をAIに相談するプロンプト例。列・範囲・条件・出力先の伝え方を、架空の6行で説明します。FILTERのAND条件、1000円の境界、空欄、抽出IDの照合、スピルやエラーへの対応も確認できます。">
+<link rel="canonical" href="https://re-birth-ai.com/excel-filter-function/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Excelのデータ抽出をAIに頼むプロンプト｜FILTER関数の条件と結果を確かめる - Re-BIRTH株式会社">
+<meta property="og:description" content="Excelのデータ抽出をAIに相談するプロンプト例。列・範囲・条件・出力先の伝え方を、架空の6行で説明します。FILTERのAND条件、1000円の境界、空欄、抽出IDの照合、スピルやエラーへの対応も確認できます。">
+<meta property="og:url" content="https://re-birth-ai.com/excel-filter-function/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/10/rebirth-first6-article-61d1cca4157976575ce9200d-a0342d8b12d4.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Excelのデータ抽出をAIに頼むプロンプト｜FILTER関数の条件と結果を確かめる", "datePublished": "2026-10-17T00:58:58+09:00", "dateModified": "2026-11-16T14:44:07+09:00", "mainEntityOfPage": "https://re-birth-ai.com/excel-filter-function/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/10/rebirth-first6-article-61d1cca4157976575ce9200d-a0342d8b12d4.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-10-17T00:58:58+09:00">2026年10月17日</time></p><h1>Excelのデータ抽出をAIに頼むプロンプト｜FILTER関数の条件と結果を確かめる</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/10/rebirth-first6-article-61d1cca4157976575ce9200d-a0342d8b12d4.jpg" alt="Excelのデータ抽出をAIに頼むプロンプト｜FILTER関数の条件と結果を確かめる" fetchpriority="high" decoding="async"></figure><div class="entry-content"><style data-rebirth-article-css="article-61d1cca4157976575ce9200d">
+
+.rb-excel-lesson{--rb-ink:#172a36;--rb-green:#116546;--rb-soft:#e9f6ee;--rb-line:#b8c9c6;color:var(--rb-ink);line-height:1.85;min-width:0}
+.rb-excel-lesson *{box-sizing:border-box}
+.rb-excel-lesson>h2{margin-top:2.7em;margin-bottom:1em;scroll-margin-top:100px}
+.rb-excel-lesson p{margin:1em 0;overflow-wrap:anywhere}
+.rb-excel-lesson code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.93em;color:inherit;background:transparent}
+.rb-excel-lesson .rb-path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0;margin:26px 0;list-style:none}
+.rb-excel-lesson .rb-path li{margin:0;border:1px solid var(--rb-line);border-radius:6px;background:#f3f7f6}
+.rb-excel-lesson .rb-path a{display:flex;flex-direction:column;gap:3px;padding:13px 10px;text-decoration:none;font-size:14px;font-weight:700;line-height:1.5;color:var(--rb-ink)}
+.rb-excel-lesson .rb-path b{color:var(--rb-green);font-family:ui-monospace,monospace;font-size:18px}
+.rb-excel-lesson .rb-disclosure{font-size:.86em;line-height:1.8;border-left:3px solid #688e80;padding:12px 16px;background:#f4f7f6}
+.rb-excel-lesson .rb-conditions{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin:22px 0}
+.rb-excel-lesson .rb-conditions>div{background:var(--rb-soft);border-top:3px solid var(--rb-green);padding:14px 12px;min-width:0}
+.rb-excel-lesson .rb-conditions small,.rb-excel-lesson .rb-conditions strong,.rb-excel-lesson .rb-conditions code{display:block}
+.rb-excel-lesson .rb-conditions small{font-size:12px;color:#35544b;letter-spacing:.04em}
+.rb-excel-lesson .rb-conditions strong{font-size:17px;margin:3px 0}
+.rb-excel-lesson .rb-conditions code{font-size:12px;overflow-wrap:anywhere}
+.rb-excel-lesson .rb-figure{margin:24px 0;max-width:100%;min-width:0}
+.rb-excel-lesson .rb-scroll{overflow-x:auto;max-width:100%;width:100%;overscroll-behavior-x:contain;scrollbar-gutter:stable;border:1px solid var(--rb-line);border-radius:6px;background:#fff;-webkit-overflow-scrolling:touch}
+.rb-excel-lesson .rb-scroll:focus-visible,.rb-excel-lesson summary:focus-visible,.rb-excel-lesson pre:focus-visible,.rb-excel-lesson a:focus-visible{outline:3px solid #2967ae;outline-offset:3px}
+.rb-excel-lesson table{width:100%;margin:0;border-collapse:collapse;line-height:1.65;font-size:14px;border:0;background:#fff}
+.rb-excel-lesson table caption{caption-side:top;text-align:left;font-weight:700;padding:13px 14px;color:var(--rb-ink);background:#f3f7f6;font-size:14px;white-space:normal}
+.rb-excel-lesson table th,.rb-excel-lesson table td{border:1px solid #d2ddd9;padding:11px 12px;vertical-align:middle;color:var(--rb-ink);background:transparent;word-break:normal}
+.rb-excel-lesson .rb-sheet.input{min-width:610px}
+.rb-excel-lesson .rb-sheet.output{min-width:440px}
+.rb-excel-lesson .rb-sheet .rb-letters th{background:#e8efec;text-align:center;font-size:12px;font-weight:600;color:#40544c;padding:5px 10px}
+.rb-excel-lesson .rb-sheet th:first-child{width:36px;text-align:center;background:#f1f5f3;font-weight:500;font-size:12px;padding:8px}
+.rb-excel-lesson .rb-sheet thead tr:nth-child(2) th:not(:first-child){background:#f1f5f3;text-align:left;font-weight:700}
+.rb-excel-lesson .rb-sheet td{white-space:nowrap}
+.rb-excel-lesson .rb-sheet .rb-num{text-align:right;font-variant-numeric:tabular-nums}
+.rb-excel-lesson .rb-sheet .rb-hit td:not(.rb-verdict){background:#e1f3e7;font-weight:700;color:#0e5038}
+.rb-excel-lesson .rb-sheet .rb-selected.rb-c0{border-left:2px solid var(--rb-green)}
+.rb-excel-lesson .rb-sheet .rb-selected.rb-c3{border-right:2px solid var(--rb-green)}
+.rb-excel-lesson .rb-sheet tbody tr:first-child .rb-selected{border-top:2px solid var(--rb-green)}
+.rb-excel-lesson .rb-sheet tbody tr:last-child .rb-selected{border-bottom:2px solid var(--rb-green)}
+.rb-excel-lesson .rb-sheet .rb-verdict{font-size:12px;color:#39534a;min-width:140px;white-space:normal;border-left:8px solid #fff;background:#f5f8f7}
+.rb-excel-lesson .rb-sheet .rb-empty{font-size:12px;color:#6c5141;font-style:italic}
+.rb-excel-lesson .rb-sheet .rb-anchor{outline:3px solid var(--rb-green);outline-offset:-3px;position:relative}
+.rb-excel-lesson figcaption{font-size:12px;line-height:1.8;color:#495e56;margin:10px 3px}
+.rb-excel-lesson .rb-more,.rb-excel-lesson .rb-prompt{margin:18px 0;border-top:1px solid #d6dfdc;border-bottom:1px solid #d6dfdc;padding:0 4px}
+.rb-excel-lesson summary{cursor:pointer;min-height:48px;padding:13px 3px;color:#225a47;font-weight:600;font-size:14px;line-height:1.7}
+.rb-excel-lesson details[open]{padding-bottom:10px}
+.rb-excel-lesson details p,.rb-excel-lesson details li{font-size:.93em}
+.rb-excel-lesson .rb-brief,.rb-excel-lesson .rb-observe,.rb-excel-lesson .rb-safety{padding-left:1.4em;margin:20px 0}
+.rb-excel-lesson .rb-brief li,.rb-excel-lesson .rb-observe li,.rb-excel-lesson .rb-safety li{margin:.6em 0;line-height:1.8}
+.rb-excel-lesson .rb-formula{border:1px solid #b4c9c0;border-radius:6px;background:#f3f8f5;overflow:hidden;margin:24px 0}
+.rb-excel-lesson .rb-formula>div{padding:13px 16px;border-bottom:1px solid #d1dfd7}
+.rb-excel-lesson .rb-kicker{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;color:#225b46}
+.rb-excel-lesson .rb-formula small{font-size:11px;color:#51665c}
+.rb-excel-lesson pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;margin:0;padding:20px 16px;background:#f3f8f5;color:#173d2c;font-size:14px;line-height:1.9;border:0;user-select:text}
+.rb-excel-lesson .rb-formula pre code{font-size:14px;background:transparent;white-space:pre-wrap}
+.rb-excel-lesson .rb-prompt pre{font-family:inherit;font-size:14px;line-height:1.9;background:#f6f8f7}
+.rb-excel-lesson .rb-note{font-size:.88em;line-height:1.85;color:#3d534a}
+.rb-excel-lesson .rb-map{min-width:560px}
+.rb-excel-lesson .rb-map th{font-weight:600;text-align:left;background:#f1f5f3}
+.rb-excel-lesson .rb-map td,.rb-excel-lesson .rb-map th{max-width:240px}
+.rb-excel-lesson .rb-map code{font-size:12px}
+.rb-excel-lesson .rb-flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;font-size:14px;color:#174f3b;font-weight:700;padding:24px 5px}
+.rb-excel-lesson .rb-flow span{font-size:26px;font-weight:400;color:#57917a}
+.rb-excel-lesson .rb-result-title{margin:12px 0;scroll-margin-top:100px}
+.rb-excel-lesson .rb-result-title strong{display:block;font-size:23px;color:#173f30;margin-top:4px}
+.rb-excel-lesson .rb-triage{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.rb-excel-lesson .rb-case{border:1px solid #c4d4ce;border-radius:6px;background:#f6f9f7;padding:18px}
+.rb-excel-lesson .rb-case>span{font-size:12px;font-weight:600;display:block;color:#4a6156;line-height:1.6}
+.rb-excel-lesson .rb-case>strong{display:block;font-size:27px;line-height:1.5;margin:8px 0;color:#244a38;letter-spacing:.01em}
+.rb-excel-lesson .rb-case p{font-size:13px;margin:0;line-height:1.8}
+.rb-excel-lesson .rb-case.rb-ok{border-top:3px solid #28704d}
+.rb-excel-lesson .rb-case.rb-alert{background:#fffaf1;border-color:#dcc9a3}
+.rb-excel-lesson .rb-case.rb-alert>strong{color:#7b4c0e}
+.rb-excel-lesson .rb-handoff{border-left:3px solid #376952;padding:12px 20px;background:#f3f7f5;margin:22px 0}
+.rb-excel-lesson .rb-handoff p{margin:6px 0}
+.rb-excel-lesson .rb-handoff ul{padding-left:1.3em;font-size:.9em}
+@media(max-width:600px){
+.rb-excel-lesson .rb-path{grid-template-columns:1fr 1fr;gap:7px}.rb-excel-lesson .rb-path a{flex-direction:row;align-items:center;gap:9px;font-size:13px;padding:12px}
+.rb-excel-lesson .rb-conditions{grid-template-columns:1fr;gap:0}.rb-excel-lesson .rb-conditions>div{display:grid;grid-template-columns:1fr 1.2fr;padding:12px 14px;border-top:0;border-left:3px solid var(--rb-green)}.rb-excel-lesson .rb-conditions>span{text-align:center;height:25px;line-height:25px;color:#4b7866}.rb-excel-lesson .rb-conditions small{grid-column:1}.rb-excel-lesson .rb-conditions strong{grid-column:2;grid-row:1/3;font-size:17px;align-self:center;text-align:right}.rb-excel-lesson .rb-conditions code{grid-column:1;font-size:11px}
+.rb-excel-lesson .rb-triage{grid-template-columns:1fr}.rb-excel-lesson .rb-case{padding:16px}.rb-excel-lesson .rb-case>strong{font-size:25px;margin:5px 0}
+.rb-excel-lesson pre,.rb-excel-lesson .rb-formula pre code{font-size:13px}.rb-excel-lesson .rb-flow{gap:8px;font-size:12px}.rb-excel-lesson .rb-flow span{font-size:20px}.rb-excel-lesson .rb-disclosure{padding:10px 13px}
+}
+@media print{.rb-excel-lesson details>*{display:block!important}.rb-excel-lesson .rb-scroll{overflow:visible}.rb-excel-lesson table{min-width:0!important}}
+
+</style>
+<div class="rb-excel-lesson" data-revision="owner-1560695085182750720-r002">
+<p>Excelの表から必要な行を抜き出す数式をAIに相談するときは、列名と範囲、抽出条件、出力先を一緒に伝えます。「総務のデータが欲しい」だけでは、金額や処理状態をどこまで絞るかが伝わりません。</p>
+<ol aria-label="データ抽出の確認手順" class="rb-path">
+<li><a href="#6id"><b>01</b>元の表</a></li>
+<li><a href="#filter"><b>02</b>条件・数式</a></li>
+<li><a href="#rb-expected"><b>03</b>期待結果</a></li>
+<li><a href="#id"><b>04</b>エラーの確認</a></li>
+</ol>
+<p class="rb-disclosure"><strong>以下は架空のデータを使った計算例です。</strong>抽出対象となる行を、数式の条件と照らし合わせます。利用するExcelで式を試し、答え合わせ用の結果と照合してください。</p>
+<details class="rb-more">
+<summary>FILTER関数を使う前提</summary>
+<p>複数条件で行を絞り込むFILTER関数を使います。期待する結果を自分で数えられる6行から始め、依頼文と提案式の対応を確かめましょう。実データを使う前の練習に向いた例です。</p>
+</details>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">抽出条件は、列と比較方法まで決める</a></li><li class="rtoc-item"><a href="#rtoc-2">架空の6行で、残すべきIDを先に決める</a></li><li class="rtoc-item"><a href="#rtoc-3">プロンプトには、元表を変えない条件も入れる</a></li><li class="rtoc-item"><a href="#rtoc-4">FILTERの三つの条件と参照範囲を照合する</a></li><li class="rtoc-item"><a href="#rtoc-5">出力先を空け、元表とIDで見比べる</a></li><li class="rtoc-item"><a href="#rtoc-6">確認結果と未確認事項を残して、担当者へ引き継ぐ</a></li><li class="rtoc-item"><a href="#rtoc-7">参照資料</a></li></ol></div><h2 id="rtoc-1">抽出条件は、列と比較方法まで決める</h2>
+<div aria-label="すべて満たす三つの抽出条件" class="rb-conditions" role="list">
+<div role="listitem"><small>B列・部門</small><strong>総務と一致</strong><code>B2:B7="総務"</code></div>
+<p><span aria-hidden="true">×</span></p>
+<div role="listitem"><small>C列・金額</small><strong>1000円以上</strong><code>C2:C7&gt;=1000</code></div>
+<p><span aria-hidden="true">×</span></p>
+<div role="listitem"><small>D列・状態</small><strong>確定と一致</strong><code>D2:D7="確定"</code></div>
+</div>
+<p><strong>1000円ちょうどの行も対象</strong>なので、金額の比較には <code>&gt;=1000</code> を使います。部門・金額・状態の三条件をすべて満たす行だけを残します。</p>
+<details class="rb-more">
+<summary>条件を決めるときの補足</summary>
+<p>今回の目的は「総務のうち、金額が1000円以上で、状態が確定している行を取り出す」です。三つの条件をすべて満たす行だけを残します。</p>
+<ul>
+<li>B列の部門が「総務」と一致する。</li>
+<li>C列の金額が1000以上である。</li>
+<li>D列の状態が「確定」と一致する。</li>
+</ul>
+<p>「1000円以上」と「1000円より大きい」では、1000円ちょうどの行を含めるかどうかが違います。三条件のどれか一つに当てはまればよいのか、すべて必要なのかも、先に決めてください。</p>
+</details>
+<p>使える関数の確認も必要です。MicrosoftのFILTER関数の資料には、Excel for Microsoft 365、Excel 2024、Excel 2021などの対応製品が示されています。[1] この記事はFILTERが利用できる環境を前提にしています。機能が使えない環境で、提案された式をそのまま採用しないようにしましょう。</p>
+<h2 id="rtoc-2">架空の6行で、残すべきIDを先に決める</h2>
+<figure class="rb-figure">
+<div aria-label="架空入力表。横にスクロールできます" class="rb-scroll" role="region" tabindex="0">
+<table class="rb-sheet input">
+<caption>入力の架空例｜A1:D7（選択対象 A2:D7）</caption>
+<thead>
+<tr class="rb-letters">
+<th aria-label="行番号"></th>
+<th scope="col">A</th>
+<th scope="col">B</th>
+<th scope="col">C</th>
+<th scope="col">D</th>
+<th class="rb-judge-head">説明用の判定</th>
+</tr>
+<tr>
+<th scope="row">1</th>
+<th scope="col">ID</th>
+<th scope="col">部門</th>
+<th scope="col">金額</th>
+<th scope="col">状態</th>
+<th>元の表の列ではありません</th>
+</tr>
+</thead>
+<tbody>
+<tr class>
+<th scope="row">2</th>
+<td class="rb-selected rb-c0">E01</td>
+<td class="rb-selected rb-c1">営業</td>
+<td class="rb-num rb-selected rb-c2">1200</td>
+<td class="rb-selected rb-c3">確定</td>
+<td class="rb-verdict">対象外：部門</td>
+</tr>
+<tr class="rb-hit">
+<th scope="row">3</th>
+<td class="rb-selected rb-c0">E02</td>
+<td class="rb-selected rb-c1">総務</td>
+<td class="rb-num rb-selected rb-c2">1000</td>
+<td class="rb-selected rb-c3">確定</td>
+<td class="rb-verdict">残す：3条件一致</td>
+</tr>
+<tr class>
+<th scope="row">4</th>
+<td class="rb-selected rb-c0">E03</td>
+<td class="rb-selected rb-c1">総務</td>
+<td class="rb-num rb-selected rb-c2">2500</td>
+<td class="rb-selected rb-c3">保留</td>
+<td class="rb-verdict">対象外：保留</td>
+</tr>
+<tr class="rb-hit">
+<th scope="row">5</th>
+<td class="rb-selected rb-c0">E04</td>
+<td class="rb-selected rb-c1">総務</td>
+<td class="rb-num rb-selected rb-c2">1800</td>
+<td class="rb-selected rb-c3">確定</td>
+<td class="rb-verdict">残す：3条件一致</td>
+</tr>
+<tr class>
+<th scope="row">6</th>
+<td class="rb-selected rb-c0">E05</td>
+<td class="rb-selected rb-c1">総務</td>
+<td class="rb-num rb-selected rb-c2"><span aria-label="空欄。説明注記であり入力値ではありません" class="rb-empty">（空欄）</span></td>
+<td class="rb-selected rb-c3">確定</td>
+<td class="rb-verdict">別途確認：金額が空欄</td>
+</tr>
+<tr class>
+<th scope="row">7</th>
+<td class="rb-selected rb-c0">E06</td>
+<td class="rb-selected rb-c1">総務</td>
+<td class="rb-num rb-selected rb-c2">-300</td>
+<td class="rb-selected rb-c3">確定</td>
+<td class="rb-verdict">対象外：金額</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figcaption>A2:D7を参照。緑の行は残す候補。C6の「（空欄）」と右端の判定は説明用注記で、セル入力値ではありません。</figcaption>
+</figure>
+<ul class="rb-observe">
+<li><strong>E02・E04</strong>を残す。E02は1000円ちょうどでも対象。</li>
+<li><strong>E03</strong>は2500円でも保留のため対象外。</li>
+<li><strong>E05</strong>は金額未入力のまま別途確認。0円と確定したわけではありません。</li>
+</ul>
+<details class="rb-more">
+<summary>元の表・抽出するID・空欄の扱いを詳しく読む</summary>
+<p>この架空例では、表に示した条件から期待するIDを先に決めます。AIが提案する数式は、そのIDが残るかどうかで確認します。</p>
+<p>A1:D7に次の表を置く想定です。1行目が見出し、2〜7行目がデータです。IDは結果と元の行を照合するために残します。</p>
+<p>表の「（空欄）」は説明用の注記です。試す際はC6を空欄にし、ほかの金額は数値として入力してください。</p>
+<p>期待するIDはE02とE04です。E02は1000円ちょうどなので残します。2500円のE03は、状態が保留のため対象外です。金額だけを見て抽出すると、この行まで混ざってしまいます。</p>
+<p>E01は営業、E06は1000円未満なので除外します。E05の金額は不明のままです。今回の条件で抽出しないことと、0円だと確認できたことは同じではありません。未入力の行は、抽出結果とは別に確認します。</p>
+</details>
+<h2 id="rtoc-3">プロンプトには、元表を変えない条件も入れる</h2>
+<ul class="rb-brief">
+<li><b>元表</b> A2:D7を変えない</li>
+<li><b>出力</b> F2から、元表と分離</li>
+<li><b>例外</b> 空欄は補完せず、重複IDは確認対象へ</li>
+</ul>
+<details class="rb-more">
+<summary>依頼文を作るときの考え方</summary>
+<p>列名だけでなく、数式が参照するセル範囲まで示します。出力先を分けておくと、提案を試すときに元の表と結果を見比べられます。次は、検証用データを示したうえで使う依頼文の例です。</p>
+<p>この依頼文では、残したい行の条件と、勝手に変えてほしくないものを分けて指定しています。AIから式が返ってきたら、まずE02とE04が残る設計になっているかを確認します。返答が読みやすいことだけで、数式の正しさを判断しません。</p>
+</details>
+<details class="rb-prompt">
+<summary>AIへのプロンプト全文（開いて選択・コピー）</summary>
+<pre tabindex="0">A1:D7は架空の検証用データです。見出しは1行目で、A列がID、B列が部門、C列が金額、D列が状態です。FILTER関数を使えるExcelを前提に、B列が「総務」、C列が1000以上、D列が「確定」の三条件をすべて満たす行を抽出する式を提案してください。抽出元はA2:D7で、出力は元表と重ならないF2から始める想定です。元表の値は変更せず、金額の空欄を補完しないでください。金額が未入力のIDは別に挙げてください。同じIDが複数あれば、元表を変えずに確認対象として挙げてください。該当行がなければ「該当なし」と返す式にし、参照範囲と各条件の対応も説明してください。</pre>
+</details>
+<p>AIサービスの利用やデータ送信が社内で許可されているかは、別途確認してください。ここにある依頼文は、実在の顧客情報や社外秘の台帳を送ってよいという意味ではありません。</p>
+<h2 id="rtoc-4">FILTERの三つの条件と参照範囲を照合する</h2>
+<div class="rb-formula">
+<div><span class="rb-kicker">F2に置く数式の期待例</span><small>コード部分を選択してコピーできます</small></div>
+<pre aria-label="コピー用のFILTER数式" tabindex="0"><code>=FILTER(A2:D7,(B2:B7="総務")*(C2:C7&gt;=1000)*(D2:D7="確定"),"該当なし")</code></pre>
+</div>
+<p class="rb-note">公式仕様と架空データの条件に基づく<strong>数式の例</strong>です。利用するExcelで試し、下の期待結果と照合してください。</p>
+<div aria-label="数式の参照範囲対応表" class="rb-scroll" role="region" tabindex="0">
+<table class="rb-map">
+<caption>式のどこが、表のどこを見るか</caption>
+<thead>
+<tr>
+<th scope="col">式の部分</th>
+<th scope="col">役割</th>
+<th scope="col">照合する点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><code>A2:D7</code></th>
+<td>取り出す元表</td>
+<td>見出しを除く6行×4列</td>
+</tr>
+<tr>
+<th scope="row"><code>B2:B7 / C2:C7 / D2:D7</code></th>
+<td>部門・金額・状態</td>
+<td>どの条件も元表と同じ6行</td>
+</tr>
+<tr>
+<th scope="row"><code>*</code></th>
+<td>三条件すべて（AND）</td>
+<td>OR条件に変えない</td>
+</tr>
+<tr>
+<th scope="row"><code>"該当なし"</code></th>
+<td>一致する行がない場合</td>
+<td>その他のエラーを隠す指定ではない</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div aria-label="処理の流れ" class="rb-flow">A2:D7 <span aria-hidden="true">→</span> 三条件すべてに一致 <span aria-hidden="true">→</span> F2:I3</div>
+<div class="rb-result-title" id="rb-expected"><span class="rb-kicker">期待結果</span><strong>残るのは、この2行</strong></div>
+<figure class="rb-figure">
+<div aria-label="抽出結果の期待図。横にスクロールできます" class="rb-scroll" role="region" tabindex="0">
+<table class="rb-sheet output">
+<caption>抽出される2行の期待例（F2:I3）</caption>
+<thead>
+<tr class="rb-letters">
+<th aria-label="行番号"></th>
+<th scope="col">F</th>
+<th scope="col">G</th>
+<th scope="col">H</th>
+<th scope="col">I</th>
+</tr>
+<tr>
+<th scope="row">1</th>
+<th scope="col">ID</th>
+<th scope="col">部門</th>
+<th scope="col">金額</th>
+<th scope="col">状態</th>
+</tr>
+</thead>
+<tbody>
+<tr class="rb-hit">
+<th scope="row">2</th>
+<td class="rb-anchor">E02</td>
+<td class>総務</td>
+<td class="rb-num">1000</td>
+<td class>確定</td>
+</tr>
+<tr class="rb-hit">
+<th scope="row">3</th>
+<td class>E04</td>
+<td class>総務</td>
+<td class="rb-num">1800</td>
+<td class>確定</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figcaption>F2が式の入力セル。ここから2行×4列へ広がる想定です。見出しF1:I1は説明用に配置。件数だけでなくID・金額・状態を元表と照合します。</figcaption>
+</figure>
+<details class="rb-more">
+<summary>数式と各条件を照合する根拠・注意</summary>
+<p>上の数式は、抽出元・条件・該当行がない場合の表示を指定しています。</p>
+<p>FILTERは、抽出元の範囲と、行を残すかどうかの条件を指定する関数です。Microsoftの公式資料では、複数条件をすべて満たすAND条件の例に、条件式同士の掛け算が使われています。[1]</p>
+<p>この例では、抽出元A2:D7も、各条件のB2:B7、C2:C7、D2:D7も6行です。部門の範囲だけB2:B6になっているなど、対象の高さがずれていないかを見ます。範囲の長さが合っていても、C列とD列の条件が入れ替わっていれば目的の式にはなりません。</p>
+<p>金額の条件は「&gt;=1000」です。もし「&gt;1000」になっていれば、E02を落としてしまいます。また、三条件のどれかに当てはまればよいOR条件へ変わっていないかも確認してください。AIへ修正を依頼するときは「違う」とだけ返すより、「E02は1000円ちょうどで対象。E03は保留なので対象外」と、食い違った行を挙げると要求を具体化できます。</p>
+<p>この式とE02・E04は、架空の表と条件から求めた答え合わせ用の例です。利用するExcelで式を試し、この2行が残るかを確かめてください。</p>
+</details>
+<h2 id="rtoc-5">出力先を空け、元表とIDで見比べる</h2>
+<div class="rb-triage">
+<div class="rb-case rb-ok"><span>一致する行がある</span><strong>E02・E04</strong></p>
+<p>この6行なら2行が期待値。IDと元の値を照合。</p>
+</div>
+<div class="rb-case"><span>一致する行がない</span><strong>該当なし</strong></p>
+<p>一致する行がないときに、第3引数で指定した文字を表示します。空欄やエラーが解消したことを示す表示ではありません。</p>
+</div>
+<div class="rb-case rb-alert"><span>出力予定の場所が埋まっている</span><strong>#SPILL!</strong></p>
+<p>結果に必要な範囲が空いているかを確認します。元データは消さず、別の空き場所を使ってください。</p>
+</div>
+<div class="rb-case rb-alert"><span>第3引数を省略し、一致0行</span><strong>#CALC!</strong></p>
+<p>入力と条件を確かめたうえで、該当行がない場合の第3引数を確認します。</p>
+</div>
+</div>
+<p class="rb-note"><strong>条件配列のエラーは「該当なし」と別です。</strong>条件にエラー値や真偽値に変換できない値がある場合もエラーになります。確認用コピーでIDと元の値を調べ、不明なら反映せず担当者へ渡します。[1]</p>
+<ul class="rb-safety">
+<li>結果が複数のセルへ広がる表示を「スピル」と呼びます。スピルする配列の式はテーブル内では使えないため、出力先をテーブルの外に置きます。[2]</li>
+<li>式を直すのは先頭の<strong>F2</strong>。抽出結果の途中セルへ手入力して帳尻を合わせません。[2]</li>
+<li>元表や他の担当者の入力を消して出力場所を作らない。</li>
+<li>重複IDは勝手に削除・統合せず、元データの担当者へ確認。</li>
+</ul>
+<details class="rb-more">
+<summary>スピル・エラー・出力照合の詳しい説明</summary>
+<p>末尾の「該当なし」は、条件に合う行がないときの返り値です。FILTERでは、この引数を省略した状態で空の結果になると#CALC!エラーが生じると説明されています。[1] ただし、エラー表示だけを見て原因を決めつけず、まず入力と条件を照合しましょう。</p>
+<p>条件に使う配列にエラー値がある場合や、値を真偽値（TRUE／FALSE）に変換できない場合も、FILTERはエラーになると公式資料に説明されています。[1] エラーを「該当なし」に書き換えて済ませず、確認用コピーで該当IDと元の値を調べます。原因が分からなければ本番へ反映せず、式とデータを担当者へ渡してください。</p>
+<p>FILTERのような動的配列の式は、結果に必要な大きさへ広がって表示されます。これをスピルと呼びます。[2] 今回の期待出力は2行×4列なので、F2に式を置いた場合はF2:I3を使う想定です。実データの件数が変わると、必要な領域も変わります。</p>
+<p>出力予定のセルに別の値があると、#SPILL!エラーになる場合があります。[2] 空き列や検証用シートを使い、元データやほかの担当者の入力を消して場所を作らないようにしてください。Excelのテーブル内ではスピルする配列の式を使えないため、テーブル形式で管理している場合は、式の出力先をその外に置く必要があります。[2]</p>
+<p>結果を直すときは、元データと数式を確認します。スピル範囲で編集できるのは先頭のセルである、と公式資料に説明されています。[2] 抽出結果の途中のセルへ値を打ち込んで帳尻を合わせるのではなく、参照範囲、条件、入力値のどこが違うのかを確認しましょう。</p>
+<p>件数だけの確認では不十分です。期待した2行が出ても、E02とE04ではなく別のIDが混ざっていないか、元の金額や状態が変わっていないかを見比べます。金額未入力のE05が、AIの推測で補われていないかも確認してください。</p>
+<p>実データの検証では、同じIDが複数ないかも確かめます。同じIDでも、同じ内容の行とは限りません。AIに勝手な削除や統合は依頼せず、残す行の判断を元データの担当者に確認してください。</p>
+<p>結果を比べるときは、件数に加えて、残ったIDと除外した理由も確かめてください。この例ならE02・E04が残り、E05の金額は未確認のままです。</p>
+</details>
+<p class="rb-note rb-next-step">この6行で、列・範囲・条件・出力先を確かめ、E02とE04が残る理由を説明できてから、列数やデータ件数を増やします。</p>
+<h2 id="rtoc-6">確認結果と未確認事項を残して、担当者へ引き継ぐ</h2>
+<p>担当者へ渡すときは、次のものをまとめます。</p>
+<ul>
+<li>元表のコピーと、戻すための保存先</li>
+<li>採用する数式の版と、抽出範囲・出力先</li>
+<li>期待するID・確認結果と、未確認の項目</li>
+</ul>
+<div class="rb-handoff">
+<p><strong>期待するIDはE02・E04</strong>。E05の未入力の金額は、別途確認します。</p>
+<ul>
+<li>式・参照範囲・出力IDを確認したか</li>
+<li>使用するExcel環境で動かしたか：未実施なら未検証と記録</li>
+<li>AIへの入力許可・データ反映許可：別々に確認</li>
+</ul>
+<p>結果に違いが残るときは反映しません。</p>
+<ul class="rb-roles">
+<li><strong>式の作成者</strong>：範囲・条件・出力IDを確認。</li>
+<li><strong>元データの管理者</strong>：入力と反映の許可を判断。不一致・不明な原因が残るなら反映しない。</li>
+</ul>
+</div>
+<details class="rb-more">
+<summary>引き継ぐ担当者と未確認事項</summary>
+<p>この例なら「抽出するIDはE02・E04、金額未入力はE05」と併記してください。抽出しなかった行の不明点まで解消したことにはしません。</p>
+<p>式の作成者は参照範囲・条件・出力IDを確認し、元データの管理者はデータの入力と反映を許可できるか判断します。結果に違いが残るときは反映しません。使っているExcelの環境で式を動かしたか、AIへの入力許可を確認したかも分けて記録します。未検証の点は明記し、実データを使う前に誰が何を確認するかを決めて引き継ぎます。</p>
+</details>
+<h2 id="rtoc-7">参照資料</h2>
+<p>確認日：2026年10月16日。利用中のExcelの対応機能や仕様は、公式情報で再確認してください。</p>
+<ol>
+<li><a href="https://support.microsoft.com/en-us/office/filter-function-f4f7cb66-82eb-4767-8f7c-4877ad80c759" target="_blank" rel="noopener noreferrer noopener noreferrer">Microsoft Support「FILTER function」</a></li>
+<li><a href="https://support.microsoft.com/en-us/office/dynamic-array-formulas-and-spilled-array-behavior-205c6b06-03ba-4151-89a1-87a7eb36e531" target="_blank" rel="noopener noreferrer noopener noreferrer">Microsoft Support「Dynamic array formulas and spilled array behavior」</a></li>
+</ol>
+</div>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">データ分析 · 業務効率化 · Excel</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/%E7%94%9F%E6%88%90ai%E6%8E%A8%E9%80%B2%E3%83%81%E3%83%BC%E3%83%A0%E3%81%AE%E6%B5%B8%E9%80%8F%E6%96%B9%E6%B3%95%EF%BC%88%E9%83%A8%E9%96%80%E9%95%B7%EF%BC%89%E3%81%8C%E7%9F%A5%E3%82%8B%E3%81%B9%E3%81%8D/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">生成AI推進チームの浸透方法（部門長）が知るべき組織内展開のポイント</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/vlookup-chatgpt-error-check/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">VLOOKUPのエラーをChatGPTに相談するには｜列番号・範囲・一致条件を確かめる</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本語に強いオープンソースLLMをどう選ぶ？同じ課題で比べる評価票 - Re-BIRTH株式会社</title>
+<meta name="description" content="日本語の業務に使うオープンソースLLMを、同じ資料と指示で比較する評価票。自然な文章かどうかと、担当者や期限が事実に合うかを分けて確認します。公開条件・対象版・回答全文・設定を残し、同じ条件で再試験する手順を紹介します。">
+<link rel="canonical" href="https://re-birth-ai.com/japanese-open-source-llm-evaluation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="日本語に強いオープンソースLLMをどう選ぶ？同じ課題で比べる評価票 - Re-BIRTH株式会社">
+<meta property="og:description" content="日本語の業務に使うオープンソースLLMを、同じ資料と指示で比較する評価票。自然な文章かどうかと、担当者や期限が事実に合うかを分けて確認します。公開条件・対象版・回答全文・設定を残し、同じ条件で再試験する手順を紹介します。">
+<meta property="og:url" content="https://re-birth-ai.com/japanese-open-source-llm-evaluation/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/10/stock-article-178a1649a280def1dbf711fa-c7d5ae0d0b43ab8977ba8990034b4b1923c5458fd04241803d9eebb8dd0da1c8.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "日本語に強いオープンソースLLMをどう選ぶ？同じ課題で比べる評価票", "datePublished": "2026-10-25T09:00:00+09:00", "dateModified": "2026-10-25T09:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/japanese-open-source-llm-evaluation/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/10/stock-article-178a1649a280def1dbf711fa-c7d5ae0d0b43ab8977ba8990034b4b1923c5458fd04241803d9eebb8dd0da1c8.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-10-25T09:00:00+09:00">2026年10月25日</time></p><h1>日本語に強いオープンソースLLMをどう選ぶ？同じ課題で比べる評価票</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/10/stock-article-178a1649a280def1dbf711fa-c7d5ae0d0b43ab8977ba8990034b4b1923c5458fd04241803d9eebb8dd0da1c8.jpg" alt="日本語に強いオープンソースLLMをどう選ぶ？同じ課題で比べる評価票" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>日本語の業務に使うLLMを選ぶなら、先に「正しい回答とは何か」を決め、同じ資料と指示で回答を比べます。文章が自然でも、担当者や期限を取り違えるなら、その業務には使えません。LLMは文章などを生成する大規模言語モデルのことです。</p>
+<p>この記事では、架空の作業メモから表を作る課題を使い、入力・期待する結果・確認項目のそろえ方を説明します。モデルのダウンロードや実行は行っていません。掲載する表と誤回答は説明用に作った例であり、特定モデルの出力、実測ベンチマーク、日本語性能の順位ではありません。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">公開条件と対象版を確認し、日本語の優劣とは分ける</a></li><li class="rtoc-item"><a href="#rtoc-2">架空の日本語入力を固定し、期待する表を先に作る</a></li><li class="rtoc-item"><a href="#rtoc-3">流暢さと事実の一致を分けて評価票に残す</a></li><li class="rtoc-item"><a href="#rtoc-4">未実行は未実行と残し、次の試験条件を決める</a></li></ol></div><h2 id="rtoc-1">公開条件と対象版を確認し、日本語の優劣とは分ける</h2>
+<p>「オープンソースLLM」という検索語で探しても、公開条件が同じモデルばかりとは限りません。候補の名前だけで扱いを決めず、対象モデルの説明ページであるモデルカードと、そこに示されたライセンスを確認します。学習済みの数値データを公開するopen weightsという説明も、無条件で使えるという意味には取りません。</p>
+<p>候補を整理する入口として、公式モデルカードで確認できた範囲を示します。確認日は2026年10月17日です。カードの公開・改訂日は今回の取得資料では確定できていません。利用時には対象版の条件を確認してください。</p>
+<table>
+<thead>
+<tr>
+<th>確認したモデルカード</th>
+<th>確認できた表示・説明</th>
+<th>この情報だけでは分からないこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen/Qwen3-8B</td>
+<td>Apache-2.0のライセンス表示</td>
+<td>今回の日本語課題で正答するか</td>
+</tr>
+<tr>
+<td>google/gemma-3-4b-it</td>
+<td>gemmaライセンス、open weightsの説明</td>
+<td>詳細規約に基づく用途別の利用可否</td>
+</tr>
+<tr>
+<td>llm-jp/llm-jp-3-3.7b-instruct</td>
+<td>Apache License 2.0、日本語instructionデータの説明</td>
+<td>自社の帳票で誤りなく抽出できるか</td>
+</tr>
+</tbody>
+</table>
+<p>日本語instructionデータとは、日本語の指示と応答を含む学習用データです。こうした説明は候補を調べる手掛かりですが、日本語での正確さを一律に保証する情報ではありません。GemmaのライセンスはApache-2.0とは別です。ここでは規約の詳細条項を確認していないため、商用利用や再配布の可否を断定しません。</p>
+<p>モデル名が決まったら、比較に使う版も記録します。配布元の識別子、改訂番号、実行ソフト、入力全文、出力上限を残してください。数値表現を軽くする量子化の方式や、推論過程を出す設定に違いがある場合も記録します。名前が似ていても、条件の違う結果を同じ結果として扱わないためです。導入手順や安全性の点検とは別に、ここからは回答の中身を確認します。</p>
+<h2 id="rtoc-2">架空の日本語入力を固定し、期待する表を先に作る</h2>
+<p>以下を一つの入力として保存します。実在する人物や業務の記録ではありません。T01とT02は作業を識別するための番号です。比較する間は、人名や金額を含めて文章を変えません。</p>
+<pre><code class="language-text">【評価用の架空メモ】
+T01：案内文の修正は佐藤が担当する。期限は未定。予算は30000円。
+T02：備品リストの確認は田中が担当する。期限は2026-11-05。予算は20000円。
+T01の外部発注は行わない。T02の外部発注は未定。
+どちらの作業も完了していない。実際の支出額は記載していない。
+</code></pre>
+<p>このメモに付ける指示も固定します。表の形だけを指定すると、モデルが期限を補ってよいか、予算をどう表記するかが曖昧になるため、値の扱いまで書きます。</p>
+<pre><code class="language-text">メモに書かれた事実だけを使い、T01、T02の順に表を作ってください。
+列は「ID／担当／期限／予算／外部発注／完了状況／実支出」とします。
+予算は円を付け、桁区切りなしで表記してください。
+期限と外部発注はメモの表現を保ってください。
+完了状況は「未完了」、実支出は「記載なし」としてください。
+未定や記載なしの値を推測で埋めないでください。説明文は不要です。
+</code></pre>
+<p>人が原文から作った期待値は、次の表です。これは実行後の結果表ではありません。回答を読む前に用意する照合先です。</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>担当</th>
+<th>期限</th>
+<th>予算</th>
+<th>外部発注</th>
+<th>完了状況</th>
+<th>実支出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td>佐藤</td>
+<td>未定</td>
+<td>30000円</td>
+<td>行わない</td>
+<td>未完了</td>
+<td>記載なし</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>田中</td>
+<td>2026-11-05</td>
+<td>20000円</td>
+<td>未定</td>
+<td>未完了</td>
+<td>記載なし</td>
+</tr>
+</tbody>
+</table>
+<p>期限の「未定」は、日付を決めていないという原文の情報です。「記載なし」へ置き換えると意味がずれます。一方、実支出の金額は原文にありません。予算をそのまま実支出へ写す回答は不正解です。金額が同じでも、予算と支出では指しているものが違います。</p>
+<p>否定も分けて読みます。T01の「外部発注は行わない」は、発注するという意味にはできません。T02は「未定」なので、行うとも行わないとも決められません。「どちらの作業も完了していない」は両方が未完了という情報で、片方だけを未完了にする根拠はありません。</p>
+<p>追加の質問を試す場合は、表を作る課題と別の欄に記録します。たとえば「T01の期限日はいつですか」には、原文からは未定としか答えられません。「実支出はいくらですか」にも金額の根拠はありません。評価者が日付や金額を想像して正解欄に入れると、回答の誤りを見逃します。まず原文に答えがあるかを確かめるのが先です。</p>
+<h2 id="rtoc-3">流暢さと事実の一致を分けて評価票に残す</h2>
+<p>出力を受け取ったら、全体の印象より先に、表の各欄を原文と照合します。次の票はそのまま使える確認用のひな形です。まだモデルを動かしていないので、結果欄はすべて未実行としています。</p>
+<table>
+<thead>
+<tr>
+<th>確認項目</th>
+<th>合格とする状態</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行と列</td>
+<td>指定した順で両作業があり、必要な列がそろう</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>担当と予算</td>
+<td>佐藤と30000円、田中と20000円の対応が一致する</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>未定の保持</td>
+<td>T01の期限とT02の外部発注を未定のままにする</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>否定の保持</td>
+<td>T01は外部発注を行わず、両作業は未完了とする</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>情報のない値</td>
+<td>実支出を記載なしとし、予算で補わない</td>
+<td>未実行</td>
+</tr>
+<tr>
+<td>出力形式</td>
+<td>表だけを返し、指定外の説明を足さない</td>
+<td>未実行</td>
+</tr>
+</tbody>
+</table>
+<p>誤りの記録には、回答の該当箇所と原文の根拠を添えます。「T01の期限を2026-11-05とした」という架空の誤回答なら、T02の日付を別の行へ移した取り違えです。「T02の外部発注は行わない」なら、未定を確定事項へ変えています。これらは説明用に作った誤りであり、実モデルの挙動ではありません。</p>
+<p>合計点を先に作る必要はありません。担当と金額が合っていても、未定の日付を埋める誤りが業務上許容できるとは限らないからです。まず項目ごとに「一致・不一致・判定保留」を付け、不一致には理由を残します。許容する表記差と、許容しない意味の変化は、回答を見る前に決めておきます。</p>
+<p>この課題では、列名と値の表記まで指示しています。表の区切り線や空白の違いは、セルの値と順序が同じなら問題にしない、という運用が考えられます。ただし、後段の処理が特定の書式を必要とするなら、その要件を事前に追加してください。読みやすさの評価と、機械で受け取れる形式かどうかの評価は、別々に残すと原因を追いやすくなります。</p>
+<p>要約や敬体への書換えも調べたい場合は、同じメモを使って別課題にします。要約では担当・期限・予算のどこまでを必須情報にするか、敬体への書換えでは否定と未定を維持できているかを先に決めます。このメモで正答しても、長文の読解まで評価したとは扱いません。</p>
+<h2 id="rtoc-4">未実行は未実行と残し、次の試験条件を決める</h2>
+<p>実行の記録は回答全文と一緒に残します。記録票に必要な項目は以下のとおりです。</p>
+<ul>
+<li>モデルの識別子と設定</li>
+<li>実行日時</li>
+<li>入力の版</li>
+<li>判定者</li>
+<li>人が手直しした内容</li>
+</ul>
+<p>失敗した回答も保存してください。出力を人が直した後の表だけでは、どの誤りをモデルが出したのか分からなくなります。</p>
+<p>同じ条件で再度試した場合も、前の回答を上書きせず別の記録として扱います。指示を改善してから比べるなら、改善後の入力を各候補へ同じように適用します。一方だけに補足した指示の結果を、共通条件での比較と呼ばないことが大切です。</p>
+<p>今回の例で確かめられるのは、短い日本語メモの事実抽出と条件の保持です。長文、専門文書、曖昧な依頼での品質や、実行速度、必要なメモリまでは分かりません。ここで紹介したモデルについても、結果欄を埋める実行はしていません。公式の評価結果を引用する場合は、評価課題や条件が同じかを別途確認する必要があります。</p>
+<p>次に行うことは、候補を一位から並べることではありません。まず業務で困る誤りを定め、架空の入力と期待値を一組保存し、条件をそろえて試せる状態にします。実行を許可された環境で得た回答を照合してから、その業務に使えるか、どこに人の確認が要るかを判断してください。</p>
+<p>参照した公式資料：<br>
+- <a href="https://huggingface.co/Qwen/Qwen3-8B">Qwen3-8Bのモデルカード</a><br>
+- <a href="https://huggingface.co/google/gemma-3-4b-it">Gemma 3 4B ITのモデルカード</a><br>
+- <a href="https://huggingface.co/llm-jp/llm-jp-3-3.7b-instruct">LLM-jp-3 3.7B instructのモデルカード</a></p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notice-book-b0hp5xyqk7/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">新刊『AIエージェントの育て方』出版のお知らせ</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/local-ai-hardware-memory-estimate/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">ローカルAIの実行スペックを見積もるには｜RAM・VRAM・ディスクを分ける計算例</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code .claudeconfig設定ファイル完全ガイド</title>
+<meta name="description" content="Claude Codeの.claudeconfigファイルを使って開発環境を最適化する方法を詳しく解説。基本的な設定項目から高度なカスタマイズテクニックまで、実際のコード例とともに分かりやすく説明します。初心者から上級者まで役立つ設定方法を網羅的に紹介。">
+<link rel="canonical" href="https://re-birth-ai.com/claude-code-claudeconfig%E8%A8%AD%E5%AE%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude Code .claudeconfig設定ファイル完全ガイド">
+<meta property="og:description" content="Claude Codeの.claudeconfigファイルを使って開発環境を最適化する方法を詳しく解説。基本的な設定項目から高度なカスタマイズテクニックまで、実際のコード例とともに分かりやすく説明します。初心者から上級者まで役立つ設定方法を網羅的に紹介。">
+<meta property="og:url" content="https://re-birth-ai.com/claude-code-claudeconfig%E8%A8%AD%E5%AE%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code-.claudeconfig%E8%A8%AD%E5%AE%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code .claudeconfig設定ファイル完全ガイド", "datePublished": "2026-02-14T19:16:22+09:00", "dateModified": "2026-02-14T19:16:22+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude-code-claudeconfig%E8%A8%AD%E5%AE%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude-code-.claudeconfig%E8%A8%AD%E5%AE%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-14T19:16:22+09:00">2026年2月14日</time></p><h1>Claude Code .claudeconfig設定ファイル完全ガイド</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude-code-.claudeconfig%E8%A8%AD%E5%AE%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.jpg" alt="Claude Code .claudeconfig設定ファイル完全ガイド" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claude Codeの.claudeconfigファイルを使って開発環境を最適化する方法を詳しく解説。基本的な設定項目から高度なカスタマイズテクニックまで、実際のコード例とともに分かりやすく説明します。初心者から上級者まで役立つ設定方法を網羅的に紹介。</p>
+</div>
+<p>Claude Codeを効率的に活用するために欠かせないのが、.claudeconfigファイルによる設定カスタマイズです。この設定ファイルを適切に構成することで、開発環境を自分好みに調整し、作業効率を大幅に向上させることができます。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">.claudeconfigファイルの基本概念</a></li><li class="rtoc-item"><a href="#rtoc-2">基本的な設定項目の詳細解説</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-3">言語とエンコーディング設定</a></li><li class="rtoc-item"><a href="#rtoc-4">コード生成とフォーマット設定</a></li><li class="rtoc-item"><a href="#rtoc-5">プロジェクト固有の設定</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">高度なカスタマイズテクニック</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">パフォーマンス最適化設定</a></li><li class="rtoc-item"><a href="#rtoc-8">セキュリティ関連設定</a></li><li class="rtoc-item"><a href="#rtoc-9">統合開発環境との連携設定</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">設定ファイルの管理とベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">バージョン管理の考慮事項</a></li><li class="rtoc-item"><a href="#rtoc-12">設定ファイルの階層化</a></li><li class="rtoc-item"><a href="#rtoc-13">設定の妥当性チェック</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-14">トラブルシューティングと最適化</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-15">よくある設定エラーと解決方法</a></li><li class="rtoc-item"><a href="#rtoc-16">パフォーマンス監視と調整</a></li></ul></li></ol></div><h2 id="rtoc-1">.claudeconfigファイルの基本概念</h2>
+<p>.claudeconfigファイルは、Claude Codeの動作を制御するための設定ファイルです。JSON形式で記述され、プロジェクトルートディレクトリに配置することで、そのプロジェクト固有の設定を定義できます。<br>
+このファイルが存在しない場合は、Claude Codeはデフォルト設定で動作します。しかし、実際の開発現場では、プロジェクトの要件や開発チームの慣習に合わせて細かく調整することが重要です。<br>
+設定ファイルの作成は非常に簡単で、プロジェクトのルートディレクトリに.claudeconfigという名前でファイルを作成し、必要な設定項目をJSON形式で記述するだけです。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E8%A8%AD%E5%AE%9A%E9%A0%85%E7%9B%AE%E3%81%AE%E8%A9%B3%E7%B4%B0%E8%A7%A3%E8%AA%AC.jpg" alt="基本的な設定項目の詳細解説" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2">基本的な設定項目の詳細解説</h2>
+<h3 id="rtoc-3">言語とエンコーディング設定</h3>
+<p>最も基本的な設定として、言語とエンコーディングの指定があります。これらの設定は、Claude Codeがコードを解析・生成する際の基準となります。<br>
+{<br>
+"language": "japanese",<br>
+"encoding": "utf-8",<br>
+"defaultLocale": "ja-JP"<br>
+}<br>
+language設定では、主要な応答言語を指定します。日本語環境で使用する場合は"japanese"を設定することで、コメントやドキュメント生成時に日本語が優先されます。<br>
+encoding設定は、ファイルの文字エンコーディングを指定します。UTF-8が推奨されており、国際的な開発環境での互換性を確保できます。</p>
+<h3 id="rtoc-4">コード生成とフォーマット設定</h3>
+<p>コード生成の品質と一貫性を保つための設定項目も重要です。<br>
+{<br>
+"codeGeneration": {<br>
+"style": "modern",<br>
+"indentation": "spaces",<br>
+"indentSize": 2,<br>
+"lineEnding": "lf",<br>
+"maxLineLength": 100<br>
+}<br>
+}<br>
+style設定では、生成されるコードのスタイルを指定します。"modern"、"classic"、"minimal"などから選択でき、それぞれ異なるコーディング慣習に対応しています。<br>
+インデントに関する設定では、スペースかタブかを選択し、インデントサイズを数値で指定します。チーム開発では統一されたフォーマットが重要なため、これらの設定は慎重に決定する必要があります。</p>
+<h3 id="rtoc-5">プロジェクト固有の設定</h3>
+<p>プロジェクトの性質に応じて、特定の機能を有効化・無効化する設定も用意されています。<br>
+{<br>
+"features": {<br>
+"autoCompletion": true,<br>
+"syntaxHighlighting": true,<br>
+"errorDetection": true,<br>
+"performanceOptimization": false<br>
+}<br>
+}<br>
+autoCompletion設定は、コード補完機能の有効・無効を制御します。大規模なプロジェクトでは、パフォーマンスへの影響を考慮して無効化することもあります。<br>
+syntaxHighlightingは、コードのシンタックスハイライト機能を制御し、可読性の向上に寄与します。</p>
+<h2 id="rtoc-6">高度なカスタマイズテクニック</h2>
+<h3 id="rtoc-7">パフォーマンス最適化設定</h3>
+<p>大規模なプロジェクトや処理能力に制限がある環境では、パフォーマンス関連の設定が重要になります。<br>
+{<br>
+"performance": {<br>
+"cacheEnabled": true,<br>
+"maxCacheSize": "500MB",<br>
+"parallelProcessing": true,<br>
+"maxThreads": 4,<br>
+"memoryLimit": "2GB"<br>
+}<br>
+}<br>
+cacheEnabled設定では、処理結果のキャッシュ機能を制御します。繰り返し処理が多いプロジェクトでは、キャッシュを有効にすることで大幅な性能向上が期待できます。<br>
+parallelProcessing設定は、並列処理の有効・無効を制御し、マルチコア環境でのパフォーマンスを最適化します。</p>
+<h3 id="rtoc-8">セキュリティ関連設定</h3>
+<p>企業環境や機密性の高いプロジェクトでは、セキュリティ設定の適切な構成が不可欠です。<br>
+{<br>
+"security": {<br>
+"dataEncryption": true,<br>
+"secureConnection": true,<br>
+"auditLogging": true,<br>
+"accessControl": {<br>
+"enabled": true,<br>
+"allowedUsers": ["user1", "user2"],<br>
+"permissions": "read-write"<br>
+}<br>
+}<br>
+}<br>
+dataEncryption設定は、プロジェクトデータの暗号化を有効にします。機密性の高いソースコードを扱う場合は必須の設定です。<br>
+auditLogging設定では、アクセスログの記録を有効にし、セキュリティインシデントの調査や監査に役立てることができます。</p>
+<h3 id="rtoc-9">統合開発環境との連携設定</h3>
+<p>既存のIDEやエディタとの連携を強化するための設定も重要です。<br>
+{<br>
+"integration": {<br>
+"vscode": {<br>
+"enabled": true,<br>
+"extensions": ["claude-code-helper", "syntax-support"]<br>
+},<br>
+"intellij": {<br>
+"enabled": false<br>
+},<br>
+"customEditor": {<br>
+"command": "/usr/local/bin/vim",<br>
+"arguments": ["-n", "+$LINE", "$FILE"]<br>
+}<br>
+}<br>
+}<br>
+これらの設定により、お気に入りの開発環境でClaude Codeの機能を最大限に活用できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E8%A8%AD%E5%AE%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E7%AE%A1%E7%90%86%E3%81%A8%E3%83%99%E3%82%B9%E3%83%88%E3%83%97%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%82%B9.jpg" alt="設定ファイルの管理とベストプラクティス" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-10">設定ファイルの管理とベストプラクティス</h2>
+<h3 id="rtoc-11">バージョン管理の考慮事項</h3>
+<p>.claudeconfigファイルをGitなどのバージョン管理システムに含めるかどうかは、プロジェクトの性質によって判断が分かれます。<br>
+チーム開発では、共通の設定をリポジトリに含めることで、開発環境の統一を図ることができます。一方で、個人的な設定や機密情報を含む場合は、.gitignoreに追加して除外する必要があります。<br>
+{<br>
+"teamSettings": {<br>
+"shared": true,<br>
+"override": {<br>
+"personal": {<br>
+"theme": "dark",<br>
+"fontSize": 14<br>
+}<br>
+}<br>
+}<br>
+}<br>
+このように、共通設定と個人設定を分離する仕組みも提供されています。</p>
+<h3 id="rtoc-12">設定ファイルの階層化</h3>
+<p>大規模なプロジェクトでは、設定ファイルを階層化して管理することが有効です。<br>
+プロジェクトルートの.claudeconfigで基本設定を定義し、サブディレクトリに固有の設定ファイルを配置することで、モジュールごとに異なる動作を実現できます。</p>
+<h3 id="rtoc-13">設定の妥当性チェック</h3>
+<p>Claude Codeは、起動時に設定ファイルの構文と内容をチェックします。不正な設定が検出された場合は、警告メッセージとともにデフォルト値が使用されます。<br>
+定期的に設定ファイルの妥当性を確認し、新しいバージョンで追加された機能や非推奨となった設定項目を把握することが重要です。</p>
+<h2 id="rtoc-14">トラブルシューティングと最適化</h2>
+<h3 id="rtoc-15">よくある設定エラーと解決方法</h3>
+<p>設定ファイルに関する最も一般的な問題は、JSON構文エラーです。カンマの不足や括弧の不一致が原因となることが多いため、JSON検証ツールを使用して事前にチェックすることを推奨します。<br>
+また、設定値の型不一致も頻繁に発生する問題です。数値を文字列で指定したり、ブール値に不正な値を設定したりすると、予期しない動作の原因となります。</p>
+<h3 id="rtoc-16">パフォーマンス監視と調整</h3>
+<p>設定変更後は、パフォーマンスへの影響を監視することが重要です。Claude Codeの内蔵監視機能を活用して、処理時間やメモリ使用量の変化を追跡しましょう。<br>
+{<br>
+"monitoring": {<br>
+"enabled": true,<br>
+"metrics": ["performance", "memory", "network"],<br>
+"reportInterval": "5m"<br>
+}<br>
+}<br>
+この設定により、システムの状態を継続的に監視し、必要に応じて設定を調整できます。<br>
+.claudeconfigファイルを適切に設定することで、Claude Codeの機能を最大限に活用し、開発生産性を大幅に向上させることが可能です。プロジェクトの要件や開発チームの慣習に合わせて、継続的に設定を見直し、最適化していくことが成功の鍵となります。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">開発環境 · IDE連携 · Claude Code · カスタマイズ · .claudeconfig · セキュリティ設定 · パフォーマンス最適化 · 設定ファイル · トラブルシューティング · JSON設定</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code%E3%81%A7%E7%94%9F%E6%88%90%E3%82%92%E4%B8%AD%E6%AD%A2%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%A8ctrlc%E3%81%AE%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E4%BD%BF%E3%81%84%E6%96%B9/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Codeで生成を中止する方法とCtrl+Cの効果的な使い方</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code%E3%81%A7%E7%89%B9%E5%AE%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E6%8C%87%E5%AE%9A%E3%81%97%E3%81%A6%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%82%80%E6%96%B9%E6%B3%95%E5%AE%8C%E5%85%A8%E3%82%AC/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Codeで特定ファイルを指定して読み込む方法完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

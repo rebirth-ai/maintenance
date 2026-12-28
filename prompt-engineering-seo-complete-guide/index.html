@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO記事のプロンプト設計｜出典と確認手順を組み込む実用例 - Re-BIRTH株式会社</title>
+<meta name="description" content="SEO記事をAIで下書きする小規模事業のWeb担当者向けに、根拠の渡し方、5つのプロンプト例、事実確認と公開後の見方を紹介します。順位や流入の保証ではなく、原典確認と人の編集を前提にした手順を解説します。">
+<link rel="canonical" href="https://re-birth-ai.com/prompt-engineering-seo-complete-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="SEO記事のプロンプト設計｜出典と確認手順を組み込む実用例 - Re-BIRTH株式会社">
+<meta property="og:description" content="SEO記事をAIで下書きする小規模事業のWeb担当者向けに、根拠の渡し方、5つのプロンプト例、事実確認と公開後の見方を紹介します。順位や流入の保証ではなく、原典確認と人の編集を前提にした手順を解説します。">
+<meta property="og:url" content="https://re-birth-ai.com/prompt-engineering-seo-complete-guide/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-seo-prompts-post1575-20261108.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SEO記事のプロンプト設計｜出典と確認手順を組み込む実用例", "datePublished": "2025-08-27T20:46:11+09:00", "dateModified": "2026-11-16T14:43:47+09:00", "mainEntityOfPage": "https://re-birth-ai.com/prompt-engineering-seo-complete-guide/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/rebirth-seo-prompts-post1575-20261108.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog"><header class="entry-header"><p class="entry-meta"><time datetime="2025-08-27T20:46:11+09:00">2025年8月27日</time></p><h1>SEO記事のプロンプト設計｜出典と確認手順を組み込む実用例</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/rebirth-seo-prompts-post1575-20261108.jpg" alt="SEO記事のプロンプト設計｜出典と確認手順を組み込む実用例" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<ul>
+<li><strong>AIは下書きの補助役。</strong> 指示を工夫しても検索順位や流入は保証できません。</li>
+<li><strong>入力を分ける。</strong> 確認済みの事実、仮説、根拠がなく要確認の情報を混ぜません。</li>
+<li><strong>5つのプロンプト例</strong>で、企画・構成・下書き・出典確認・公開準備を進めます。</li>
+<li><strong>人が原典を確かめて公開後の実測を見る。</strong> プロンプトの変更と検索成果の因果は決めつけません。</li>
+</ul>
+</div>
+<p>SEO記事を生成AIで下書きしても、内容の根拠や読者への役立ち方まで自動で確かめられるわけではありません。指示文（プロンプト）はAIに渡す目的・材料・制約・出力形式を整理する道具です。検索順位を上げる魔法の文面ではありません。</p>
+<p>この記事ではAIでSEO記事を下書きする小規模事業のWeb担当者に向けて、入力を整理し、人が出典を確認してから公開するまでの手順を紹介します。具体的な成果数値や成功談は扱いません。自社の記録がない場合は、プロンプトにも記事にも作らせないことが出発点です。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">プロンプトで決められること・決められないこと</a></li><li class="rtoc-item"><a href="#rtoc-2">先に「事実・仮説・要確認」を分ける</a></li><li class="rtoc-item"><a href="#rtoc-3">企画から公開後の確認まで</a></li><li class="rtoc-item"><a href="#rtoc-4">目的別に使う5つのプロンプト</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">1. 読者の質問と企画の仮説を整理する</a></li><li class="rtoc-item"><a href="#rtoc-6">2. 根拠の置き場所が分かる構成を作る</a></li><li class="rtoc-item"><a href="#rtoc-7">3. 範囲を限定して本文を下書きする</a></li><li class="rtoc-item"><a href="#rtoc-8">4. 主張と原典の対応を点検する</a></li><li class="rtoc-item"><a href="#rtoc-9">5. 読みやすさと公開前後の記録を整える</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">架空例：社内FAQの記事を企画する</a></li><li class="rtoc-item"><a href="#rtoc-11">公開前・公開後に人が見ること</a></li><li class="rtoc-item"><a href="#rtoc-12">参考資料</a></li></ol></div><h2 id="rtoc-1">プロンプトで決められること・決められないこと</h2>
+<p>プロンプトでは誰に何を説明するか、参照する資料、使ってはいけない情報、出力の形などを指定できます。条件が具体的だと、出力が目的に沿っているか確認しやすくなります。ただし、指示だけで事実確認や専門家の経験が生まれるわけではありません。「E-E-A-Tを満たして」と書いても、提供していない体験・資格・調査結果を根拠付きで作ることはできません。</p>
+<p>OpenAIの公開ガイドでは、生成結果は一定ではなく、モデルの種類や版によっても出力が変わりうるため、代表的な入力でテストし、プロンプトを変更するときに挙動を評価する考え方が説明されています。つまり、1回うまく出たことだけでテンプレートの品質を判断せず、実際に使うテーマに近い例で確認します。</p>
+<p>Googleの公開ガイダンスも生成AIの利用そのものを一律に禁止するという趣旨ではありません。一方、読者に価値を加えないページを検索順位操作のため大量に作ることや、確認されていない内容を載せることは避ける必要があります。プロンプトや見出しの型だけで検索順位、クリック、問い合わせの増加を約束することはできません。参考資料は記事末尾に記載します。</p>
+<h2 id="rtoc-2">先に「事実・仮説・要確認」を分ける</h2>
+<p>プロンプトを作る前に、使える材料を仕分けます。検索意図は検索結果や読者の質問を確認してから立てる仮説です。実際に確かめた資料がなければ、検索ボリューム、順位、読者の体験、社内実績を事実として書かないでください。</p>
+<div role="region" aria-label="情報を事実・仮説・要確認に分ける表。左右にスクロールできます" tabindex="0" style="overflow-x:auto;max-width:100%;margin:1em 0;">
+<table style="min-width:640px !important;width:100%;border-collapse:collapse;">
+<thead>
+<tr>
+<th scope="col" style="border:1px solid #bbb;padding:.55em;">区分</th>
+<th scope="col" style="border:1px solid #bbb;padding:.55em;">例</th>
+<th scope="col" style="border:1px solid #bbb;padding:.55em;">プロンプトでの指示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="border:1px solid #bbb;padding:.55em;">提供された事実</th>
+<td style="border:1px solid #bbb;padding:.55em;">社内資料、公開済みの一次資料、確認済みの仕様。出典URLや該当箇所がある。</td>
+<td style="border:1px solid #bbb;padding:.55em;">資料の範囲で使い、主張と出典を対応させる。資料にない説明は足さない。</td>
+</tr>
+<tr>
+<th scope="row" style="border:1px solid #bbb;padding:.55em;">仮説</th>
+<td style="border:1px solid #bbb;padding:.55em;">読者が知りたいこと、検索意図、説明の順序。</td>
+<td style="border:1px solid #bbb;padding:.55em;">「仮説」と表示し、検索結果や読者の質問で確かめる項目を添える。</td>
+</tr>
+<tr>
+<th scope="row" style="border:1px solid #bbb;padding:.55em;">要確認</th>
+<td style="border:1px solid #bbb;padding:.55em;">根拠のない数値、体験、専門家発言、検索順位、検索量、資格情報。</td>
+<td style="border:1px solid #bbb;padding:.55em;">本文に断定で入れず、[要確認]と確認先を示す。確認できなければ削除する。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>この表は読者に見せる情報と、執筆時の作業メモを区別するためのものです。仮説や要確認の印を残したまま公開しないよう、人が最後に確認します。</p>
+<h2 id="rtoc-3">企画から公開後の確認まで</h2>
+<p>次の図は記事を作るときの作業順を示したものです。順位上昇を保証する手順や、Googleが推奨する定型プロンプトを表すものではありません。</p>
+<figure style="margin:1em 0;">
+<div role="region" aria-label="SEO記事の下書きと確認の工程図。左右にスクロールできます" tabindex="0" style="overflow-x:auto;max-width:100%;">
+<div style="display:flex;align-items:stretch;gap:.65em;min-width:760px !important;padding:.5em 0;">
+<div style="flex:1;border:1px solid #888;border-radius:.5em;padding:.8em;"><strong>1. 目的と読者</strong><br>質問・対象・読後の行動を仮置き</div>
+<div aria-hidden="true" style="align-self:center;">→</div>
+<div style="flex:1;border:1px solid #888;border-radius:.5em;padding:.8em;"><strong>2. 材料の仕分け</strong><br>事実・仮説・要確認を分ける</div>
+<div aria-hidden="true" style="align-self:center;">→</div>
+<div style="flex:1;border:1px solid #888;border-radius:.5em;padding:.8em;"><strong>3. AIで下書き</strong><br>範囲と出力条件を指定</div>
+<div aria-hidden="true" style="align-self:center;">→</div>
+<div style="flex:1;border:1px solid #888;border-radius:.5em;padding:.8em;"><strong>4. 人が照合・編集</strong><br>原典を開いて主張を確認</div>
+<div aria-hidden="true" style="align-self:center;">→</div>
+<div style="flex:1;border:1px solid #888;border-radius:.5em;padding:.8em;"><strong>5. 公開後に観察</strong><br>実データを記録し、必要なら見直す</div>
+</div>
+</div>
+<figcaption>工程の説明用図です。特定の順位・流入・問い合わせ結果や、各工程の因果関係を示すものではありません。</figcaption>
+</figure>
+<h2 id="rtoc-4">目的別に使う5つのプロンプト</h2>
+<p>以下は書き換えて使うための例です。[ ]内に自社で確認した情報を入れ、資料がない項目は空欄のままにします。AIが外部情報を自動で正確に確認した前提にはしません。</p>
+<h3 id="rtoc-5">1. 読者の質問と企画の仮説を整理する</h3>
+<p>検索意図を決めつける前に、記事の目的と、確かめるべき質問を出します。</p>
+<div role="region" aria-label="プロンプト例1。コードを左右にスクロールできます" tabindex="0" style="overflow-x:auto;max-width:100%;white-space:pre;">
+<pre style="display:block;box-sizing:border-box;width:max-content !important;min-width:100%;max-width:none !important;white-space:pre !important;overflow:visible !important;"><code class="language-text">あなたは編集補助です。SEO記事の企画メモを作ってください。
+テーマ：[記事テーマ]
+読者：[担当者像。わからない点は空欄]
+記事で助けたいこと：[読後にできてほしいこと]
+確認済みの読者質問・検索結果：[実際に確認した内容。なければ「未確認」]
+参照資料：[URL、資料名、該当箇所]
+
+出力：読者の質問候補、検索意図の仮説、仮説を確かめる方法、記事で扱わないこと。
+質問候補と事実を分け、「仮説」「要確認」と表示してください。
+検索量、順位、競合評価や読者の実体験を推測で作らないでください。
+</code></pre>
+</div>
+<h3 id="rtoc-6">2. 根拠の置き場所が分かる構成を作る</h3>
+<p>見出しを増やすより、各節で答える質問と根拠を明確にします。</p>
+<div role="region" aria-label="プロンプト例2。コードを左右にスクロールできます" tabindex="0" style="overflow-x:auto;max-width:100%;white-space:pre;">
+<pre style="display:block;box-sizing:border-box;width:max-content !important;min-width:100%;max-width:none !important;white-space:pre !important;overflow:visible !important;"><code class="language-text">次の企画メモと資料だけを使って、記事の見出し案を作ってください。
+企画メモ：[プロンプト1の確認済みメモ]
+資料一覧：[URL・資料名・該当箇所]
+
+出力は、見出し案と各見出しの目的、使う資料、未確認事項の一覧。
+資料で支えられない見出しには[要確認]を付け、断定的な内容を作らないでください。
+検索順位を狙うためだけの見出し、キーワード密度の指定、根拠のない成功談は不要です。
+</code></pre>
+</div>
+<h3 id="rtoc-7">3. 範囲を限定して本文を下書きする</h3>
+<p>記事全体を一度に作らせず、確認できる資料に沿って節ごとに依頼します。</p>
+<div role="region" aria-label="プロンプト例3。コードを左右にスクロールできます" tabindex="0" style="overflow-x:auto;max-width:100%;white-space:pre;">
+<pre style="display:block;box-sizing:border-box;width:max-content !important;min-width:100%;max-width:none !important;white-space:pre !important;overflow:visible !important;"><code class="language-text">次の見出しの本文案を作ってください。
+見出し：[見出し]
+読者と目的：[確認済みの企画メモ]
+利用できる資料：[本文・URL・該当箇所]
+文体：[平易な説明、専門語は短く説明]
+
+資料に書かれた範囲だけを事実として使ってください。
+提供していない体験、数値、資格、専門家の発言、調査結果を作らないでください。
+根拠が足りない文は[要確認]とし、本文案の後に「主張／根拠資料／確認が必要な点」を列挙してください。
+</code></pre>
+</div>
+<h3 id="rtoc-8">4. 主張と原典の対応を点検する</h3>
+<p>生成AIに「ファクトチェック済み」と宣言させるのではなく、人が開くための確認表を作らせます。</p>
+<div role="region" aria-label="プロンプト例4。コードを左右にスクロールできます" tabindex="0" style="overflow-x:auto;max-width:100%;white-space:pre;">
+<pre style="display:block;box-sizing:border-box;width:max-content !important;min-width:100%;max-width:none !important;white-space:pre !important;overflow:visible !important;"><code class="language-text">以下の本文案について、事実を含む文ごとに確認表を作ってください。
+本文案：[下書き]
+確認用資料：[原典のURL、該当箇所、資料日付]
+
+列は「本文の主張」「資料の該当箇所」「資料が支える範囲」「状態（資料で確認／仮説／要確認）」「人が原典で確かめること」。
+資料にない出典や引用を作らず、資料だけで真偽を断定しないでください。
+数値・資格・体験・専門家発言は、根拠が提示されていなければ[要確認]にしてください。
+</code></pre>
+</div>
+<h3 id="rtoc-9">5. 読みやすさと公開前後の記録を整える</h3>
+<p>最後に読みやすさや誇張表現を見直し、公開後に何を観察するかを決めます。</p>
+<div role="region" aria-label="プロンプト例5。コードを左右にスクロールできます" tabindex="0" style="overflow-x:auto;max-width:100%;white-space:pre;">
+<pre style="display:block;box-sizing:border-box;width:max-content !important;min-width:100%;max-width:none !important;white-space:pre !important;overflow:visible !important;"><code class="language-text">次の記事案を、読者にとって分かりやすいか、断定や誇張がないかの観点で編集してください。
+記事案：[人が原典確認した本文]
+確認済みの事実と資料：[一覧]
+公開先・計測環境：[わかる範囲。未設定なら未設定]
+
+本文の主張や数値を増やさず、削除・言い換え候補と理由を示してください。
+タイトルと説明文は記事内容を正確に要約し、順位や成果を約束しない案にしてください。
+最後に公開前チェックと、公開後に実データで記録する項目を分けて列挙してください。
+プロンプト変更が成果の原因だとは推定しないでください。
+</code></pre>
+</div>
+<p>この5例は作業を分けるための編集用ひな形です。Googleが推奨する定型文でも、検索順位を高めることが実証されたプロンプトでもありません。資料の内容や利用環境に合わせ、人が範囲と出力を確認してください。</p>
+<h2 id="rtoc-10">架空例：社内FAQの記事を企画する</h2>
+<p>ここからは手順を示すだけの架空例です。実在企業の調査・経験・成果ではなく、Googleの推奨文や順位実証でもありません。</p>
+<p><strong>架空の入力：</strong> テーマは「社内FAQの作り方」。読者は小規模事業で社内FAQを整えたいWeb担当者。社内の質問記録や規程資料はまだ提供されていない。</p>
+<p><strong>出力の例：</strong></p>
+<ul>
+<li>読者の質問候補（仮説）：FAQに載せる質問をどう集めるか、回答の根拠をどこで確かめるか、更新担当をどう決めるか。</li>
+<li>構成案：対象範囲を決める／実際の質問を集める／社内規程や担当者に回答を照合する／更新担当と見直し方法を決める。</li>
+<li>要確認：実際によくある質問、社内規程、問い合わせ頻度、作業時間、導入後の変化。</li>
+</ul>
+<p>この例では頻度や削減率を埋めていません。実際の質問記録や規程が提供された後、人が原文を確認して初めて事実として扱えます。根拠が得られなければ、その項目を記事の断定から外します。</p>
+<h2 id="rtoc-11">公開前・公開後に人が見ること</h2>
+<p><strong>公開前</strong>は、本文の事実を原典で一つずつ確かめ、URL・該当箇所・日付を記録します。引用や数値が原典の範囲を超えていないか、古い情報を現在の仕様として書いていないか、実在しない体験や資格を含めていないかも確認します。読者の疑問に答えているか、説明が他のページの言い換えだけになっていないか、タイトルが本文以上の約束をしていないかを人が読み直してください。確認できない項目は削るか、公開前の要確認として残します。</p>
+<p><strong>公開後</strong>は、実際の公開URLと日付を記録し、計測環境がある場合は検索パフォーマンスや問い合わせなどを確認します。たとえばSearch Consoleの表示・クリック・検索語句、設定済みのアクセス解析での行動を、対象期間と一緒に記録します。数値がなければ「未計測」と記録してください。順位やクリックの変化は検索環境、季節、競合、サイト内の変更など複数の要因を受けるため、プロンプトだけの効果と結論づけないでください。観察した結果を踏まえ、読者の不足情報や確認漏れを直すか判断します。</p>
+<h2 id="rtoc-12">参考資料</h2>
+<ul>
+<li>Google Search Central「生成AIコンテンツとGoogle検索」：<a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content" target="_blank" rel="noopener noreferrer noopener noreferrer">https://developers.google.com/search/docs/fundamentals/using-gen-ai-content</a></li>
+<li>Google Search Central「有用で信頼性の高い、ユーザー第一のコンテンツ」：<a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noopener noreferrer noopener noreferrer">https://developers.google.com/search/docs/fundamentals/creating-helpful-content</a></li>
+<li>Google Search Central「Googleウェブ検索のスパムに関するポリシー」：<a href="https://developers.google.com/search/docs/essentials/spam-policies#scaled-content" target="_blank" rel="noopener noreferrer noopener noreferrer">https://developers.google.com/search/docs/essentials/spam-policies#scaled-content</a></li>
+<li>OpenAI「Prompt engineering」：<a href="https://developers.openai.com/api/docs/guides/prompt-engineering" target="_blank" rel="noopener noreferrer noopener noreferrer">https://developers.openai.com/api/docs/guides/prompt-engineering</a></li>
+</ul>
+<p>Googleの資料については、参考資料に示した公開ページの要旨を確認した範囲で紹介しています。個別の数値や資格の存在を確認したものではありません。OpenAIの資料は、プロンプトの文脈・例・評価に関する説明を参照しています。本文中に原文の直接引用はありません。</p>
+</div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a><span class="tags">記事作成 · ChatGPT · プロンプト設計 · プロンプトエンジニアリング · マーケティング自動化 · コンテンツマーケティング · SEO · AI · 検索順位 · デジタルマーケティング</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/chatgpt-api-seo-automation-guide/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">ChatGPT APIでSEO記事制作を支援する設計｜確認と運用の手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-generated-content-technical-setup-guide/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">【2025年版】AI生成コンテンツ技術設定完全マニュアル：品質とパフォーマンスを最大化する実装ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

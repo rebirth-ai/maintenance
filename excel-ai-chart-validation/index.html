@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIにExcelグラフを相談するには｜軸・単位と元表を確認する手順</title>
+<meta name="description" content="AIにExcelグラフの候補を相談した後、元表の範囲・系列・軸・単位・期間・欠損を照合する手順を解説します。架空の売上データで合計や誤入力を検算し、AIの提案と数値の確認を分けて進める方法が分かります。">
+<link rel="canonical" href="https://re-birth-ai.com/excel-ai-chart-validation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="AIにExcelグラフを相談するには｜軸・単位と元表を確認する手順">
+<meta property="og:description" content="AIにExcelグラフの候補を相談した後、元表の範囲・系列・軸・単位・期間・欠損を照合する手順を解説します。架空の売上データで合計や誤入力を検算し、AIの提案と数値の確認を分けて進める方法が分かります。">
+<meta property="og:url" content="https://re-birth-ai.com/excel-ai-chart-validation/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/11/prepared-article-dff364a216c9471be906fa19-808e857877dba5d38db672f328d8a026ae6c85dde6afbbdec648554010dde04a.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIにExcelグラフを相談するには｜軸・単位と元表を確認する手順", "datePublished": "2026-11-07T18:00:00+09:00", "dateModified": "2026-11-07T18:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/excel-ai-chart-validation/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/11/prepared-article-dff364a216c9471be906fa19-808e857877dba5d38db672f328d8a026ae6c85dde6afbbdec648554010dde04a.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog-ai"><header class="entry-header"><p class="entry-meta"><time datetime="2026-11-07T18:00:00+09:00">2026年11月7日</time></p><h1>AIにExcelグラフを相談するには｜軸・単位と元表を確認する手順</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/11/prepared-article-dff364a216c9471be906fa19-808e857877dba5d38db672f328d8a026ae6c85dde6afbbdec648554010dde04a.jpg" alt="AIにExcelグラフを相談するには｜軸・単位と元表を確認する手順" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>Excelで報告用のグラフを作るとき、AIに「見やすくして」と頼むだけでは、何を比べる図なのかが曖昧なままです。月別の売上を示すのか、商品ごとの構成を見るのかで、選ぶ図も必要な確認も変わります。グラフが整って見えても、対象月が抜けていたり、単位が違っていたりすれば、伝わる内容は誤ります。</p>
+<p>ここでは、架空の店舗データを使い、AIに可視化案を尋ねる工程と、Excel上で元表を検算する工程を分けて進めます。AIは図の候補や確認観点を整理する補助役です。実データを正しく拾ったかどうかは、表の範囲や数値を人が確かめます。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">まずグラフの目的と対象範囲を固定する</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">架空データの条件</a></li><li class="rtoc-item"><a href="#rtoc-3">集計ルールと情報管理</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-4">AIには架空の表と確認したい問いを渡す</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-5">依頼文の例</a></li><li class="rtoc-item"><a href="#rtoc-6">Excelの公式手順</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">Excelでは選択範囲と系列の対応を見る</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">選択範囲</a></li><li class="rtoc-item"><a href="#rtoc-9">系列名と凡例</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-10">軸・単位・期間を表と突き合わせる</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-11">単位と軸ラベル</a></li><li class="rtoc-item"><a href="#rtoc-12">期間と誤入力</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-13">架空例の合計・差を計算して検算する</a></li><li class="rtoc-item"><a href="#rtoc-14">欠損・絞り込み・見せ方を別々に点検する</a></li><li class="rtoc-item"><a href="#rtoc-15">公開前は元表に戻れる点検表で締める</a></li></ol></div><h2 id="rtoc-1">まずグラフの目的と対象範囲を固定する</h2>
+<h3 id="rtoc-2">架空データの条件</h3>
+<p>例として、店舗Aの2026年1月から3月までの月別売上を考えます。金額の単位は万円、各月は同じ店舗の全商品を合計した値とします。返品を差し引いた売上で、税の扱いも3か月で統一済みという前提です。以下は説明用の架空データです。</p>
+<table>
+<thead>
+<tr>
+<th>月</th>
+<th>店舗</th>
+<th style="text-align: right;">売上（万円）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026年1月</td>
+<td>A</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr>
+<td>2026年2月</td>
+<td>A</td>
+<td style="text-align: right;">150</td>
+</tr>
+<tr>
+<td>2026年3月</td>
+<td>A</td>
+<td style="text-align: right;">135</td>
+</tr>
+</tbody>
+</table>
+<p>このグラフで伝えたいのは「店舗Aの月別売上の推移」です。対象期間は2026年1〜3月、集計単位は月、指標は売上（万円）。この条件を先に決めると、AIの提案やExcelの表示を判断しやすくなります。</p>
+<h3 id="rtoc-3">集計ルールと情報管理</h3>
+<p>実務では、表の見出しだけで対象範囲が分からないことがあります。売上が税込か税抜か、返品やキャンセルを含むか、店舗の統合や休業日をどう扱ったかなど、集計ルールを短く書き添えます。AIに相談するときは、社内情報や顧客情報を含む実データを貼らず、必要な列名と架空の値だけで十分か検討してください。利用するサービスの社内承認やデータ取扱条件が確認できないなら、実データを入力しないのが安全です。</p>
+<h2 id="rtoc-4">AIには架空の表と確認したい問いを渡す</h2>
+<h3 id="rtoc-5">依頼文の例</h3>
+<p>AIへの依頼は作業範囲を限定して書きます。たとえば次のように、架空データでグラフの候補と注意点を尋ねられます。</p>
+<blockquote>
+<p>次の架空データをExcelで報告するため、適したグラフ形式の候補を1つ挙げ、横軸・縦軸の項目名と確認すべき点を提案してください。データの数値は変更せず、合計や実績を推測しないでください。期間は2026年1〜3月、対象は店舗A、売上の単位は万円です。</p>
+<p>月｜売上（万円）<br>
+2026年1月｜120<br>
+2026年2月｜150<br>
+2026年3月｜135</p>
+</blockquote>
+<p>この依頼は「候補と確認点」を求めるもので、AIにExcelファイルを操作させた結果や、実際に図が作成された証拠ではありません。返答に「折れ線がよい」とあっても、その選択が唯一の正解だと決めつけず、報告の目的に照らして検討します。月ごとの変化を見せるなら折れ線や縦棒が候補になり得ますが、どちらが読みやすいかは資料の用途や読者によります。</p>
+<h3 id="rtoc-6">Excelの公式手順</h3>
+<p>Microsoftの公式手順では、グラフにするデータを選び、［挿入］から［おすすめグラフ］を開いて候補をプレビューし、グラフを選んで確定します。Alt+F1でグラフをすぐ作る方法も紹介されていますが、データに最適な形式とは限らないため、候補が合わなければ［すべてのグラフ］を確認する案内があります。画面名や利用できる機能は製品や環境で異なる場合があるので、実際の操作は利用中のExcelの表示と公式案内を照合してください。</p>
+<h2 id="rtoc-7">Excelでは選択範囲と系列の対応を見る</h2>
+<h3 id="rtoc-8">選択範囲</h3>
+<p>AIの提案を採用する前に、Excelの元表で選択範囲を確かめます。今回なら「月」と「売上（万円）」の見出しと3行のデータが対象です。「店舗」列は全行がAなので、店舗別比較をしない図に含めなくても意味は変わりません。反対に、合計行や注記、別期間の行が範囲に紛れ込んでいないかは確認が必要です。</p>
+<p>グラフ上では、横軸が2026年1月、2月、3月の順になり、縦軸の系列が売上（万円）を表しているかを見ます。見出しが系列名になっているか、月が数値系列として扱われていないかも点検します。選択範囲が1列ずれていると、月の値を売上として描いたり、見出しをデータ点に混ぜたりすることがあります。</p>
+<h3 id="rtoc-9">系列名と凡例</h3>
+<p>グラフの凡例が「系列1」のままなら、元表の見出しが範囲に入っていない可能性があります。凡例を見栄えよく直しても、根本の範囲が間違っていれば問題は残ります。元表の列見出しとグラフの凡例を並べて、何の数字を示す系列なのか確認してください。</p>
+<h2 id="rtoc-10">軸・単位・期間を表と突き合わせる</h2>
+<h3 id="rtoc-11">単位と軸ラベル</h3>
+<p>縦軸のラベルには「売上（万円）」のように指標と単位を含めます。軸が円なのにデータが万円なら、桁の解釈を誤ります。逆に、値を円へ換算したのであれば、元表の各数値との換算関係を確認し、表示単位も円に統一します。目盛りの範囲や間隔も見て、値の差がどう表現されているかを読者が理解できる状態にします。</p>
+<h3 id="rtoc-12">期間と誤入力</h3>
+<p>期間の点検では、対象が1〜3月なのに4月が追加されていないか、2月が抜けていないかを元表の行と軸ラベルで照合します。月の並びが文字列順で崩れていたり、同じ月が重複したりするケースも見逃せません。グラフ上の点が3つあることだけで期間が正しいとは言えず、各点のラベルまで元表と照合します。</p>
+<p>ここで、表の2月の値が「150」ではなく「15」になっていたとします。AIが提案したグラフが滑らかで、タイトルも適切でも、誤入力をそのまま描けば2月が急落したように見えます。見た目の自然さを正確性の根拠にせず、原資料や集計表で誤りの有無を確認します。この記事の点検方法として、元表の値を修正した後はグラフが更新されたかも再確認します。</p>
+<h2 id="rtoc-13">架空例の合計・差を計算して検算する</h2>
+<p>例の3か月合計は120＋150＋135＝405万円です。月平均は405÷3＝135万円。1月から2月は30万円増、2月から3月は15万円減です。いずれも単位は万円、対象期間は2026年1〜3月、店舗Aのみという条件で計算しています。</p>
+<p>グラフの元データがこの3値なら、各月の高さや点が120、150、135に対応しているか、表示単位が万円かを確認します。合計値を別途示す場合は405万円になることも検算します。ただし、月平均や合計をグラフに追加するかは資料の目的に応じて決めることで、AIが提案したという理由だけで追加する必要はありません。</p>
+<p>誤りの例として、2月のデータを誤って「15」と入力したままにすると、合計は270万円、平均は90万円になり、正しい架空例の405万円、135万円と一致しません。元表の誤入力を「150」に直したうえで、グラフと計算結果を再確認します。別の典型例は単位の混在です。1月と3月が万円、2月だけ円の数値を入れた場合、同じ縦軸に並べても比較にはなりません。単位をそろえてから描き直す必要があります。</p>
+<h2 id="rtoc-14">欠損・絞り込み・見せ方を別々に点検する</h2>
+<p>欠損値がある場合、空欄をゼロと同じ意味に扱ってよいかはデータの定義次第です。未集計をゼロとして描けば、売上がなかった月と誤解されるおそれがあります。値がない理由を確認し、ゼロ、未報告、対象外を区別してから表示方法を決めます。空欄の扱いをAIの推測だけで決めず、集計担当者や元資料に戻って確認してください。</p>
+<p>フィルターを使った表では、表示中の行だけがグラフに反映されているか、非表示の行も含む設定になっていないかを確かめます。今回の架空例は店舗Aのみなので、店舗Bを含むデータへ拡張したときは、店舗の絞り込み条件をタイトルや注記に明記する必要があります。全店合計と店舗Aの数字を同じ系列に混ぜれば、比較の意味が変わります。</p>
+<p>最後に、色やタイトル、凡例、目盛りの読みやすさを整えます。Excelの公式手順には、グラフを選択して［グラフデザイン］からグラフ要素を追加し、近似曲線の種類を選ぶ方法も掲載されています。近似曲線を加える場合は、元の実測値と推定的な線が混同されないよう、何を表す線か読者に分かる形にします。装飾やトレンドラインが整っていても、範囲・単位・期間の検算を省略する理由にはなりません。</p>
+<h2 id="rtoc-15">公開前は元表に戻れる点検表で締める</h2>
+<p>作成後は、グラフだけでなく元表と並べて確認します。次の項目を一つずつチェックすれば、AIの提案の採否とデータの正確さを混同しにくくなります。</p>
+<table>
+<thead>
+<tr>
+<th>確認項目</th>
+<th>見る場所</th>
+<th>今回の架空例での確認</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的と対象</td>
+<td>指示文・タイトル</td>
+<td>店舗Aの2026年1〜3月の売上推移</td>
+</tr>
+<tr>
+<td>範囲</td>
+<td>Excelの元表・グラフ参照範囲</td>
+<td>見出し＋1〜3月の3行</td>
+</tr>
+<tr>
+<td>系列</td>
+<td>凡例・列見出し</td>
+<td>売上（万円）の1系列</td>
+</tr>
+<tr>
+<td>軸と単位</td>
+<td>軸タイトル・目盛り</td>
+<td>月、売上（万円）</td>
+</tr>
+<tr>
+<td>数値</td>
+<td>元表と各点・棒</td>
+<td>120、150、135</td>
+</tr>
+<tr>
+<td>集計</td>
+<td>元表の値・計算式</td>
+<td>合計405万円、平均135万円</td>
+</tr>
+<tr>
+<td>欠損・絞り込み</td>
+<td>元表の空欄・フィルター</td>
+<td>欠損なし、店舗Aのみ</td>
+</tr>
+<tr>
+<td>表示</td>
+<td>タイトル・凡例・注記</td>
+<td>指標と期間が読者に伝わる</td>
+</tr>
+</tbody>
+</table>
+<p>AIには図の候補や、見落としやすい確認観点を出してもらえます。一方、どのデータを使ったか、集計の定義は何か、グラフの各値が元表と一致するかは、Excelと元資料で確かめる領域です。架空データで手順を試し、実データを扱う場合は情報管理のルールに沿って入力範囲を決める。そこまで終えて初めて、報告に使うグラフとして人が判断できます。</p>
+<p>データを絞り込む式をAIに相談する場合は、<a href="/excel-filter-function/">Excelのデータ抽出をAIに頼むプロンプト｜FILTER関数の条件と結果を確かめる</a>も参照してください。</p>
+<p>参考資料：<a href="https://support.microsoft.com/en-us/excel/get-started/create-a-chart-from-start-to-finish">Microsoft サポート「Create a chart from start to finish」</a>（Excelのグラフ作成と近似曲線追加の一般手順。対象製品は同ページの記載を参照）</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/" rel="category tag">ブログ（生成AI）</a><span class="tags">生成AI</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/generative-ai-sidejob-tax-return-preparation/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">生成AI副業の確定申告に備える｜収入・経費の記録と確認先</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/ai-article-heading-hierarchy-check/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">AI記事のH2・H3階層を公開前に点検する方法｜本文との対応を確認</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMで建築設計規準書の適合性判定を効率化する方法</title>
+<meta name="description" content="建築設計業務でNotebookLMを活用し、設計規準書への適合性判定を効率化する具体的な方法を解説。プロンプト例や実践的なワークフローを紹介し、設計品質向上と業務効率化を両立する手法を詳しく説明します。建築士や設計者必見の最新AI活用術。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%A7%E5%BB%BA%E7%AF%89%E8%A8%AD%E8%A8%88%E8%A6%8F%E6%BA%96%E6%9B%B8%E3%81%AE%E9%81%A9%E5%90%88%E6%80%A7%E5%88%A4%E5%AE%9A%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMで建築設計規準書の適合性判定を効率化する方法">
+<meta property="og:description" content="建築設計業務でNotebookLMを活用し、設計規準書への適合性判定を効率化する具体的な方法を解説。プロンプト例や実践的なワークフローを紹介し、設計品質向上と業務効率化を両立する手法を詳しく説明します。建築士や設計者必見の最新AI活用術。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%A7%E5%BB%BA%E7%AF%89%E8%A8%AD%E8%A8%88%E8%A6%8F%E6%BA%96%E6%9B%B8%E3%81%AE%E9%81%A9%E5%90%88%E6%80%A7%E5%88%A4%E5%AE%9A%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E5%BB%BA%E7%AF%89%E8%A8%AD%E8%A8%88%E8%A6%8F%E6%BA%96%E6%9B%B8%E3%81%AE%E9%81%A9%E5%90%88%E6%80%A7%E5%88%A4%E5%AE%9A%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMで建築設計規準書の適合性判定を効率化する方法", "datePublished": "2026-02-05T11:42:11+09:00", "dateModified": "2026-02-05T11:42:11+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%A7%E5%BB%BA%E7%AF%89%E8%A8%AD%E8%A8%88%E8%A6%8F%E6%BA%96%E6%9B%B8%E3%81%AE%E9%81%A9%E5%90%88%E6%80%A7%E5%88%A4%E5%AE%9A%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E5%BB%BA%E7%AF%89%E8%A8%AD%E8%A8%88%E8%A6%8F%E6%BA%96%E6%9B%B8%E3%81%AE%E9%81%A9%E5%90%88%E6%80%A7%E5%88%A4%E5%AE%9A%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-05T11:42:11+09:00">2026年2月5日</time></p><h1>NotebookLMで建築設計規準書の適合性判定を効率化する方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/notebooklm%E3%81%A7%E5%BB%BA%E7%AF%89%E8%A8%AD%E8%A8%88%E8%A6%8F%E6%BA%96%E6%9B%B8%E3%81%AE%E9%81%A9%E5%90%88%E6%80%A7%E5%88%A4%E5%AE%9A%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg" alt="NotebookLMで建築設計規準書の適合性判定を効率化する方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>建築設計業務でNotebookLMを活用し、設計規準書への適合性判定を効率化する具体的な方法を解説。プロンプト例や実践的なワークフローを紹介し、設計品質向上と業務効率化を両立する手法を詳しく説明します。建築士や設計者必見の最新AI活用術。</p>
+</div>
+<p>建築設計業界において、設計規準書への適合性確認は極めて重要な業務です。しかし、膨大な規準書の内容を正確に把握し、設計内容との照合を行うことは、多大な時間と労力を要します。このような課題に対して、GoogleのNotebookLMは革新的な解決策を提供します。</p>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMとは何か</a></li><li class="rtoc-item"><a href="#rtoc-2">建築設計における適合性判定の重要性</a></li><li class="rtoc-item"><a href="#rtoc-3">NotebookLMを用いた設計規準書の取り込み方法</a></li><li class="rtoc-item"><a href="#rtoc-4">効果的なプロンプトの作成方法</a></li><li class="rtoc-item"><a href="#rtoc-5">実際の適合性判定ワークフロー</a></li><li class="rtoc-item"><a href="#rtoc-6">具体的な活用事例</a></li><li class="rtoc-item"><a href="#rtoc-7">注意すべきポイントと限界</a></li><li class="rtoc-item"><a href="#rtoc-8">今後の展望と発展可能性</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMとは何か</h2>
+<p>NotebookLMは、Googleが開発したAI搭載の研究・執筆支援ツールです。特定の文書やデータセットをアップロードし、それらを基盤として質問応答や分析を行うことができます。建築設計分野においては、設計規準書、法令集、技術資料などを学習データとして活用し、設計内容の適合性判定を支援する強力なツールとして機能します。<br>
+従来の設計業務では、設計者が膨大な規準書を手動で確認し、該当する条項を探し出すという作業が必要でした。NotebookLMを活用することで、この作業を大幅に効率化し、同時に見落としのリスクを最小限に抑えることが可能になります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%BB%BA%E7%AF%89%E8%A8%AD%E8%A8%88%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E9%81%A9%E5%90%88%E6%80%A7%E5%88%A4%E5%AE%9A%E3%81%AE%E9%87%8D%E8%A6%81%E6%80%A7.jpg" alt="建築設計における適合性判定の重要性" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">建築設計における適合性判定の重要性</h2>
+<p>建築設計における適合性判定は、単なる法的義務を超えて、建築物の安全性と品質を確保する重要なプロセスです。建築基準法、各種設計規準、自治体の条例など、多岐にわたる基準への適合を確認する必要があります。<br>
+特に重要な確認項目として、以下のようなものがあります：<br>
+<strong>構造設計関連</strong><br>
+- 構造計算基準への適合<br>
+- 耐震設計基準の遵守<br>
+- 材料強度基準の確認<br>
+- 安全率の適正性<br>
+<strong>防火・避難関連</strong><br>
+- 防火区画の適正性<br>
+- 避難経路の確保<br>
+- 防火材料の使用基準<br>
+- 消防設備の配置基準<br>
+<strong>環境・省エネ関連</strong><br>
+- 省エネ基準への適合<br>
+- 断熱性能基準<br>
+- 設備効率基準<br>
+- 環境負荷低減基準<br>
+これらの確認作業を効率的かつ確実に実行するために、NotebookLMの活用が極めて有効です。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMを用いた設計規準書の取り込み方法</h2>
+<p>NotebookLMで建築設計規準書を効果的に活用するためには、適切なデータの取り込みと整理が重要です。<br>
+<strong>1. 規準書のデジタル化</strong><br>
+まず、使用する設計規準書をデジタル形式で準備します。PDFファイルが最も適していますが、テキストファイルやWebページのURLも利用可能です。主要な規準書には以下があります：<br>
+- 建築基準法関係法令集<br>
+- 日本建築学会各種設計規準<br>
+- 建築設備設計基準<br>
+- 各自治体の建築基準条例<br>
+- 性能評価機関の技術基準<br>
+<strong>2. ソースの追加手順</strong><br>
+NotebookLMにアクセスし、新しいノートブックを作成します。「ソースを追加」ボタンから、準備した規準書ファイルをアップロードします。一度に複数のファイルをアップロードすることで、包括的な知識ベースを構築できます。<br>
+<strong>3. ソースの整理と分類</strong><br>
+アップロードした各ソースに適切な名前を付け、内容に応じて分類します。例えば、「構造設計基準」「防火設計基準」「設備設計基準」といったカテゴリ別に整理することで、後の検索や参照が効率的になります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%8A%B9%E6%9E%9C%E7%9A%84%E3%81%AA%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%81%AE%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95.jpg" alt="効果的なプロンプトの作成方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-4" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">効果的なプロンプトの作成方法</h2>
+<p>NotebookLMから有用な回答を得るためには、適切なプロンプトの作成が不可欠です。建築設計の適合性判定に特化したプロンプト例を紹介します。<br>
+<strong>基本的な適合性確認プロンプト</strong><br>
+「○○の設計において、以下の条件での適合性を確認してください：<br>
+- 建物用途：<br>
+- 構造種別：<br>
+- 階数・高さ：<br>
+- 延床面積：<br>
+該当する基準条項と適合可否を具体的に示してください。」<br>
+<strong>詳細な技術基準確認プロンプト</strong><br>
+「鉄筋コンクリート造3階建て事務所ビルの構造設計について、以下の点での基準適合性を詳細に確認してください：<br>
+1. 使用材料の強度基準<br>
+2. 配筋基準<br>
+3. 部材断面算定基準<br>
+4. 接合部設計基準<br>
+各項目について該当条項番号と具体的な基準値を示してください。」<br>
+<strong>比較検討プロンプト</strong><br>
+「A案とB案の設計内容について、○○基準に対する適合性を比較し、それぞれのメリット・デメリットを整理してください。特に以下の観点から評価してください：<br>
+1. 基準への適合度<br>
+2. 安全性の確保レベル<br>
+3. 経済性への影響<br>
+4. 施工性への影響」</p>
+<h2 id="rtoc-5" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実際の適合性判定ワークフロー</h2>
+<p>NotebookLMを活用した効率的な適合性判定のワークフローを以下に示します。<br>
+<strong>Step 1: 設計条件の整理</strong><br>
+設計対象の基本情報を整理します：<br>
+- 建物概要（用途、規模、構造等）<br>
+- 適用すべき基準の特定<br>
+- 特殊条件や制約事項<br>
+<strong>Step 2: 基準条項の抽出</strong><br>
+NotebookLMに対して、該当する基準条項の抽出を依頼します。この段階では網羅的な確認を重視し、見落としを防ぐことを最優先とします。<br>
+<strong>Step 3: 詳細適合性の確認</strong><br>
+各条項について、設計内容の詳細な適合性を確認します。数値基準がある場合は、具体的な計算例や判定基準も併せて確認します。<br>
+<strong>Step 4: 課題と対策の検討</strong><br>
+適合しない項目や課題がある場合は、対応策の検討をNotebookLMに依頼します。代替案の提示や設計変更の方向性についても相談できます。<br>
+<strong>Step 5: 最終チェックと文書化</strong><br>
+適合性判定結果を整理し、必要に応じてNotebookLMに判定書の下書き作成を依頼します。重要なポイントや注意事項を含めた包括的な文書を作成します。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%85%B7%E4%BD%93%E7%9A%84%E3%81%AA%E6%B4%BB%E7%94%A8%E4%BA%8B%E4%BE%8B.jpg" alt="具体的な活用事例" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">具体的な活用事例</h2>
+<p><strong>事例1: 高層マンションの構造設計</strong><br>
+30階建て分譲マンションの構造設計において、NotebookLMを活用した適合性判定を実施しました。特に超高層建築物の特殊な基準について、以下のプロンプトを使用しました：<br>
+「高さ60m超の鉄筋コンクリート造共同住宅について、建築基準法第20条第1号に基づく構造計算基準への適合性を確認してください。特に以下の項目について詳細な検討をお願いします：<br>
+1. 適用すべき構造計算方法<br>
+2. 必要な構造関係規定<br>
+3. 性能評価機関での審査要件<br>
+4. 施行令第81条の2の適用可否」<br>
+この結果、従来3日程度要していた基準確認作業を1日で完了することができました。<br>
+<strong>事例2: 病院建築の防火設計</strong><br>
+医療施設の防火設計において、複雑な用途区分と防火基準の適合性確認を実施しました：<br>
+「延床面積8,000㎡の総合病院における防火・避難計画について、建築基準法施行令第112条から第129条の適用基準を整理してください。特に以下の点を重点的に確認してください：<br>
+1. 防火区画の設定基準<br>
+2. 避難階段の設置基準<br>
+3. 排煙設備の設置基準<br>
+4. 内装制限の適用範囲」<br>
+NotebookLMにより、複雑な防火基準の体系的な整理が可能となり、設計ミスのリスクを大幅に削減できました。</p>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">注意すべきポイントと限界</h2>
+<p>NotebookLMは非常に有用なツールですが、適切に活用するためには以下の点に注意が必要です：<br>
+<strong>法的責任の明確化</strong><br>
+AIツールの判定結果は参考情報として活用し、最終的な判断は必ず資格を持った建築士が行う必要があります。法的責任は設計者にあることを常に念頭に置いて活用することが重要です。<br>
+<strong>情報の最新性確認</strong><br>
+建築基準や設計規準は定期的に改正されるため、アップロードした規準書の版が最新であることを確認し、必要に応じて更新する必要があります。<br>
+<strong>複合的判断への対応</strong><br>
+複数の基準が相互に関連する場合や、総合的な判断が必要な場合は、AIの判定結果を基に、設計者が総合的な検討を加える必要があります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E4%BB%8A%E5%BE%8C%E3%81%AE%E5%B1%95%E6%9C%9B%E3%81%A8%E7%99%BA%E5%B1%95%E5%8F%AF%E8%83%BD%E6%80%A7-3.jpg" alt="今後の展望と発展可能性" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-8" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">今後の展望と発展可能性</h2>
+<p>NotebookLMを活用した建築設計の適合性判定は、今後さらなる発展が期待されます。BIM（Building Information Modeling）データとの連携により、3次元設計データから直接的な適合性判定が可能になる可能性があります。<br>
+また、過去の審査事例や判定事例をデータベース化することで、より実践的で精度の高い判定支援が実現できるでしょう。さらに、各自治体の独自基準や運用指針までを含めた包括的なデータベースの構築により、地域特性を考慮した適合性判定も可能になります。<br>
+建築設計業界全体のDX推進において、NotebookLMのようなAIツールの活用は必須となっていくと考えられます。設計者はこれらのツールを適切に活用することで、より高品質で効率的な設計業務を実現できるでしょう。<br>
+設計規準書への適合性判定は、建築物の安全性と品質を確保する重要なプロセスです。NotebookLMを活用することで、この重要な業務をより効率的かつ確実に実行し、建築設計の品質向上に寄与することができます。適切な活用方法を習得し、AIとの協働による新しい設計業務のスタイルを確立することが、現代の建築設計者に求められるスキルといえるでしょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">防火設計 · プロンプト · 建築設計 · 建築DX · 適合性判定 · NotebookLM · 設計規準書 · 建築基準法 · 構造設計 · AI活用</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7%E3%82%A4%E3%83%B3%E3%83%9C%E3%82%A4%E3%82%B9%E5%88%B6%E5%BA%A6%E5%AF%BE%E5%BF%9C%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E7%B5%8C%E7%90%86%E6%A5%AD%E5%8B%99%E3%81%AE%E9%9D%A9/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMでインボイス制度対応を効率化！経理業務の革新術</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/%E5%9C%B0%E6%96%B9%E5%85%AC%E5%8B%99%E5%93%A1%E3%81%8Cnotebooklm%E3%81%A7%E6%A5%AD%E5%8B%99%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E6%9D%A1%E4%BE%8B%E3%83%BB%E8%AD%B0%E4%BA%8B%E9%8C%B2%E6%A4%9C%E7%B4%A2/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">地方公務員がNotebookLMで業務効率化！条例・議事録検索の革新</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

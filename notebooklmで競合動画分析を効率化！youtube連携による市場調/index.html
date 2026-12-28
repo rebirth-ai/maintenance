@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotebookLMで競合動画分析を効率化！YouTube連携による市場調査の新手法</title>
+<meta name="description" content="NotebookLMとYouTube連携により、競合動画の内容要約や比較分析が劇的に効率化されます。AI生成ツールを活用した市場分析手法、具体的な使い方、メリット・デメリット、実践的なワークフローまで詳しく解説します。">
+<link rel="canonical" href="https://re-birth-ai.com/notebooklm%E3%81%A7%E7%AB%B6%E5%90%88%E5%8B%95%E7%94%BB%E5%88%86%E6%9E%90%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81youtube%E9%80%A3%E6%90%BA%E3%81%AB%E3%82%88%E3%82%8B%E5%B8%82%E5%A0%B4%E8%AA%BF/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="NotebookLMで競合動画分析を効率化！YouTube連携による市場調査の新手法">
+<meta property="og:description" content="NotebookLMとYouTube連携により、競合動画の内容要約や比較分析が劇的に効率化されます。AI生成ツールを活用した市場分析手法、具体的な使い方、メリット・デメリット、実践的なワークフローまで詳しく解説します。">
+<meta property="og:url" content="https://re-birth-ai.com/notebooklm%E3%81%A7%E7%AB%B6%E5%90%88%E5%8B%95%E7%94%BB%E5%88%86%E6%9E%90%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81youtube%E9%80%A3%E6%90%BA%E3%81%AB%E3%82%88%E3%82%8B%E5%B8%82%E5%A0%B4%E8%AA%BF/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E7%AB%B6%E5%90%88%E5%8B%95%E7%94%BB%E5%88%86%E6%9E%90%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81youtube%E9%80%A3%E6%90%BA%E3%81%AB%E3%82%88%E3%82%8B%E5%B8%82%E5%A0%B4%E8%AA%BF%E6%9F%BB%E3%81%AE%E6%96%B0%E6%89%8B%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NotebookLMで競合動画分析を効率化！YouTube連携による市場調査の新手法", "datePublished": "2026-01-30T19:16:17+09:00", "dateModified": "2026-06-16T09:48:30+09:00", "mainEntityOfPage": "https://re-birth-ai.com/notebooklm%E3%81%A7%E7%AB%B6%E5%90%88%E5%8B%95%E7%94%BB%E5%88%86%E6%9E%90%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81youtube%E9%80%A3%E6%90%BA%E3%81%AB%E3%82%88%E3%82%8B%E5%B8%82%E5%A0%B4%E8%AA%BF/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E7%AB%B6%E5%90%88%E5%8B%95%E7%94%BB%E5%88%86%E6%9E%90%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81youtube%E9%80%A3%E6%90%BA%E3%81%AB%E3%82%88%E3%82%8B%E5%B8%82%E5%A0%B4%E8%AA%BF%E6%9F%BB%E3%81%AE%E6%96%B0%E6%89%8B%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-notebooklm"><header class="entry-header"><p class="entry-meta"><time datetime="2026-01-30T19:16:17+09:00">2026年1月30日</time></p><h1>NotebookLMで競合動画分析を効率化！YouTube連携による市場調査の新手法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/01/notebooklm%E3%81%A7%E7%AB%B6%E5%90%88%E5%8B%95%E7%94%BB%E5%88%86%E6%9E%90%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81youtube%E9%80%A3%E6%90%BA%E3%81%AB%E3%82%88%E3%82%8B%E5%B8%82%E5%A0%B4%E8%AA%BF%E6%9F%BB%E3%81%AE%E6%96%B0%E6%89%8B%E6%B3%95.jpg" alt="NotebookLMで競合動画分析を効率化！YouTube連携による市場調査の新手法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>NotebookLMとYouTube連携により、競合動画の内容要約や比較分析が劇的に効率化されます。AI生成ツールを活用した市場分析手法、具体的な使い方、メリット・デメリット、実践的なワークフローまで詳しく解説します。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">NotebookLMとYouTube連携がもたらす市場分析革命</a></li><li class="rtoc-item"><a href="#rtoc-2">NotebookLMの基本機能とYouTube連携の仕組み</a></li><li class="rtoc-item"><a href="#rtoc-3">競合動画分析における具体的な活用方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">1. コンテンツトレンドの把握</a></li><li class="rtoc-item"><a href="#rtoc-5">2. 競合比較マトリックスの作成</a></li><li class="rtoc-item"><a href="#rtoc-6">3. 市場ギャップの発見</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-7">実践的なワークフローの構築</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-8">ステップ1：分析対象の選定</a></li><li class="rtoc-item"><a href="#rtoc-9">ステップ2：NotebookLMでの一括分析</a></li><li class="rtoc-item"><a href="#rtoc-10">ステップ3：比較分析とインサイト抽出</a></li><li class="rtoc-item"><a href="#rtoc-11">ステップ4：戦略立案への応用</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">NotebookLM活用のメリットと効果</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">時間効率の大幅改善</a></li><li class="rtoc-item"><a href="#rtoc-14">分析精度の向上</a></li><li class="rtoc-item"><a href="#rtoc-15">スケーラビリティの確保</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-16">注意点と制約事項</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-17">言語とアクセント対応</a></li><li class="rtoc-item"><a href="#rtoc-18">文脈理解の限界</a></li><li class="rtoc-item"><a href="#rtoc-19">プライバシーとコンプライアンス</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-20">今後の発展可能性と業界への影響</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-21">リアルタイム分析機能</a></li><li class="rtoc-item"><a href="#rtoc-22">予測分析の強化</a></li><li class="rtoc-item"><a href="#rtoc-23">多言語対応の拡充</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-24">まとめ：市場分析の新時代を切り拓くNotebookLM</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMとYouTube連携がもたらす市場分析革命</h2>
+<p>デジタルマーケティングの世界では、競合他社の動向把握が成功の鍵を握っています。特にYouTube上での競合コンテンツ分析は、戦略立案において欠かせない要素となっています。そんな中、Googleが開発したAI生成ツール「NotebookLM」が、YouTube連携機能により市場分析の手法を根本的に変革しようとしています。<br>
+従来の競合動画分析では、マーケティング担当者が手動で動画を視聴し、内容をまとめ、比較表を作成する必要がありました。この作業は非常に時間がかかり、主観的な判断も混入しやすいという課題がありました。しかし、NotebookLMのYouTube連携機能を活用することで、これらの課題を一挙に解決できるようになりました。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/notebooklm%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%A9%9F%E8%83%BD%E3%81%A8youtube%E9%80%A3%E6%90%BA%E3%81%AE%E4%BB%95%E7%B5%84%E3%81%BF.jpg" alt="NotebookLMの基本機能とYouTube連携の仕組み" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-2" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLMの基本機能とYouTube連携の仕組み</h2>
+<p>NotebookLMは、複数の情報源から知識を統合し、AI技術を駆使して包括的な分析を提供するツールです。YouTube連携機能では、動画のURLを入力するだけで、音声認識技術により動画の内容を自動でテキスト化し、重要なポイントを抽出してくれます。<br>
+この仕組みは以下のプロセスで動作します：<br>
+1. <strong>動画の取り込み</strong>：YouTubeのURLをNotebookLMに入力<br>
+2. <strong>音声解析</strong>：AIが動画の音声を高精度でテキスト化<br>
+3. <strong>内容整理</strong>：重要なキーワードやフレーズを自動抽出<br>
+4. <strong>構造化</strong>：情報を論理的な構造で整理<br>
+5. <strong>要約生成</strong>：主要なポイントを簡潔にまとめ<br>
+このプロセスにより、1時間の動画でも数分で要約が完成し、効率的な分析が可能になります。</p>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">競合動画分析における具体的な活用方法</h2>
+<h3 id="rtoc-4">1. コンテンツトレンドの把握</h3>
+<p>NotebookLMを使用することで、特定の業界やジャンルにおける競合他社の動画コンテンツトレンドを体系的に把握できます。例えば、フィットネス業界の企業であれば、競合ブランドがYouTubeで発信している内容を一括で分析し、以下の要素を抽出できます：<br>
+- 人気のあるワークアウト形式<br>
+- 使用頻度の高いキーワード<br>
+- 視聴者エンゲージメントを高める要素<br>
+- 季節性やトレンドの変化</p>
+<h3 id="rtoc-5">2. 競合比較マトリックスの作成</h3>
+<p>複数の競合動画を同時に分析することで、詳細な比較マトリックスを作成できます。NotebookLMは以下の観点から競合コンテンツを比較分析します：<br>
+<strong>コンテンツ構成の比較</strong><br>
+- イントロダクションの長さと内容<br>
+- メインコンテンツの構成方法<br>
+- コール・トゥ・アクションの配置と内容<br>
+<strong>メッセージングの分析</strong><br>
+- 使用されるトーンとスタイル<br>
+- ターゲットオーディエンスの設定<br>
+- ブランド価値の伝達方法<br>
+<strong>技術的要素の評価</strong><br>
+- 動画の長さと構成<br>
+- 視覚的要素の使用パターン<br>
+- エンゲージメント戦略</p>
+<h3 id="rtoc-6">3. 市場ギャップの発見</h3>
+<p>NotebookLMの包括的な分析により、市場における未開拓の領域や競合が見落としている要素を発見できます。これらの洞察は、差別化戦略の立案において極めて価値の高い情報となります。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E5%AE%9F%E8%B7%B5%E7%9A%84%E3%81%AA%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E6%A7%8B%E7%AF%89.jpg" alt="実践的なワークフローの構築" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-7" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">実践的なワークフローの構築</h2>
+<p>効果的な競合分析を実施するために、以下のような体系的なワークフローを構築することをお勧めします：</p>
+<h3 id="rtoc-8">ステップ1：分析対象の選定</h3>
+<p>まず、分析対象となる競合動画を戦略的に選定します。以下の基準を考慮しましょう：<br>
+- 視聴回数やエンゲージメント率の高い動画<br>
+- 直近3ヶ月以内にアップロードされた新しいコンテンツ<br>
+- ターゲット市場が重複する競合企業の動画<br>
+- 業界のソートリーダーによる発信内容</p>
+<h3 id="rtoc-9">ステップ2：NotebookLMでの一括分析</h3>
+<p>選定した動画URLをNotebookLMに順次入力し、各動画の要約を生成します。この際、以下の点に注意して分析を進めます：<br>
+- 統一された分析視点の維持<br>
+- 定量的データの記録（動画長、キーワード頻度等）<br>
+- 主観的評価と客観的事実の区別</p>
+<h3 id="rtoc-10">ステップ3：比較分析とインサイト抽出</h3>
+<p>生成された要約をもとに、競合間の比較分析を実施します。NotebookLMの機能を活用して、以下の分析を行います：<br>
+<strong>横断的テーマ分析</strong><br>
+複数の動画に共通して現れるテーマや傾向を特定し、業界全体の方向性を把握します。<br>
+<strong>差別化要素の特定</strong><br>
+各競合の独自性や強みを明確化し、自社のポジショニング戦略に活かします。<br>
+<strong>コンテンツ品質の評価</strong><br>
+情報の深度、説得力、視聴者価値などの観点から、コンテンツ品質を客観的に評価します。</p>
+<h3 id="rtoc-11">ステップ4：戦略立案への応用</h3>
+<p>分析結果を実際の戦略立案に活用するため、以下のアウトプットを作成します：<br>
+- 競合ポジショニングマップ<br>
+- 市場機会の優先順位付け<br>
+- 自社コンテンツ戦略の改善提案<br>
+- KPI設定と測定指標の定義</p>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">NotebookLM活用のメリットと効果</h2>
+<h3 id="rtoc-13">時間効率の大幅改善</h3>
+<p>従来の手動分析では、1つの動画につき視聴時間に加えて要約作成時間が必要でした。NotebookLMを活用することで、この時間を90%以上削減できます。例えば、10本の競合動画（各30分）を分析する場合、従来は6-8時間要していた作業が、NotebookLMでは1時間程度で完了します。</p>
+<h3 id="rtoc-14">分析精度の向上</h3>
+<p>人間の分析では見落としがちな細かな要素や、主観的な偏りによる判断ミスが発生する可能性があります。NotebookLMのAI技術は、一貫した基準で全ての動画を分析するため、より客観的で精度の高い結果を提供します。</p>
+<h3 id="rtoc-15">スケーラビリティの確保</h3>
+<p>市場規模が大きく、競合が多数存在する業界では、分析対象となる動画数が膨大になります。NotebookLMを活用することで、数百本の動画でも効率的に分析できるスケーラビリティを確保できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E6%B3%A8%E6%84%8F%E7%82%B9%E3%81%A8%E5%88%B6%E7%B4%84%E4%BA%8B%E9%A0%85.jpg" alt="注意点と制約事項" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-16" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">注意点と制約事項</h2>
+<h3 id="rtoc-17">言語とアクセント対応</h3>
+<p>NotebookLMの音声認識精度は、話者のアクセントや方言、専門用語の使用頻度によって影響を受ける場合があります。特に、技術系や医療系など専門性の高い分野では、事前に用語集の準備や結果の検証が必要です。</p>
+<h3 id="rtoc-18">文脈理解の限界</h3>
+<p>AIツールは文字情報の処理には長けていますが、視覚的要素や非言語コミュニケーションの分析には制約があります。動画の視覚的インパクトやグラフィック要素については、人間による補完的な分析が必要になります。</p>
+<h3 id="rtoc-19">プライバシーとコンプライアンス</h3>
+<p>競合分析を実施する際は、著作権や利用規約の遵守が重要です。NotebookLMを使用する場合も、分析対象動画の利用許諾や、得られた情報の使用範囲について適切な配慮が必要です。</p>
+<h2 id="rtoc-20" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">今後の発展可能性と業界への影響</h2>
+<p>NotebookLMのYouTube連携機能は、まだ発展段階にある技術です。今後期待される機能向上には以下のようなものがあります：</p>
+<h3 id="rtoc-21">リアルタイム分析機能</h3>
+<p>競合が新しい動画を投稿した際に、自動的に分析を実行し、重要な変化やトレンドをリアルタイムでアラートする機能の実装が期待されます。</p>
+<h3 id="rtoc-22">予測分析の強化</h3>
+<p>過去のトレンドデータをもとに、今後の市場動向や競合戦略を予測する機能が開発される可能性があります。</p>
+<h3 id="rtoc-23">多言語対応の拡充</h3>
+<p>グローバル市場での競合分析需要に対応するため、より多くの言語での高精度分析が可能になることが予想されます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/01/%E3%81%BE%E3%81%A8%E3%82%81%EF%BC%9A%E5%B8%82%E5%A0%B4%E5%88%86%E6%9E%90%E3%81%AE%E6%96%B0%E6%99%82%E4%BB%A3%E3%82%92%E5%88%87%E3%82%8A%E6%8B%93%E3%81%8Fnotebooklm.jpg" alt="まとめ：市場分析の新時代を切り拓くNotebookLM" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-24" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ：市場分析の新時代を切り拓くNotebookLM</h2>
+<p>NotebookLMとYouTube連携による競合動画分析は、従来の市場調査手法を大きく変革する可能性を秘めています。時間効率性、分析精度、スケーラビリティの全ての面で従来手法を上回る成果を提供できるこのツールは、競争が激化するデジタル市場において重要な競争優位をもたらします。<br>
+ただし、ツールの能力を最大限に活用するためには、適切なワークフローの構築と、AIの制約を理解した上での人間による補完的分析が不可欠です。NotebookLMを戦略的に活用し、データドリブンな意思決定を実現することで、より効果的な市場戦略の立案と実行が可能になるでしょう。<br>
+今後、AI技術の進歩とともに、さらに高度な分析機能が実装されることが予想されます。早期にこれらのツールに慣れ親しみ、組織内での活用体制を整備することが、将来的な競争優位の確保につながるはずです。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/notebooklm/" rel="category tag">ブログ（Notebook LM）</a><span class="tags">AI生成ツール · 動画分析 · YouTube連携 · NotebookLM · デジタル戦略 · 競合分析 · 市場調査 · ビジネスインテリジェンス · コンテンツ分析</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/notebooklm%E3%81%A7youtube%E5%8B%95%E7%94%BB%E5%8F%B0%E6%9C%AC%E4%BD%9C%E6%88%90%E3%82%92%E5%8A%B9%E7%8E%87%E5%8C%96%EF%BC%81%E3%83%AA%E3%82%B5%E3%83%BC%E3%83%81%E3%81%8B%E3%82%89%E6%A7%8B%E6%88%90/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">NotebookLMでYouTube動画台本作成を効率化！リサーチから構成まで完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/notebooklm%E3%81%A7%E4%BC%B8%E3%81%B3%E3%82%8Byoutube%E4%BC%81%E7%94%BB%E6%A1%88%E3%82%92%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">NotebookLMで伸びるYouTube企画案を自動生成する方法</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>

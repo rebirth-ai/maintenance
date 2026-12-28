@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude履歴機能の活用術：過去のプロンプトを再利用する方法</title>
+<meta name="description" content="Claudeの履歴機能を使って過去のプロンプトを効率的に再利用する方法を詳しく解説。履歴の確認・検索・編集機能から、プロンプトテンプレート化まで、生産性を向上させるテクニックを実例付きで紹介します。Claude利用者必見の活用術です。">
+<link rel="canonical" href="https://re-birth-ai.com/claude%E5%B1%A5%E6%AD%B4%E6%A9%9F%E8%83%BD%E3%81%AE%E6%B4%BB%E7%94%A8%E8%A1%93%EF%BC%9A%E9%81%8E%E5%8E%BB%E3%81%AE%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E5%86%8D%E5%88%A9%E7%94%A8/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="Claude履歴機能の活用術：過去のプロンプトを再利用する方法">
+<meta property="og:description" content="Claudeの履歴機能を使って過去のプロンプトを効率的に再利用する方法を詳しく解説。履歴の確認・検索・編集機能から、プロンプトテンプレート化まで、生産性を向上させるテクニックを実例付きで紹介します。Claude利用者必見の活用術です。">
+<meta property="og:url" content="https://re-birth-ai.com/claude%E5%B1%A5%E6%AD%B4%E6%A9%9F%E8%83%BD%E3%81%AE%E6%B4%BB%E7%94%A8%E8%A1%93%EF%BC%9A%E9%81%8E%E5%8E%BB%E3%81%AE%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E5%86%8D%E5%88%A9%E7%94%A8/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/02/claude%E5%B1%A5%E6%AD%B4%E6%A9%9F%E8%83%BD%E3%81%AE%E6%B4%BB%E7%94%A8%E8%A1%93%EF%BC%9A%E9%81%8E%E5%8E%BB%E3%81%AE%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E5%86%8D%E5%88%A9%E7%94%A8%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude履歴機能の活用術：過去のプロンプトを再利用する方法", "datePublished": "2026-02-14T16:09:19+09:00", "dateModified": "2026-02-14T16:09:19+09:00", "mainEntityOfPage": "https://re-birth-ai.com/claude%E5%B1%A5%E6%AD%B4%E6%A9%9F%E8%83%BD%E3%81%AE%E6%B4%BB%E7%94%A8%E8%A1%93%EF%BC%9A%E9%81%8E%E5%8E%BB%E3%81%AE%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E5%86%8D%E5%88%A9%E7%94%A8/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/02/claude%E5%B1%A5%E6%AD%B4%E6%A9%9F%E8%83%BD%E3%81%AE%E6%B4%BB%E7%94%A8%E8%A1%93%EF%BC%9A%E9%81%8E%E5%8E%BB%E3%81%AE%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E5%86%8D%E5%88%A9%E7%94%A8%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<aside role="note" aria-label="お知らせ" style="position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff8e6;border-top:2px solid #f0c75e;color:#3a2f10;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.12)"><strong>【お知らせ】</strong>サーバーの復旧作業のため、当面は静的サイトで公開しています。お問い合わせ・資料のご請求は公式LINEへ。 <a href="https://lin.ee/TuBWVRq" style="display:inline-block;margin-top:4px;padding:6px 16px;background:#06c755;color:#fff;border-radius:999px;font-weight:700;text-decoration:none">公式LINEはこちら</a></aside><style>body{padding-bottom:60px}@media (max-width:600px){body{padding-bottom:101px}}@media (max-width:359px){body{padding-bottom:122px}}</style>
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-claude-code"><header class="entry-header"><p class="entry-meta"><time datetime="2026-02-14T16:09:19+09:00">2026年2月14日</time></p><h1>Claude履歴機能の活用術：過去のプロンプトを再利用する方法</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="960" height="540" src="/wp-content/uploads/2026/02/claude%E5%B1%A5%E6%AD%B4%E6%A9%9F%E8%83%BD%E3%81%AE%E6%B4%BB%E7%94%A8%E8%A1%93%EF%BC%9A%E9%81%8E%E5%8E%BB%E3%81%AE%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%82%92%E5%86%8D%E5%88%A9%E7%94%A8%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.jpg" alt="Claude履歴機能の活用術：過去のプロンプトを再利用する方法" fetchpriority="high" decoding="async"></figure><div class="entry-content"><div class="simple-box4">
+<p>Claudeの履歴機能を使って過去のプロンプトを効率的に再利用する方法を詳しく解説。履歴の確認・検索・編集機能から、プロンプトテンプレート化まで、生産性を向上させるテクニックを実例付きで紹介します。Claude利用者必見の活用術です。</p>
+</div>
+<div id="rtoc-mokuji-wrapper" class="rtoc-mokuji-content frame2 preset6 animation-fade rtoc_open default"><div id="rtoc-mokuji-title" class="rtoc_left"><span>Contents</span></div><ol class="rtoc-mokuji decimal_ol level-1"><li class="rtoc-item"><a href="#rtoc-1">Claude履歴機能の基本概要</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-2">履歴機能の主要な特徴</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-3">履歴の確認と検索方法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-4">基本的な履歴確認手順</a></li><li class="rtoc-item"><a href="#rtoc-5">効率的な検索テクニック</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-6">プロンプトの再利用手順</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-7">直接的な再利用方法</a></li><li class="rtoc-item"><a href="#rtoc-8">プロンプトの編集・カスタマイズ</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-9">履歴管理のベストプラクティス</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-10">プロンプトの整理と分類</a></li><li class="rtoc-item"><a href="#rtoc-11">プロンプトテンプレート化</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-12">履歴活用の実践例</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-13">ビジネス文書作成での活用</a></li><li class="rtoc-item"><a href="#rtoc-14">コンテンツ制作での活用例</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-15">履歴機能の高度な活用法</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-16">複数プロンプトの組み合わせ</a></li><li class="rtoc-item"><a href="#rtoc-17">継続的な改善とアップデート</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-18">セキュリティと プライバシーの考慮事項</a><ul class="rtoc-mokuji mokuji_ul level-2"><li class="rtoc-item"><a href="#rtoc-19">機密情報の取り扱い</a></li><li class="rtoc-item"><a href="#rtoc-20">データ保存期間の管理</a></li></ul></li><li class="rtoc-item"><a href="#rtoc-21">まとめ</a></li></ol></div><h2 id="rtoc-1" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">Claude履歴機能の基本概要</h2>
+<p>Claudeを日常的に使用していると、過去に使った優秀なプロンプトを再び活用したい場面が数多く発生します。特に、定型的な業務や繰り返し行う作業において、一度作成した効果的なプロンプトを再利用できれば、大幅な時間短縮と品質向上が期待できます。<br>
+Claudeの履歴機能は、ユーザーが過去に入力したプロンプトと、それに対するClaudeの応答を自動的に記録・保存するシステムです。この機能により、過去の会話履歴を簡単に参照し、必要に応じて再利用することが可能になります。</p>
+<h3 id="rtoc-2">履歴機能の主要な特徴</h3>
+<p>履歴機能には以下のような特徴があります：<br>
+- <strong>自動保存</strong>：すべての会話が自動的に保存される<br>
+- <strong>時系列表示</strong>：会話が時間順に整理される<br>
+- <strong>検索機能</strong>：キーワードによる履歴検索が可能<br>
+- <strong>編集・再利用</strong>：過去のプロンプトを編集して再送信できる<br>
+- <strong>エクスポート機能</strong>：履歴データの外部出力が可能</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%B1%A5%E6%AD%B4%E3%81%AE%E7%A2%BA%E8%AA%8D%E3%81%A8%E6%A4%9C%E7%B4%A2%E6%96%B9%E6%B3%95.jpg" alt="履歴の確認と検索方法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-3" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">履歴の確認と検索方法</h2>
+<h3 id="rtoc-4">基本的な履歴確認手順</h3>
+<p>Claudeの履歴を確認するには、以下の手順で行います：<br>
+1. Claudeのメインインターフェースにアクセス<br>
+2. サイドバーまたはメニューから「履歴」や「History」を選択<br>
+3. 過去の会話一覧が時系列で表示される<br>
+履歴画面では、各会話の最初のプロンプトの一部がタイトルとして表示され、作成日時と併せて確認できます。</p>
+<h3 id="rtoc-5">効率的な検索テクニック</h3>
+<p>大量の履歴から特定のプロンプトを見つけるには、検索機能を活用します：<br>
+<strong>キーワード検索</strong><br>
+特定の単語やフレーズで履歴を絞り込みます。例えば、「メール作成」「企画書」「データ分析」などの業務関連キーワードで検索することで、関連する過去のプロンプトを素早く見つけられます。<br>
+<strong>日付による絞り込み</strong><br>
+特定の期間に作成したプロンプトを探す場合は、日付フィルターを使用します。「先週作成した資料作成プロンプト」や「先月使った翻訳プロンプト」など、時期を指定した検索が可能です。<br>
+<strong>カテゴリ別検索</strong><br>
+プロンプトの種類や用途別に検索することで、目的に応じた履歴を効率的に見つけられます。</p>
+<h2 id="rtoc-6" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">プロンプトの再利用手順</h2>
+<h3 id="rtoc-7">直接的な再利用方法</h3>
+<p>過去のプロンプトをそのまま再利用する場合の手順は以下の通りです：<br>
+1. 履歴一覧から再利用したいプロンプトを選択<br>
+2. プロンプト内容を確認<br>
+3. 「再送信」または「使用」ボタンをクリック<br>
+4. 必要に応じて微調整を行う<br>
+この方法は、定型的な作業や同様のタスクを繰り返す場合に特に有効です。</p>
+<h3 id="rtoc-8">プロンプトの編集・カスタマイズ</h3>
+<p>過去のプロンプトをベースとして、新しい要件に合わせて編集する方法：<br>
+<strong>部分的な修正</strong><br>
+- 対象となるデータや情報を更新<br>
+- 出力形式や文体の調整<br>
+- 追加の条件や制約の指定<br>
+<strong>パラメータの変更</strong><br>
+- 文字数制限の調整<br>
+- ターゲット層の変更<br>
+- 出力言語の変更<br>
+例えば、以前に作成した「商品紹介文作成プロンプト」をベースとして、新しい商品の紹介文を作成する場合、商品名や特徴部分のみを変更することで、効率的に新しいプロンプトを作成できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%B1%A5%E6%AD%B4%E7%AE%A1%E7%90%86%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%97%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%82%B9.jpg" alt="履歴管理のベストプラクティス" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-9" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">履歴管理のベストプラクティス</h2>
+<h3 id="rtoc-10">プロンプトの整理と分類</h3>
+<p>効率的な履歴管理のために、以下の整理方法を推奨します：<br>
+<strong>命名規則の統一</strong><br>
+プロンプト作成時に、わかりやすいタイトルや説明を含めることで、後から検索しやすくなります。例：「【企画書】新商品マーケティング戦略_2024年1月」<br>
+<strong>タグの活用</strong><br>
+プロンプトにタグを付けることで、カテゴリ別の管理が容易になります。業務分野、プロンプトタイプ、緊急度などでタグ分けを行います。<br>
+<strong>定期的な整理</strong><br>
+不要になった古い履歴の削除や、重要なプロンプトのお気に入り登録を定期的に行い、履歴を整理された状態に保ちます。</p>
+<h3 id="rtoc-11">プロンプトテンプレート化</h3>
+<p>頻繁に使用するプロンプトは、テンプレート化して管理することで、さらに効率的な再利用が可能になります：<br>
+<strong>テンプレート作成のポイント</strong><br>
+- 変数部分を明確に識別できるようにマークする<br>
+- 使用方法や注意点をコメントとして記載<br>
+- 複数のバリエーションを用意<br>
+<strong>テンプレート例</strong><br>
+ビジネスメール作成テンプレート：<br>
+「[相手の名前]様へのお礼メールを作成してください。内容：[具体的な内容]、文体：[丁寧/カジュアル]、文字数：[指定文字数]以内」</p>
+<h2 id="rtoc-12" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">履歴活用の実践例</h2>
+<h3 id="rtoc-13">ビジネス文書作成での活用</h3>
+<p><strong>企画書作成プロンプトの再利用</strong><br>
+過去に効果的だった企画書作成プロンプトを再利用し、新しいプロジェクトに適用する例：<br>
+1. 履歴から「企画書作成」でキーワード検索<br>
+2. 成功事例のプロンプトを選択<br>
+3. プロジェクト名や目標、予算などの変数部分を更新<br>
+4. 新しいプロンプトとして実行<br>
+<strong>会議議事録作成の効率化</strong><br>
+定期的な会議の議事録作成において、フォーマットが統一されたプロンプトを再利用することで、一貫性のある議事録を効率的に作成できます。</p>
+<h3 id="rtoc-14">コンテンツ制作での活用例</h3>
+<p><strong>ブログ記事作成プロンプトの活用</strong><br>
+SEOに配慮したブログ記事作成プロンプトを一度作成し、トピックやキーワードを変更して継続的に活用する方法は、コンテンツマーケティングにおいて非常に有効です。<br>
+<strong>SNS投稿コンテンツの量産</strong><br>
+各SNSプラットフォーム向けの投稿作成プロンプトを履歴から再利用することで、統一感のあるブランディングを維持しながら、効率的にコンテンツを量産できます。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E5%B1%A5%E6%AD%B4%E6%A9%9F%E8%83%BD%E3%81%AE%E9%AB%98%E5%BA%A6%E3%81%AA%E6%B4%BB%E7%94%A8%E6%B3%95.jpg" alt="履歴機能の高度な活用法" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-15" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">履歴機能の高度な活用法</h2>
+<h3 id="rtoc-16">複数プロンプトの組み合わせ</h3>
+<p>過去の履歴から複数のプロンプトの優れた要素を組み合わせて、より効果的な新しいプロンプトを作成する手法：<br>
+1. 関連する複数のプロンプトを履歴から抽出<br>
+2. 各プロンプトの効果的な部分を分析<br>
+3. 最適な要素を組み合わせた新しいプロンプトを構成</p>
+<h3 id="rtoc-17">継続的な改善とアップデート</h3>
+<p>履歴を活用してプロンプトの効果を分析し、継続的に改善を行う方法：<br>
+<strong>効果測定</strong><br>
+- 出力結果の品質評価<br>
+- 作業時間の短縮効果測定<br>
+- ユーザー満足度の確認<br>
+<strong>改善ポイントの特定</strong><br>
+- より明確な指示の追加<br>
+- 不要な要素の削除<br>
+- 出力形式の最適化</p>
+<h2 id="rtoc-18" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">セキュリティと プライバシーの考慮事項</h2>
+<h3 id="rtoc-19">機密情報の取り扱い</h3>
+<p>履歴機能を使用する際は、機密情報や個人情報の取り扱いに注意が必要です：<br>
+- 機密性の高い情報を含むプロンプトの定期削除<br>
+- 履歴の共有設定の適切な管理<br>
+- 必要に応じた履歴の暗号化</p>
+<h3 id="rtoc-20">データ保存期間の管理</h3>
+<p>組織のセキュリティポリシーに従い、履歴データの保存期間を適切に管理することが重要です。</p>
+<figure class="wp-block-image aligncenter size-large">
+  <img src="/wp-content/uploads/2026/02/%E3%81%BE%E3%81%A8%E3%82%81-10.jpg" alt="まとめ" width="1200" height="686" loading="lazy" decoding="async"><br>
+</figure>
+<h2 id="rtoc-21" class="font-claude-response-heading text-text-100 mt-1 -mb-0.5">まとめ</h2>
+<p>Claudeの履歴機能を効果的に活用することで、AI との作業効率を大幅に向上させることができます。過去のプロンプトの再利用は単なる時間短縮だけでなく、一貫性のある高品質な出力を得るための重要な手法です。<br>
+定期的な履歴の整理とテンプレート化により、個人やチームの生産性向上に大きく貢献します。セキュリティ面にも配慮しながら、この強力な機能を最大限に活用していきましょう。</p>
+</div><footer class="entry-footer"><a href="/category/blog/blog-ai/claude-code/" rel="category tag">ブログ（Claude Code）</a><span class="tags">検索機能 · Claude · 業務効率化 · 生産性向上 · テンプレート化 · 履歴機能 · プロンプトエンジニアリング · プロンプト再利用 · AI活用術 · 履歴管理</span></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/claude-code-%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%83%96%E3%83%A2%E3%83%BC%E3%83%89%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C%E3%81%A8%E6%B4%BB%E7%94%A8%E6%B3%95/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">Claude Code インタラクティブモードの基本操作と活用法を徹底解説</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div><div class="nav-next"><a href="/claude-code-%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%E6%93%8D%E4%BD%9C%E3%82%9210%E5%80%8D%E9%AB%98%E9%80%9F%E5%8C%96%E3%81%99%E3%82%8B%E7%88%86%E9%80%9F%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88/" rel="next"><span class="rb-related-card__eyebrow">次の記事</span><span class="rb-related-card__title">Claude Code ターミナル操作を10倍高速化する爆速ショートカット完全ガイド</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>
