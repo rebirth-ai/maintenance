@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>メモリーが尽きて再起動をくり返した。自分たちで追うのをやめ、公開の不具合報告を調べた - Re-BIRTH株式会社</title>
+<meta name="description" content="8月18日、AIの仕組みの中心の処理が5〜10分おきに再起動をくり返しました。原因を直接追うのをやめ、公開されている不具合の報告と症状を照らし合わせながら、直しを一つずつ試した記録です。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-agent-memory-public-report-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="メモリーが尽きて再起動をくり返した。自分たちで追うのをやめ、公開の不具合報告を調べた">
+<meta property="og:description" content="8月18日、AIの仕組みの中心の処理が5〜10分おきに再起動をくり返しました。原因を直接追うのをやめ、公開されている不具合の報告と症状を照らし合わせながら、直しを一つずつ試した記録です。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-agent-memory-public-report-check/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/12/rb-ai-agent-memory-public-report-check-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "メモリーが尽きて再起動をくり返した。自分たちで追うのをやめ、公開の不具合報告を調べた", "datePublished": "2026-12-30T10:00:00+09:00", "dateModified": "2026-12-30T10:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-agent-memory-public-report-check/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/12/rb-ai-agent-memory-public-report-check-cover.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog category-ai-agent-practice"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-30T10:00:00+09:00">2026年12月30日</time></p><h1>メモリーが尽きて再起動をくり返した。自分たちで追うのをやめ、公開の不具合報告を調べた</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/12/rb-ai-agent-memory-public-report-check-cover.jpg" alt="メモリーが尽きて再起動をくり返した。自分たちで追うのをやめ、公開の不具合報告を調べた" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>8月18日の記録では、私たちのAIの仕組みで、13時40分ごろから、中心の処理が5〜10分おきに強制的に再起動するようになりました。もう1台では、作業の経過時間に上限を決めた仕組みが、その日だけで5回、作業を強制的に止めました。原因を自分たちの設定だけで決めつけず、途中から公開されている不具合の報告と照らし合わせながら直していった記録を書きます。最初の対処が一時的にしか効かなかったことや、試した順番も、そのまま残しています。この記事は、8月18日までの記録をもとに書いています。</p><nav aria-label="目次" class="rb-feature-toc"><details open=""><summary>目次</summary><ul><li><a href="#_1">中心の処理が再起動をくり返し予備の領域もほぼ使い切った</a></li><li><a href="#_2">消すと直ったのにしばらくして同じ症状が戻った</a></li><li><a href="#_3">原因の処理を直接追うのをやめた</a></li><li><a href="#_4">公開の不具合報告と照らし合わせると症状が一致した</a></li><li><a href="#2">見立てを2度訂正し公式の報告で裏付けた</a></li><li><a href="#_5">残った不具合に重複した古い処理を止める仕組みを入れた</a></li><li><a href="#_6">直しは一つずつ試し効果を見てから次へ進む</a></li><li><a href="#ai">AIに毎日の仕事を任せるための無料ガイド</a></li></ul></details></nav>
+<h2 id="_1">中心の処理が再起動をくり返し予備の領域もほぼ使い切った</h2>
+<p>8月18日の記録では、1台目で異変が始まったのは13時40分ごろでした。空いているメモリーは83MBから162MBまで落ち、緊急の目安にしていた150MBを下回りました。予備の記憶領域は15GBありましたが、それもほぼ使い切っていました。</p>
+<p>同じ時期、連絡のための小さな処理が64個たまっていました。そのうち59個は、ディスクの読み込みが終わるのを待ったまま、動けなくなっていました。処理がなぜそこまで動けなくなったのかは、この時点では分かっていませんでした。</p>
+<p>作業の経過時間に上限を20分と決め、超えたものを強制的に止める仕組みが、その日だけで5回発動しました。打ち切られた時刻は、15時46分、18時19分、19時9分、19時50分、20時30分です。</p>
+<h2 id="_2">消すと直ったのにしばらくして同じ症状が戻った</h2>
+<p>1台目では、たまっていた64個の連絡用の処理を、強制的に終了させました。すると、使用中のメモリーは3.7GBから1.0GBへ、予備の記憶領域の使用は15GBから300MBへ下がりました。症状はすぐに消えたので、この時点では原因が片付いたように見えました。</p>
+<p>ところが、2〜3時間後の14:30から15:00までの間に、同じ再起動が戻ってきました。5〜10分おきの強制再起動が、前と同じ間隔でくり返されました。原因そのものには届いていなかったのです。</p>
+<p>そこで、中心の処理の記録を読み直しました。記録には、70秒間のイベントループ停止と、その原因として「イベントループの飢餓」を疑う注記がありました。利用率を示す値も上限の1でした。</p>
+<p>残った問いは2つでした。止まっている処理は何なのか。なぜ、何度も止まるのか。</p>
+<h2 id="_3">原因の処理を直接追うのをやめた</h2>
+<p>最初に、止まっている処理の正体を特定しようとしました。手がかりにしたのは、作業の名前でした。日付と「毎日」を含む名前です。</p>
+<p>しかし、今の定期の作業の一覧にも、セッションの記録にも、その名前はありませんでした。削除されたか、名前が変わったのかもしれません。この方法での特定は断念しました。</p>
+<p>最初は、新しい版に上げた直後の不具合を疑いました。ところが、ディスクの入出力を測る道具で確かめると、使用率は1〜5%しかありませんでした。CPUも79〜97%が空いており、資源が続けて足りない状態ではありませんでした。</p>
+<p>次に、暴走が起きる瞬間を押さえようとしました。新しい処理が生まれるところを、30秒間監視しました。しかし、1件も捕まりませんでした。既にある処理が、自分の表示名を書き換えているのかもしれないと考えました。</p>
+<p>さらに、1秒間隔で20回、処理の一覧を取りました。ところが、たまたま静かな20秒間しか写りませんでした。暴走は、いつも起きているわけではなく、途切れ途切れに起きているようでした。</p>
+<p>ここで、直接追う方法は断念しました。監視と一覧の取得を重ねても、暴走の瞬間を捉えられなかったからです。</p>
+<figure class="wp-block-image size-full"><img width="1200" height="675" loading="lazy" decoding="async" alt="原因を直接追うのをやめた流れ" src="/wp-content/uploads/2026/12/rb-ai-agent-memory-public-report-check-inline1.jpg"/></figure>
+<p>役割の作り方、意図や前提の伝え方、日々の仕事の確かめ方は、<a href="https://re-birth-ai.com/guides/">無料ガイド3冊</a>にまとめています。</p>
+<h2 id="_4">公開の不具合報告と照らし合わせると症状が一致した</h2>
+<p>方針を変えて、公開されている不具合の報告を調べました。1件は、仕組みの処理のCPUが100%に張り付くという報告です。もう1件は、長い会話を続けるとメモリーとCPUが少しずつ積み上がるという報告でした。</p>
+<p>1つ目は、会話の量を扱う上限の初期値が32000のままだと、会話をまとめ直す処理の安全装置が繰り返しに入るというものです。自動で動く仕掛けの一部も、同じ問題に関係していると書かれていました。</p>
+<p>2つ目は、AIからの返事が600秒返らなかった場合、会話の記録が完全には片付かないという既知の問題です。仕組みの処理が使える上限を決めていなかったため、その分だけ大きくなり続けると説明されていました。</p>
+<p>報告の中には、上限の初期値を引き上げて、症状が解消したという例もありました。そこで私たちは、会話の上限の設定を32000から128000へ変えました。対象は4つの仕組みです。</p>
+<p>変更の前には、それぞれの設定の控えを取りました。変更の後は、すべての仕組みを再起動し、エラーがないこと、応答が返ることを確かめました。</p>
+<h2 id="2">見立てを2度訂正し公式の報告で裏付けた</h2>
+<p>最初の記録には、アップグレードが原因かどうかは断定できないと書いていました。</p>
+<p>その後、再起動を知らせる通知の仕組みは以前からあり、この頻度で鳴ったことは、これまで一度もなかったと確認できました。そこで、前の版から新しい版へ移したことが悪化の引き金になった可能性が高いと、評価を上げ直しました。</p>
+<p>非公認の追跡サイトを通じて、公式の不具合報告の一覧を確認しました。すると、今回の症状と一致する報告が見つかりました。内容は、接続先を止める処理がタイムアウトすると、監視の仕組みによる再起動のたびに外部の道具とつなぐ子処理を増やし続け、機械のメモリーを枯渇させるというものです。前の版からの悪化だと明記され、重要度は高いと付けられていました。</p>
+<p>これで、前の見立ては推測ではなく、一次情報で裏付けられました。</p>
+<p>ただし、会話の上限の変更は、この不具合への直接の対処ではありませんでした。8月18日の記録の時点では、修正版がいつ出るかは確かめられていませんでした。そこで、修正の状況を確かめることを、残りの作業の一つに入れました。</p>
+<h2 id="_5">残った不具合に重複した古い処理を止める仕組みを入れた</h2>
+<p>会話の上限の変更で、この不具合が止まるわけではありませんでした。そこで、重複して残る古い処理を取り除く、小さな仕組みを作りました。対象は、外部の道具とつなぐための子処理です。</p>
+<p>仕組みの中身は単純です。同じ親の下に、同じ種類の処理が複数の世代あり、古い方が10分以上生きている場合に限り、古い方に終了の合図を送ります。10分未満の処理には手を出しません。両方の機械で、この処理を10分ごとに自動で動かし、動いた記録を残すようにしました。</p>
+<p>初めて手動で動かしたとき、重複が実際に見つかりました。2台目で3つ、1台目で2つの処理を止めました。止めた処理は、どれも別々の作業から生まれたもので、16分から22分生き残っていたものです。両方の機械で、子処理が実際に増え続けていたことを確かめられました。</p>
+<p>止めた後の動きも確かめました。外部の道具が必要になったときには、実際に使う場面で自動的に再接続されることを確かめました。必要なときに立ち上がる仕組みなので、古い処理を止めても、仕事への実害はありませんでした。</p>
+<h2 id="_6">直しは一つずつ試し効果を見てから次へ進む</h2>
+<p>最後に、残りの作業の順番を決めました。まず、会話の上限を変えた効果を、数時間から1日かけて見ることにしました。再起動の回数と、作業が打ち切られる回数を数えます。改善しなければ、次の対処へ進むという決まりです。</p>
+<p>次の候補は、中心の処理が使える記憶の上限を、起動の定義の中で明示することでした。1台目の機械は、使える記憶が約3.8GBしかありません。2台目は約23GBあるため、もっと大きな値でも問題ないと見ていました。</p>
+<p>ただし、この2つを一度に入れることは避けると決めました。同時に変えると、どちらが効いたのかが分からなくなるからです。そのため、一つずつ順番に試すことにしました。</p>
+<p>さらに、外部の道具をつなげない構成へ一時的に切り替える案も、選択肢に入れました。</p>
+<p>この件で記録に残した進め方は、2つです。1つ目は、直しは一度に1つずつ変え、効果を見てから次へ進むこと。2つ目は、見立てに新しい証拠が出たら、記録を書き直して訂正を残すことです。</p>
+<figure class="wp-block-image size-full"><img width="1200" height="675" loading="lazy" decoding="async" alt="一つずつ試して効果を見る流れ" src="/wp-content/uploads/2026/12/rb-ai-agent-memory-public-report-check-inline2.jpg"/></figure>
+<h2 id="ai">AIに毎日の仕事を任せるための無料ガイド</h2>
+<p>AIに毎日の仕事を任せる方法を、「つくる仕組み」「調べる仕組み」「回す仕組み」の3冊にまとめました。<a href="https://re-birth-ai.com/guides/">無料ガイドは、公式LINEから受け取れます</a>。会社の仕事は、<a href="https://re-birth-ai.com/service/">Re-BIRTHの事業・サービス</a>で紹介しています。</p></div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a> <a href="/category/blog/ai-agent-practice/" rel="category tag">AIエージェント実践コラム</a></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/attendance-punch-data-review-before-aggregation/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">打刻データをAIで集計するには｜原データと修正履歴を分ける確認手順</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>
