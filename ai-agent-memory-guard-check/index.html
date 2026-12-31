@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深夜の動画処理で会話の仕組みが止まり、守りを入れた後に実物の値で効いているかを確かめた - Re-BIRTH株式会社</title>
+<meta name="description" content="夜中の動画処理が記憶を使い切り、会話の仕組みまで止まりました。入り口の上限と最低量を入れた後、設定の実物を上から読み、記録と違う値を見つけて直した経緯を書きます。">
+<link rel="canonical" href="https://re-birth-ai.com/ai-agent-memory-guard-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Re-BIRTH株式会社">
+<meta property="og:title" content="深夜の動画処理で会話の仕組みが止まり、守りを入れた後に実物の値で効いているかを確かめた">
+<meta property="og:description" content="夜中の動画処理が記憶を使い切り、会話の仕組みまで止まりました。入り口の上限と最低量を入れた後、設定の実物を上から読み、記録と違う値を見つけて直した経緯を書きます。">
+<meta property="og:url" content="https://re-birth-ai.com/ai-agent-memory-guard-check/">
+<meta property="og:image" content="https://re-birth-ai.com/wp-content/uploads/2026/12/rb-ai-agent-memory-guard-check-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/assets/rb-single-1.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_61dab397415a33f52a0253a85f702d5b.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4df767990583bc29e629b85b68ffef6f.css">
+<link rel="stylesheet" href="/assets/rb-single-2.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_2ea2d89beef27517ed1c19dbc7cff2b6.css">
+<link rel="stylesheet" href="/assets/rb-single-3.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4aef5da003c7c5c5ed8e4bc62f3b1548.css">
+<link rel="stylesheet" href="/assets/rb-single-4.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_66fc1acc91134b6b38ac8d920c3e96f9.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_5bf9a623687b34931b49a770cdd033b3.css">
+<link rel="stylesheet" href="/assets/rb-single-5.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_4643b9259a80afd003da70d20e8e09e8.css">
+<link rel="stylesheet" href="/wp-content/cache/autoptimize/autoptimize_single_fd817355c5e53562d306abd11e9e2b65.css">
+<link rel="stylesheet" href="/assets/rb-single-6.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "深夜の動画処理で会話の仕組みが止まり、守りを入れた後に実物の値で効いているかを確かめた", "datePublished": "2026-12-31T10:00:00+09:00", "dateModified": "2026-12-31T10:00:00+09:00", "mainEntityOfPage": "https://re-birth-ai.com/ai-agent-memory-guard-check/", "publisher": {"@type": "Organization", "name": "Re-BIRTH株式会社", "url": "https://re-birth-ai.com/"}, "author": {"@type": "Person", "name": "松本大輔"}, "image": "https://re-birth-ai.com/wp-content/uploads/2026/12/rb-ai-agent-memory-guard-check-cover.jpg"}</script>
+</head>
+<body class="wp-singular single single-post wp-embed-responsive wp-theme-rebirth-production-r23 rebirth-production aa-prefix-advads-">
+<a class="skip-link screen-reader-text" href="#main-content">本文へ移動</a>
+<header class="header"><nav class="nav wrap" aria-label="メインナビゲーション"> <a class="brand" href="/" aria-label="Re-BIRTH"><img src="/wp-content/themes/rebirth-production-r23/assets/rebirth-logo-horizontal.png" alt="Re-BIRTH" width="128" height="72" fetchpriority="high" decoding="async"></a><div class="rb-desktop-navigation"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div> <details class="rb-mobile-menu"><summary aria-label="メニューを開閉"><span class="rb-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></summary><div class="rb-menu-panel"><div class="navlinks"><a class="company-menu-link" href="/company/">会社概要</a><a href="/#business">事業案内</a><a href="/#updates">記事・ニュース</a><a class="product-link" href="/ribakuro/">リバクロAIエージェントシステム</a></div></div></details></nav></header>
+<main id="main-content" class="content-shell"><div class="wrap content-wrap rb-single-layout"><div class="rb-single-main"><article class="entry post type-post status-publish hentry category-blog category-ai-agent-practice"><header class="entry-header"><p class="entry-meta"><time datetime="2026-12-31T10:00:00+09:00">2026年12月31日</time></p><h1>深夜の動画処理で会話の仕組みが止まり、守りを入れた後に実物の値で効いているかを確かめた</h1></header><figure class="entry-featured-image"><img class="attachment-large size-large wp-post-image" width="1200" height="675" src="/wp-content/uploads/2026/12/rb-ai-agent-memory-guard-check-cover.jpg" alt="深夜の動画処理で会話の仕組みが止まり、守りを入れた後に実物の値で効いているかを確かめた" fetchpriority="high" decoding="async"></figure><div class="entry-content"><p>2026年8月31日の深夜2時22分、長い動画を書き出していた処理が、記憶を21.4GB使いました。サーバー全体の記憶は約23GBです。記憶が足りなくなると、処理は強制的に止められます。このときは、同じ時刻に2つ目の会話の仕組みも一緒に止まりました。当社の会話の仕組みは3つあり、それぞれが自分の枠の中で記憶を使って動いています。この記事は、止まったあとに入れた守りと、その守りが実際には効いていなかったことに気づいた経緯を、順番どおりに書きます。この記事は、8月31日までの記録をもとに書いています。</p><nav aria-label="目次" class="rb-feature-toc"><details open=""><summary>目次</summary><ul><li><a href="#_1">夜中の書き出しが会話の仕組みを止めた</a></li><li><a href="#_2">重い処理は一つの入り口を通し、上限を決めた</a></li><li><a href="#6">今後の設計の決まり6つ</a></li><li><a href="#_3">会話用の記憶に、最低量の保護を入れた</a></li><li><a href="#_4">記録の設定は、実際には効いていなかった</a></li><li><a href="#13gb">実物を上から読み、13GBでつながった</a></li><li><a href="#_5">読者が自分の仕組みで確かめること</a></li><li><a href="#_6">仕事を任せる範囲を考える無料ガイド</a></li></ul></details></nav>
+<h2 id="_1">夜中の書き出しが会話の仕組みを止めた</h2>
+<p>同じ時刻、もう1つの会話の仕組みでも、応答の確認が時間切れになりました。記録では、同じ時の記憶の急増が原因だと推定しています。止まった会話の仕組みは、02:22:34に自動で起き直りました。</p>
+<p>この自動の起き直しは、偶然ではありませんでした。起き直しの設定は、本来「止まったら必ず起き直す」になっていました。ところが、前に入れた別の設定で、それが「失敗したときだけ起き直す」に書き換えられていました。その書き換えは事前に見つけて直してあったので、今回は起き直りました。修正が無ければ、止まったまま気づかれなかった可能性が高いと記録しています。</p>
+<p>設定の一行が、止まったあとの復旧を左右していました。動いている仕組みは正しく見えても、書き換えられた設定が残っていないかは、別に確かめる必要があります。</p>
+<h2 id="_2">重い処理は一つの入り口を通し、上限を決めた</h2>
+<p>止まった直後に、重い処理の通し方を決め直しました。動画や音声を作る処理は、共通の入り口を必ず通すことにしました。入り口では、同じ時に動かすのは1つだけと決め、動いた記録を残すようにしました。使える記憶の上限は4GBです。</p>
+<p>4GBを超えた処理を、すぐに止めるわけではありません。方針は「キルしない、遅くするだけ」です。記憶の確保を抑えて、処理の速さを落とす仕組みにしました。</p>
+<p>上限の根拠は、前に測った値です。検査で測った処理のピークは295MB程度でした。通常の動画1本は、数百MBから1GBになると見込みました。足りない処理は、あとで個別に上限を引き上げられるようにしました。</p>
+<p>既存の処理は、中身を変えていません。先頭に入り口を通す処理を足しただけです。変更の前には全ファイルを控えとして残し、構文の確認と試しの実行をしてから使いました。</p>
+<figure class="wp-block-image size-full"><img width="1200" height="675" loading="lazy" decoding="async" alt="重い処理を一つの入り口に通す流れ" src="/wp-content/uploads/2026/12/rb-ai-agent-memory-guard-check-inline1.jpg"/></figure>
+<p>動画の処理は、会話の仕組みの枠とは別に数えられるため、会話用の記憶は減りません。4GBという上限は、21GB級の暴走を、4GBに届いた時点で早く捕まえるための値です。入り口を作る途中で、処理を枠へ入れる命令が失敗する不具合も見つけ、直しました。</p>
+<h2 id="6">今後の設計の決まり6つ</h2>
+<p>この件のあと、動画や音声を作る仕組みを設計するときの決まりを、6つにまとめました。</p>
+<ol>
+<li>重い処理は、必ず共通の入り口を通します。スクリプトの先頭に足すだけで、中身の変更は要りません。</li>
+<li>名前を付けて、ログに残します。どの処理がいつ動いたかを後から追えるようにします。</li>
+<li>初期値の4GBで足りないと分かっている処理だけ、上限を明示して引き上げます。</li>
+<li>全部を一度に記憶へ載せません。1カットや1つの単位ごとに処理して、最後まで全部を記憶に持たないようにします。</li>
+<li>重い外部処理や呼び出しを、無制限に並列にしません。</li>
+<li>本番に入れる前に、ピークの記憶使用量を一度実測します。</li>
+</ol>
+<p>6つめの決まりは、実測の値を見てから量産に入るためのものです。今回の動画処理の上限も、この順番で決めました。</p>
+<p>AIへの仕事の任せ方は、<a href="https://re-birth-ai.com/guides/">無料ガイド3冊</a>にまとめています。</p>
+<h2 id="_3">会話用の記憶に、最低量の保護を入れた</h2>
+<p>入り口で重い処理を抑えても、会話用の記憶が守られるとは限りません。そこで、会話用の仕組み3つそれぞれに、使える記憶の最低量を決めました。最低量とは、ほかの処理がサーバー全体で足りなくなっても、この量までは取り上げられない、という設定です。</p>
+<p>決め方は、実際に使っている量を測ることにしました。見たのは、キャッシュを含む全体の値ではなく、処理が実際に使っている量です。キャッシュまで守ると、重い処理がキャッシュを手放せず、かえって圧迫が悪化するからです。</p>
+<p>測った値に、約30%の余裕を足して設定しました。1つ目の仕組みは実使用量が1,599MBで、2GBにしました。3つを合わせると約12.2GBで、サーバー全体の23GBに対して余裕がある、と判断しました。</p>
+<p>設定は、再起動をしなくても反映されました。反映のあと、3つの会話の仕組みはどれも稼働に影響がなかったと記録しています。夜中の停止で一緒に止まった2つ目の仕組みも、3つの中に入っています。</p>
+<h2 id="_4">記録の設定は、実際には効いていなかった</h2>
+<p>記録の上では、3つの会話の仕組みに最低量を入れて終わっていました。ところが、実物の値と照らし合わせると、2つの誤りが見つかりました。</p>
+<p>1つ目は、設定の保存場所です。記録には、設定ファイルの場所を残していました。しかし、設定の操作で入れた値は、その場所とは別の場所に保存されていました。記録の場所と実物が違っていたのです。</p>
+<p>2つ目は、上の段が0のままだったことです。会話用の仕組みの3つだけに最低量を入れ、その上のユーザー全体の枠と、ユーザー用の枠は、どちらも0のままでした。最低量は、経路の上の段も同じだけ確保していないと効きません。上の段が0なら、サーバー全体が足りなくなったとき、会話用の記憶は守られない状態でした。</p>
+<p>上の段の設定は、最初の方法では入りませんでした。ユーザーの側の操作で入れようとすると、対象が見つからないと表示されて失敗しました。システム全体の側から操作し直すと、入りました。</p>
+<p>設定が入ったことを示す記録と、効いていることは、別のものでした。担当は、操作の画面の表示を信じず、記憶の枠の実物のファイルを直接読んで照らし合わせました。その照合で、上の段の0が見つかったのです。記録と実物の食い違いは、設定を入れた後に見つかりました。</p>
+<h2 id="13gb">実物を上から読み、13GBでつながった</h2>
+<p>入れ直したあと、実物のファイルを上の段から順に読みました。ユーザー全体の枠は13GB、ユーザー用の枠も13GB、その下の枠も13GBで、途中で途切れていませんでした。その下に、会話の3つの仕組みが2GB、4.5GB、5.5GBで並んでいます。</p>
+<figure class="wp-block-image size-full"><img width="1200" height="675" loading="lazy" decoding="async" alt="上から下まで途切れずに確かめる流れ" src="/wp-content/uploads/2026/12/rb-ai-agent-memory-guard-check-inline2.jpg"/></figure>
+<p>同じ日の02:34にも、実物の値を読み直しました。上の段の値は、どのファイルでも同じ数字で入っていました。全部のゲートウェイは稼働中でした。ただし、最低量は絶対の保証ではない、と記録しています。</p>
+<p>この確認で、記録の誤りは2つとも直しました。以後、設定を確認するときは、操作の画面の値ではなく、実物のファイルを直接読むと決めました。</p>
+<p>この設計によって、同じ停止の構図は理論上は再発しない設計になった、と記録しています。ゲートウェイ3つは、設定の反映のあとも止まらずに動いていました。</p>
+<h2 id="_5">読者が自分の仕組みで確かめること</h2>
+<p>私たちの記録から、自分の仕組みで同じ確認をするなら、次の順番になります。</p>
+<ol>
+<li>重い処理が、共通の入り口を通るかを一つずつ確かめます。通らないものが残っていないかを見ます。</li>
+<li>自動で起き直す設定が、別の設定で書き換えられていないかを確かめます。</li>
+<li>会話用の仕組みごとに、実際に使っている量を測ります。キャッシュを含まない値で、最低量を決めます。</li>
+<li>上の段まで、同じだけ確保されているかを確かめます。上の段が0なら、下の設定は効きません。</li>
+<li>設定の操作画面の表示ではなく、実物のファイルを上から読みます。</li>
+<li>重い処理は、本番に入れる前に、ピークの記憶使用量を一度測ります。</li>
+</ol>
+<p>入れたという記録があっても、効いている証拠にはなりませんでした。上の段を飛ばすと、入れたつもりの守りが効かないまま残ります。今回がまさにそれでした。守りを入れたら、実物の値を上から読んで、途切れていないかを確かめる。この順番で、上の段まで確かめ直しました。</p>
+<h2 id="_6">仕事を任せる範囲を考える無料ガイド</h2>
+<p>無料ガイドは「つくる仕組み」「調べる仕組み」「回す仕組み」の3冊です。<a href="https://re-birth-ai.com/guides/">公式LINEから受け取れます</a>。事業の全体は、<a href="https://re-birth-ai.com/service/">Re-BIRTHの事業・サービス</a>でご覧いただけます。</p></div><footer class="entry-footer"><a href="/category/blog/" rel="category tag">ブログ</a> <a href="/category/blog/ai-agent-practice/" rel="category tag">AIエージェント実践コラム</a></footer><section id="author-profile" class="post-card entry-content" aria-labelledby="author-profile-title" style="margin-top:16px"><h2 id="author-profile-title">著者について</h2><h3>松本大輔</h3><p>Re-BIRTH株式会社 代表取締役社長。</p><p><a href="/company/#representative-profile" rel="author">会社概要で松本大輔のプロフィールを見る</a></p><h4>著書</h4><ul><li><a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer">「仕事が終わらない」を解決する、小さな会社のAI仕事術</a></li><li><a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer">断れない・頼めない人のための仕事の伝え方</a></li></ul></section></article><section class="rb-related-posts" aria-labelledby="rb-related-posts-title"><h2 id="rb-related-posts-title">合わせて読みたい記事</h2><nav class="navigation post-navigation" aria-label="合わせて読みたい記事"><div class="nav-links"><div class="nav-previous"><a href="/ad-spend-roas-three-premises/" rel="prev"><span class="rb-related-card__eyebrow">前の記事</span><span class="rb-related-card__title">広告費の効果を見る前の3つの前提｜ROASと広告費用対効果を分けて確認</span><span class="rb-related-card__action">記事を読む <span aria-hidden="true">→</span></span></a></div></div></nav></section></div><aside class="rb-single-pv" aria-label="無料資料・書籍・経理サービスのご案内" tabindex="0"><section class="rb-guide-sidebar" aria-labelledby="rb-guide-sidebar-title"><p class="rb-guide-sidebar__badge">無料PDF｜3つの実践ガイド</p><p class="rb-guide-sidebar__audience">非エンジニアの一人社長へ</p><h2 class="rb-guide-sidebar__title" id="rb-guide-sidebar-title">AIエージェントを<br>仕事にどう活かす？</h2><p class="rb-guide-sidebar__body">「つくる・調べる・回す」の3冊で、AIを仕事に取り入れるヒントをご紹介。</p> <a class="rb-guide-sidebar__cta" href="/guides/">無料ガイドを見る<span aria-hidden="true">→</span></a><p class="rb-guide-sidebar__note">公式LINEで全編を受け取れます。<br>登録不要の試し読みもあります。</p></section><section class="rb-book-pv" aria-label="書籍紹介"><h2>書籍紹介</h2><video controls preload="none" playsinline width="1920" height="1080" poster="/wp-content/themes/rebirth-production-r23/assets/book-pv-poster-1560437154767831184.jpg"> <source src="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4" type="video/mp4"><p><a href="/wp-content/themes/rebirth-production-r23/assets/book-pv-1560437154767831184.mp4">書籍紹介動画を見る</a></p></video><div class="rb-book-pv__links"> <a href="https://www.amazon.co.jp/dp/B0HN2922MJ" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-ai-work-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">「仕事が終わらない」を解決する、小さな会社のAI仕事術<span class="rb-book-pv__cta">Amazonで見る</span></span></a> <a href="https://www.amazon.co.jp/dp/B0HMZ6KB5G" target="_blank" rel="noopener noreferrer"><img class="rb-book-pv__cover" src="/wp-content/themes/rebirth-production-r23/assets/book-communication-20261015.webp" alt="" width="744" height="1190" loading="lazy" decoding="async"><span class="rb-book-pv__copy">断れない・頼めない人のための仕事の伝え方<span class="rb-book-pv__cta">Amazonで見る</span></span></a></div></section><section class="rb-sidebar-kei" aria-labelledby="rb-sidebar-kei-title"><p class="rb-sidebar-kei__hook">領収書・請求書の入力サポート</p><h2 id="rb-sidebar-kei-title">経理のケイさん・セイさん</h2><div class="rb-sidebar-kei__guides"><figure><img src="/wp-content/themes/rebirth-production-r23/assets/kei-visual-79e57a0bb6e9.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のケイさん"><figcaption>ケイさん</figcaption></figure><figure><img src="/wp-content/themes/rebirth-production-r23/assets/sei-guide-26157819dc55.webp" width="700" height="700" loading="lazy" decoding="async" alt="経理のセイさん"><figcaption>セイさん</figcaption></figure></div><video class="rb-sidebar-kei__video" aria-label="ケイさん・セイさんの操作手順動画" controls playsinline preload="none" width="1280" height="900" poster="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/poster.jpg?v=1561027393060217054-r001" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:64 / 45;margin:16px 0;border-radius:8px;background:#102721;object-fit:contain"> <source src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.mp4?v=1561027393060217054-r001" type="video/mp4"> <track kind="captions" src="/wp-content/themes/rebirth-production-r23/assets/kei-demo/newtab-1560961964522610818/walkthrough.vtt?v=1561027393060217054-r001" srclang="ja" label="日本語"> お使いのブラウザーは動画再生に対応していません。</video><p>領収書や請求書の読み取り、内容の確認・修正、会計ソフト用CSVの作成をサポートします。</p><p class="rb-sidebar-kei__note">読み取り結果は人が確認・修正し、会計上の判断と最終確定を行います。</p> <a class="rb-sidebar-kei__cta" href="/kei/">機能と導入案内を見る <span aria-hidden="true">→</span></a><p class="rb-sidebar-kei__status">提供準備中</p></section></aside></div></main>
+<footer class="footer"><div class="wrap footer-row"> <a class="footer-brand" href="/">Re-BIRTH</a> <small>Re-BIRTH株式会社</small> <a href="/ribakuro/">リバクロAIエージェントシステムを見る ↗</a></div><div class="wrap" style="padding-top:14px"><a href="/contact/" rel="noopener noreferrer" target="_blank">ご相談はこちら ↗</a></div><p class="wrap" style="font-size:.85rem;text-align:center;margin:8px auto 0"><a href="/unsubscribe/">メールの配信停止</a></p></footer>
+<script src="/assets/rb-menu.js" defer></script>
+</body>
+</html>
